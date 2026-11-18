@@ -25,6 +25,8 @@ import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
 import 'garden_state.dart';
+import 'new_bird_notifier.dart';
+import '../alarm/alarm.dart' show Alarm;
 import 'popups.dart';
 import 'ritual.dart';
 import 'transfer_sheet.dart';
@@ -101,6 +103,8 @@ class _GardenPageState extends State<GardenPage>
     // 寝落ちの機能そのもの(`sleep_mode.dart`)。止めたら商品が壊れる。
     if (state != AppLifecycleState.resumed) {
       if (_ritual != null) _stopListening();
+      // 閉じたら、新しい鳥の知らせを予約する(機能の戦略 F4)。
+      if (state == AppLifecycleState.paused) _planNotice();
       return;
     }
 
@@ -108,6 +112,47 @@ class _GardenPageState extends State<GardenPage>
     if (g == null) return;
     if (_ritual != null) return;
     _advance(g);
+  }
+
+  /// 閉じるときに、この先「図鑑に新しく載る鳥」が来るかを本物の計算で先に引き、
+  /// 来るならその時刻に知らせる。**「お知らせする」を選んだ人だけ**(原則1)。
+  Future<void> _planNotice() async {
+    final g = _g;
+    if (g == null || g.noticeOptIn != true) return;
+    final plan = g.planNewBirdNotice();
+    g.notice = plan;
+    await g.save();
+    if (plan == null) {
+      await NewBirdNotifier.cancel();
+    } else {
+      await NewBirdNotifier.schedule(g, plan);
+    }
+  }
+
+  /// 新しい鳥が来ていたおかえりのあとに、**一度だけ**聞く。
+  Future<void> _offerNotice(Garden g) async {
+    if (!mounted) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('Want a note when a new bird comes?')),
+        content: Text(t('Once a day at most, in the daytime. '
+            'You can turn it off any time in your phone settings.')),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(t('No thanks'))),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(t('Let me know'))),
+        ],
+      ),
+    );
+    g.noticeOptIn = yes ?? false;
+    await _save();
+    if (g.noticeOptIn == true && !await Alarm.hasNotificationPermission()) {
+      await Alarm.requestNotificationPermission();
+    }
   }
 
   Future<void> _boot() async {
@@ -145,6 +190,8 @@ class _GardenPageState extends State<GardenPage>
   }
 
   Future<void> _advanceInner(Garden g) async {
+    // 開いたら、予約していた知らせは取り消す(もう見ているので要らない)。
+    await NewBirdNotifier.cancel();
     final before = g.lastSeenAt;
     // 開いた時点で、留守のあいだのぶんを進める。押させない。
     g.catchUp(_rng);
@@ -192,6 +239,15 @@ class _GardenPageState extends State<GardenPage>
     } else if (hint != null && mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(hint)));
+    }
+    // 新しい鳥が来ていた日に、知らせを受け取るか**一度だけ**聞く(F4)。
+    // ほかの一言を出した日は聞かない(1回に1つ)。
+    if (hint == null &&
+        report.worthShowing &&
+        g.noticeOptIn == null &&
+        g.lastFirstTimers.isNotEmpty) {
+      await _offerNotice(g);
+      return;
     }
     if (hint == null && report.worthShowing) {
       // 一言を出した日はお願いしない(1回に1つ)。
@@ -896,7 +952,10 @@ class _GardenPageState extends State<GardenPage>
     }
 
     // 「何か植える」の段だけ、いま鳴っている試聴が誰の録音かを添える。
-    var body = content.body;
+    // ⚠️ **先に訳してから**つなげる。つないだ文は辞書に無いので、後で訳すと
+    // 英語のまま出ていた(2.0.8〜2.0.9 で、日本語の人に植える段の本文が英語だった。
+    // 2026-11-19 実機で発覚)。
+    var body = t(content.body);
     if (step == 1) {
       final sig = kSignatureBird[g.biomeId];
       final line = sig == null ? null : creditLine(sig);

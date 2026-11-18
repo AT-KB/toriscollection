@@ -180,6 +180,13 @@ class L10n {
         'シャーロットか京都。あとでいつでも変えられます。',
     'Plant something': '何か植えてみる',
     'Plant two things': '2つ植えてみる',
+    'A new bird': 'はじめての鳥',
+    'New birds': '新しい鳥',
+    'Want a note when a new bird comes?': 'はじめての鳥が来たら、お知らせしましょうか?',
+    'Once a day at most, in the daytime. You can turn it off any time in your phone settings.':
+        '1日に1回まで、昼間だけ。スマホの設定でいつでも止められます。',
+    'Let me know': 'お知らせする',
+    'No thanks': 'いらない',
     'Plants bring insects. Insects bring birds. Two plants bring more birds.':
         '植物が虫を呼び、虫が鳥を呼びます。2つ植えると、来る鳥が増えます。',
     'Plants bring insects. Insects bring birds.':
@@ -478,6 +485,11 @@ String plantHintLine(String plant, {String? insect}) =>
 String plantHintWait() => L10n.lang.value == Lang.ja
     ? '🌱 いまの庭にも来ることがあります。のんびり待ちましょう'
     : '🌱 It may visit your garden as it is. Take your time';
+
+/// 新しい鳥の知らせの本文(機能の戦略 F4)。
+String newBirdNoticeBody(String bird) => L10n.lang.value == Lang.ja
+    ? '$birdが、はじめて庭に来ていました'
+    : '$bird visited your garden for the first time';
 
 /// 次の名前の枠まで。
 String nextNameLine(int left) => L10n.lang.value == Lang.ja

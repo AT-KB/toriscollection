@@ -293,9 +293,21 @@ class Garden {
   ///
   /// 現行の `absence_loop.evolve_state` に当たる。押して進める仕掛けは置かない
   /// (交渉不能の原則1「受動的である」)。5分未満の再訪では何も起きない。
-  void catchUp(Random rng) {
-    final now = DateTime.now();
+  void catchUp(Random rng, {DateTime? at}) {
+    final now = at ?? DateTime.now();
     final last = lastSeenAt;
+    // ── 予約した通知どおりに進めるか(機能の戦略 F4)──
+    // 閉じるときに「新しい鳥が来る」と計算して通知を予約していたら、
+    // **その通知の時刻を過ぎて開いたときだけ**、予約と同じ種・同じ条件で進める。
+    // 通知に書いた鳥は必ず来ている(原則4: 嘘を知らせない)。
+    // 予約が無い・通知より前に開いた・庭が変わっていたら、今までどおり。
+    final plan = notice;
+    notice = null;
+    final usePlan = plan != null &&
+        last != null &&
+        last == plan.base &&
+        plan.planted == planted.join(',') &&
+        !now.isBefore(plan.notifyAt);
     // 庭のなじみ。**この回の到来にも効く**ように、進める前に数える。
     final todayKey = '${now.year}-${now.month.toString().padLeft(2, '0')}-'
         '${now.day.toString().padLeft(2, '0')}';
@@ -307,31 +319,13 @@ class Garden {
     lastArrivals = [];
     lastDepartures = [];
     if (last != null && planted.isNotEmpty) {
-      final r = core.evolveWhileAway(
-        plantedPlants: planted,
-        biomeId: biomeId,
-        month: month,
-        residents: visiting.toSet(),
-        lastSeenAt: last,
+      final r = _evolve(
+        last: last,
         now: now,
-        rng: rng,
-        plantsData: data.plants,
-        insectsData: data.insects,
-        birdsData: data.birds,
-        biomes: data.biomes,
-        seasonOffset: data.seasonOffset,
-        placedFeatures: feeders,
-        // 今日の道具。置いていなければ全部「効かない」値になるので、
-        // 何も置いていない庭の確率は今までと1ビットも変わらない。
-        arrivalBonusFn: core.makeArrivalBonusFn(
-            itemPlacement, biomeId, data.birds),
-        departureBonus: core.itemDepartureBonus(itemPlacement),
-        baffled: core.isBaffleActive(itemPlacement),
-        // ── ペース(CEO 2026-11-07。`core.pacing`)──
-        // 3時間で1コマ・実時間に比例。全体と珍しさ・庭のなじみ・鳥の慣れ。
-        tickCountFn: core.pacedTickCount,
-        arrivalScaleFn: core.makeArrivalScaleFn(data.birds,
-            openDays: openDays, meets: observed),
+        rng: usePlan ? Random(plan.seed) : rng,
+        month: usePlan ? plan.month : now.month,
+        scaleOpenDays: usePlan ? plan.openDays : openDays,
+        itemsAt: usePlan ? plan.evalAt : null,
       );
       lastTicks = r.ticks;
       // 帰った子の名前を控えてから外す。来た鳥は、どの子が来たかを決める。
@@ -387,6 +381,112 @@ class Garden {
     } else if (lastTicks > 0) {
       lastSeenAt = core.pacedLastSeen(last, now, lastTicks);
     }
+  }
+
+  /// 留守のぶんを進める計算。`catchUp` と通知の予約(`planNewBirdNotice`)が
+  /// **同じものを使う**ために切り出した。中身は今までの `catchUp` と同じ。
+  core.AbsenceResult _evolve({
+    required DateTime last,
+    required DateTime now,
+    required Random rng,
+    required int month,
+    required int scaleOpenDays,
+    DateTime? itemsAt,
+  }) =>
+      core.evolveWhileAway(
+        plantedPlants: planted,
+        biomeId: biomeId,
+        month: month,
+        residents: visiting.toSet(),
+        lastSeenAt: last,
+        now: now,
+        rng: rng,
+        plantsData: data.plants,
+        insectsData: data.insects,
+        birdsData: data.birds,
+        biomes: data.biomes,
+        seasonOffset: data.seasonOffset,
+        placedFeatures: feeders,
+        // 今日の道具。置いていなければ全部「効かない」値になるので、
+        // 何も置いていない庭の確率は今までと1ビットも変わらない。
+        arrivalBonusFn: core.makeArrivalBonusFn(
+            itemPlacement, biomeId, data.birds, at: itemsAt),
+        departureBonus: core.itemDepartureBonus(itemPlacement, at: itemsAt),
+        baffled: core.isBaffleActive(itemPlacement, at: itemsAt),
+        // ── ペース(CEO 2026-11-07。`core.pacing`)──
+        // 3時間で1コマ・実時間に比例。全体と珍しさ・庭のなじみ・鳥の慣れ。
+        tickCountFn: core.pacedTickCount,
+        arrivalScaleFn: core.makeArrivalScaleFn(data.birds,
+            openDays: scaleOpenDays, meets: observed),
+      );
+
+  /// **新しい鳥が来たら知らせる**ための予約(機能の戦略 F4、CEO 2026-11-18)。
+  /// 開いているあいだは null。アプリを閉じるときに作り、開いたら消す。
+  NewBirdNotice? notice;
+
+  /// 新しい鳥の知らせを受け取るか。null = まだ聞いていない。
+  /// **聞いて「お知らせする」を選んだ人にだけ**送る(原則1: 受動的である)。
+  bool? noticeOptIn;
+
+  /// 閉じる今、この先「図鑑に新しく載る鳥」が来るかを**本物の計算で**先に引く。
+  ///
+  /// 鳥が来るかは、開いたときに `catchUp` が決める(閉じているあいだは何も
+  /// 動いていない)。そこで、くじの種をここで決めておき、同じ種で
+  /// 1コマ後・2コマ後…と進めてみて、最初に新しい鳥が来るコマを探す。
+  /// 開いたときに同じ種・同じ条件で進めれば、前半のコマは必ず同じになる
+  /// (`evolveWhileAway` はコマを順に引くので、引く順が変わらない)。
+  ///
+  /// 決まりごと:
+  ///  - 知らせるのは**最後に開いた日の翌日以降**だけ。1日に1回まで。
+  ///  - 夜(21時〜8時)には鳴らさない。朝8時にずらす。来ていたことは変わらない。
+  ///  - 庭に何も植えていなければ予約しない。
+  NewBirdNotice? planNewBirdNotice({DateTime? now, Random? seeds}) {
+    final last = lastSeenAt;
+    if (last == null || planted.isEmpty) return null;
+    final n = now ?? DateTime.now();
+    final seed = (seeds ?? Random()).nextInt(1 << 31);
+    final od = openDays + 1; // 翌日以降に開くので、なじみは1日ぶん進んでいる
+    for (var k = 1; k <= core.kMaxTicksPerVisit; k++) {
+      final tk = last.add(
+          Duration(seconds: (k * core.kHoursPerTick * 3600).round()));
+      if (!tk.isAfter(n)) continue;
+      if (_dayKey(tk) == lastOpenDay) continue;
+      final r = _evolve(
+        last: last,
+        now: tk,
+        rng: Random(seed),
+        month: tk.month,
+        scaleOpenDays: od,
+        itemsAt: tk,
+      );
+      final firsts = [
+        for (final b in r.arrivals)
+          if (!discovered.contains(b)) b
+      ];
+      if (firsts.isEmpty) continue;
+      return NewBirdNotice(
+        seed: seed,
+        base: last,
+        planted: planted.join(','),
+        notifyAt: _daytime(tk),
+        month: tk.month,
+        openDays: od,
+        evalAt: tk,
+        birdId: firsts.first,
+      );
+    }
+    return null;
+  }
+
+  static String _dayKey(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
+
+  /// 夜は鳴らさない。21時〜翌8時なら、翌朝8時(0時〜8時なら同じ日の8時)。
+  static DateTime _daytime(DateTime t) {
+    if (t.hour < 8) return DateTime(t.year, t.month, t.day, 8);
+    if (t.hour >= 21) return DateTime(t.year, t.month, t.day + 1, 8);
+    return t;
   }
 
   /// **戻ってきた庭を、空っぽにしない**(CEO 2026-11-17)。
@@ -522,6 +622,8 @@ class Garden {
   static const _hintsKey = 'toris_hints';
   static const _plantedByLandKey = 'toris_planted_by_land';
   static const _staleKey = 'toris_stale_visits';
+  static const _noticeKey = 'toris_new_bird_notice';
+  static const _noticeOptKey = 'toris_new_bird_notice_on';
 
   /// その種に、あといくつ名前をつけられるか。
   int freeNameSlots(String birdId) =>
@@ -597,6 +699,18 @@ class Garden {
     await p.setStringList(_hintsKey, shownHints.toList());
     await p.setInt(_staleKey, staleVisits);
     await p.setString(_plantedByLandKey, jsonEncode(plantedByLand));
+    final nb = notice;
+    if (nb == null) {
+      await p.remove(_noticeKey);
+    } else {
+      await p.setString(_noticeKey, jsonEncode(nb.toJson()));
+    }
+    final on = noticeOptIn;
+    if (on == null) {
+      await p.remove(_noticeOptKey);
+    } else {
+      await p.setBool(_noticeOptKey, on);
+    }
   }
 
   Future<void> restore() async {
@@ -608,6 +722,16 @@ class Garden {
       ..clear()
       ..addAll(p.getStringList(_hintsKey) ?? const []);
     staleVisits = p.getInt(_staleKey) ?? 0;
+    noticeOptIn = p.getBool(_noticeOptKey);
+    try {
+      final raw = p.getString(_noticeKey);
+      notice = raw == null
+          ? null
+          : NewBirdNotice.fromJson(
+              (jsonDecode(raw) as Map).cast<String, dynamic>());
+    } catch (_) {
+      notice = null; // 読めなければ予約なし(今までどおり進むだけ)
+    }
     try {
       final raw = p.getString(_plantedByLandKey);
       if (raw != null) {
@@ -664,4 +788,60 @@ class Garden {
       tutorialStep = core.kTutorialSteps;
     }
   }
+}
+
+/// 新しい鳥の知らせの予約(機能の戦略 F4)。`Garden.planNewBirdNotice` が作る。
+class NewBirdNotice {
+  /// くじの種。開いたときに同じ種で進める。
+  final int seed;
+
+  /// 予約したときの「前回見た時刻」。これがずれていたら使わない。
+  final DateTime base;
+
+  /// 予約したときに植えていたもの。変わっていたら使わない。
+  final String planted;
+
+  /// 知らせる時刻。これより前に開いたら、予約は使わない。
+  final DateTime notifyAt;
+
+  /// 予約の計算に使った月・開いた日数・道具を見る時刻。開いたときも同じ値で進める。
+  final int month;
+  final int openDays;
+  final DateTime evalAt;
+
+  /// 知らせる鳥(図鑑に新しく載る鳥)。
+  final String birdId;
+
+  const NewBirdNotice({
+    required this.seed,
+    required this.base,
+    required this.planted,
+    required this.notifyAt,
+    required this.month,
+    required this.openDays,
+    required this.evalAt,
+    required this.birdId,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'seed': seed,
+        'base': base.toIso8601String(),
+        'planted': planted,
+        'notifyAt': notifyAt.toIso8601String(),
+        'month': month,
+        'openDays': openDays,
+        'evalAt': evalAt.toIso8601String(),
+        'birdId': birdId,
+      };
+
+  factory NewBirdNotice.fromJson(Map<String, dynamic> j) => NewBirdNotice(
+        seed: (j['seed'] as num).toInt(),
+        base: DateTime.parse('${j['base']}'),
+        planted: '${j['planted']}',
+        notifyAt: DateTime.parse('${j['notifyAt']}'),
+        month: (j['month'] as num).toInt(),
+        openDays: (j['openDays'] as num).toInt(),
+        evalAt: DateTime.parse('${j['evalAt']}'),
+        birdId: '${j['birdId']}',
+      );
 }

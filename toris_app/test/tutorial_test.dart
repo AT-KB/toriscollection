@@ -7,6 +7,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/tutorial_overlay.dart';
+import 'package:toris_app/i18n.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
 void main() {
@@ -33,6 +34,17 @@ void main() {
             reason: '$n 本植えた');
       }
       expect(core.tutorialStepContent(1).title, 'Plant two things');
+    });
+
+    // 2.0.8〜2.0.9 で植える段の本文が日本語にならなかった(2026-11-19 実機で発覚)。
+    test('案内の見出しと本文は、全部日本語の辞書にある', () {
+      for (var step = 0; step < core.kTutorialSteps; step++) {
+        for (final ins in [true, false]) {
+          final c = core.tutorialStepContent(step, hasInsects: ins);
+          expect(L10n.dictionary.containsKey(c.title), isTrue, reason: c.title);
+          expect(L10n.dictionary.containsKey(c.body), isTrue, reason: c.body);
+        }
+      }
     });
 
     test('4段を踏み切ると終わる。それ以上は増えない', () {

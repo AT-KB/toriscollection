@@ -72,6 +72,14 @@
                 <action android:name="com.toriscollection.toris_app.ALARM_FIRE" />
             </intent-filter>
         </receiver>
+        <!-- 新しい鳥の知らせ(機能の戦略 F4、2026-11-18)。予約は閉じるときに Dart が決める。 -->
+        <receiver
+            android:name="com.toriscollection.toris_app.NewBirdReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.toriscollection.toris_app.NEW_BIRD" />
+            </intent-filter>
+        </receiver>
         <!-- 再起動・アプリ更新・時刻変更のあとに目覚ましを登録し直す(2026-11-08)。
              Android は再起動で AlarmManager の登録を全部捨てるため。 -->
         <receiver
