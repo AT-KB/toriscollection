@@ -16,10 +16,23 @@ void main() {
       expect(core.resolveTutorialStep(1, hasPlanted: false), 1,
           reason: 'まだ植えていないので、その場に留まる');
       expect(core.resolveTutorialStep(1, hasPlanted: true), 2,
-          reason: '1つ植えたら繰り上がる');
+          reason: '植え終えたら繰り上がる');
       // 他の段は繰り上げない
       expect(core.resolveTutorialStep(0, hasPlanted: true), 0);
       expect(core.resolveTutorialStep(2, hasPlanted: true), 2);
+    });
+
+    // CEO 2026-11-18(機能の戦略 F1): 植える段は**2つ**。1本だと初日の約6割が空の庭。
+    test('植える段は2つ植えるまで進まない(画面は planted.length >= kTutorialPlants を渡す)', () {
+      expect(core.kTutorialPlants, 2);
+      for (final n in [0, 1, 2, 3]) {
+        expect(
+            core.resolveTutorialStep(1,
+                hasPlanted: n >= core.kTutorialPlants),
+            n >= 2 ? 2 : 1,
+            reason: '$n 本植えた');
+      }
+      expect(core.tutorialStepContent(1).title, 'Plant two things');
     });
 
     test('4段を踏み切ると終わる。それ以上は増えない', () {

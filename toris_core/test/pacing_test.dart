@@ -84,14 +84,21 @@ void main() {
   });
 
   test('名前の枠は、慣れに応じて3つまで開く', () {
-    expect(nicknameSlots(5), 0);
-    expect(nicknameSlots(6), 1);
+    // CEO 2026-11-18: 1羽目は3回目。2羽目・3羽目は 12・18回目のまま。
+    expect(nicknameSlots(2), 0);
+    expect(nicknameSlots(3), 1);
+    expect(nicknameSlots(11), 1);
     expect(nicknameSlots(12), 2);
     expect(nicknameSlots(18), 3);
     expect(nicknameSlots(99), 3, reason: '1種につき3羽まで');
-    expect(meetsToNextSlot(4), 2);
-    expect(meetsToNextSlot(7), 5);
+    expect(meetsToNextSlot(1), 2);
+    expect(meetsToNextSlot(4), 8);
     expect(meetsToNextSlot(18), isNull);
+    expect([for (var i = 0; i < 30; i++) if (opensNicknameSlot(i)) i],
+        [3, 12, 18]);
+    // 慣れ(来やすさ)は切り離したまま。名前を早めても図鑑の速さは変わらない。
+    expect(kTameMeets, 6);
+    expect(tameness(3), 0.5);
   });
 
   test('名前をつけられるのは、慣れきってから', () {

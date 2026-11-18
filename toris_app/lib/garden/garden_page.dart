@@ -243,11 +243,11 @@ class _GardenPageState extends State<GardenPage>
     return null;
   }
 
-  /// 名前の枠がちょうど開いた鳥(6・12・18回目)には、**その場で**聞く。
+  /// 名前の枠がちょうど開いた鳥(3・12・18回目)には、**その場で**聞く。
   Future<void> _offerNames(Garden g, List<MetBird> met) async {
     for (final m in met) {
       final n = g.observed[m.id] ?? 0;
-      if (n > 0 && n % core.kNicknameMeets == 0 && g.canNickname(m.id) &&
+      if (core.opensNicknameSlot(n) && g.canNickname(m.id) &&
           mounted) {
         if (await showNameDialog(context, g, m.id)) {
           await maybeAskReview(g, justNamed: true);
@@ -475,7 +475,8 @@ class _GardenPageState extends State<GardenPage>
     if (g.tutorialRunning) {
       final resolved = core.resolveTutorialStep(
         g.tutorialStep,
-        hasPlanted: g.planted.isNotEmpty,
+        // 2つ植えたら進む(機能の戦略 F1)。
+        hasPlanted: g.planted.length >= core.kTutorialPlants,
       );
       if (resolved != g.tutorialStep) {
         g.tutorialStep = resolved;

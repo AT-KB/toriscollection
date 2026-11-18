@@ -237,12 +237,14 @@ void main() {
   // CEO 2026-11-08「1羽あたり3名まで。名前がある鳥と無い鳥で表示を変える」
   test('名前の枠は会うほど増え、1種3羽まで', () {
     final g = Garden(_data(), biomeId: 'kyoto');
-    g.observed['blue_jay'] = 5;
+    g.observed['blue_jay'] = 2;
     expect(g.canNickname('blue_jay'), isFalse);
-    g.observed['blue_jay'] = 6;
+    g.observed['blue_jay'] = 3; // CEO 2026-11-18: 1羽目は3回目
     g.addNickname('blue_jay', ' ピョンタ ');
     expect(g.nicknames['blue_jay'], ['ピョンタ']);
-    expect(g.canNickname('blue_jay'), isFalse, reason: '6回では1羽ぶんだけ');
+    expect(g.canNickname('blue_jay'), isFalse, reason: '3回では1羽ぶんだけ');
+    g.observed['blue_jay'] = 11;
+    expect(g.canNickname('blue_jay'), isFalse, reason: '2羽目は12回目から');
     g.observed['blue_jay'] = 99;
     g.addNickname('blue_jay', 'ピーコ');
     g.addNickname('blue_jay', 'チュン');

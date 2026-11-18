@@ -70,9 +70,19 @@ const int kTameMeets = 6;
 /// 慣れの効き(警戒心 1.0 の鳥が慣れきると 1.5 倍)。
 const double kTameWeight = 0.5;
 
-/// **名前をつけられる**ようになる「近くで会った回数」。慣れきったとき。
-/// 2羽目・3羽目はその倍・3倍(CEO 2026-11-08「1羽あたり3名まで」)。
-const int kNicknameMeets = kTameMeets;
+/// **名前の枠が開く**「近くで会った回数」。1羽目・2羽目・3羽目。
+///
+/// 1羽目は **3回目**(CEO 2026-11-18 承認「全部やれ」、機能の戦略 F3)。
+/// 6回目のままだと、7日目までに名前をつけられる人が約1割しかいなかった
+/// (`toris_app/tool/sim_first_two_weeks_test.dart`)。名前は最大の山場なので、
+/// 最初の1週間の中に入れる。2羽目・3羽目は今までどおり 12・18回目。
+///
+/// ⚠️ **慣れ([kTameMeets])とは切り離してある。** 鳥の来やすさ(`arrivalScale`)は
+/// 6回で慣れきるまま。名前を早めても、図鑑の埋まる速さは変わらない。
+const List<int> kNicknameThresholds = [3, 12, 18];
+
+/// 1羽目の名前の枠が開く回数。
+const int kNicknameMeets = 3;
 
 /// 1種につけられる名前の上限。
 const int kMaxNicknames = 3;
@@ -96,17 +106,20 @@ double tameness(int meets) =>
 /// 名前をつけられるか(1羽目)。
 bool canNickname(int meets) => meets >= kNicknameMeets;
 
-/// 名前の枠がいくつ開いているか(0〜3)。6回で1つ、12回で2つ、18回で3つ。
+/// 名前の枠がいくつ開いているか(0〜3)。3回で1つ、12回で2つ、18回で3つ。
 int nicknameSlots(int meets) {
-  final n = meets ~/ kNicknameMeets;
+  final n = kNicknameThresholds.where((t) => meets >= t).length;
   return n > kMaxNicknames ? kMaxNicknames : n;
 }
+
+/// ちょうどこの回で枠が開いたか(3・12・18回目)。その場で名前を聞くため。
+bool opensNicknameSlot(int meets) => kNicknameThresholds.contains(meets);
 
 /// 次の枠まであと何回会えばいいか。枠が全部開いていれば null。
 int? meetsToNextSlot(int meets) {
   final open = nicknameSlots(meets);
   if (open >= kMaxNicknames) return null;
-  return (open + 1) * kNicknameMeets - meets;
+  return kNicknameThresholds[open] - meets;
 }
 
 /// 到来確率に掛ける係数。

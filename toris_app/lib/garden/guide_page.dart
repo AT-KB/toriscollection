@@ -133,6 +133,38 @@ class _Entry extends StatelessWidget {
 
   String _name(Map<String, dynamic> m, String key) => nameOf(m[key], key);
 
+  /// まだ来ていない鳥を呼ぶヒント(機能の戦略 F2、CEO 2026-11-18 承認)。
+  ///
+  /// 計算は `core.suggestForBird`(Python の `suggest_for_bird` と突き合わせ済み)を
+  /// そのまま使う。**新しい判定は作らない**(原則4: 食物網どおりのことしか言わない)。
+  /// 今の土地に来ない鳥・今は来られない鳥には何も言わない。
+  ({String line, String? plantShort})? _hint() {
+    final pref = ((g.data.birds[id] as Map?)?['biome_pref'] as List?) ?? const [];
+    if (!pref.map((e) => '$e').contains(g.biomeId)) return null;
+    final s = core.suggestForBird(
+      targetBirdId: id,
+      plantedPlants: g.planted,
+      biomeId: g.biomeId,
+      month: g.month,
+      plantsData: g.data.plants,
+      insectsData: g.data.insects,
+      birdsData: g.data.birds,
+      biomes: g.data.biomes,
+      seasonOffset: g.data.seasonOffset,
+    );
+    if (s == null) return null;
+    if (s.suggestions.isNotEmpty) {
+      final p = s.suggestions.first;
+      final plant = _name(g.data.plants, p.plantId);
+      final icon = '${g.data.plants[p.plantId]?['icon'] ?? '🌱'}';
+      final insect =
+          p.insectId == null ? null : _name(g.data.insects, p.insectId!);
+      return (line: plantHintLine(plant, insect: insect), plantShort: '$icon $plant');
+    }
+    if (s.currentProbability > 0) return (line: plantHintWait(), plantShort: null);
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final b = (g.data.birds[id] as Map?) ?? const {};
@@ -145,6 +177,7 @@ class _Entry extends StatelessWidget {
 
     final icon = observed ? '🪶' : (discovered ? '🐦' : '❓');
     final title = discovered ? nameOf(b, id) : '???';
+    final hint = discovered ? null : _hint();
 
     // **表を自分で書かない。** `toris_core` の移植をそのまま使う。
     // 以前は Dart 側に7分類を手で書いていて、実データが使う
@@ -187,7 +220,12 @@ class _Entry extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: discovered ? kInk : kSub)),
         subtitle: Text(
-          discovered && days > 0 ? '$stars  ·  ${_badge(days)}' : stars,
+          discovered && days > 0
+              ? '$stars  ·  ${_badge(days)}'
+              // たたんだままでも、次に何を植えればいいかが見える(F2)。
+              : (hint?.plantShort != null
+                  ? '$stars  ·  ${hint!.plantShort}'
+                  : stars),
           style: const TextStyle(fontSize: 12, color: kSub),
         ),
         children: [
@@ -199,8 +237,19 @@ class _Entry extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-                      child: Text(t('Not yet in your garden.'),
-                          style: const TextStyle(color: kSub)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(t('Not yet in your garden.'),
+                              style: const TextStyle(color: kSub)),
+                          if (hint != null) ...[
+                            const SizedBox(height: 6),
+                            Text(hint.line,
+                                style: const TextStyle(
+                                    fontSize: 13, height: 1.45, color: kInk)),
+                          ],
+                        ],
+                      ),
                     ),
                   )
                 // ── 図鑑の1ページ ──

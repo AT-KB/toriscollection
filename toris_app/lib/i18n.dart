@@ -179,6 +179,9 @@ class L10n {
     'Charlotte or Kyoto. You can change it any time.':
         'シャーロットか京都。あとでいつでも変えられます。',
     'Plant something': '何か植えてみる',
+    'Plant two things': '2つ植えてみる',
+    'Plants bring insects. Insects bring birds. Two plants bring more birds.':
+        '植物が虫を呼び、虫が鳥を呼びます。2つ植えると、来る鳥が増えます。',
     'Plants bring insects. Insects bring birds.':
         '植物が虫を呼び、虫が鳥を呼びます。',
     'Insects came': '虫が来ました',
@@ -459,6 +462,22 @@ String individualLabel(String species, String name) =>
 String nameSlotLabel(int n) => L10n.lang.value == Lang.ja
     ? (n == 1 ? '名前をつける' : '$n羽目に名前をつける')
     : (n == 1 ? 'Give it a name' : 'Name bird #$n');
+
+/// 図鑑の「???」に出す、呼ぶためのヒント(機能の戦略 F2、2026-11-18)。
+/// [plant] は植物名。[insect] があれば、その虫を通して来る(間接)。
+String plantHintLine(String plant, {String? insect}) =>
+    L10n.lang.value == Lang.ja
+        ? (insect == null
+            ? '🌱 $plantを植えると、来やすくなります'
+            : '🌱 $plantを植えると$insectが来て、それを目当てに来ます')
+        : (insect == null
+            ? '🌱 Plant $plant and it is more likely to come'
+            : '🌱 Plant $plant: $insect will come, and it comes for them');
+
+/// 植えるものはもう足りていて、あとは待つだけの「???」。
+String plantHintWait() => L10n.lang.value == Lang.ja
+    ? '🌱 いまの庭にも来ることがあります。のんびり待ちましょう'
+    : '🌱 It may visit your garden as it is. Take your time';
 
 /// 次の名前の枠まで。
 String nextNameLine(int left) => L10n.lang.value == Lang.ja
