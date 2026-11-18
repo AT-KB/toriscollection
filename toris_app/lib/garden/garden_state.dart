@@ -366,6 +366,7 @@ class Garden {
         staleVisits = lastFirstTimers.isEmpty ? staleVisits + 1 : 0;
       }
       discovered.addAll(r.arrivals);
+      keepOneBird();
     }
     // 会った日数は**鳥ごとに**1日1カウント。いま庭にいる鳥ぶんだけ増える。
     final today = '${now.year}-${now.month.toString().padLeft(2, '0')}-'
@@ -385,6 +386,56 @@ class Garden {
       lastSeenAt = now;
     } else if (lastTicks > 0) {
       lastSeenAt = core.pacedLastSeen(last, now, lastTicks);
+    }
+  }
+
+  /// **戻ってきた庭を、空っぽにしない**(CEO 2026-11-17)。
+  ///
+  /// 6日ぶりに開いたら「スズメ、エナガは旅立っていきました」→「まだ誰も
+  /// 来ていません」だった。戻ってきた人が最初に見るのが空の庭では、軸
+  /// 「ドット絵の鳥が、本物の声で鳴く庭」が伝わらず、原則2「罰しない」にも近い。
+  ///
+  /// そこで、留守のあとに誰もいなければ、**植えたものと一番縁の深い鳥を1羽**
+  /// 庭に置く。選ぶのは今の食物網での到来確率(`core.arrivalProbability`)が
+  /// 一番高い鳥で、0 の鳥は選ばない(原則4: 食べるものが無い鳥は来ない)。
+  /// **置くのは、会ったことのある鳥だけ**(「また来てくれた」)。CEO 2026-11-18 決定(案A)。
+  /// 会ったことのない鳥を置くと、くじを経ずに図鑑が1種増える(35日かけて集める
+  /// 設計を早める水増しになる)。会ったことのある鳥に、植えたものを食べる鳥が
+  /// いなければ、庭は空のまま。
+  ///
+  /// 何も植えていない庭は空のまま —「植えると来る」が伝わるように。
+  /// core(Python と突き合わせている計算)には手を入れない。
+  void keepOneBird() {
+    if (visiting.isNotEmpty || planted.isEmpty) return;
+    final w = web;
+    final raptors = chain.raptors;
+    String? best;
+    var bestKey = 0.0;
+    for (final id in data.birds.keys) {
+      final p = core
+          .arrivalProbability(
+              birdId: id,
+              web: w,
+              biomeId: biomeId,
+              birdsData: data.birds,
+              raptors: raptors)
+          .probability;
+      if (p <= 0 || !discovered.contains(id)) continue;
+      if (p > bestKey) {
+        bestKey = p;
+        best = id;
+      }
+    }
+    if (best == null) return;
+    visiting.add(best);
+    if (lastDepartures.contains(best)) {
+      // 帰ったはずの子が残った。「旅立っていきました」から外す。
+      lastDepartures = [for (final b in lastDepartures) if (b != best) b];
+      final n = lastDepartedName.remove(best);
+      if (n != null) visitingName[best] = n;
+    } else {
+      // 図鑑には既に載っている。「はじめまして」にはしない。
+      lastArrivals = [...lastArrivals, best];
     }
   }
 

@@ -23,8 +23,14 @@ class RadioPage extends StatefulWidget {
   /// 庭の土地。ラジオの既定の土地になる(現行と同じ)。
   final String biomeId;
 
+  /// 同じタブのもう1画面との切り替え(`PairSwitch`)。見出しの下に出す。
+  final PreferredSizeWidget? switcher;
+
   const RadioPage(
-      {super.key, this.observed = const {}, this.biomeId = 'charlotte'});
+      {super.key,
+      this.observed = const {},
+      this.biomeId = 'charlotte',
+      this.switcher});
 
   @override
   State<RadioPage> createState() => _RadioPageState();
@@ -89,7 +95,8 @@ class _RadioPageState extends State<RadioPage>
     return Scaffold(
       appBar: AppBar(
           title: Text(t('Garden radio')),
-          actions: const [LangButton()]),
+          actions: const [LangButton()],
+          bottom: widget.switcher),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [

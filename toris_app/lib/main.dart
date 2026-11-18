@@ -30,6 +30,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'ads/ads.dart';
 import 'credits.dart';
+import 'ui/pair_switch.dart';
 import 'alarm/alarm_page.dart';
 import 'garden/garden_page.dart';
 import 'garden/garden_state.dart';
@@ -84,8 +85,15 @@ class TorisApp extends StatelessWidget {
   );
 }
 
-/// 5つのタブ。現行版(Streamlit)のタブ構成に合わせてある。
-/// 「使い方」は現行にはあるが、**説明が要らない作りにする**方針なので置かない。
+/// 3つのタブ: **庭 / 図鑑 / 音**(2026-11-17 シンプル化)。
+///
+/// CEO「機能をもっとシンプルにして、コンセプトが強く出るように」。軸は
+/// 「植える → 鳥が来る → 本物の声で鳴く」の一本で、ほかはその前後に置く:
+///  - 庭: 植える・来る・耳を澄ます(主役。最初に開く)
+///  - 図鑑: 来た鳥 / だれが何を食べるか(**なぜ来たか**)
+///  - 音: ラジオ / 目覚まし(**集めた声を、夜は眠りに、朝は目覚ましに**)
+/// 以前は5つ(ラジオ・庭・図鑑・つながり・目覚まし)が同じ重さで並んでいて、
+/// 何のアプリかが3秒で伝わらなかった。まとめた2画面は `PairSwitch` で切り替える。
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -94,9 +102,16 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  /// 最初に開くのは**庭**(2026-11-13 軸)。庭が主語で、ラジオは庭の結果。
-  /// ラジオから始めると、まだ誰にも会っていない人には何も鳴らない画面が最初になる。
-  int _index = 1;
+  static const _garden0 = 0, _sounds = 2;
+
+  /// 最初に開くのは**庭**(2026-11-13 軸)。
+  int _index = _garden0;
+
+  /// 図鑑タブ: 0 = 来た鳥, 1 = だれが何を食べるか。
+  int _guideSub = 0;
+
+  /// 音タブ: 0 = ラジオ, 1 = 目覚まし。
+  int _soundSub = 0;
 
   /// 庭の状態は全画面で共有する。**会った回数**がラジオ(近さ・群れ)と
   /// 図鑑に効くので、ここを唯一の持ち主にする。
@@ -104,44 +119,61 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    // IndexedStack にしているのは、タブを移ってもラジオを鳴らし続けるため。
+    final guideSwitch = PairSwitch(
+      labels: [t('Birds that came'), t('Who eats what')],
+      selected: _guideSub,
+      onChanged: (i) => setState(() => _guideSub = i),
+    );
+    final soundSwitch = PairSwitch(
+      labels: [t('Radio'), t('Wake')],
+      selected: _soundSub,
+      onChanged: (i) => setState(() => _soundSub = i),
+    );
+    // IndexedStack にしているのは、タブや切り替えを移ってもラジオを鳴らし続けるため。
     final pages = [
-      RadioPage(
-        observed: _garden?.observed ?? const {},
-        biomeId: _garden?.biomeId ?? 'charlotte',
-      ),
       GardenPage(
         onChanged: (g) => setState(() => _garden = g),
         // チュートリアルの最後で「目覚ましをセット」を選んだら、目覚ましへ。
-        onOpenAlarm: () => setState(() => _index = 4),
+        onOpenAlarm: () => setState(() {
+          _index = _sounds;
+          _soundSub = 1;
+        }),
       ),
-      GuidePage(garden: _garden),
-      NetworkPage(garden: _garden),
-      // 2羽目・3羽目は**近くで出会った鳥**から選ばれるので、観察の記録を渡す
-      // (CEO 2026-08-19)。
-      AlarmPage(met: (_garden?.observed.keys ?? const <String>[]).toList()),
+      IndexedStack(index: _guideSub, children: [
+        GuidePage(garden: _garden, switcher: guideSwitch),
+        NetworkPage(garden: _garden, switcher: guideSwitch),
+      ]),
+      IndexedStack(index: _soundSub, children: [
+        RadioPage(
+          observed: _garden?.observed ?? const {},
+          biomeId: _garden?.biomeId ?? 'charlotte',
+          switcher: soundSwitch,
+        ),
+        // 2羽目・3羽目は**近くで出会った鳥**から選ばれるので、観察の記録を渡す
+        // (CEO 2026-08-19)。
+        AlarmPage(
+          met: (_garden?.observed.keys ?? const <String>[]).toList(),
+          switcher: soundSwitch,
+        ),
+      ]),
     ];
     // ── チュートリアル中は、庭だけ ──
     // 他のタブは押しても反応しない(CEO 2026-08-16「ほか押せない」)。
     // やることが1つに定まるまで、選択肢を出さない。
     final tutorial = _garden?.tutorialRunning ?? false;
-    if (tutorial && _index != 1) _index = 1;
+    if (tutorial && _index != _garden0) _index = _garden0;
 
     return Scaffold(
-      body: IndexedStack(index: tutorial ? 1 : _index, children: pages),
+      body: IndexedStack(index: tutorial ? _garden0 : _index, children: pages),
       bottomNavigationBar: IgnorePointer(
         ignoring: tutorial,
         child: Opacity(
           opacity: tutorial ? 0.35 : 1.0,
           child: NavigationBar(
-            selectedIndex: tutorial ? 1 : _index,
+            selectedIndex: tutorial ? _garden0 : _index,
             onDestinationSelected: (i) => setState(() => _index = i),
             // ⚠️ const を外してある — 名前が言語で変わるため。
             destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.graphic_eq),
-                label: t('Radio'),
-              ),
               NavigationDestination(
                 icon: const Icon(Icons.park_outlined),
                 label: t('Garden'),
@@ -151,11 +183,9 @@ class _HomeShellState extends State<HomeShell> {
                 label: t('Guide'),
               ),
               NavigationDestination(
-                icon: const Icon(Icons.hub_outlined),
-                label: t('Network'),
+                icon: const Icon(Icons.graphic_eq),
+                label: t('Sounds'),
               ),
-              NavigationDestination(
-                  icon: const Icon(Icons.alarm), label: t('Wake')),
             ],
           ),
         ),

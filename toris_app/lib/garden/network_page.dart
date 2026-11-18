@@ -19,14 +19,16 @@ import 'garden_state.dart';
 
 class NetworkPage extends StatelessWidget {
   final Garden? garden;
-  const NetworkPage({super.key, this.garden});
+  /// 同じタブのもう1画面との切り替え(`PairSwitch`)。見出しの下に出す。
+  final PreferredSizeWidget? switcher;
+  const NetworkPage({super.key, this.garden, this.switcher});
 
   @override
   Widget build(BuildContext context) {
     final g = garden;
     if (g == null || g.planted.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(t('Who eats what'))),
+        appBar: AppBar(title: Text(t('Who eats what')), bottom: switcher),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(32),
@@ -55,7 +57,9 @@ class NetworkPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-          title: Text(t('Who eats what')), actions: const [LangButton()]),
+          title: Text(t('Who eats what')),
+          actions: const [LangButton()],
+          bottom: switcher),
       body: Column(children: [
         Expanded(
           child: InteractiveViewer(

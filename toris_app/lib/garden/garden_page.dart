@@ -115,6 +115,9 @@ class _GardenPageState extends State<GardenPage>
     final d = await GardenData.load();
     final g = Garden(d);
     await g.restore();
+    // 餌台の選択を画面から外したので、置いたままの餌台も片づける
+    // (外したのに、庭にリスとタカだけが残って説明も操作も無い、を避ける)。
+    if (g.feeders.isNotEmpty) g.setFeeder(null);
     await _advance(g);
   }
 
@@ -216,7 +219,7 @@ class _GardenPageState extends State<GardenPage>
     }
     if (g.staleVisits >= 5 && g.takeHint('plant_variety')) {
       return t('🌱 Plant something different, and different birds will come. '
-          'The Network tab shows who eats what.');
+          'See "Who eats what" in the Guide.');
     }
     return null;
   }
@@ -682,49 +685,10 @@ class _GardenPageState extends State<GardenPage>
                   ],
                 ),
 
-              // ── 餌台 ──
-              // 開放型を置くとリスが届き、リスがタカを呼び、臆病な鳥が来にくくなる。
-              // かご型ならリスは届かない。**これが唯一の駆け引き**で、罰ではなく選択。
-              const SizedBox(height: 20),
-              _Label(t('Feeder')),
-              Wrap(
-                spacing: 10,
-                children: [
-                  for (final f in ['feeder_open', 'feeder_cage'])
-                    ChoiceChip(
-                      label: Text(t(core.kFeeders[f]!['english'] as String)),
-                      selected: g.feeders.contains(f),
-                      onSelected: (on) async {
-                        setState(() => g.setFeeder(on ? f : null));
-                        await _save();
-                      },
-                    ),
-                ],
-              ),
-              // ⚠️ **説明文は置かない**(CEO 2026-08-20「説明良くわからん、
-              // 文字多いし消していい」)。何が起きているかは庭の絵に出る —
-              // 開放型を選べばリスと鷹が現れ、かご型なら現れない。
-              // 効きの中身は feeder_chain の doc にある。
-              // **短く。種名は絵文字で代用**(CEO 2026-08-16)。
-              // 何が起きているかは庭の絵に出ているので、文はひとことでいい。
-              if (g.chain.raptors.isNotEmpty)
-                Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: Text(
-                    t('The squirrel drew a hawk. '
-                    'Shy birds keep their distance.'),
-                    style: TextStyle(fontSize: 13, height: 1.4, color: kSub),
-                  ),
-                )
-              else if (g.chain.animals.isNotEmpty)
-                Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: Text(
-                    t('A squirrel is taking the seed.'),
-                    style: TextStyle(fontSize: 13, color: kSub),
-                  ),
-                ),
-
+              // ── 餌台は画面から外した(2026-11-17 シンプル化)──
+              // 開放型/かご型の駆け引き(リス → タカ → 臆病な鳥が来にくい)は
+              // 正しく作られているが、「植える → 鳥が来る → 本物の声」の一本を
+              // 見えにくくしていた。仕組み(`feeder_chain`)は core に残してある。
               // 湧いている虫。鳥が来る理由そのものなので、庭にも出す。
               if (web.insects.isNotEmpty) ...[
                 const SizedBox(height: 20),
@@ -743,14 +707,9 @@ class _GardenPageState extends State<GardenPage>
                 ),
               ],
 
-              // ── 今日の道具(広告リワード) ──
-              // 見なくても通常の到来確率は変わらない。6時間で消える(原則1)。
-              // チュートリアル中は出さない — やることを1つに保つ。
-              if (ads.kAdsEnabled && !g.tutorialRunning) ...[
-                const SizedBox(height: 20),
-                _todayTool(g),
-              ],
-
+              // ── 今日の道具(広告リワード)も、いまは出さない(2026-11-17)──
+              // 選択肢を減らして軸を見せるため。`_todayTool` は残してあり、
+              // 戻すときはここで呼べばよい。
               // ホーム下部の静かなバナー1枚。ラジオが鳴っている間は出ない(原則3)。
               const SizedBox(height: 16),
               Center(
@@ -775,6 +734,7 @@ class _GardenPageState extends State<GardenPage>
   ///  - 効いている間 → 何が効いていて、あと何時間かだけ出す(ボタンは出さない)
   ///  - 今日もう受け取った → 静かに「また明日」
   ///  - 候補が無い(餌台が無い等) → `itemUnavailableReason` の事実だけ出す
+  // ignore: unused_element
   Widget _todayTool(Garden g) {
     final ja = L10n.lang.value == Lang.ja;
     const sub = TextStyle(fontSize: 13, height: 1.4, color: kSub);

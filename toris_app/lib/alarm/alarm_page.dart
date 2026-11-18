@@ -24,7 +24,9 @@ class AlarmPage extends StatefulWidget {
   /// 2羽目・3羽目はここから選ばれる。空でも構わない(既定の並びで埋まる)。
   final List<String> met;
 
-  const AlarmPage({super.key, this.met = const []});
+  /// 同じタブのもう1画面との切り替え(`PairSwitch`)。見出しの下に出す。
+  final PreferredSizeWidget? switcher;
+  const AlarmPage({super.key, this.met = const [], this.switcher});
 
   @override
   State<AlarmPage> createState() => _AlarmPageState();
@@ -171,7 +173,8 @@ class _AlarmPageState extends State<AlarmPage> {
     return Scaffold(
       appBar: AppBar(
           title: Text(t('Wake with the birds')),
-          actions: const [LangButton()]),
+          actions: const [LangButton()],
+          bottom: widget.switcher),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

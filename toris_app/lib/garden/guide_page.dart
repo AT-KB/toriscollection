@@ -33,7 +33,9 @@ const Color kRule = Color(0xFFE1E6D4);
 
 class GuidePage extends StatefulWidget {
   final Garden? garden;
-  const GuidePage({super.key, this.garden});
+  /// 同じタブのもう1画面との切り替え(`PairSwitch`)。見出しの下に出す。
+  final PreferredSizeWidget? switcher;
+  const GuidePage({super.key, this.garden, this.switcher});
 
   @override
   State<GuidePage> createState() => _GuidePageState();
@@ -48,7 +50,7 @@ class _GuidePageState extends State<GuidePage> {
     final g = widget.garden;
     if (g == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(t('Guide'))),
+        appBar: AppBar(title: Text(t('Guide')), bottom: widget.switcher),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -72,35 +74,26 @@ class _GuidePageState extends State<GuidePage> {
       });
     }
 
-    final found = ids
-        .where((b) => g.discovered.contains(b) || (g.observed[b] ?? 0) > 0)
-        .length;
+    bool met(String b) => g.discovered.contains(b) || (g.observed[b] ?? 0) > 0;
+    final found = ids.where(met).length;
+    // **来た鳥を上に**(2026-11-17)。地域順のままだと、京都の庭でも
+    // シャーロットの「???」が一面に並び、12羽に会っていても見えなかった。
+    // 図鑑の顔は「来た鳥」。並び順(地域・レア度)は、その中と、まだの中で効く。
+    final order = {for (var i = 0; i < ids.length; i++) ids[i]: i};
+    ids.sort((a, b) {
+      final ma = met(a), mb = met(b);
+      if (ma != mb) return ma ? -1 : 1;
+      return order[a]!.compareTo(order[b]!);
+    });
 
     return Scaffold(
       appBar: AppBar(
           title: Text('${t('Birds that came')}  $found/${ids.length}'),
-          actions: const [LangButton()]),
+          actions: const [LangButton()],
+          bottom: widget.switcher),
       body: Column(children: [
-        // ── 言語の切り替え ──
-        // 設定画面が無く、図鑑は**文字を読む画面**なので、言語の切替はここが
-        // いちばん自然に収まる。庭やラジオの上に出すと、静かな画面に操作子が
-        // 増えて原則5「かわいさ優先」に障る(PJ管理部長 2026-10-19)。
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-          child: Row(children: [
-            const Icon(Icons.translate_rounded, size: 18, color: kSub),
-            const SizedBox(width: 8),
-            SegmentedButton<Lang>(
-              segments: const [
-                ButtonSegment(value: Lang.en, label: Text('English')),
-                ButtonSegment(value: Lang.ja, label: Text('日本語')),
-              ],
-              selected: {L10n.lang.value},
-              showSelectedIcon: false,
-              onSelectionChanged: (v) => L10n.set(v.first),
-            ),
-          ]),
-        ),
+        // 言語の切り替えは見出しの右(`LangButton`)だけにした(2026-11-17
+        // シンプル化)。ここにも同じものがあり、操作子が二重だった。
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
           child: SegmentedButton<String>(
@@ -112,16 +105,8 @@ class _GuidePageState extends State<GuidePage> {
             onSelectionChanged: (s) => setState(() => _sort = s.first),
           ),
         ),
-        // ── 庭のなじみ(`core.pacing`。開いた日数の合計で段が上がる) ──
-        // 連続ではなく合計なので、休んでも減らない(原則2「罰しない」)。
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 6, 20, 2),
-          child: Text(
-            familiarityLine(core.gardenFamiliarityLevel(g.openDays),
-                g.openDays, core.daysToNextFamiliarity(g.openDays)),
-            style: const TextStyle(fontSize: 12, height: 1.4, color: kSub),
-          ),
-        ),
+        // 庭のなじみ(Lv と日数)は表に出さない(2026-11-17 シンプル化)。
+        // 仕組みは `core.pacing` で効き続け、上がったときに庭で一言だけ伝える。
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 32),

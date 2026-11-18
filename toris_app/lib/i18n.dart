@@ -84,6 +84,7 @@ class L10n {
     'Guide': '図鑑',
     'Network': 'つながり',
     'Wake': '目覚まし',
+    'Sounds': '音',
 
     // ── 目覚まし(alarm_page.dart) ──
     'Wake with the birds': '鳥の声で起きる',
@@ -278,8 +279,8 @@ class L10n {
     '🌿 Your garden is settling in. Rare birds come a little more often now.':
         '🌿 庭がなじんできました。珍しい鳥が、少し来やすくなります。',
     '🌱 Plant something different, and different birds will come. '
-            'The Network tab shows who eats what.':
-        '🌱 植えるものを変えると、来る鳥が変わります。だれが何を食べるかは「つながり」で見られます。',
+            'See "Who eats what" in the Guide.':
+        '🌱 植えるものを変えると、来る鳥が変わります。だれが何を食べるかは、図鑑の「だれが何を食べるか」で見られます。',
     '🎙 Birds you meet up close sing on your radio.':
         '🎙 近くで会えた鳥は、ラジオで歌います。',
     '🎙 Birds you meet up close sing on your radio. '
