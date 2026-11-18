@@ -17,6 +17,7 @@ import '../ui/theme.dart';
 import '../ui/lang_button.dart';
 import '../radio/radio_engine.dart' show kAmbienceKeys, kAmbienceLabel;
 import 'alarm.dart';
+import 'morning_card.dart';
 
 class AlarmPage extends StatefulWidget {
   /// 近くで**出会った**鳥(儀式が成立した種)。
@@ -42,6 +43,10 @@ class _AlarmPageState extends State<AlarmPage> {
   /// いま鳴いている鳥。ネイティブが実際に音を足したものだけが入る。
   List<String> _singing = const [];
 
+  /// 今朝の1枚を、この鳴りで出したか。止めるボタンと見張りの両方が
+  /// 止まったことに気づくので、二度出さないための印。鳴り始めで戻す。
+  bool _morningShown = false;
+
   /// 選んでいる1羽目。
   late String _first = _choices.first.key;
 
@@ -65,12 +70,24 @@ class _AlarmPageState extends State<AlarmPage> {
       final now = r ? await Alarm.ringingBirds() : const <String>[];
       if (!mounted) return;
       if (r != _ringing || !listEquals(now, _singing)) {
+        // 鳴っていたのが止まった(通知から止めた等)。鳴いた鳥で今朝の1枚を出す。
+        final stopped = _ringing && !r;
+        final callers = _singing;
+        if (r && !_ringing) _morningShown = false;
         setState(() {
           _ringing = r;
           _singing = now;
         });
+        if (stopped) _showMorning(callers);
       }
     });
+  }
+
+  /// 今朝きてくれた鳥の1枚(CEO 2026-11-18)。実際に鳴いた鳥だけ。1回の鳴りで1回。
+  void _showMorning(List<String> callers) {
+    if (!mounted || _morningShown || callers.isEmpty) return;
+    _morningShown = true;
+    showMorningCard(context, callers);
   }
 
   @override
@@ -166,8 +183,10 @@ class _AlarmPageState extends State<AlarmPage> {
                 style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFFB3261E)),
                 onPressed: () async {
+                  final callers = _singing;
                   await Alarm.stopRinging();
                   if (mounted) setState(() => _ringing = false);
+                  _showMorning(callers);
                 },
                 icon: const Icon(Icons.stop_circle, size: 28),
                 label: Text(t('Stop the birds'),
