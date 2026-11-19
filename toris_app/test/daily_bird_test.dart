@@ -26,12 +26,18 @@ void main() {
         if (f.path.endsWith('.png') && !f.path.endsWith('_detail.png'))
           f.uri.pathSegments.last.replaceAll('.png', '')
     };
+    Garden.detailIds = {
+      for (final f in Directory('assets/sprites').listSync())
+        if (f.path.endsWith('_detail.png'))
+          f.uri.pathSegments.last.replaceAll('_detail.png', '')
+    };
   });
 
   test('答えても図鑑・会った回数・庭は変わらない。同じ日に二度は数えない', () {
     final g = Garden(data, biomeId: 'kyoto')..planted.add('enoki');
     final q = g.dailyQuiz(now: DateTime(2026, 11, 20))!;
     expect(Garden.spriteIds, contains(q.answer), reason: '絵のある鳥から出す');
+    expect(Garden.detailIds, contains(q.answer), reason: '大きい絵もある鳥から出す');
     expect(g.answerDaily(q, q.answer), isTrue);
     expect(g.quizCorrect, 1);
     expect(g.answerDaily(q, q.answer), isTrue, reason: '二度目は何もしない');

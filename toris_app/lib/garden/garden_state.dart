@@ -540,14 +540,15 @@ class Garden {
   /// 当てた日の合計。**減らない**。
   int quizCorrect = 0;
 
-  /// きょうの一羽。絵がある鳥から選ぶ(動画と同じ鳥にするため)。
+  /// きょうの一羽。**小さい絵と大きい絵の両方がある鳥**から選ぶ
+  /// (動画の答え合わせで大きい絵を使う。動画と同じ鳥にするため)。
   core.DailyBirdQuiz? dailyQuiz({DateTime? now}) => core.dailyBirdQuiz(
         day: now ?? DateTime.now(),
         biomeId: biomeId,
         birds: data.birds,
         biomes: data.biomes,
         seasonOffset: data.seasonOffset,
-        withArt: spriteIds,
+        withArt: spriteIds.intersection(detailIds),
       );
 
   static String _quizKey(core.DailyBirdQuiz q) => '${q.biomeId}|${q.dayIndex}';

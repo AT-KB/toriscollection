@@ -35,8 +35,11 @@ def load(name):
 
 
 def art_ids():
-    return sorted(f[:-4] for f in os.listdir(SPRITES)
-                  if f.endswith(".png") and not f.endswith("_detail.png"))
+    """**小さい絵と大きい絵の両方がある鳥**。動画の答え合わせで大きい絵を使うため。"""
+    fs = os.listdir(SPRITES)
+    small = {f[:-4] for f in fs if f.endswith(".png") and not f.endswith("_detail.png")}
+    big = {f[:-11] for f in fs if f.endswith("_detail.png")}
+    return sorted(small & big)
 
 
 def day_index(d):

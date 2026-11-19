@@ -13,7 +13,6 @@
 "kawarahiwa",
 "kawasemi",
 "kibitaki",
-"kogera",
 "mejiro",
 "mourning_dove",
 "northern_cardinal",
@@ -31,10 +30,10 @@
 "day": "2026-01-01",
 "dayIndex": 0,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "hiyodori",
 "choices": [
 "kijibato",
-"enaga",
+"hiyodori",
 "aoji",
 "kibitaki"
 ]
@@ -43,22 +42,22 @@
 "day": "2026-01-02",
 "dayIndex": 1,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "enaga",
 "choices": [
 "kawarahiwa",
 "kibitaki",
 "kakesu",
-"hiyodori"
+"enaga"
 ]
 },
 {
 "day": "2026-01-03",
 "dayIndex": 2,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "yamagara",
 "choices": [
-"uguisu",
-"shijukara",
+"tsubame",
+"yamagara",
 "kawasemi",
 "kijibato"
 ]
@@ -67,10 +66,10 @@
 "day": "2026-01-04",
 "dayIndex": 3,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "ikaru",
 "choices": [
 "yamagara",
-"mejiro",
+"ikaru",
 "shirohara",
 "hiyodori"
 ]
@@ -79,9 +78,9 @@
 "day": "2026-01-05",
 "dayIndex": 4,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "kawarahiwa",
 "choices": [
-"kawasemi",
+"kawarahiwa",
 "aoji",
 "ikaru",
 "hibari"
@@ -91,34 +90,34 @@
 "day": "2026-01-06",
 "dayIndex": 5,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "kawasemi",
 "choices": [
 "yamagara",
 "kijibato",
 "hiyodori",
-"kakesu"
+"kawasemi"
 ]
 },
 {
 "day": "2026-01-07",
 "dayIndex": 6,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "suzume",
 "choices": [
-"kawarahiwa",
-"ikaru",
+"kakesu",
+"suzume",
 "hibari",
-"kibitaki"
+"kawasemi"
 ]
 },
 {
 "day": "2026-01-08",
 "dayIndex": 7,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "shijukara",
 "choices": [
 "jou_bitaki",
-"kogera",
+"shijukara",
 "enaga",
 "yamagara"
 ]
@@ -127,9 +126,9 @@
 "day": "2026-01-09",
 "dayIndex": 8,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "mejiro",
 "choices": [
-"kawarahiwa",
+"mejiro",
 "aoji",
 "yamagara",
 "shirohara"
@@ -139,22 +138,22 @@
 "day": "2026-01-10",
 "dayIndex": 9,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kakesu",
 "choices": [
-"kijibato",
-"kawarahiwa",
-"mozu",
-"uguisu"
+"kogera",
+"kawasemi",
+"shijukara",
+"kakesu"
 ]
 },
 {
 "day": "2026-01-11",
 "dayIndex": 10,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "uguisu",
 "choices": [
 "hiyodori",
-"suzume",
+"uguisu",
 "enaga",
 "shijukara"
 ]
@@ -163,12 +162,12 @@
 "day": "2026-01-12",
 "dayIndex": 11,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "hiyodori",
 "choices": [
-"ikaru",
-"yamagara",
-"shijukara",
-"kakesu"
+"jou_bitaki",
+"hiyodori",
+"shirohara",
+"kawarahiwa"
 ]
 },
 {
@@ -187,11 +186,11 @@
 "day": "2026-01-14",
 "dayIndex": 13,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "yamagara",
 "choices": [
-"kawarahiwa",
-"hiyodori",
-"kogera",
+"kakesu",
+"yamagara",
+"kijibato",
 "hibari"
 ]
 },
@@ -199,10 +198,10 @@
 "day": "2026-01-15",
 "dayIndex": 14,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "ikaru",
 "choices": [
-"kawasemi",
-"shijukara",
+"kibitaki",
+"ikaru",
 "enaga",
 "tsubame"
 ]
@@ -211,10 +210,10 @@
 "day": "2026-01-16",
 "dayIndex": 15,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kawarahiwa",
 "choices": [
 "jou_bitaki",
-"mejiro",
+"kawarahiwa",
 "hibari",
 "tsubame"
 ]
@@ -235,11 +234,11 @@
 "day": "2026-01-18",
 "dayIndex": 17,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "suzume",
 "choices": [
 "ikaru",
-"kakesu",
-"shirohara",
+"suzume",
+"shijukara",
 "hibari"
 ]
 },
@@ -247,10 +246,10 @@
 "day": "2026-01-19",
 "dayIndex": 18,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "shijukara",
 "choices": [
-"kibitaki",
-"ikaru",
+"kawasemi",
+"shijukara",
 "shirohara",
 "yamagara"
 ]
@@ -259,9 +258,9 @@
 "day": "2026-01-20",
 "dayIndex": 19,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "mejiro",
 "choices": [
-"kogera",
+"mejiro",
 "hibari",
 "mozu",
 "kakesu"
@@ -271,10 +270,10 @@
 "day": "2026-01-21",
 "dayIndex": 20,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "kakesu",
 "choices": [
 "yamagara",
-"kawarahiwa",
+"kakesu",
 "hibari",
 "aoji"
 ]
@@ -295,35 +294,35 @@
 "day": "2026-01-23",
 "dayIndex": 22,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "hiyodori",
 "choices": [
 "tsubame",
-"suzume",
+"hiyodori",
 "aoji",
-"ikaru"
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-01-24",
 "dayIndex": 23,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "enaga",
 "choices": [
-"kijibato",
-"hiyodori",
-"kakesu",
-"yamagara"
+"kogera",
+"ikaru",
+"kawarahiwa",
+"enaga"
 ]
 },
 {
 "day": "2026-01-25",
 "dayIndex": 24,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "yamagara",
 "choices": [
-"kawarahiwa",
-"enaga",
-"mozu",
+"kakesu",
+"yamagara",
+"mejiro",
 "aoji"
 ]
 },
@@ -331,11 +330,11 @@
 "day": "2026-01-26",
 "dayIndex": 25,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "ikaru",
 "choices": [
 "kogera",
-"hiyodori",
 "ikaru",
+"hiyodori",
 "aoji"
 ]
 },
@@ -343,10 +342,10 @@
 "day": "2026-01-27",
 "dayIndex": 26,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kawarahiwa",
 "choices": [
 "hibari",
-"shijukara",
+"kawarahiwa",
 "aoji",
 "yamagara"
 ]
@@ -355,22 +354,22 @@
 "day": "2026-01-28",
 "dayIndex": 27,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kawasemi",
 "choices": [
 "enaga",
-"kijibato",
+"kogera",
 "hiyodori",
-"mejiro"
+"kawasemi"
 ]
 },
 {
 "day": "2026-01-29",
 "dayIndex": 28,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "suzume",
 "choices": [
 "hibari",
-"kawasemi",
+"suzume",
 "ikaru",
 "aoji"
 ]
@@ -379,11 +378,11 @@
 "day": "2026-01-30",
 "dayIndex": 29,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "shijukara",
 "choices": [
-"mozu",
-"kakesu",
-"kijibato",
+"mejiro",
+"shijukara",
+"kibitaki",
 "hiyodori"
 ]
 },
@@ -391,23 +390,23 @@
 "day": "2026-01-31",
 "dayIndex": 30,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "mejiro",
 "choices": [
 "hiyodori",
 "tsubame",
 "enaga",
-"ikaru"
+"mejiro"
 ]
 },
 {
 "day": "2026-02-01",
 "dayIndex": 31,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "kakesu",
 "choices": [
-"kawasemi",
+"kibitaki",
 "hibari",
-"kogera",
+"kakesu",
 "aoji"
 ]
 },
@@ -415,36 +414,36 @@
 "day": "2026-02-02",
 "dayIndex": 32,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "uguisu",
 "choices": [
-"mozu",
+"mejiro",
 "ikaru",
-"kawarahiwa",
-"tsubame"
+"uguisu",
+"suzume"
 ]
 },
 {
 "day": "2026-02-03",
 "dayIndex": 33,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "hiyodori",
 "choices": [
-"shijukara",
+"shirohara",
 "aoji",
-"uguisu",
-"kawasemi"
+"hiyodori",
+"kibitaki"
 ]
 },
 {
 "day": "2026-02-04",
 "dayIndex": 34,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "enaga",
 "choices": [
-"kijibato",
-"mozu",
-"enaga",
-"suzume"
+"kogera",
+"shijukara",
+"hibari",
+"enaga"
 ]
 },
 {
@@ -463,10 +462,10 @@
 "day": "2026-02-06",
 "dayIndex": 36,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "ikaru",
 "choices": [
 "shirohara",
-"enaga",
+"ikaru",
 "kakesu",
 "kawasemi"
 ]
@@ -475,11 +474,11 @@
 "day": "2026-02-07",
 "dayIndex": 37,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kawarahiwa",
 "choices": [
 "enaga",
 "aoji",
-"hiyodori",
+"kawarahiwa",
 "hibari"
 ]
 },
@@ -487,59 +486,59 @@
 "day": "2026-02-08",
 "dayIndex": 38,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kawasemi",
 "choices": [
 "enaga",
 "tsubame",
 "ikaru",
-"shijukara"
+"kawasemi"
 ]
 },
 {
 "day": "2026-02-09",
 "dayIndex": 39,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "suzume",
 "choices": [
 "kawasemi",
-"mejiro",
+"suzume",
 "ikaru",
-"mozu"
+"mejiro"
 ]
 },
 {
 "day": "2026-02-10",
 "dayIndex": 40,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "shijukara",
 "choices": [
-"kawasemi",
+"shijukara",
 "kakesu",
-"kogera",
-"mozu"
+"kijibato",
+"mejiro"
 ]
 },
 {
 "day": "2026-02-11",
 "dayIndex": 41,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "mejiro",
 "choices": [
-"kogera",
-"kibitaki",
+"kijibato",
+"kawasemi",
 "enaga",
-"kakesu"
+"mejiro"
 ]
 },
 {
 "day": "2026-02-12",
 "dayIndex": 42,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "kakesu",
 "choices": [
 "yamagara",
 "tsubame",
-"ikaru",
+"kakesu",
 "hibari"
 ]
 },
@@ -547,11 +546,11 @@
 "day": "2026-02-13",
 "dayIndex": 43,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "uguisu",
 "choices": [
-"shijukara",
+"mozu",
 "enaga",
-"kogera",
+"uguisu",
 "ikaru"
 ]
 },
@@ -559,11 +558,11 @@
 "day": "2026-02-14",
 "dayIndex": 44,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "hiyodori",
 "choices": [
-"ikaru",
+"jou_bitaki",
 "hibari",
-"kawarahiwa",
+"hiyodori",
 "kogera"
 ]
 },
@@ -571,23 +570,23 @@
 "day": "2026-02-15",
 "dayIndex": 45,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "enaga",
 "choices": [
-"enaga",
-"hiyodori",
-"jou_bitaki",
-"uguisu"
+"hibari",
+"ikaru",
+"kakesu",
+"enaga"
 ]
 },
 {
 "day": "2026-02-16",
 "dayIndex": 46,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "yamagara",
 "choices": [
 "kawarahiwa",
 "kakesu",
-"suzume",
+"yamagara",
 "hibari"
 ]
 },
@@ -595,23 +594,23 @@
 "day": "2026-02-17",
 "dayIndex": 47,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "ikaru",
 "choices": [
 "enaga",
-"kawarahiwa",
-"yamagara",
-"jou_bitaki"
+"kawasemi",
+"ikaru",
+"kakesu"
 ]
 },
 {
 "day": "2026-02-18",
 "dayIndex": 48,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kawarahiwa",
 "choices": [
 "shirohara",
 "mozu",
-"enaga",
+"kawarahiwa",
 "aoji"
 ]
 },
@@ -619,22 +618,22 @@
 "day": "2026-02-19",
 "dayIndex": 49,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kawasemi",
 "choices": [
-"jou_bitaki",
+"ikaru",
 "shirohara",
 "tsubame",
-"hiyodori"
+"kawasemi"
 ]
 },
 {
 "day": "2026-02-20",
 "dayIndex": 50,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "suzume",
 "choices": [
 "mejiro",
-"shijukara",
+"suzume",
 "enaga",
 "jou_bitaki"
 ]
@@ -643,10 +642,10 @@
 "day": "2026-02-21",
 "dayIndex": 51,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "shijukara",
 "choices": [
+"shijukara",
 "mejiro",
-"mozu",
 "yamagara",
 "shirohara"
 ]
@@ -655,12 +654,12 @@
 "day": "2026-02-22",
 "dayIndex": 52,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "mejiro",
 "choices": [
 "uguisu",
-"kogera",
+"kijibato",
 "shirohara",
-"kawasemi"
+"mejiro"
 ]
 },
 {
@@ -679,47 +678,47 @@
 "day": "2026-02-24",
 "dayIndex": 54,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "uguisu",
 "choices": [
 "hiyodori",
-"ikaru",
+"uguisu",
 "enaga",
-"shijukara"
+"mozu"
 ]
 },
 {
 "day": "2026-02-25",
 "dayIndex": 55,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "hiyodori",
 "choices": [
-"kogera",
+"hiyodori",
 "aoji",
 "hibari",
-"ikaru"
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-02-26",
 "dayIndex": 56,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "enaga",
 "choices": [
 "mozu",
 "shirohara",
-"hiyodori",
-"kawarahiwa"
+"ikaru",
+"enaga"
 ]
 },
 {
 "day": "2026-02-27",
 "dayIndex": 57,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "yamagara",
 "choices": [
 "hibari",
 "mejiro",
-"uguisu",
+"yamagara",
 "aoji"
 ]
 },
@@ -727,11 +726,11 @@
 "day": "2026-02-28",
 "dayIndex": 58,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "ikaru",
 "choices": [
-"kawarahiwa",
+"kawasemi",
 "tsubame",
-"suzume",
+"ikaru",
 "hiyodori"
 ]
 },
@@ -739,11 +738,11 @@
 "day": "2026-03-01",
 "dayIndex": 59,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kawarahiwa",
 "choices": [
-"kijibato",
+"kogera",
 "aoji",
-"yamagara",
+"kawarahiwa",
 "ikaru"
 ]
 },
@@ -751,11 +750,11 @@
 "day": "2026-03-02",
 "dayIndex": 60,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kawasemi",
 "choices": [
 "kogera",
-"enaga",
-"hiyodori",
+"kawasemi",
+"hibari",
 "shirohara"
 ]
 },
@@ -763,12 +762,12 @@
 "day": "2026-03-03",
 "dayIndex": 61,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "suzume",
 "choices": [
-"kogera",
-"hiyodori",
+"kijibato",
+"suzume",
 "enaga",
-"kawasemi"
+"kawarahiwa"
 ]
 },
 {
@@ -799,10 +798,10 @@
 "day": "2026-03-06",
 "dayIndex": 64,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "kakesu",
 "choices": [
 "kijibato",
-"kawasemi",
+"kakesu",
 "kibitaki",
 "yamagara"
 ]
@@ -811,21 +810,21 @@
 "day": "2026-03-07",
 "dayIndex": 65,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "uguisu",
 "choices": [
 "enaga",
-"kakesu",
+"uguisu",
 "hiyodori",
-"kijibato"
+"kibitaki"
 ]
 },
 {
 "day": "2026-03-08",
 "dayIndex": 66,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "hiyodori",
 "choices": [
-"ikaru",
+"hiyodori",
 "yamagara",
 "kakesu",
 "hibari"
@@ -835,59 +834,59 @@
 "day": "2026-03-09",
 "dayIndex": 67,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "enaga",
 "choices": [
-"kawasemi",
-"hiyodori",
+"kibitaki",
+"ikaru",
 "shirohara",
-"kogera"
+"enaga"
 ]
 },
 {
 "day": "2026-03-10",
 "dayIndex": 68,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "yamagara",
 "choices": [
-"kogera",
-"kawarahiwa",
+"kijibato",
+"yamagara",
 "hibari",
-"kibitaki"
+"kawasemi"
 ]
 },
 {
 "day": "2026-03-11",
 "dayIndex": 69,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "ikaru",
 "choices": [
 "enaga",
-"uguisu",
-"kawasemi",
-"suzume"
+"ikaru",
+"kibitaki",
+"tsubame"
 ]
 },
 {
 "day": "2026-03-12",
 "dayIndex": 70,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kawarahiwa",
 "choices": [
 "hibari",
 "enaga",
 "tsubame",
-"suzume"
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-03-13",
 "dayIndex": 71,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kawasemi",
 "choices": [
-"shijukara",
-"yamagara",
+"shirohara",
 "kawasemi",
+"kibitaki",
 "ikaru"
 ]
 },
@@ -895,22 +894,22 @@
 "day": "2026-03-14",
 "dayIndex": 72,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "suzume",
 "choices": [
-"jou_bitaki",
-"enaga",
+"ikaru",
+"suzume",
 "uguisu",
-"kakesu"
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-03-15",
 "dayIndex": 73,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "shijukara",
 "choices": [
 "enaga",
-"hiyodori",
+"shijukara",
 "hibari",
 "aoji"
 ]
@@ -919,35 +918,35 @@
 "day": "2026-03-16",
 "dayIndex": 74,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "mejiro",
 "choices": [
 "enaga",
 "jou_bitaki",
 "ikaru",
-"shijukara"
+"mejiro"
 ]
 },
 {
 "day": "2026-03-17",
 "dayIndex": 75,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kakesu",
 "choices": [
-"kibitaki",
-"mejiro",
+"kijibato",
+"kakesu",
 "aoji",
-"kakesu"
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-03-18",
 "dayIndex": 76,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "uguisu",
 "choices": [
-"kijibato",
-"kawasemi",
-"tsubame",
+"kibitaki",
+"uguisu",
+"suzume",
 "jou_bitaki"
 ]
 },
@@ -955,10 +954,10 @@
 "day": "2026-03-19",
 "dayIndex": 77,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "hiyodori",
 "choices": [
 "enaga",
-"kakesu",
+"hiyodori",
 "hibari",
 "aoji"
 ]
@@ -967,22 +966,22 @@
 "day": "2026-03-20",
 "dayIndex": 78,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "enaga",
 "choices": [
 "mejiro",
 "shirohara",
-"hiyodori",
-"ikaru"
+"ikaru",
+"enaga"
 ]
 },
 {
 "day": "2026-03-21",
 "dayIndex": 79,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "yamagara",
 "choices": [
-"shirohara",
-"kogera",
+"shijukara",
+"yamagara",
 "aoji",
 "kijibato"
 ]
@@ -991,11 +990,11 @@
 "day": "2026-03-22",
 "dayIndex": 80,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "ikaru",
 "choices": [
 "kogera",
 "yamagara",
-"kawarahiwa",
+"ikaru",
 "kibitaki"
 ]
 },
@@ -1003,23 +1002,23 @@
 "day": "2026-03-23",
 "dayIndex": 81,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kawarahiwa",
 "choices": [
 "hibari",
-"kawarahiwa",
-"kijibato",
-"uguisu"
+"kawasemi",
+"kogera",
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-03-24",
 "dayIndex": 82,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kawasemi",
 "choices": [
 "yamagara",
-"suzume",
-"mejiro",
+"kawasemi",
+"mozu",
 "aoji"
 ]
 },
@@ -1027,10 +1026,10 @@
 "day": "2026-03-25",
 "dayIndex": 83,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "suzume",
 "choices": [
 "enaga",
-"yamagara",
+"suzume",
 "kawarahiwa",
 "ikaru"
 ]
@@ -1039,58 +1038,58 @@
 "day": "2026-03-26",
 "dayIndex": 84,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "shijukara",
 "choices": [
-"jou_bitaki",
-"enaga",
+"ikaru",
+"shijukara",
 "aoji",
-"hibari"
+"enaga"
 ]
 },
 {
 "day": "2026-03-27",
 "dayIndex": 85,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "mejiro",
 "choices": [
-"kakesu",
-"kijibato",
+"jou_bitaki",
+"kibitaki",
 "enaga",
-"hiyodori"
+"mejiro"
 ]
 },
 {
 "day": "2026-03-28",
 "dayIndex": 86,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kakesu",
 "choices": [
 "hiyodori",
-"shijukara",
+"kakesu",
 "yamagara",
-"kakesu"
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-03-29",
 "dayIndex": 87,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "uguisu",
 "choices": [
 "kogera",
+"uguisu",
 "mejiro",
-"mozu",
-"tsubame"
+"suzume"
 ]
 },
 {
 "day": "2026-03-30",
 "dayIndex": 88,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "hiyodori",
 "choices": [
 "kibitaki",
-"kawasemi",
+"hiyodori",
 "mozu",
 "enaga"
 ]
@@ -1099,12 +1098,12 @@
 "day": "2026-03-31",
 "dayIndex": 89,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "enaga",
 "choices": [
-"enaga",
-"hiyodori",
+"hibari",
+"ikaru",
 "tsubame",
-"kakesu"
+"enaga"
 ]
 },
 {
@@ -1135,22 +1134,22 @@
 "day": "2026-04-03",
 "dayIndex": 92,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "yamagara",
 "choices": [
-"kawasemi",
-"kogera",
+"kawarahiwa",
 "kijibato",
-"ikaru"
+"kibitaki",
+"yamagara"
 ]
 },
 {
 "day": "2026-04-04",
 "dayIndex": 93,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "ikaru",
 "choices": [
-"kawasemi",
-"kogera",
+"kibitaki",
+"ikaru",
 "mozu",
 "aoji"
 ]
@@ -1171,12 +1170,12 @@
 "day": "2026-04-06",
 "dayIndex": 95,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kawasemi",
 "choices": [
 "jou_bitaki",
 "aoji",
-"uguisu",
-"suzume"
+"kawasemi",
+"tsubame"
 ]
 },
 {
@@ -1195,35 +1194,35 @@
 "day": "2026-04-08",
 "dayIndex": 97,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "shijukara",
 "choices": [
 "hibari",
-"yamagara",
+"shijukara",
 "kakesu",
-"uguisu"
+"yamagara"
 ]
 },
 {
 "day": "2026-04-09",
 "dayIndex": 98,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "mejiro",
 "choices": [
-"kijibato",
-"enaga",
+"kibitaki",
+"mejiro",
 "shijukara",
-"kakesu"
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-04-10",
 "dayIndex": 99,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kakesu",
 "choices": [
 "enaga",
 "aoji",
-"hiyodori",
+"kakesu",
 "kibitaki"
 ]
 },
@@ -1231,23 +1230,23 @@
 "day": "2026-04-11",
 "dayIndex": 100,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "uguisu",
 "choices": [
 "kijibato",
 "mejiro",
 "yamagara",
-"shijukara"
+"uguisu"
 ]
 },
 {
 "day": "2026-04-12",
 "dayIndex": 101,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "hiyodori",
 "choices": [
-"kakesu",
-"mejiro",
-"kawasemi",
+"kawarahiwa",
+"hiyodori",
+"kibitaki",
 "aoji"
 ]
 },
@@ -1255,11 +1254,11 @@
 "day": "2026-04-13",
 "dayIndex": 102,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "enaga",
 "choices": [
 "shirohara",
-"kawasemi",
-"hiyodori",
+"enaga",
+"ikaru",
 "kogera"
 ]
 },
@@ -1267,35 +1266,35 @@
 "day": "2026-04-14",
 "dayIndex": 103,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "tsubame",
 "choices": [
-"kakesu",
+"tsubame",
 "aoji",
 "ikaru",
-"kawarahiwa"
+"kakesu"
 ]
 },
 {
 "day": "2026-04-15",
 "dayIndex": 104,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "kibitaki",
 "choices": [
-"shijukara",
+"shirohara",
 "enaga",
-"mozu",
-"tsubame"
+"shijukara",
+"kibitaki"
 ]
 },
 {
 "day": "2026-04-16",
 "dayIndex": 105,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "yamagara",
 "choices": [
 "ikaru",
-"kibitaki",
-"kogera",
+"yamagara",
+"kijibato",
 "aoji"
 ]
 },
@@ -1315,35 +1314,35 @@
 "day": "2026-04-18",
 "dayIndex": 107,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "kawarahiwa",
 "choices": [
-"kogera",
+"kawarahiwa",
 "aoji",
 "uguisu",
-"kawasemi"
+"kibitaki"
 ]
 },
 {
 "day": "2026-04-19",
 "dayIndex": 108,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "kawasemi",
 "choices": [
-"kawasemi",
+"kawarahiwa",
 "yamagara",
 "enaga",
-"kawarahiwa"
+"kawasemi"
 ]
 },
 {
 "day": "2026-04-20",
 "dayIndex": 109,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "suzume",
 "choices": [
 "ikaru",
 "hibari",
-"uguisu",
+"suzume",
 "kakesu"
 ]
 },
@@ -1351,10 +1350,10 @@
 "day": "2026-04-21",
 "dayIndex": 110,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "shijukara",
 "choices": [
 "enaga",
-"suzume",
+"shijukara",
 "hibari",
 "kawasemi"
 ]
@@ -1363,46 +1362,46 @@
 "day": "2026-04-22",
 "dayIndex": 111,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "mejiro",
 "choices": [
 "enaga",
 "kijibato",
-"tsubame",
-"yamagara"
+"uguisu",
+"mejiro"
 ]
 },
 {
 "day": "2026-04-23",
 "dayIndex": 112,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kakesu",
 "choices": [
 "yamagara",
-"enaga",
+"kakesu",
 "aoji",
-"hiyodori"
+"hibari"
 ]
 },
 {
 "day": "2026-04-24",
 "dayIndex": 113,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "uguisu",
 "choices": [
-"mozu",
+"mejiro",
+"uguisu",
 "hiyodori",
-"ikaru",
-"tsubame"
+"suzume"
 ]
 },
 {
 "day": "2026-04-25",
 "dayIndex": 114,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "hiyodori",
 "choices": [
-"kijibato",
-"shijukara",
+"kogera",
+"hiyodori",
 "hibari",
 "shirohara"
 ]
@@ -1411,23 +1410,23 @@
 "day": "2026-04-26",
 "dayIndex": 115,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "enaga",
 "choices": [
-"kijibato",
-"jou_bitaki",
+"kogera",
+"kakesu",
 "suzume",
-"mejiro"
+"enaga"
 ]
 },
 {
 "day": "2026-04-27",
 "dayIndex": 116,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "tsubame",
 "choices": [
 "hiyodori",
+"tsubame",
 "kawasemi",
-"kibitaki",
 "hibari"
 ]
 },
@@ -1435,10 +1434,10 @@
 "day": "2026-04-28",
 "dayIndex": 117,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "kibitaki",
 "choices": [
+"kawasemi",
 "kibitaki",
-"kakesu",
 "enaga",
 "tsubame"
 ]
@@ -1447,9 +1446,9 @@
 "day": "2026-04-29",
 "dayIndex": 118,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "yamagara",
 "choices": [
-"tsubame",
+"yamagara",
 "hibari",
 "kawasemi",
 "aoji"
@@ -1459,23 +1458,23 @@
 "day": "2026-04-30",
 "dayIndex": 119,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "ikaru",
 "choices": [
 "enaga",
 "shijukara",
 "hiyodori",
-"kibitaki"
+"ikaru"
 ]
 },
 {
 "day": "2026-05-01",
 "dayIndex": 120,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "kawarahiwa",
 "choices": [
-"kawarahiwa",
-"ikaru",
 "kakesu",
+"kawarahiwa",
+"jou_bitaki",
 "hiyodori"
 ]
 },
@@ -1483,11 +1482,11 @@
 "day": "2026-05-02",
 "dayIndex": 121,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "kawasemi",
 "choices": [
 "hibari",
 "mozu",
-"kogera",
+"kawasemi",
 "enaga"
 ]
 },
@@ -1495,22 +1494,22 @@
 "day": "2026-05-03",
 "dayIndex": 122,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "suzume",
 "choices": [
 "yamagara",
 "hibari",
 "enaga",
-"kawarahiwa"
+"suzume"
 ]
 },
 {
 "day": "2026-05-04",
 "dayIndex": 123,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "shijukara",
 "choices": [
 "kibitaki",
-"uguisu",
+"shijukara",
 "hibari",
 "aoji"
 ]
@@ -1519,10 +1518,10 @@
 "day": "2026-05-05",
 "dayIndex": 124,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "mejiro",
 "choices": [
-"mozu",
-"suzume",
+"shijukara",
+"mejiro",
 "kawarahiwa",
 "hiyodori"
 ]
@@ -1531,11 +1530,11 @@
 "day": "2026-05-06",
 "dayIndex": 125,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kakesu",
 "choices": [
 "hibari",
-"yamagara",
-"kijibato",
+"kakesu",
+"kogera",
 "ikaru"
 ]
 },
@@ -1543,12 +1542,12 @@
 "day": "2026-05-07",
 "dayIndex": 126,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "uguisu",
 "choices": [
-"uguisu",
-"ikaru",
-"kakesu",
-"enaga"
+"tsubame",
+"hiyodori",
+"jou_bitaki",
+"uguisu"
 ]
 },
 {
@@ -1567,35 +1566,35 @@
 "day": "2026-05-09",
 "dayIndex": 128,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "enaga",
 "choices": [
+"hibari",
 "enaga",
-"shijukara",
-"kakesu",
-"hiyodori"
+"kawarahiwa",
+"ikaru"
 ]
 },
 {
 "day": "2026-05-10",
 "dayIndex": 129,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "tsubame",
 "choices": [
 "ikaru",
-"mejiro",
+"tsubame",
 "aoji",
-"mozu"
+"mejiro"
 ]
 },
 {
 "day": "2026-05-11",
 "dayIndex": 130,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "kibitaki",
 "choices": [
 "hiyodori",
-"kibitaki",
 "kawasemi",
+"kibitaki",
 "aoji"
 ]
 },
@@ -1603,46 +1602,46 @@
 "day": "2026-05-12",
 "dayIndex": 131,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "yamagara",
 "choices": [
 "ikaru",
-"shijukara",
-"kakesu",
-"kibitaki"
+"mozu",
+"yamagara",
+"kawasemi"
 ]
 },
 {
 "day": "2026-05-13",
 "dayIndex": 132,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "ikaru",
 "choices": [
-"suzume",
-"aoji",
 "tsubame",
-"mejiro"
+"aoji",
+"ikaru",
+"mozu"
 ]
 },
 {
 "day": "2026-05-14",
 "dayIndex": 133,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "kawarahiwa",
 "choices": [
 "shirohara",
 "kogera",
 "kakesu",
-"kibitaki"
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-05-15",
 "dayIndex": 134,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "kawasemi",
 "choices": [
 "tsubame",
-"ikaru",
+"kawasemi",
 "mozu",
 "kogera"
 ]
@@ -1651,11 +1650,11 @@
 "day": "2026-05-16",
 "dayIndex": 135,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "suzume",
 "choices": [
 "yamagara",
 "enaga",
-"kogera",
+"suzume",
 "jou_bitaki"
 ]
 },
@@ -1663,11 +1662,11 @@
 "day": "2026-05-17",
 "dayIndex": 136,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "shijukara",
 "choices": [
 "ikaru",
 "aoji",
-"kawarahiwa",
+"shijukara",
 "tsubame"
 ]
 },
@@ -1675,34 +1674,34 @@
 "day": "2026-05-18",
 "dayIndex": 137,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "mejiro",
 "choices": [
-"mozu",
+"shijukara",
 "hiyodori",
 "kibitaki",
-"uguisu"
+"mejiro"
 ]
 },
 {
 "day": "2026-05-19",
 "dayIndex": 138,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kakesu",
 "choices": [
 "aoji",
-"suzume",
+"kakesu",
 "uguisu",
-"kakesu"
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-05-20",
 "dayIndex": 139,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "uguisu",
 "choices": [
 "kogera",
-"yamagara",
+"uguisu",
 "enaga",
 "aoji"
 ]
@@ -1711,35 +1710,35 @@
 "day": "2026-05-21",
 "dayIndex": 140,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "hiyodori",
 "choices": [
-"hibari",
+"enaga",
 "kakesu",
 "shirohara",
-"enaga"
+"hiyodori"
 ]
 },
 {
 "day": "2026-05-22",
 "dayIndex": 141,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "enaga",
 "choices": [
 "mejiro",
 "aoji",
-"hiyodori",
-"hibari"
+"enaga",
+"hiyodori"
 ]
 },
 {
 "day": "2026-05-23",
 "dayIndex": 142,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "tsubame",
 "choices": [
 "enaga",
 "mozu",
-"shijukara",
+"tsubame",
 "jou_bitaki"
 ]
 },
@@ -1747,11 +1746,11 @@
 "day": "2026-05-24",
 "dayIndex": 143,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kibitaki",
 "choices": [
 "enaga",
 "hibari",
-"mejiro",
+"kibitaki",
 "kakesu"
 ]
 },
@@ -1759,23 +1758,23 @@
 "day": "2026-05-25",
 "dayIndex": 144,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "yamagara",
 "choices": [
 "enaga",
-"uguisu",
+"tsubame",
 "jou_bitaki",
-"kawasemi"
+"yamagara"
 ]
 },
 {
 "day": "2026-05-26",
 "dayIndex": 145,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "ikaru",
 "choices": [
 "hiyodori",
 "kibitaki",
-"kakesu",
+"ikaru",
 "hibari"
 ]
 },
@@ -1783,11 +1782,11 @@
 "day": "2026-05-27",
 "dayIndex": 146,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "kawarahiwa",
 "choices": [
 "enaga",
-"kawasemi",
-"tsubame",
+"kibitaki",
+"kawarahiwa",
 "jou_bitaki"
 ]
 },
@@ -1795,11 +1794,11 @@
 "day": "2026-05-28",
 "dayIndex": 147,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "kawasemi",
 "choices": [
 "hibari",
 "shirohara",
-"kibitaki",
+"kawasemi",
 "kogera"
 ]
 },
@@ -1807,22 +1806,22 @@
 "day": "2026-05-29",
 "dayIndex": 148,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "suzume",
 "choices": [
 "hibari",
 "hiyodori",
 "enaga",
-"ikaru"
+"suzume"
 ]
 },
 {
 "day": "2026-05-30",
 "dayIndex": 149,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "shijukara",
 "choices": [
 "kawasemi",
-"kogera",
+"shijukara",
 "hibari",
 "kijibato"
 ]
@@ -1831,9 +1830,9 @@
 "day": "2026-05-31",
 "dayIndex": 150,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "mejiro",
 "choices": [
-"kawarahiwa",
+"mejiro",
 "aoji",
 "kakesu",
 "shijukara"
@@ -1843,22 +1842,22 @@
 "day": "2026-06-01",
 "dayIndex": 151,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kakesu",
 "choices": [
 "enaga",
-"kibitaki",
-"kogera",
-"uguisu"
+"kijibato",
+"mejiro",
+"kakesu"
 ]
 },
 {
 "day": "2026-06-02",
 "dayIndex": 152,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "uguisu",
 "choices": [
 "ikaru",
-"suzume",
+"uguisu",
 "mejiro",
 "aoji"
 ]
@@ -1867,12 +1866,12 @@
 "day": "2026-06-03",
 "dayIndex": 153,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "hiyodori",
 "choices": [
-"mozu",
+"shijukara",
+"hiyodori",
 "yamagara",
-"uguisu",
-"kakesu"
+"kawarahiwa"
 ]
 },
 {
@@ -1891,23 +1890,23 @@
 "day": "2026-06-05",
 "dayIndex": 155,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "tsubame",
 "choices": [
-"kawarahiwa",
-"shijukara",
 "kakesu",
-"hiyodori"
+"mozu",
+"jou_bitaki",
+"tsubame"
 ]
 },
 {
 "day": "2026-06-06",
 "dayIndex": 156,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kibitaki",
 "choices": [
 "hiyodori",
 "kawasemi",
-"shijukara",
+"kibitaki",
 "aoji"
 ]
 },
@@ -1915,11 +1914,11 @@
 "day": "2026-06-07",
 "dayIndex": 157,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "yamagara",
 "choices": [
 "enaga",
-"shijukara",
-"mejiro",
+"mozu",
+"yamagara",
 "hiyodori"
 ]
 },
@@ -1927,9 +1926,9 @@
 "day": "2026-06-08",
 "dayIndex": 158,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "ikaru",
 "choices": [
-"kawasemi",
+"ikaru",
 "aoji",
 "kogera",
 "hibari"
@@ -1939,22 +1938,22 @@
 "day": "2026-06-09",
 "dayIndex": 159,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "kawarahiwa",
 "choices": [
 "enaga",
 "jou_bitaki",
 "kogera",
-"kakesu"
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-06-10",
 "dayIndex": 160,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "kawasemi",
 "choices": [
-"mejiro",
-"tsubame",
+"mozu",
+"kawasemi",
 "hiyodori",
 "aoji"
 ]
@@ -1963,10 +1962,10 @@
 "day": "2026-06-11",
 "dayIndex": 161,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "suzume",
 "choices": [
-"shijukara",
-"kibitaki",
+"mozu",
+"suzume",
 "tsubame",
 "kawasemi"
 ]
@@ -1975,22 +1974,22 @@
 "day": "2026-06-12",
 "dayIndex": 162,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "shijukara",
 "choices": [
 "hibari",
-"mozu",
-"jou_bitaki",
-"ikaru"
+"mejiro",
+"ikaru",
+"shijukara"
 ]
 },
 {
 "day": "2026-06-13",
 "dayIndex": 163,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "mejiro",
 "choices": [
 "kawasemi",
-"kogera",
+"mejiro",
 "shirohara",
 "aoji"
 ]
@@ -1999,10 +1998,10 @@
 "day": "2026-06-14",
 "dayIndex": 164,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "kakesu",
 "choices": [
 "shirohara",
-"kawarahiwa",
+"kakesu",
 "ikaru",
 "aoji"
 ]
@@ -2023,45 +2022,45 @@
 "day": "2026-06-16",
 "dayIndex": 166,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "hiyodori",
 "choices": [
-"mozu",
+"shijukara",
+"kawarahiwa",
 "kakesu",
-"jou_bitaki",
-"suzume"
+"hiyodori"
 ]
 },
 {
 "day": "2026-06-17",
 "dayIndex": 167,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "enaga",
 "choices": [
-"kogera",
-"yamagara",
+"mejiro",
+"enaga",
 "aoji",
-"kijibato"
+"kogera"
 ]
 },
 {
 "day": "2026-06-18",
 "dayIndex": 168,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "tsubame",
 "choices": [
-"hibari",
 "enaga",
-"jou_bitaki",
-"kawasemi"
+"tsubame",
+"ikaru",
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-06-19",
 "dayIndex": 169,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kibitaki",
 "choices": [
-"hiyodori",
+"kibitaki",
 "kogera",
 "yamagara",
 "mozu"
@@ -2071,11 +2070,11 @@
 "day": "2026-06-20",
 "dayIndex": 170,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "yamagara",
 "choices": [
 "kawasemi",
-"shijukara",
-"uguisu",
+"yamagara",
+"tsubame",
 "hibari"
 ]
 },
@@ -2083,10 +2082,10 @@
 "day": "2026-06-21",
 "dayIndex": 171,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "ikaru",
 "choices": [
 "shijukara",
-"mejiro",
+"ikaru",
 "hiyodori",
 "mozu"
 ]
@@ -2095,10 +2094,10 @@
 "day": "2026-06-22",
 "dayIndex": 172,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "kawarahiwa",
 "choices": [
 "yamagara",
-"kawasemi",
+"kawarahiwa",
 "aoji",
 "mozu"
 ]
@@ -2107,22 +2106,22 @@
 "day": "2026-06-23",
 "dayIndex": 173,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "kawasemi",
 "choices": [
 "kijibato",
 "jou_bitaki",
 "uguisu",
-"kakesu"
+"kawasemi"
 ]
 },
 {
 "day": "2026-06-24",
 "dayIndex": 174,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "suzume",
 "choices": [
 "ikaru",
-"tsubame",
+"suzume",
 "kibitaki",
 "aoji"
 ]
@@ -2131,47 +2130,47 @@
 "day": "2026-06-25",
 "dayIndex": 175,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "shijukara",
 "choices": [
 "yamagara",
-"kibitaki",
+"shijukara",
 "tsubame",
-"kogera"
+"kijibato"
 ]
 },
 {
 "day": "2026-06-26",
 "dayIndex": 176,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "mejiro",
 "choices": [
-"kogera",
-"ikaru",
+"kijibato",
+"mejiro",
 "aoji",
-"kakesu"
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-06-27",
 "dayIndex": 177,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "kakesu",
 "choices": [
 "enaga",
-"kibitaki",
+"kijibato",
 "shijukara",
-"kogera"
+"kakesu"
 ]
 },
 {
 "day": "2026-06-28",
 "dayIndex": 178,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "uguisu",
 "choices": [
-"kogera",
-"kawarahiwa",
-"shirohara",
+"kijibato",
+"uguisu",
+"shijukara",
 "kakesu"
 ]
 },
@@ -2179,35 +2178,35 @@
 "day": "2026-06-29",
 "dayIndex": 179,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "hiyodori",
 "choices": [
-"kawasemi",
-"uguisu",
+"kibitaki",
+"hiyodori",
 "enaga",
-"jou_bitaki"
+"kakesu"
 ]
 },
 {
 "day": "2026-06-30",
 "dayIndex": 180,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "enaga",
 "choices": [
 "tsubame",
-"hibari",
-"kawasemi",
-"suzume"
+"hiyodori",
+"kibitaki",
+"enaga"
 ]
 },
 {
 "day": "2026-07-01",
 "dayIndex": 181,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "tsubame",
 "choices": [
 "shijukara",
+"tsubame",
 "yamagara",
-"uguisu",
 "ikaru"
 ]
 },
@@ -2215,23 +2214,23 @@
 "day": "2026-07-02",
 "dayIndex": 182,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kibitaki",
 "choices": [
+"ikaru",
+"kibitaki",
 "jou_bitaki",
-"enaga",
-"kakesu",
-"ikaru"
+"hiyodori"
 ]
 },
 {
 "day": "2026-07-03",
 "dayIndex": 183,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "yamagara",
 "choices": [
-"uguisu",
-"jou_bitaki",
-"hiyodori",
+"tsubame",
+"ikaru",
+"yamagara",
 "hibari"
 ]
 },
@@ -2239,22 +2238,22 @@
 "day": "2026-07-04",
 "dayIndex": 184,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kawarahiwa",
 "choices": [
 "kakesu",
 "jou_bitaki",
-"mozu",
-"shijukara"
+"shijukara",
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-07-05",
 "dayIndex": 185,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kawasemi",
 "choices": [
 "kakesu",
-"mejiro",
+"kawasemi",
 "hiyodori",
 "aoji"
 ]
@@ -2263,10 +2262,10 @@
 "day": "2026-07-06",
 "dayIndex": 186,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "suzume",
 "choices": [
 "uguisu",
-"kawasemi",
+"suzume",
 "kakesu",
 "yamagara"
 ]
@@ -2275,35 +2274,35 @@
 "day": "2026-07-07",
 "dayIndex": 187,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "shijukara",
 "choices": [
 "jou_bitaki",
-"kakesu",
+"shijukara",
 "aoji",
-"kogera"
+"kijibato"
 ]
 },
 {
 "day": "2026-07-08",
 "dayIndex": 188,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "mejiro",
 "choices": [
 "kijibato",
-"mozu",
+"shijukara",
 "uguisu",
-"tsubame"
+"mejiro"
 ]
 },
 {
 "day": "2026-07-09",
 "dayIndex": 189,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "kakesu",
 "choices": [
 "ikaru",
-"kibitaki",
-"kawarahiwa",
+"kakesu",
+"kawasemi",
 "yamagara"
 ]
 },
@@ -2311,11 +2310,11 @@
 "day": "2026-07-10",
 "dayIndex": 190,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "uguisu",
 "choices": [
 "yamagara",
 "hibari",
-"kogera",
+"uguisu",
 "kawasemi"
 ]
 },
@@ -2323,35 +2322,35 @@
 "day": "2026-07-11",
 "dayIndex": 191,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "hiyodori",
 "choices": [
 "enaga",
-"hiyodori",
+"ikaru",
 "kijibato",
-"kawarahiwa"
+"hiyodori"
 ]
 },
 {
 "day": "2026-07-12",
 "dayIndex": 192,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "enaga",
 "choices": [
 "yamagara",
-"ikaru",
-"uguisu",
-"hibari"
+"jou_bitaki",
+"enaga",
+"hiyodori"
 ]
 },
 {
 "day": "2026-07-13",
 "dayIndex": 193,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "tsubame",
 "choices": [
 "hiyodori",
 "shirohara",
-"suzume",
+"tsubame",
 "jou_bitaki"
 ]
 },
@@ -2359,35 +2358,35 @@
 "day": "2026-07-14",
 "dayIndex": 194,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kibitaki",
 "choices": [
-"tsubame",
+"uguisu",
 "hibari",
-"yamagara",
-"shijukara"
+"kibitaki",
+"shirohara"
 ]
 },
 {
 "day": "2026-07-15",
 "dayIndex": 195,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "yamagara",
 "choices": [
-"jou_bitaki",
+"ikaru",
+"kogera",
 "mejiro",
-"mozu",
-"enaga"
+"yamagara"
 ]
 },
 {
 "day": "2026-07-16",
 "dayIndex": 196,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kawarahiwa",
 "choices": [
 "aoji",
+"kawarahiwa",
 "hiyodori",
-"ikaru",
 "mozu"
 ]
 },
@@ -2395,10 +2394,10 @@
 "day": "2026-07-17",
 "dayIndex": 197,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kawasemi",
 "choices": [
 "tsubame",
-"shijukara",
+"kawasemi",
 "kakesu",
 "uguisu"
 ]
@@ -2407,11 +2406,11 @@
 "day": "2026-07-18",
 "dayIndex": 198,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "suzume",
 "choices": [
 "kakesu",
 "ikaru",
-"mejiro",
+"suzume",
 "aoji"
 ]
 },
@@ -2419,23 +2418,23 @@
 "day": "2026-07-19",
 "dayIndex": 199,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "shijukara",
 "choices": [
 "enaga",
 "yamagara",
 "shirohara",
-"kawasemi"
+"shijukara"
 ]
 },
 {
 "day": "2026-07-20",
 "dayIndex": 200,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "mejiro",
 "choices": [
-"kijibato",
-"kakesu",
 "kibitaki",
+"mejiro",
+"kawasemi",
 "yamagara"
 ]
 },
@@ -2443,11 +2442,11 @@
 "day": "2026-07-21",
 "dayIndex": 201,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "kakesu",
 "choices": [
 "enaga",
+"kakesu",
 "tsubame",
-"suzume",
 "hiyodori"
 ]
 },
@@ -2455,11 +2454,11 @@
 "day": "2026-07-22",
 "dayIndex": 202,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "uguisu",
 "choices": [
 "enaga",
 "aoji",
-"kibitaki",
+"uguisu",
 "hibari"
 ]
 },
@@ -2467,23 +2466,23 @@
 "day": "2026-07-23",
 "dayIndex": 203,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "hiyodori",
 "choices": [
-"hiyodori",
+"ikaru",
 "yamagara",
 "shijukara",
-"kogera"
+"hiyodori"
 ]
 },
 {
 "day": "2026-07-24",
 "dayIndex": 204,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "enaga",
 "choices": [
-"kakesu",
 "kawarahiwa",
-"hiyodori",
+"enaga",
+"ikaru",
 "tsubame"
 ]
 },
@@ -2491,10 +2490,10 @@
 "day": "2026-07-25",
 "dayIndex": 205,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "tsubame",
 "choices": [
 "enaga",
-"uguisu",
+"tsubame",
 "shijukara",
 "hiyodori"
 ]
@@ -2503,10 +2502,10 @@
 "day": "2026-07-26",
 "dayIndex": 206,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kibitaki",
 "choices": [
 "ikaru",
-"suzume",
+"kibitaki",
 "aoji",
 "kawasemi"
 ]
@@ -2527,11 +2526,11 @@
 "day": "2026-07-28",
 "dayIndex": 208,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kawarahiwa",
 "choices": [
-"hiyodori",
-"enaga",
+"hibari",
 "kawarahiwa",
+"kakesu",
 "kogera"
 ]
 },
@@ -2539,35 +2538,35 @@
 "day": "2026-07-29",
 "dayIndex": 209,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kawasemi",
 "choices": [
 "enaga",
-"hiyodori",
+"kawasemi",
 "aoji",
-"ikaru"
+"hiyodori"
 ]
 },
 {
 "day": "2026-07-30",
 "dayIndex": 210,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "suzume",
 "choices": [
 "kibitaki",
 "kawarahiwa",
 "enaga",
-"shijukara"
+"suzume"
 ]
 },
 {
 "day": "2026-07-31",
 "dayIndex": 211,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "shijukara",
 "choices": [
 "kijibato",
-"mozu",
 "mejiro",
+"shijukara",
 "hibari"
 ]
 },
@@ -2575,12 +2574,12 @@
 "day": "2026-08-01",
 "dayIndex": 212,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "mejiro",
 "choices": [
 "tsubame",
 "enaga",
-"kawasemi",
-"kogera"
+"mejiro",
+"kijibato"
 ]
 },
 {
@@ -2599,22 +2598,22 @@
 "day": "2026-08-03",
 "dayIndex": 214,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "uguisu",
 "choices": [
 "suzume",
 "hiyodori",
 "hibari",
-"tsubame"
+"uguisu"
 ]
 },
 {
 "day": "2026-08-04",
 "dayIndex": 215,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "hiyodori",
 "choices": [
 "kogera",
-"kibitaki",
+"hiyodori",
 "shijukara",
 "hibari"
 ]
@@ -2623,11 +2622,11 @@
 "day": "2026-08-05",
 "dayIndex": 216,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "enaga",
 "choices": [
-"kakesu",
+"kawarahiwa",
+"hibari",
 "enaga",
-"kogera",
 "mozu"
 ]
 },
@@ -2635,35 +2634,35 @@
 "day": "2026-08-06",
 "dayIndex": 217,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "tsubame",
 "choices": [
-"kibitaki",
+"kawasemi",
 "yamagara",
-"kawarahiwa",
-"kogera"
+"tsubame",
+"kijibato"
 ]
 },
 {
 "day": "2026-08-07",
 "dayIndex": 218,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kibitaki",
 "choices": [
 "enaga",
 "hiyodori",
 "jou_bitaki",
-"uguisu"
+"kibitaki"
 ]
 },
 {
 "day": "2026-08-08",
 "dayIndex": 219,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "yamagara",
 "choices": [
 "aoji",
-"suzume",
 "yamagara",
+"uguisu",
 "mejiro"
 ]
 },
@@ -2671,11 +2670,11 @@
 "day": "2026-08-09",
 "dayIndex": 220,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kawarahiwa",
 "choices": [
-"yamagara",
+"kawarahiwa",
 "kakesu",
-"kawasemi",
+"kibitaki",
 "enaga"
 ]
 },
@@ -2683,23 +2682,23 @@
 "day": "2026-08-10",
 "dayIndex": 221,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kawasemi",
 "choices": [
-"hibari",
+"enaga",
 "mejiro",
 "kijibato",
-"enaga"
+"kawasemi"
 ]
 },
 {
 "day": "2026-08-11",
 "dayIndex": 222,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "suzume",
 "choices": [
 "hibari",
-"kogera",
-"hiyodori",
+"kijibato",
+"suzume",
 "aoji"
 ]
 },
@@ -2731,23 +2730,23 @@
 "day": "2026-08-14",
 "dayIndex": 225,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "kakesu",
 "choices": [
 "mejiro",
 "hiyodori",
 "hibari",
-"kawasemi"
+"kakesu"
 ]
 },
 {
 "day": "2026-08-15",
 "dayIndex": 226,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "uguisu",
 "choices": [
-"kogera",
-"shirohara",
-"kakesu",
+"kijibato",
+"shijukara",
+"uguisu",
 "aoji"
 ]
 },
@@ -2755,46 +2754,46 @@
 "day": "2026-08-16",
 "dayIndex": 227,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "hiyodori",
 "choices": [
-"kogera",
-"shijukara",
-"tsubame",
-"ikaru"
+"mejiro",
+"shirohara",
+"hiyodori",
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-08-17",
 "dayIndex": 228,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "enaga",
 "choices": [
-"hibari",
+"hiyodori",
 "shirohara",
-"kibitaki",
-"kakesu"
+"enaga",
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-08-18",
 "dayIndex": 229,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "tsubame",
 "choices": [
 "kakesu",
 "hiyodori",
 "enaga",
-"kogera"
+"tsubame"
 ]
 },
 {
 "day": "2026-08-19",
 "dayIndex": 230,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "kibitaki",
 "choices": [
 "tsubame",
-"kawarahiwa",
+"kibitaki",
 "enaga",
 "kogera"
 ]
@@ -2803,9 +2802,9 @@
 "day": "2026-08-20",
 "dayIndex": 231,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "yamagara",
 "choices": [
-"uguisu",
+"yamagara",
 "aoji",
 "enaga",
 "ikaru"
@@ -2815,22 +2814,22 @@
 "day": "2026-08-21",
 "dayIndex": 232,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kawarahiwa",
 "choices": [
 "kakesu",
 "jou_bitaki",
 "tsubame",
-"suzume"
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-08-22",
 "dayIndex": 233,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kawasemi",
 "choices": [
-"kibitaki",
-"yamagara",
+"kijibato",
+"kawasemi",
 "kakesu",
 "aoji"
 ]
@@ -2839,47 +2838,47 @@
 "day": "2026-08-23",
 "dayIndex": 234,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "suzume",
 "choices": [
 "yamagara",
-"enaga",
-"shirohara",
-"kawasemi"
+"suzume",
+"shijukara",
+"kawarahiwa"
 ]
 },
 {
 "day": "2026-08-24",
 "dayIndex": 235,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "shijukara",
 "choices": [
-"hiyodori",
-"mozu",
+"shijukara",
+"mejiro",
 "shirohara",
-"kibitaki"
+"kawasemi"
 ]
 },
 {
 "day": "2026-08-25",
 "dayIndex": 236,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "mejiro",
 "choices": [
 "enaga",
 "kakesu",
 "kibitaki",
-"shijukara"
+"mejiro"
 ]
 },
 {
 "day": "2026-08-26",
 "dayIndex": 237,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kakesu",
 "choices": [
 "mozu",
 "hibari",
-"mejiro",
+"kakesu",
 "aoji"
 ]
 },
@@ -2887,11 +2886,11 @@
 "day": "2026-08-27",
 "dayIndex": 238,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "uguisu",
 "choices": [
 "enaga",
-"shijukara",
-"kawasemi",
+"mozu",
+"uguisu",
 "hiyodori"
 ]
 },
@@ -2899,9 +2898,9 @@
 "day": "2026-08-28",
 "dayIndex": 239,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "hiyodori",
 "choices": [
-"kakesu",
+"hiyodori",
 "aoji",
 "mozu",
 "kawarahiwa"
@@ -2911,22 +2910,22 @@
 "day": "2026-08-29",
 "dayIndex": 240,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "enaga",
 "choices": [
 "yamagara",
-"tsubame",
+"enaga",
 "aoji",
-"ikaru"
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-08-30",
 "dayIndex": 241,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "tsubame",
 "choices": [
 "hiyodori",
-"kibitaki",
+"tsubame",
 "yamagara",
 "jou_bitaki"
 ]
@@ -2935,10 +2934,10 @@
 "day": "2026-08-31",
 "dayIndex": 242,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "kibitaki",
 "choices": [
 "enaga",
-"kogera",
+"kibitaki",
 "ikaru",
 "aoji"
 ]
@@ -2959,33 +2958,33 @@
 "day": "2026-09-02",
 "dayIndex": 244,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "yamagara",
 "choices": [
-"kijibato",
-"kawarahiwa",
 "kibitaki",
-"kogera"
+"yamagara",
+"kawasemi",
+"kijibato"
 ]
 },
 {
 "day": "2026-09-03",
 "dayIndex": 245,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kawarahiwa",
 "choices": [
-"kawasemi",
-"uguisu",
-"mozu",
-"tsubame"
+"kibitaki",
+"kawarahiwa",
+"shijukara",
+"uguisu"
 ]
 },
 {
 "day": "2026-09-04",
 "dayIndex": 246,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kawasemi",
 "choices": [
-"suzume",
+"kawasemi",
 "hibari",
 "tsubame",
 "aoji"
@@ -2995,58 +2994,58 @@
 "day": "2026-09-05",
 "dayIndex": 247,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "suzume",
 "choices": [
 "kibitaki",
 "enaga",
 "ikaru",
-"yamagara"
+"suzume"
 ]
 },
 {
 "day": "2026-09-06",
 "dayIndex": 248,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "shijukara",
 "choices": [
-"kawarahiwa",
-"enaga",
+"kakesu",
+"shijukara",
 "aoji",
-"hiyodori"
+"hibari"
 ]
 },
 {
 "day": "2026-09-07",
 "dayIndex": 249,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "mejiro",
 "choices": [
 "enaga",
+"mejiro",
 "hiyodori",
-"ikaru",
-"kibitaki"
+"kawasemi"
 ]
 },
 {
 "day": "2026-09-08",
 "dayIndex": 250,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kakesu",
 "choices": [
+"kogera",
+"mozu",
 "kijibato",
-"mejiro",
-"kibitaki",
-"shijukara"
+"kakesu"
 ]
 },
 {
 "day": "2026-09-09",
 "dayIndex": 251,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "uguisu",
 "choices": [
 "jou_bitaki",
-"mejiro",
+"uguisu",
 "ikaru",
 "yamagara"
 ]
@@ -3055,11 +3054,11 @@
 "day": "2026-09-10",
 "dayIndex": 252,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "hiyodori",
 "choices": [
-"ikaru",
-"kawasemi",
+"jou_bitaki",
 "hiyodori",
+"ikaru",
 "shijukara"
 ]
 },
@@ -3067,10 +3066,10 @@
 "day": "2026-09-11",
 "dayIndex": 253,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "enaga",
 "choices": [
 "kogera",
-"kakesu",
+"enaga",
 "aoji",
 "yamagara"
 ]
@@ -3103,22 +3102,22 @@
 "day": "2026-09-14",
 "dayIndex": 256,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "ikaru",
 "choices": [
 "yamagara",
-"kogera",
+"ikaru",
 "shirohara",
-"kawasemi"
+"kibitaki"
 ]
 },
 {
 "day": "2026-09-15",
 "dayIndex": 257,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "yamagara",
 "choices": [
-"shirohara",
-"ikaru",
+"shijukara",
+"yamagara",
 "aoji",
 "enaga"
 ]
@@ -3139,12 +3138,12 @@
 "day": "2026-09-17",
 "dayIndex": 259,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kawasemi",
 "choices": [
 "hibari",
-"uguisu",
+"kawasemi",
 "hiyodori",
-"mejiro"
+"mozu"
 ]
 },
 {
@@ -3163,22 +3162,22 @@
 "day": "2026-09-19",
 "dayIndex": 261,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "shijukara",
 "choices": [
 "mejiro",
 "kijibato",
-"uguisu",
-"yamagara"
+"yamagara",
+"shijukara"
 ]
 },
 {
 "day": "2026-09-20",
 "dayIndex": 262,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "mejiro",
 "choices": [
-"hiyodori",
-"enaga",
+"hibari",
+"mejiro",
 "tsubame",
 "shirohara"
 ]
@@ -3187,10 +3186,10 @@
 "day": "2026-09-21",
 "dayIndex": 263,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kakesu",
 "choices": [
-"jou_bitaki",
-"hiyodori",
+"ikaru",
+"kakesu",
 "kijibato",
 "kogera"
 ]
@@ -3199,11 +3198,11 @@
 "day": "2026-09-22",
 "dayIndex": 264,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "uguisu",
 "choices": [
-"tsubame",
+"suzume",
 "kawasemi",
-"shijukara",
+"uguisu",
 "ikaru"
 ]
 },
@@ -3211,23 +3210,23 @@
 "day": "2026-09-23",
 "dayIndex": 265,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "hiyodori",
 "choices": [
-"kijibato",
+"kogera",
 "uguisu",
-"jou_bitaki",
-"mejiro"
+"kakesu",
+"hiyodori"
 ]
 },
 {
 "day": "2026-09-24",
 "dayIndex": 266,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "enaga",
 "choices": [
+"jou_bitaki",
+"enaga",
 "ikaru",
-"kawasemi",
-"hiyodori",
 "aoji"
 ]
 },
@@ -3235,10 +3234,10 @@
 "day": "2026-09-25",
 "dayIndex": 267,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "tsubame",
 "choices": [
-"kawasemi",
-"kakesu",
+"kawarahiwa",
+"tsubame",
 "jou_bitaki",
 "ikaru"
 ]
@@ -3247,11 +3246,11 @@
 "day": "2026-09-26",
 "dayIndex": 268,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "kibitaki",
 "choices": [
 "enaga",
+"kibitaki",
 "tsubame",
-"suzume",
 "ikaru"
 ]
 },
@@ -3259,59 +3258,59 @@
 "day": "2026-09-27",
 "dayIndex": 269,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "ikaru",
 "choices": [
 "shijukara",
 "enaga",
 "shirohara",
-"kibitaki"
+"ikaru"
 ]
 },
 {
 "day": "2026-09-28",
 "dayIndex": 270,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "yamagara",
 "choices": [
-"yamagara",
+"uguisu",
 "enaga",
-"kogera",
-"suzume"
+"yamagara",
+"shirohara"
 ]
 },
 {
 "day": "2026-09-29",
 "dayIndex": 271,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "kawarahiwa",
 "choices": [
 "kibitaki",
 "yamagara",
-"ikaru",
-"jou_bitaki"
+"kawarahiwa",
+"ikaru"
 ]
 },
 {
 "day": "2026-09-30",
 "dayIndex": 272,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "kawasemi",
 "choices": [
 "kakesu",
 "kogera",
 "kijibato",
-"kawarahiwa"
+"kawasemi"
 ]
 },
 {
 "day": "2026-10-01",
 "dayIndex": 273,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "suzume",
 "choices": [
 "mejiro",
 "ikaru",
-"uguisu",
+"suzume",
 "yamagara"
 ]
 },
@@ -3319,11 +3318,11 @@
 "day": "2026-10-02",
 "dayIndex": 274,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "shijukara",
 "choices": [
 "hiyodori",
 "ikaru",
-"suzume",
+"shijukara",
 "mozu"
 ]
 },
@@ -3331,11 +3330,11 @@
 "day": "2026-10-03",
 "dayIndex": 275,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "mejiro",
 "choices": [
-"uguisu",
-"hibari",
 "yamagara",
+"hibari",
+"mejiro",
 "kawasemi"
 ]
 },
@@ -3343,47 +3342,47 @@
 "day": "2026-10-04",
 "dayIndex": 276,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kakesu",
 "choices": [
-"kakesu",
-"ikaru",
+"jou_bitaki",
+"hiyodori",
 "kawarahiwa",
-"enaga"
+"kakesu"
 ]
 },
 {
 "day": "2026-10-05",
 "dayIndex": 277,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "uguisu",
 "choices": [
 "aoji",
-"hiyodori",
-"kawasemi",
-"mozu"
+"uguisu",
+"kawarahiwa",
+"mejiro"
 ]
 },
 {
 "day": "2026-10-06",
 "dayIndex": 278,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "hiyodori",
 "choices": [
-"kawasemi",
+"kibitaki",
+"ikaru",
 "hiyodori",
-"shijukara",
-"jou_bitaki"
+"kakesu"
 ]
 },
 {
 "day": "2026-10-07",
 "dayIndex": 279,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "enaga",
 "choices": [
+"hibari",
+"jou_bitaki",
 "enaga",
-"ikaru",
-"mejiro",
 "aoji"
 ]
 },
@@ -3391,11 +3390,11 @@
 "day": "2026-10-08",
 "dayIndex": 280,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "tsubame",
 "choices": [
 "hibari",
+"suzume",
 "tsubame",
-"kawasemi",
 "aoji"
 ]
 },
@@ -3403,10 +3402,10 @@
 "day": "2026-10-09",
 "dayIndex": 281,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "kibitaki",
 "choices": [
 "yamagara",
-"kakesu",
+"kibitaki",
 "enaga",
 "tsubame"
 ]
@@ -3415,11 +3414,11 @@
 "day": "2026-10-10",
 "dayIndex": 282,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "ikaru",
 "choices": [
-"tsubame",
 "ikaru",
-"kijibato",
+"jou_bitaki",
+"kogera",
 "uguisu"
 ]
 },
@@ -3427,23 +3426,23 @@
 "day": "2026-10-11",
 "dayIndex": 283,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "yamagara",
 "choices": [
 "enaga",
 "hiyodori",
 "jou_bitaki",
-"kibitaki"
+"yamagara"
 ]
 },
 {
 "day": "2026-10-12",
 "dayIndex": 284,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "kawarahiwa",
 "choices": [
-"kawasemi",
+"kibitaki",
 "uguisu",
-"kogera",
+"kawarahiwa",
 "ikaru"
 ]
 },
@@ -3451,11 +3450,11 @@
 "day": "2026-10-13",
 "dayIndex": 285,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "kawasemi",
 "choices": [
 "kibitaki",
 "tsubame",
-"ikaru",
+"kawasemi",
 "kijibato"
 ]
 },
@@ -3463,35 +3462,35 @@
 "day": "2026-10-14",
 "dayIndex": 286,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "suzume",
 "choices": [
 "hibari",
 "kakesu",
-"kawarahiwa",
-"shijukara"
+"suzume",
+"mozu"
 ]
 },
 {
 "day": "2026-10-15",
 "dayIndex": 287,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "shijukara",
 "choices": [
 "kawarahiwa",
 "mozu",
-"suzume",
-"uguisu"
+"tsubame",
+"shijukara"
 ]
 },
 {
 "day": "2026-10-16",
 "dayIndex": 288,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "mejiro",
 "choices": [
 "ikaru",
 "kogera",
-"suzume",
+"mejiro",
 "aoji"
 ]
 },
@@ -3499,24 +3498,24 @@
 "day": "2026-10-17",
 "dayIndex": 289,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kakesu",
 "choices": [
-"kawarahiwa",
-"kibitaki",
-"yamagara",
-"kijibato"
+"kawasemi",
+"kijibato",
+"kakesu",
+"kogera"
 ]
 },
 {
 "day": "2026-10-18",
 "dayIndex": 290,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "uguisu",
 "choices": [
-"hibari",
-"kijibato",
-"tsubame",
-"enaga"
+"enaga",
+"kibitaki",
+"suzume",
+"uguisu"
 ]
 },
 {
@@ -3535,58 +3534,58 @@
 "day": "2026-10-20",
 "dayIndex": 292,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "enaga",
 "choices": [
 "suzume",
-"shijukara",
 "enaga",
-"hiyodori"
+"hibari",
+"ikaru"
 ]
 },
 {
 "day": "2026-10-21",
 "dayIndex": 293,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "tsubame",
 "choices": [
-"mejiro",
+"tsubame",
 "kawasemi",
 "kakesu",
-"mozu"
+"mejiro"
 ]
 },
 {
 "day": "2026-10-22",
 "dayIndex": 294,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "kibitaki",
 "choices": [
 "jou_bitaki",
 "kijibato",
 "enaga",
-"kawasemi"
+"kibitaki"
 ]
 },
 {
 "day": "2026-10-23",
 "dayIndex": 295,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "ikaru",
 "choices": [
 "kijibato",
-"kakesu",
+"ikaru",
 "hibari",
-"ikaru"
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-10-24",
 "dayIndex": 296,
 "biome": "kyoto",
-"answer": "tsubame",
+"answer": "yamagara",
 "choices": [
 "kibitaki",
-"tsubame",
+"yamagara",
 "hiyodori",
 "mozu"
 ]
@@ -3595,9 +3594,9 @@
 "day": "2026-10-25",
 "dayIndex": 297,
 "biome": "kyoto",
-"answer": "kibitaki",
+"answer": "kawarahiwa",
 "choices": [
-"kibitaki",
+"kawarahiwa",
 "kakesu",
 "shijukara",
 "hibari"
@@ -3607,34 +3606,34 @@
 "day": "2026-10-26",
 "dayIndex": 298,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "kawasemi",
 "choices": [
-"kibitaki",
+"kijibato",
 "hiyodori",
 "kawarahiwa",
-"kogera"
+"kawasemi"
 ]
 },
 {
 "day": "2026-10-27",
 "dayIndex": 299,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "suzume",
 "choices": [
-"shijukara",
-"kogera",
-"ikaru",
-"jou_bitaki"
+"mozu",
+"kijibato",
+"suzume",
+"ikaru"
 ]
 },
 {
 "day": "2026-10-28",
 "dayIndex": 300,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "shijukara",
 "choices": [
 "ikaru",
-"kawarahiwa",
+"shijukara",
 "enaga",
 "yamagara"
 ]
@@ -3643,11 +3642,11 @@
 "day": "2026-10-29",
 "dayIndex": 301,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "mejiro",
 "choices": [
-"uguisu",
+"mejiro",
 "aoji",
-"shijukara",
+"shirohara",
 "kakesu"
 ]
 },
@@ -3655,23 +3654,23 @@
 "day": "2026-10-30",
 "dayIndex": 302,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kakesu",
 "choices": [
-"kijibato",
+"kogera",
 "jou_bitaki",
-"shirohara",
-"suzume"
+"suzume",
+"kakesu"
 ]
 },
 {
 "day": "2026-10-31",
 "dayIndex": 303,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "uguisu",
 "choices": [
 "suzume",
 "kijibato",
-"yamagara",
+"uguisu",
 "aoji"
 ]
 },
@@ -3679,11 +3678,11 @@
 "day": "2026-11-01",
 "dayIndex": 304,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "hiyodori",
 "choices": [
 "uguisu",
 "ikaru",
-"enaga",
+"hiyodori",
 "kakesu"
 ]
 },
@@ -3691,11 +3690,11 @@
 "day": "2026-11-02",
 "dayIndex": 305,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "enaga",
 "choices": [
 "kawarahiwa",
 "aoji",
-"hiyodori",
+"enaga",
 "uguisu"
 ]
 },
@@ -3703,23 +3702,23 @@
 "day": "2026-11-03",
 "dayIndex": 306,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "ikaru",
 "choices": [
 "enaga",
 "shirohara",
 "hiyodori",
-"shijukara"
+"ikaru"
 ]
 },
 {
 "day": "2026-11-04",
 "dayIndex": 307,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "yamagara",
 "choices": [
 "hibari",
 "hiyodori",
-"mejiro",
+"yamagara",
 "aoji"
 ]
 },
@@ -3727,11 +3726,11 @@
 "day": "2026-11-05",
 "dayIndex": 308,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "kawarahiwa",
 "choices": [
 "enaga",
 "tsubame",
-"kawasemi",
+"kawarahiwa",
 "hiyodori"
 ]
 },
@@ -3739,11 +3738,11 @@
 "day": "2026-11-06",
 "dayIndex": 309,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "kawasemi",
 "choices": [
 "kogera",
 "mozu",
-"kakesu",
+"kawasemi",
 "ikaru"
 ]
 },
@@ -3751,33 +3750,33 @@
 "day": "2026-11-07",
 "dayIndex": 310,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "suzume",
 "choices": [
 "tsubame",
-"kogera",
+"suzume",
 "kijibato",
-"mozu"
+"mejiro"
 ]
 },
 {
 "day": "2026-11-08",
 "dayIndex": 311,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "shijukara",
 "choices": [
-"kibitaki",
-"ikaru",
-"mejiro",
-"jou_bitaki"
+"kawasemi",
+"shijukara",
+"kogera",
+"ikaru"
 ]
 },
 {
 "day": "2026-11-09",
 "dayIndex": 312,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "mejiro",
 "choices": [
-"kawarahiwa",
+"mejiro",
 "aoji",
 "enaga",
 "ikaru"
@@ -3787,22 +3786,22 @@
 "day": "2026-11-10",
 "dayIndex": 313,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kakesu",
 "choices": [
 "enaga",
-"kibitaki",
+"kijibato",
 "jou_bitaki",
-"uguisu"
+"kakesu"
 ]
 },
 {
 "day": "2026-11-11",
 "dayIndex": 314,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "uguisu",
 "choices": [
 "kakesu",
-"suzume",
+"uguisu",
 "hibari",
 "kawasemi"
 ]
@@ -3811,12 +3810,12 @@
 "day": "2026-11-12",
 "dayIndex": 315,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "hiyodori",
 "choices": [
-"uguisu",
 "yamagara",
-"ikaru",
-"jou_bitaki"
+"hiyodori",
+"jou_bitaki",
+"kakesu"
 ]
 },
 {
@@ -3835,23 +3834,23 @@
 "day": "2026-11-14",
 "dayIndex": 317,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "ikaru",
 "choices": [
 "kakesu",
 "tsubame",
 "enaga",
-"hiyodori"
+"ikaru"
 ]
 },
 {
 "day": "2026-11-15",
 "dayIndex": 318,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "yamagara",
 "choices": [
 "kawasemi",
 "hibari",
-"shijukara",
+"yamagara",
 "aoji"
 ]
 },
@@ -3859,11 +3858,11 @@
 "day": "2026-11-16",
 "dayIndex": 319,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kawarahiwa",
 "choices": [
 "hiyodori",
-"kijibato",
-"mejiro",
+"kogera",
+"kawarahiwa",
 "jou_bitaki"
 ]
 },
@@ -3883,11 +3882,11 @@
 "day": "2026-11-18",
 "dayIndex": 321,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "suzume",
 "choices": [
-"shijukara",
+"mozu",
+"suzume",
 "kakesu",
-"kawarahiwa",
 "ikaru"
 ]
 },
@@ -3895,10 +3894,10 @@
 "day": "2026-11-19",
 "dayIndex": 322,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "shijukara",
 "choices": [
+"mozu",
 "shijukara",
-"kogera",
 "enaga",
 "yamagara"
 ]
@@ -3907,11 +3906,11 @@
 "day": "2026-11-20",
 "dayIndex": 323,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "mejiro",
 "choices": [
-"kogera",
-"ikaru",
-"kawarahiwa",
+"kijibato",
+"mejiro",
+"kakesu",
 "aoji"
 ]
 },
@@ -3919,12 +3918,12 @@
 "day": "2026-11-21",
 "dayIndex": 324,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "kakesu",
 "choices": [
 "kijibato",
 "kogera",
 "jou_bitaki",
-"kawarahiwa"
+"kakesu"
 ]
 },
 {
@@ -3943,47 +3942,47 @@
 "day": "2026-11-23",
 "dayIndex": 326,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "hiyodori",
 "choices": [
-"kakesu",
-"suzume",
+"kawarahiwa",
+"hiyodori",
 "yamagara",
-"jou_bitaki"
+"kakesu"
 ]
 },
 {
 "day": "2026-11-24",
 "dayIndex": 327,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "enaga",
 "choices": [
-"yamagara",
-"hibari",
-"kawasemi",
-"mejiro"
+"enaga",
+"hiyodori",
+"kibitaki",
+"mozu"
 ]
 },
 {
 "day": "2026-11-25",
 "dayIndex": 328,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "ikaru",
 "choices": [
 "kawarahiwa",
 "yamagara",
 "kawasemi",
-"enaga"
+"ikaru"
 ]
 },
 {
 "day": "2026-11-26",
 "dayIndex": 329,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "yamagara",
 "choices": [
-"ikaru",
 "hiyodori",
-"shirohara",
+"yamagara",
+"shijukara",
 "hibari"
 ]
 },
@@ -3991,10 +3990,10 @@
 "day": "2026-11-27",
 "dayIndex": 330,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kawarahiwa",
 "choices": [
 "hibari",
-"shijukara",
+"kawarahiwa",
 "ikaru",
 "yamagara"
 ]
@@ -4003,22 +4002,22 @@
 "day": "2026-11-28",
 "dayIndex": 331,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kawasemi",
 "choices": [
 "uguisu",
 "hiyodori",
 "shijukara",
-"mejiro"
+"kawasemi"
 ]
 },
 {
 "day": "2026-11-29",
 "dayIndex": 332,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "suzume",
 "choices": [
 "hiyodori",
-"kawasemi",
+"suzume",
 "ikaru",
 "tsubame"
 ]
@@ -4027,11 +4026,11 @@
 "day": "2026-11-30",
 "dayIndex": 333,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "shijukara",
 "choices": [
 "jou_bitaki",
-"kakesu",
-"kijibato",
+"shijukara",
+"kibitaki",
 "hiyodori"
 ]
 },
@@ -4039,10 +4038,10 @@
 "day": "2026-12-01",
 "dayIndex": 334,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "mejiro",
 "choices": [
 "kakesu",
-"kogera",
+"mejiro",
 "aoji",
 "jou_bitaki"
 ]
@@ -4051,23 +4050,23 @@
 "day": "2026-12-02",
 "dayIndex": 335,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "kakesu",
 "choices": [
 "enaga",
-"jou_bitaki",
+"ikaru",
 "tsubame",
-"ikaru"
+"kakesu"
 ]
 },
 {
 "day": "2026-12-03",
 "dayIndex": 336,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "uguisu",
 "choices": [
 "ikaru",
-"kawarahiwa",
-"shirohara",
+"uguisu",
+"shijukara",
 "aoji"
 ]
 },
@@ -4075,11 +4074,11 @@
 "day": "2026-12-04",
 "dayIndex": 337,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "hiyodori",
 "choices": [
 "enaga",
-"uguisu",
-"suzume",
+"hiyodori",
+"tsubame",
 "yamagara"
 ]
 },
@@ -4087,11 +4086,11 @@
 "day": "2026-12-05",
 "dayIndex": 338,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "enaga",
 "choices": [
-"hibari",
-"suzume",
-"kijibato",
+"hiyodori",
+"enaga",
+"kogera",
 "uguisu"
 ]
 },
@@ -4099,35 +4098,35 @@
 "day": "2026-12-06",
 "dayIndex": 339,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "ikaru",
 "choices": [
 "enaga",
-"suzume",
+"tsubame",
 "hibari",
-"yamagara"
+"ikaru"
 ]
 },
 {
 "day": "2026-12-07",
 "dayIndex": 340,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "yamagara",
 "choices": [
-"ikaru",
-"kijibato",
-"enaga",
-"mozu"
+"hiyodori",
+"kibitaki",
+"yamagara",
+"mejiro"
 ]
 },
 {
 "day": "2026-12-08",
 "dayIndex": 341,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kawarahiwa",
 "choices": [
+"kakesu",
+"ikaru",
 "kawarahiwa",
-"jou_bitaki",
-"hiyodori",
 "hibari"
 ]
 },
@@ -4135,22 +4134,22 @@
 "day": "2026-12-09",
 "dayIndex": 342,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kawasemi",
 "choices": [
 "tsubame",
 "hiyodori",
 "jou_bitaki",
-"shijukara"
+"kawasemi"
 ]
 },
 {
 "day": "2026-12-10",
 "dayIndex": 343,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "suzume",
 "choices": [
-"mozu",
 "mejiro",
+"suzume",
 "hiyodori",
 "aoji"
 ]
@@ -4159,10 +4158,10 @@
 "day": "2026-12-11",
 "dayIndex": 344,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "shijukara",
 "choices": [
 "hiyodori",
-"kawasemi",
+"shijukara",
 "jou_bitaki",
 "aoji"
 ]
@@ -4171,46 +4170,46 @@
 "day": "2026-12-12",
 "dayIndex": 345,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "mejiro",
 "choices": [
-"kijibato",
+"kibitaki",
 "aoji",
-"kakesu",
-"kibitaki"
+"mejiro",
+"kawasemi"
 ]
 },
 {
 "day": "2026-12-13",
 "dayIndex": 346,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "kakesu",
 "choices": [
-"kibitaki",
+"kijibato",
 "shijukara",
 "uguisu",
-"kogera"
+"kakesu"
 ]
 },
 {
 "day": "2026-12-14",
 "dayIndex": 347,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "uguisu",
 "choices": [
-"jou_bitaki",
 "ikaru",
 "uguisu",
-"kogera"
+"tsubame",
+"kijibato"
 ]
 },
 {
 "day": "2026-12-15",
 "dayIndex": 348,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "hiyodori",
 "choices": [
 "shirohara",
-"kawarahiwa",
+"hiyodori",
 "enaga",
 "aoji"
 ]
@@ -4219,24 +4218,24 @@
 "day": "2026-12-16",
 "dayIndex": 349,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "enaga",
 "choices": [
-"kibitaki",
-"uguisu",
+"kijibato",
+"enaga",
 "aoji",
-"ikaru"
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-12-17",
 "dayIndex": 350,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "ikaru",
 "choices": [
-"mejiro",
+"mozu",
+"jou_bitaki",
 "ikaru",
-"suzume",
-"kakesu"
+"kawarahiwa"
 ]
 },
 {
@@ -4255,35 +4254,35 @@
 "day": "2026-12-19",
 "dayIndex": 352,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kawarahiwa",
 "choices": [
-"hibari",
-"hiyodori",
 "enaga",
-"jou_bitaki"
+"hibari",
+"kawarahiwa",
+"ikaru"
 ]
 },
 {
 "day": "2026-12-20",
 "dayIndex": 353,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "kawasemi",
 "choices": [
-"kakesu",
-"ikaru",
+"jou_bitaki",
+"hiyodori",
 "hibari",
-"hiyodori"
+"kawasemi"
 ]
 },
 {
 "day": "2026-12-21",
 "dayIndex": 354,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "suzume",
 "choices": [
 "kakesu",
 "ikaru",
-"shijukara",
+"suzume",
 "kijibato"
 ]
 },
@@ -4291,11 +4290,11 @@
 "day": "2026-12-22",
 "dayIndex": 355,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "shijukara",
 "choices": [
 "tsubame",
 "hiyodori",
-"mejiro",
+"shijukara",
 "kawasemi"
 ]
 },
@@ -4303,11 +4302,11 @@
 "day": "2026-12-23",
 "dayIndex": 356,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "mejiro",
 "choices": [
 "shijukara",
 "ikaru",
-"kawasemi",
+"mejiro",
 "kakesu"
 ]
 },
@@ -4327,23 +4326,23 @@
 "day": "2026-12-25",
 "dayIndex": 358,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "uguisu",
 "choices": [
 "aoji",
-"kogera",
+"uguisu",
 "hiyodori",
-"shirohara"
+"shijukara"
 ]
 },
 {
 "day": "2026-12-26",
 "dayIndex": 359,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "hiyodori",
 "choices": [
 "enaga",
 "suzume",
-"ikaru",
+"hiyodori",
 "kawarahiwa"
 ]
 },
@@ -4351,34 +4350,34 @@
 "day": "2026-12-27",
 "dayIndex": 360,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "enaga",
 "choices": [
-"enaga",
 "hibari",
 "hiyodori",
-"kawarahiwa"
+"ikaru",
+"enaga"
 ]
 },
 {
 "day": "2026-12-28",
 "dayIndex": 361,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "ikaru",
 "choices": [
 "hibari",
-"mejiro",
-"uguisu",
-"ikaru"
+"mozu",
+"ikaru",
+"jou_bitaki"
 ]
 },
 {
 "day": "2026-12-29",
 "dayIndex": 362,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "yamagara",
 "choices": [
 "kijibato",
-"suzume",
+"yamagara",
 "enaga",
 "mozu"
 ]
@@ -4387,36 +4386,36 @@
 "day": "2026-12-30",
 "dayIndex": 363,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kawarahiwa",
 "choices": [
-"yamagara",
+"kawarahiwa",
 "kakesu",
-"shijukara",
-"kibitaki"
+"shirohara",
+"kijibato"
 ]
 },
 {
 "day": "2026-12-31",
 "dayIndex": 364,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "kawasemi",
 "choices": [
+"enaga",
 "hibari",
-"hiyodori",
 "kijibato",
-"enaga"
+"kawasemi"
 ]
 },
 {
 "day": "2027-01-01",
 "dayIndex": 365,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "suzume",
 "choices": [
-"kogera",
+"kijibato",
 "tsubame",
-"hiyodori",
-"jou_bitaki"
+"suzume",
+"ikaru"
 ]
 },
 {
@@ -4447,34 +4446,34 @@
 "day": "2027-01-04",
 "dayIndex": 368,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "kakesu",
 "choices": [
 "kogera",
 "jou_bitaki",
 "hiyodori",
-"kawasemi"
+"kakesu"
 ]
 },
 {
 "day": "2027-01-05",
 "dayIndex": 369,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "uguisu",
 "choices": [
 "ikaru",
 "hiyodori",
-"kakesu",
-"kibitaki"
+"uguisu",
+"kawasemi"
 ]
 },
 {
 "day": "2027-01-06",
 "dayIndex": 370,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "hiyodori",
 "choices": [
-"kakesu",
-"kogera",
+"kawarahiwa",
+"hiyodori",
 "aoji",
 "hibari"
 ]
@@ -4483,22 +4482,22 @@
 "day": "2027-01-07",
 "dayIndex": 371,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "enaga",
 "choices": [
 "kogera",
-"enaga",
-"hiyodori",
-"ikaru"
+"hibari",
+"ikaru",
+"enaga"
 ]
 },
 {
 "day": "2027-01-08",
 "dayIndex": 372,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "ikaru",
 "choices": [
+"jou_bitaki",
 "ikaru",
-"kawarahiwa",
 "hibari",
 "aoji"
 ]
@@ -4507,11 +4506,11 @@
 "day": "2027-01-09",
 "dayIndex": 373,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "yamagara",
 "choices": [
 "tsubame",
-"uguisu",
 "yamagara",
+"uguisu",
 "kibitaki"
 ]
 },
@@ -4519,9 +4518,9 @@
 "day": "2027-01-10",
 "dayIndex": 374,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kawarahiwa",
 "choices": [
-"suzume",
+"kawarahiwa",
 "yamagara",
 "uguisu",
 "kakesu"
@@ -4531,47 +4530,47 @@
 "day": "2027-01-11",
 "dayIndex": 375,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "kawasemi",
 "choices": [
 "hibari",
-"mejiro",
-"uguisu",
-"yamagara"
+"mozu",
+"yamagara",
+"kawasemi"
 ]
 },
 {
 "day": "2027-01-12",
 "dayIndex": 376,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "suzume",
 "choices": [
-"kawasemi",
-"enaga",
-"hiyodori",
-"shirohara"
+"kawarahiwa",
+"suzume",
+"hibari",
+"shijukara"
 ]
 },
 {
 "day": "2027-01-13",
 "dayIndex": 377,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "shijukara",
 "choices": [
+"mozu",
 "shijukara",
 "hiyodori",
-"ikaru",
-"kakesu"
+"jou_bitaki"
 ]
 },
 {
 "day": "2027-01-14",
 "dayIndex": 378,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "mejiro",
 "choices": [
-"shijukara",
-"ikaru",
 "mejiro",
+"ikaru",
+"mozu",
 "hibari"
 ]
 },
@@ -4579,23 +4578,23 @@
 "day": "2027-01-15",
 "dayIndex": 379,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "kakesu",
 "choices": [
 "jou_bitaki",
 "hiyodori",
 "uguisu",
-"mejiro"
+"kakesu"
 ]
 },
 {
 "day": "2027-01-16",
 "dayIndex": 380,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "uguisu",
 "choices": [
 "enaga",
-"kawasemi",
-"suzume",
+"uguisu",
+"shirohara",
 "kawarahiwa"
 ]
 },
@@ -4603,10 +4602,10 @@
 "day": "2027-01-17",
 "dayIndex": 381,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "hiyodori",
 "choices": [
 "enaga",
-"kakesu",
+"hiyodori",
 "hibari",
 "shirohara"
 ]
@@ -4615,12 +4614,12 @@
 "day": "2027-01-18",
 "dayIndex": 382,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "enaga",
 "choices": [
-"enaga",
+"hibari",
+"jou_bitaki",
 "ikaru",
-"hiyodori",
-"kogera"
+"enaga"
 ]
 },
 {
@@ -4639,23 +4638,23 @@
 "day": "2027-01-20",
 "dayIndex": 384,
 "biome": "kyoto",
-"answer": "kawarahiwa",
+"answer": "yamagara",
 "choices": [
 "hiyodori",
-"kawarahiwa",
-"kogera",
-"yamagara"
+"yamagara",
+"kijibato",
+"uguisu"
 ]
 },
 {
 "day": "2027-01-21",
 "dayIndex": 385,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kawarahiwa",
 "choices": [
-"tsubame",
 "uguisu",
-"suzume",
+"kawarahiwa",
+"tsubame",
 "aoji"
 ]
 },
@@ -4663,22 +4662,22 @@
 "day": "2027-01-22",
 "dayIndex": 386,
 "biome": "kyoto",
-"answer": "suzume",
+"answer": "kawasemi",
 "choices": [
 "enaga",
-"kawasemi",
 "kibitaki",
-"suzume"
+"kijibato",
+"kawasemi"
 ]
 },
 {
 "day": "2027-01-23",
 "dayIndex": 387,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "suzume",
 "choices": [
 "kawarahiwa",
-"yamagara",
+"suzume",
 "ikaru",
 "hibari"
 ]
@@ -4687,46 +4686,46 @@
 "day": "2027-01-24",
 "dayIndex": 388,
 "biome": "kyoto",
-"answer": "enaga",
+"answer": "shijukara",
 "choices": [
-"ikaru",
-"enaga",
+"hiyodori",
+"shijukara",
 "yamagara",
-"kawasemi"
+"kawarahiwa"
 ]
 },
 {
 "day": "2027-01-25",
 "dayIndex": 389,
 "biome": "kyoto",
-"answer": "hiyodori",
+"answer": "mejiro",
 "choices": [
-"hiyodori",
+"mejiro",
 "hibari",
 "tsubame",
-"jou_bitaki"
+"ikaru"
 ]
 },
 {
 "day": "2027-01-26",
 "dayIndex": 390,
 "biome": "kyoto",
-"answer": "shijukara",
+"answer": "kakesu",
 "choices": [
 "uguisu",
-"shijukara",
+"kakesu",
 "yamagara",
-"kakesu"
+"kawarahiwa"
 ]
 },
 {
 "day": "2027-01-27",
 "dayIndex": 391,
 "biome": "kyoto",
-"answer": "mejiro",
+"answer": "uguisu",
 "choices": [
-"mozu",
 "mejiro",
+"uguisu",
 "jou_bitaki",
 "kawarahiwa"
 ]
@@ -4735,10 +4734,10 @@
 "day": "2027-01-28",
 "dayIndex": 392,
 "biome": "kyoto",
-"answer": "kawasemi",
+"answer": "hiyodori",
 "choices": [
 "hibari",
-"kawasemi",
+"hiyodori",
 "shirohara",
 "enaga"
 ]
@@ -4747,35 +4746,35 @@
 "day": "2027-01-29",
 "dayIndex": 393,
 "biome": "kyoto",
-"answer": "kakesu",
+"answer": "enaga",
 "choices": [
 "yamagara",
 "mejiro",
 "uguisu",
-"kakesu"
+"enaga"
 ]
 },
 {
 "day": "2027-01-30",
 "dayIndex": 394,
 "biome": "kyoto",
-"answer": "kogera",
+"answer": "ikaru",
 "choices": [
+"jou_bitaki",
 "ikaru",
-"kogera",
 "shirohara",
-"kijibato"
+"kogera"
 ]
 },
 {
 "day": "2027-01-31",
 "dayIndex": 395,
 "biome": "kyoto",
-"answer": "ikaru",
+"answer": "yamagara",
 "choices": [
 "enaga",
-"ikaru",
-"shijukara",
+"yamagara",
+"mozu",
 "hiyodori"
 ]
 },
@@ -4795,12 +4794,12 @@
 "day": "2027-02-02",
 "dayIndex": 397,
 "biome": "kyoto",
-"answer": "uguisu",
+"answer": "kawasemi",
 "choices": [
 "kakesu",
 "hiyodori",
-"kijibato",
-"uguisu"
+"kogera",
+"kawasemi"
 ]
 },
 {
@@ -4819,12 +4818,12 @@
 "day": "2027-02-04",
 "dayIndex": 399,
 "biome": "kyoto",
-"answer": "yamagara",
+"answer": "shijukara",
 "choices": [
 "kawasemi",
-"yamagara",
+"shijukara",
 "aoji",
-"tsubame"
+"uguisu"
 ]
 },
 {
