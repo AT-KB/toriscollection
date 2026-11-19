@@ -1,0 +1,9631 @@
+{
+"art": [
+"american_goldfinch",
+"american_robin",
+"blue_jay",
+"carolina_wren",
+"downy_woodpecker",
+"eastern_bluebird",
+"enaga",
+"hiyodori",
+"ikaru",
+"kakesu",
+"kawarahiwa",
+"kawasemi",
+"kibitaki",
+"kogera",
+"mejiro",
+"mourning_dove",
+"northern_cardinal",
+"pileated_woodpecker",
+"ruby_throated_hummingbird",
+"shijukara",
+"suzume",
+"tsubame",
+"tufted_titmouse",
+"uguisu",
+"yamagara"
+],
+"cases": [
+{
+"day": "2026-01-01",
+"dayIndex": 0,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kijibato",
+"enaga",
+"aoji",
+"kibitaki"
+]
+},
+{
+"day": "2026-01-02",
+"dayIndex": 1,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kawarahiwa",
+"kibitaki",
+"kakesu",
+"hiyodori"
+]
+},
+{
+"day": "2026-01-03",
+"dayIndex": 2,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"uguisu",
+"shijukara",
+"kawasemi",
+"kijibato"
+]
+},
+{
+"day": "2026-01-04",
+"dayIndex": 3,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"yamagara",
+"mejiro",
+"shirohara",
+"hiyodori"
+]
+},
+{
+"day": "2026-01-05",
+"dayIndex": 4,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"kawasemi",
+"aoji",
+"ikaru",
+"hibari"
+]
+},
+{
+"day": "2026-01-06",
+"dayIndex": 5,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"yamagara",
+"kijibato",
+"hiyodori",
+"kakesu"
+]
+},
+{
+"day": "2026-01-07",
+"dayIndex": 6,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kawarahiwa",
+"ikaru",
+"hibari",
+"kibitaki"
+]
+},
+{
+"day": "2026-01-08",
+"dayIndex": 7,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"jou_bitaki",
+"kogera",
+"enaga",
+"yamagara"
+]
+},
+{
+"day": "2026-01-09",
+"dayIndex": 8,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kawarahiwa",
+"aoji",
+"yamagara",
+"shirohara"
+]
+},
+{
+"day": "2026-01-10",
+"dayIndex": 9,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"kijibato",
+"kawarahiwa",
+"mozu",
+"uguisu"
+]
+},
+{
+"day": "2026-01-11",
+"dayIndex": 10,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"hiyodori",
+"suzume",
+"enaga",
+"shijukara"
+]
+},
+{
+"day": "2026-01-12",
+"dayIndex": 11,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"ikaru",
+"yamagara",
+"shijukara",
+"kakesu"
+]
+},
+{
+"day": "2026-01-13",
+"dayIndex": 12,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kawasemi",
+"tsubame",
+"kibitaki",
+"enaga"
+]
+},
+{
+"day": "2026-01-14",
+"dayIndex": 13,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kawarahiwa",
+"hiyodori",
+"kogera",
+"hibari"
+]
+},
+{
+"day": "2026-01-15",
+"dayIndex": 14,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kawasemi",
+"shijukara",
+"enaga",
+"tsubame"
+]
+},
+{
+"day": "2026-01-16",
+"dayIndex": 15,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"jou_bitaki",
+"mejiro",
+"hibari",
+"tsubame"
+]
+},
+{
+"day": "2026-01-17",
+"dayIndex": 16,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"uguisu",
+"kogera",
+"mozu",
+"kawasemi"
+]
+},
+{
+"day": "2026-01-18",
+"dayIndex": 17,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"ikaru",
+"kakesu",
+"shirohara",
+"hibari"
+]
+},
+{
+"day": "2026-01-19",
+"dayIndex": 18,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kibitaki",
+"ikaru",
+"shirohara",
+"yamagara"
+]
+},
+{
+"day": "2026-01-20",
+"dayIndex": 19,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kogera",
+"hibari",
+"mozu",
+"kakesu"
+]
+},
+{
+"day": "2026-01-21",
+"dayIndex": 20,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"yamagara",
+"kawarahiwa",
+"hibari",
+"aoji"
+]
+},
+{
+"day": "2026-01-22",
+"dayIndex": 21,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"enaga",
+"uguisu",
+"hiyodori",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-01-23",
+"dayIndex": 22,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"tsubame",
+"suzume",
+"aoji",
+"ikaru"
+]
+},
+{
+"day": "2026-01-24",
+"dayIndex": 23,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kijibato",
+"hiyodori",
+"kakesu",
+"yamagara"
+]
+},
+{
+"day": "2026-01-25",
+"dayIndex": 24,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kawarahiwa",
+"enaga",
+"mozu",
+"aoji"
+]
+},
+{
+"day": "2026-01-26",
+"dayIndex": 25,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kogera",
+"hiyodori",
+"ikaru",
+"aoji"
+]
+},
+{
+"day": "2026-01-27",
+"dayIndex": 26,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"hibari",
+"shijukara",
+"aoji",
+"yamagara"
+]
+},
+{
+"day": "2026-01-28",
+"dayIndex": 27,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"enaga",
+"kijibato",
+"hiyodori",
+"mejiro"
+]
+},
+{
+"day": "2026-01-29",
+"dayIndex": 28,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"hibari",
+"kawasemi",
+"ikaru",
+"aoji"
+]
+},
+{
+"day": "2026-01-30",
+"dayIndex": 29,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"mozu",
+"kakesu",
+"kijibato",
+"hiyodori"
+]
+},
+{
+"day": "2026-01-31",
+"dayIndex": 30,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"hiyodori",
+"tsubame",
+"enaga",
+"ikaru"
+]
+},
+{
+"day": "2026-02-01",
+"dayIndex": 31,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kawasemi",
+"hibari",
+"kogera",
+"aoji"
+]
+},
+{
+"day": "2026-02-02",
+"dayIndex": 32,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"mozu",
+"ikaru",
+"kawarahiwa",
+"tsubame"
+]
+},
+{
+"day": "2026-02-03",
+"dayIndex": 33,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"shijukara",
+"aoji",
+"uguisu",
+"kawasemi"
+]
+},
+{
+"day": "2026-02-04",
+"dayIndex": 34,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kijibato",
+"mozu",
+"enaga",
+"suzume"
+]
+},
+{
+"day": "2026-02-05",
+"dayIndex": 35,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kakesu",
+"yamagara",
+"hiyodori",
+"kijibato"
+]
+},
+{
+"day": "2026-02-06",
+"dayIndex": 36,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"shirohara",
+"enaga",
+"kakesu",
+"kawasemi"
+]
+},
+{
+"day": "2026-02-07",
+"dayIndex": 37,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"enaga",
+"aoji",
+"hiyodori",
+"hibari"
+]
+},
+{
+"day": "2026-02-08",
+"dayIndex": 38,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"enaga",
+"tsubame",
+"ikaru",
+"shijukara"
+]
+},
+{
+"day": "2026-02-09",
+"dayIndex": 39,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kawasemi",
+"mejiro",
+"ikaru",
+"mozu"
+]
+},
+{
+"day": "2026-02-10",
+"dayIndex": 40,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"kawasemi",
+"kakesu",
+"kogera",
+"mozu"
+]
+},
+{
+"day": "2026-02-11",
+"dayIndex": 41,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kogera",
+"kibitaki",
+"enaga",
+"kakesu"
+]
+},
+{
+"day": "2026-02-12",
+"dayIndex": 42,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"yamagara",
+"tsubame",
+"ikaru",
+"hibari"
+]
+},
+{
+"day": "2026-02-13",
+"dayIndex": 43,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"shijukara",
+"enaga",
+"kogera",
+"ikaru"
+]
+},
+{
+"day": "2026-02-14",
+"dayIndex": 44,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"ikaru",
+"hibari",
+"kawarahiwa",
+"kogera"
+]
+},
+{
+"day": "2026-02-15",
+"dayIndex": 45,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"enaga",
+"hiyodori",
+"jou_bitaki",
+"uguisu"
+]
+},
+{
+"day": "2026-02-16",
+"dayIndex": 46,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kawarahiwa",
+"kakesu",
+"suzume",
+"hibari"
+]
+},
+{
+"day": "2026-02-17",
+"dayIndex": 47,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"enaga",
+"kawarahiwa",
+"yamagara",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-02-18",
+"dayIndex": 48,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"shirohara",
+"mozu",
+"enaga",
+"aoji"
+]
+},
+{
+"day": "2026-02-19",
+"dayIndex": 49,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"jou_bitaki",
+"shirohara",
+"tsubame",
+"hiyodori"
+]
+},
+{
+"day": "2026-02-20",
+"dayIndex": 50,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"mejiro",
+"shijukara",
+"enaga",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-02-21",
+"dayIndex": 51,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"mejiro",
+"mozu",
+"yamagara",
+"shirohara"
+]
+},
+{
+"day": "2026-02-22",
+"dayIndex": 52,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"uguisu",
+"kogera",
+"shirohara",
+"kawasemi"
+]
+},
+{
+"day": "2026-02-23",
+"dayIndex": 53,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kibitaki",
+"tsubame",
+"kakesu",
+"aoji"
+]
+},
+{
+"day": "2026-02-24",
+"dayIndex": 54,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"hiyodori",
+"ikaru",
+"enaga",
+"shijukara"
+]
+},
+{
+"day": "2026-02-25",
+"dayIndex": 55,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kogera",
+"aoji",
+"hibari",
+"ikaru"
+]
+},
+{
+"day": "2026-02-26",
+"dayIndex": 56,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"mozu",
+"shirohara",
+"hiyodori",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-02-27",
+"dayIndex": 57,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"hibari",
+"mejiro",
+"uguisu",
+"aoji"
+]
+},
+{
+"day": "2026-02-28",
+"dayIndex": 58,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kawarahiwa",
+"tsubame",
+"suzume",
+"hiyodori"
+]
+},
+{
+"day": "2026-03-01",
+"dayIndex": 59,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kijibato",
+"aoji",
+"yamagara",
+"ikaru"
+]
+},
+{
+"day": "2026-03-02",
+"dayIndex": 60,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kogera",
+"enaga",
+"hiyodori",
+"shirohara"
+]
+},
+{
+"day": "2026-03-03",
+"dayIndex": 61,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kogera",
+"hiyodori",
+"enaga",
+"kawasemi"
+]
+},
+{
+"day": "2026-03-04",
+"dayIndex": 62,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"tsubame",
+"shijukara",
+"kawasemi",
+"kijibato"
+]
+},
+{
+"day": "2026-03-05",
+"dayIndex": 63,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"uguisu",
+"kawasemi",
+"jou_bitaki",
+"mejiro"
+]
+},
+{
+"day": "2026-03-06",
+"dayIndex": 64,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"kijibato",
+"kawasemi",
+"kibitaki",
+"yamagara"
+]
+},
+{
+"day": "2026-03-07",
+"dayIndex": 65,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"enaga",
+"kakesu",
+"hiyodori",
+"kijibato"
+]
+},
+{
+"day": "2026-03-08",
+"dayIndex": 66,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"ikaru",
+"yamagara",
+"kakesu",
+"hibari"
+]
+},
+{
+"day": "2026-03-09",
+"dayIndex": 67,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kawasemi",
+"hiyodori",
+"shirohara",
+"kogera"
+]
+},
+{
+"day": "2026-03-10",
+"dayIndex": 68,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kogera",
+"kawarahiwa",
+"hibari",
+"kibitaki"
+]
+},
+{
+"day": "2026-03-11",
+"dayIndex": 69,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"enaga",
+"uguisu",
+"kawasemi",
+"suzume"
+]
+},
+{
+"day": "2026-03-12",
+"dayIndex": 70,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"hibari",
+"enaga",
+"tsubame",
+"suzume"
+]
+},
+{
+"day": "2026-03-13",
+"dayIndex": 71,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"shijukara",
+"yamagara",
+"kawasemi",
+"ikaru"
+]
+},
+{
+"day": "2026-03-14",
+"dayIndex": 72,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"jou_bitaki",
+"enaga",
+"uguisu",
+"kakesu"
+]
+},
+{
+"day": "2026-03-15",
+"dayIndex": 73,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"enaga",
+"hiyodori",
+"hibari",
+"aoji"
+]
+},
+{
+"day": "2026-03-16",
+"dayIndex": 74,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"enaga",
+"jou_bitaki",
+"ikaru",
+"shijukara"
+]
+},
+{
+"day": "2026-03-17",
+"dayIndex": 75,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kibitaki",
+"mejiro",
+"aoji",
+"kakesu"
+]
+},
+{
+"day": "2026-03-18",
+"dayIndex": 76,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"kijibato",
+"kawasemi",
+"tsubame",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-03-19",
+"dayIndex": 77,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"enaga",
+"kakesu",
+"hibari",
+"aoji"
+]
+},
+{
+"day": "2026-03-20",
+"dayIndex": 78,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"mejiro",
+"shirohara",
+"hiyodori",
+"ikaru"
+]
+},
+{
+"day": "2026-03-21",
+"dayIndex": 79,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"shirohara",
+"kogera",
+"aoji",
+"kijibato"
+]
+},
+{
+"day": "2026-03-22",
+"dayIndex": 80,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kogera",
+"yamagara",
+"kawarahiwa",
+"kibitaki"
+]
+},
+{
+"day": "2026-03-23",
+"dayIndex": 81,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"hibari",
+"kawarahiwa",
+"kijibato",
+"uguisu"
+]
+},
+{
+"day": "2026-03-24",
+"dayIndex": 82,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"yamagara",
+"suzume",
+"mejiro",
+"aoji"
+]
+},
+{
+"day": "2026-03-25",
+"dayIndex": 83,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"enaga",
+"yamagara",
+"kawarahiwa",
+"ikaru"
+]
+},
+{
+"day": "2026-03-26",
+"dayIndex": 84,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"jou_bitaki",
+"enaga",
+"aoji",
+"hibari"
+]
+},
+{
+"day": "2026-03-27",
+"dayIndex": 85,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kakesu",
+"kijibato",
+"enaga",
+"hiyodori"
+]
+},
+{
+"day": "2026-03-28",
+"dayIndex": 86,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"hiyodori",
+"shijukara",
+"yamagara",
+"kakesu"
+]
+},
+{
+"day": "2026-03-29",
+"dayIndex": 87,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kogera",
+"mejiro",
+"mozu",
+"tsubame"
+]
+},
+{
+"day": "2026-03-30",
+"dayIndex": 88,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"kibitaki",
+"kawasemi",
+"mozu",
+"enaga"
+]
+},
+{
+"day": "2026-03-31",
+"dayIndex": 89,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"enaga",
+"hiyodori",
+"tsubame",
+"kakesu"
+]
+},
+{
+"day": "2026-04-01",
+"dayIndex": 90,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"shijukara",
+"mejiro",
+"tsubame",
+"mozu"
+]
+},
+{
+"day": "2026-04-02",
+"dayIndex": 91,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"enaga",
+"kakesu",
+"kibitaki",
+"ikaru"
+]
+},
+{
+"day": "2026-04-03",
+"dayIndex": 92,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kawasemi",
+"kogera",
+"kijibato",
+"ikaru"
+]
+},
+{
+"day": "2026-04-04",
+"dayIndex": 93,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kawasemi",
+"kogera",
+"mozu",
+"aoji"
+]
+},
+{
+"day": "2026-04-05",
+"dayIndex": 94,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"suzume",
+"enaga",
+"kawarahiwa",
+"kibitaki"
+]
+},
+{
+"day": "2026-04-06",
+"dayIndex": 95,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"jou_bitaki",
+"aoji",
+"uguisu",
+"suzume"
+]
+},
+{
+"day": "2026-04-07",
+"dayIndex": 96,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"enaga",
+"jou_bitaki",
+"kawasemi",
+"suzume"
+]
+},
+{
+"day": "2026-04-08",
+"dayIndex": 97,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"hibari",
+"yamagara",
+"kakesu",
+"uguisu"
+]
+},
+{
+"day": "2026-04-09",
+"dayIndex": 98,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kijibato",
+"enaga",
+"shijukara",
+"kakesu"
+]
+},
+{
+"day": "2026-04-10",
+"dayIndex": 99,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"enaga",
+"aoji",
+"hiyodori",
+"kibitaki"
+]
+},
+{
+"day": "2026-04-11",
+"dayIndex": 100,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kijibato",
+"mejiro",
+"yamagara",
+"shijukara"
+]
+},
+{
+"day": "2026-04-12",
+"dayIndex": 101,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kakesu",
+"mejiro",
+"kawasemi",
+"aoji"
+]
+},
+{
+"day": "2026-04-13",
+"dayIndex": 102,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"shirohara",
+"kawasemi",
+"hiyodori",
+"kogera"
+]
+},
+{
+"day": "2026-04-14",
+"dayIndex": 103,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kakesu",
+"aoji",
+"ikaru",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-04-15",
+"dayIndex": 104,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"shijukara",
+"enaga",
+"mozu",
+"tsubame"
+]
+},
+{
+"day": "2026-04-16",
+"dayIndex": 105,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"ikaru",
+"kibitaki",
+"kogera",
+"aoji"
+]
+},
+{
+"day": "2026-04-17",
+"dayIndex": 106,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"suzume",
+"ikaru",
+"hiyodori",
+"mozu"
+]
+},
+{
+"day": "2026-04-18",
+"dayIndex": 107,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kogera",
+"aoji",
+"uguisu",
+"kawasemi"
+]
+},
+{
+"day": "2026-04-19",
+"dayIndex": 108,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kawasemi",
+"yamagara",
+"enaga",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-04-20",
+"dayIndex": 109,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"ikaru",
+"hibari",
+"uguisu",
+"kakesu"
+]
+},
+{
+"day": "2026-04-21",
+"dayIndex": 110,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"enaga",
+"suzume",
+"hibari",
+"kawasemi"
+]
+},
+{
+"day": "2026-04-22",
+"dayIndex": 111,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"enaga",
+"kijibato",
+"tsubame",
+"yamagara"
+]
+},
+{
+"day": "2026-04-23",
+"dayIndex": 112,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"yamagara",
+"enaga",
+"aoji",
+"hiyodori"
+]
+},
+{
+"day": "2026-04-24",
+"dayIndex": 113,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"mozu",
+"hiyodori",
+"ikaru",
+"tsubame"
+]
+},
+{
+"day": "2026-04-25",
+"dayIndex": 114,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kijibato",
+"shijukara",
+"hibari",
+"shirohara"
+]
+},
+{
+"day": "2026-04-26",
+"dayIndex": 115,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kijibato",
+"jou_bitaki",
+"suzume",
+"mejiro"
+]
+},
+{
+"day": "2026-04-27",
+"dayIndex": 116,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"hiyodori",
+"kawasemi",
+"kibitaki",
+"hibari"
+]
+},
+{
+"day": "2026-04-28",
+"dayIndex": 117,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kibitaki",
+"kakesu",
+"enaga",
+"tsubame"
+]
+},
+{
+"day": "2026-04-29",
+"dayIndex": 118,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"tsubame",
+"hibari",
+"kawasemi",
+"aoji"
+]
+},
+{
+"day": "2026-04-30",
+"dayIndex": 119,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"enaga",
+"shijukara",
+"hiyodori",
+"kibitaki"
+]
+},
+{
+"day": "2026-05-01",
+"dayIndex": 120,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kawarahiwa",
+"ikaru",
+"kakesu",
+"hiyodori"
+]
+},
+{
+"day": "2026-05-02",
+"dayIndex": 121,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"hibari",
+"mozu",
+"kogera",
+"enaga"
+]
+},
+{
+"day": "2026-05-03",
+"dayIndex": 122,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"yamagara",
+"hibari",
+"enaga",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-05-04",
+"dayIndex": 123,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"kibitaki",
+"uguisu",
+"hibari",
+"aoji"
+]
+},
+{
+"day": "2026-05-05",
+"dayIndex": 124,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"mozu",
+"suzume",
+"kawarahiwa",
+"hiyodori"
+]
+},
+{
+"day": "2026-05-06",
+"dayIndex": 125,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"hibari",
+"yamagara",
+"kijibato",
+"ikaru"
+]
+},
+{
+"day": "2026-05-07",
+"dayIndex": 126,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"uguisu",
+"ikaru",
+"kakesu",
+"enaga"
+]
+},
+{
+"day": "2026-05-08",
+"dayIndex": 127,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"mejiro",
+"hiyodori",
+"yamagara",
+"aoji"
+]
+},
+{
+"day": "2026-05-09",
+"dayIndex": 128,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"enaga",
+"shijukara",
+"kakesu",
+"hiyodori"
+]
+},
+{
+"day": "2026-05-10",
+"dayIndex": 129,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"ikaru",
+"mejiro",
+"aoji",
+"mozu"
+]
+},
+{
+"day": "2026-05-11",
+"dayIndex": 130,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"hiyodori",
+"kibitaki",
+"kawasemi",
+"aoji"
+]
+},
+{
+"day": "2026-05-12",
+"dayIndex": 131,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"ikaru",
+"shijukara",
+"kakesu",
+"kibitaki"
+]
+},
+{
+"day": "2026-05-13",
+"dayIndex": 132,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"suzume",
+"aoji",
+"tsubame",
+"mejiro"
+]
+},
+{
+"day": "2026-05-14",
+"dayIndex": 133,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"shirohara",
+"kogera",
+"kakesu",
+"kibitaki"
+]
+},
+{
+"day": "2026-05-15",
+"dayIndex": 134,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"tsubame",
+"ikaru",
+"mozu",
+"kogera"
+]
+},
+{
+"day": "2026-05-16",
+"dayIndex": 135,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"yamagara",
+"enaga",
+"kogera",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-05-17",
+"dayIndex": 136,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"ikaru",
+"aoji",
+"kawarahiwa",
+"tsubame"
+]
+},
+{
+"day": "2026-05-18",
+"dayIndex": 137,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"mozu",
+"hiyodori",
+"kibitaki",
+"uguisu"
+]
+},
+{
+"day": "2026-05-19",
+"dayIndex": 138,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"aoji",
+"suzume",
+"uguisu",
+"kakesu"
+]
+},
+{
+"day": "2026-05-20",
+"dayIndex": 139,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kogera",
+"yamagara",
+"enaga",
+"aoji"
+]
+},
+{
+"day": "2026-05-21",
+"dayIndex": 140,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"hibari",
+"kakesu",
+"shirohara",
+"enaga"
+]
+},
+{
+"day": "2026-05-22",
+"dayIndex": 141,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"mejiro",
+"aoji",
+"hiyodori",
+"hibari"
+]
+},
+{
+"day": "2026-05-23",
+"dayIndex": 142,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"enaga",
+"mozu",
+"shijukara",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-05-24",
+"dayIndex": 143,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"enaga",
+"hibari",
+"mejiro",
+"kakesu"
+]
+},
+{
+"day": "2026-05-25",
+"dayIndex": 144,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"enaga",
+"uguisu",
+"jou_bitaki",
+"kawasemi"
+]
+},
+{
+"day": "2026-05-26",
+"dayIndex": 145,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"hiyodori",
+"kibitaki",
+"kakesu",
+"hibari"
+]
+},
+{
+"day": "2026-05-27",
+"dayIndex": 146,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"enaga",
+"kawasemi",
+"tsubame",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-05-28",
+"dayIndex": 147,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"hibari",
+"shirohara",
+"kibitaki",
+"kogera"
+]
+},
+{
+"day": "2026-05-29",
+"dayIndex": 148,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"hibari",
+"hiyodori",
+"enaga",
+"ikaru"
+]
+},
+{
+"day": "2026-05-30",
+"dayIndex": 149,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kawasemi",
+"kogera",
+"hibari",
+"kijibato"
+]
+},
+{
+"day": "2026-05-31",
+"dayIndex": 150,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kawarahiwa",
+"aoji",
+"kakesu",
+"shijukara"
+]
+},
+{
+"day": "2026-06-01",
+"dayIndex": 151,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"enaga",
+"kibitaki",
+"kogera",
+"uguisu"
+]
+},
+{
+"day": "2026-06-02",
+"dayIndex": 152,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"ikaru",
+"suzume",
+"mejiro",
+"aoji"
+]
+},
+{
+"day": "2026-06-03",
+"dayIndex": 153,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"mozu",
+"yamagara",
+"uguisu",
+"kakesu"
+]
+},
+{
+"day": "2026-06-04",
+"dayIndex": 154,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"enaga",
+"yamagara",
+"tsubame",
+"kijibato"
+]
+},
+{
+"day": "2026-06-05",
+"dayIndex": 155,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kawarahiwa",
+"shijukara",
+"kakesu",
+"hiyodori"
+]
+},
+{
+"day": "2026-06-06",
+"dayIndex": 156,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"hiyodori",
+"kawasemi",
+"shijukara",
+"aoji"
+]
+},
+{
+"day": "2026-06-07",
+"dayIndex": 157,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"enaga",
+"shijukara",
+"mejiro",
+"hiyodori"
+]
+},
+{
+"day": "2026-06-08",
+"dayIndex": 158,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"kawasemi",
+"aoji",
+"kogera",
+"hibari"
+]
+},
+{
+"day": "2026-06-09",
+"dayIndex": 159,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"enaga",
+"jou_bitaki",
+"kogera",
+"kakesu"
+]
+},
+{
+"day": "2026-06-10",
+"dayIndex": 160,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"mejiro",
+"tsubame",
+"hiyodori",
+"aoji"
+]
+},
+{
+"day": "2026-06-11",
+"dayIndex": 161,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"shijukara",
+"kibitaki",
+"tsubame",
+"kawasemi"
+]
+},
+{
+"day": "2026-06-12",
+"dayIndex": 162,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"hibari",
+"mozu",
+"jou_bitaki",
+"ikaru"
+]
+},
+{
+"day": "2026-06-13",
+"dayIndex": 163,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kawasemi",
+"kogera",
+"shirohara",
+"aoji"
+]
+},
+{
+"day": "2026-06-14",
+"dayIndex": 164,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"shirohara",
+"kawarahiwa",
+"ikaru",
+"aoji"
+]
+},
+{
+"day": "2026-06-15",
+"dayIndex": 165,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"uguisu",
+"ikaru",
+"kakesu",
+"kawasemi"
+]
+},
+{
+"day": "2026-06-16",
+"dayIndex": 166,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"mozu",
+"kakesu",
+"jou_bitaki",
+"suzume"
+]
+},
+{
+"day": "2026-06-17",
+"dayIndex": 167,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kogera",
+"yamagara",
+"aoji",
+"kijibato"
+]
+},
+{
+"day": "2026-06-18",
+"dayIndex": 168,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"hibari",
+"enaga",
+"jou_bitaki",
+"kawasemi"
+]
+},
+{
+"day": "2026-06-19",
+"dayIndex": 169,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"hiyodori",
+"kogera",
+"yamagara",
+"mozu"
+]
+},
+{
+"day": "2026-06-20",
+"dayIndex": 170,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kawasemi",
+"shijukara",
+"uguisu",
+"hibari"
+]
+},
+{
+"day": "2026-06-21",
+"dayIndex": 171,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"shijukara",
+"mejiro",
+"hiyodori",
+"mozu"
+]
+},
+{
+"day": "2026-06-22",
+"dayIndex": 172,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"yamagara",
+"kawasemi",
+"aoji",
+"mozu"
+]
+},
+{
+"day": "2026-06-23",
+"dayIndex": 173,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kijibato",
+"jou_bitaki",
+"uguisu",
+"kakesu"
+]
+},
+{
+"day": "2026-06-24",
+"dayIndex": 174,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"ikaru",
+"tsubame",
+"kibitaki",
+"aoji"
+]
+},
+{
+"day": "2026-06-25",
+"dayIndex": 175,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"yamagara",
+"kibitaki",
+"tsubame",
+"kogera"
+]
+},
+{
+"day": "2026-06-26",
+"dayIndex": 176,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kogera",
+"ikaru",
+"aoji",
+"kakesu"
+]
+},
+{
+"day": "2026-06-27",
+"dayIndex": 177,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"enaga",
+"kibitaki",
+"shijukara",
+"kogera"
+]
+},
+{
+"day": "2026-06-28",
+"dayIndex": 178,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kogera",
+"kawarahiwa",
+"shirohara",
+"kakesu"
+]
+},
+{
+"day": "2026-06-29",
+"dayIndex": 179,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"kawasemi",
+"uguisu",
+"enaga",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-06-30",
+"dayIndex": 180,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"tsubame",
+"hibari",
+"kawasemi",
+"suzume"
+]
+},
+{
+"day": "2026-07-01",
+"dayIndex": 181,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"shijukara",
+"yamagara",
+"uguisu",
+"ikaru"
+]
+},
+{
+"day": "2026-07-02",
+"dayIndex": 182,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"jou_bitaki",
+"enaga",
+"kakesu",
+"ikaru"
+]
+},
+{
+"day": "2026-07-03",
+"dayIndex": 183,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"uguisu",
+"jou_bitaki",
+"hiyodori",
+"hibari"
+]
+},
+{
+"day": "2026-07-04",
+"dayIndex": 184,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kakesu",
+"jou_bitaki",
+"mozu",
+"shijukara"
+]
+},
+{
+"day": "2026-07-05",
+"dayIndex": 185,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kakesu",
+"mejiro",
+"hiyodori",
+"aoji"
+]
+},
+{
+"day": "2026-07-06",
+"dayIndex": 186,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"uguisu",
+"kawasemi",
+"kakesu",
+"yamagara"
+]
+},
+{
+"day": "2026-07-07",
+"dayIndex": 187,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"jou_bitaki",
+"kakesu",
+"aoji",
+"kogera"
+]
+},
+{
+"day": "2026-07-08",
+"dayIndex": 188,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"kijibato",
+"mozu",
+"uguisu",
+"tsubame"
+]
+},
+{
+"day": "2026-07-09",
+"dayIndex": 189,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"ikaru",
+"kibitaki",
+"kawarahiwa",
+"yamagara"
+]
+},
+{
+"day": "2026-07-10",
+"dayIndex": 190,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"yamagara",
+"hibari",
+"kogera",
+"kawasemi"
+]
+},
+{
+"day": "2026-07-11",
+"dayIndex": 191,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"enaga",
+"hiyodori",
+"kijibato",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-07-12",
+"dayIndex": 192,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"yamagara",
+"ikaru",
+"uguisu",
+"hibari"
+]
+},
+{
+"day": "2026-07-13",
+"dayIndex": 193,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"hiyodori",
+"shirohara",
+"suzume",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-07-14",
+"dayIndex": 194,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"tsubame",
+"hibari",
+"yamagara",
+"shijukara"
+]
+},
+{
+"day": "2026-07-15",
+"dayIndex": 195,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"jou_bitaki",
+"mejiro",
+"mozu",
+"enaga"
+]
+},
+{
+"day": "2026-07-16",
+"dayIndex": 196,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"aoji",
+"hiyodori",
+"ikaru",
+"mozu"
+]
+},
+{
+"day": "2026-07-17",
+"dayIndex": 197,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"tsubame",
+"shijukara",
+"kakesu",
+"uguisu"
+]
+},
+{
+"day": "2026-07-18",
+"dayIndex": 198,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kakesu",
+"ikaru",
+"mejiro",
+"aoji"
+]
+},
+{
+"day": "2026-07-19",
+"dayIndex": 199,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"enaga",
+"yamagara",
+"shirohara",
+"kawasemi"
+]
+},
+{
+"day": "2026-07-20",
+"dayIndex": 200,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kijibato",
+"kakesu",
+"kibitaki",
+"yamagara"
+]
+},
+{
+"day": "2026-07-21",
+"dayIndex": 201,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"enaga",
+"tsubame",
+"suzume",
+"hiyodori"
+]
+},
+{
+"day": "2026-07-22",
+"dayIndex": 202,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"enaga",
+"aoji",
+"kibitaki",
+"hibari"
+]
+},
+{
+"day": "2026-07-23",
+"dayIndex": 203,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"hiyodori",
+"yamagara",
+"shijukara",
+"kogera"
+]
+},
+{
+"day": "2026-07-24",
+"dayIndex": 204,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kakesu",
+"kawarahiwa",
+"hiyodori",
+"tsubame"
+]
+},
+{
+"day": "2026-07-25",
+"dayIndex": 205,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"enaga",
+"uguisu",
+"shijukara",
+"hiyodori"
+]
+},
+{
+"day": "2026-07-26",
+"dayIndex": 206,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"ikaru",
+"suzume",
+"aoji",
+"kawasemi"
+]
+},
+{
+"day": "2026-07-27",
+"dayIndex": 207,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"enaga",
+"kijibato",
+"kawarahiwa",
+"yamagara"
+]
+},
+{
+"day": "2026-07-28",
+"dayIndex": 208,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"hiyodori",
+"enaga",
+"kawarahiwa",
+"kogera"
+]
+},
+{
+"day": "2026-07-29",
+"dayIndex": 209,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"enaga",
+"hiyodori",
+"aoji",
+"ikaru"
+]
+},
+{
+"day": "2026-07-30",
+"dayIndex": 210,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kibitaki",
+"kawarahiwa",
+"enaga",
+"shijukara"
+]
+},
+{
+"day": "2026-07-31",
+"dayIndex": 211,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kijibato",
+"mozu",
+"mejiro",
+"hibari"
+]
+},
+{
+"day": "2026-08-01",
+"dayIndex": 212,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"tsubame",
+"enaga",
+"kawasemi",
+"kogera"
+]
+},
+{
+"day": "2026-08-02",
+"dayIndex": 213,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"yamagara",
+"hibari",
+"kakesu",
+"aoji"
+]
+},
+{
+"day": "2026-08-03",
+"dayIndex": 214,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"suzume",
+"hiyodori",
+"hibari",
+"tsubame"
+]
+},
+{
+"day": "2026-08-04",
+"dayIndex": 215,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"kogera",
+"kibitaki",
+"shijukara",
+"hibari"
+]
+},
+{
+"day": "2026-08-05",
+"dayIndex": 216,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kakesu",
+"enaga",
+"kogera",
+"mozu"
+]
+},
+{
+"day": "2026-08-06",
+"dayIndex": 217,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kibitaki",
+"yamagara",
+"kawarahiwa",
+"kogera"
+]
+},
+{
+"day": "2026-08-07",
+"dayIndex": 218,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"enaga",
+"hiyodori",
+"jou_bitaki",
+"uguisu"
+]
+},
+{
+"day": "2026-08-08",
+"dayIndex": 219,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"aoji",
+"suzume",
+"yamagara",
+"mejiro"
+]
+},
+{
+"day": "2026-08-09",
+"dayIndex": 220,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"yamagara",
+"kakesu",
+"kawasemi",
+"enaga"
+]
+},
+{
+"day": "2026-08-10",
+"dayIndex": 221,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"hibari",
+"mejiro",
+"kijibato",
+"enaga"
+]
+},
+{
+"day": "2026-08-11",
+"dayIndex": 222,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"hibari",
+"kogera",
+"hiyodori",
+"aoji"
+]
+},
+{
+"day": "2026-08-12",
+"dayIndex": 223,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"enaga",
+"kibitaki",
+"shijukara",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-08-13",
+"dayIndex": 224,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"yamagara",
+"aoji",
+"mejiro",
+"shirohara"
+]
+},
+{
+"day": "2026-08-14",
+"dayIndex": 225,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"mejiro",
+"hiyodori",
+"hibari",
+"kawasemi"
+]
+},
+{
+"day": "2026-08-15",
+"dayIndex": 226,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kogera",
+"shirohara",
+"kakesu",
+"aoji"
+]
+},
+{
+"day": "2026-08-16",
+"dayIndex": 227,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"kogera",
+"shijukara",
+"tsubame",
+"ikaru"
+]
+},
+{
+"day": "2026-08-17",
+"dayIndex": 228,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"hibari",
+"shirohara",
+"kibitaki",
+"kakesu"
+]
+},
+{
+"day": "2026-08-18",
+"dayIndex": 229,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kakesu",
+"hiyodori",
+"enaga",
+"kogera"
+]
+},
+{
+"day": "2026-08-19",
+"dayIndex": 230,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"tsubame",
+"kawarahiwa",
+"enaga",
+"kogera"
+]
+},
+{
+"day": "2026-08-20",
+"dayIndex": 231,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"uguisu",
+"aoji",
+"enaga",
+"ikaru"
+]
+},
+{
+"day": "2026-08-21",
+"dayIndex": 232,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kakesu",
+"jou_bitaki",
+"tsubame",
+"suzume"
+]
+},
+{
+"day": "2026-08-22",
+"dayIndex": 233,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kibitaki",
+"yamagara",
+"kakesu",
+"aoji"
+]
+},
+{
+"day": "2026-08-23",
+"dayIndex": 234,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"yamagara",
+"enaga",
+"shirohara",
+"kawasemi"
+]
+},
+{
+"day": "2026-08-24",
+"dayIndex": 235,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"hiyodori",
+"mozu",
+"shirohara",
+"kibitaki"
+]
+},
+{
+"day": "2026-08-25",
+"dayIndex": 236,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"enaga",
+"kakesu",
+"kibitaki",
+"shijukara"
+]
+},
+{
+"day": "2026-08-26",
+"dayIndex": 237,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"mozu",
+"hibari",
+"mejiro",
+"aoji"
+]
+},
+{
+"day": "2026-08-27",
+"dayIndex": 238,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"enaga",
+"shijukara",
+"kawasemi",
+"hiyodori"
+]
+},
+{
+"day": "2026-08-28",
+"dayIndex": 239,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kakesu",
+"aoji",
+"mozu",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-08-29",
+"dayIndex": 240,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"yamagara",
+"tsubame",
+"aoji",
+"ikaru"
+]
+},
+{
+"day": "2026-08-30",
+"dayIndex": 241,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"hiyodori",
+"kibitaki",
+"yamagara",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-08-31",
+"dayIndex": 242,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"enaga",
+"kogera",
+"ikaru",
+"aoji"
+]
+},
+{
+"day": "2026-09-01",
+"dayIndex": 243,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"tsubame",
+"enaga",
+"shijukara",
+"ikaru"
+]
+},
+{
+"day": "2026-09-02",
+"dayIndex": 244,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kijibato",
+"kawarahiwa",
+"kibitaki",
+"kogera"
+]
+},
+{
+"day": "2026-09-03",
+"dayIndex": 245,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"kawasemi",
+"uguisu",
+"mozu",
+"tsubame"
+]
+},
+{
+"day": "2026-09-04",
+"dayIndex": 246,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"suzume",
+"hibari",
+"tsubame",
+"aoji"
+]
+},
+{
+"day": "2026-09-05",
+"dayIndex": 247,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kibitaki",
+"enaga",
+"ikaru",
+"yamagara"
+]
+},
+{
+"day": "2026-09-06",
+"dayIndex": 248,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kawarahiwa",
+"enaga",
+"aoji",
+"hiyodori"
+]
+},
+{
+"day": "2026-09-07",
+"dayIndex": 249,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"enaga",
+"hiyodori",
+"ikaru",
+"kibitaki"
+]
+},
+{
+"day": "2026-09-08",
+"dayIndex": 250,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kijibato",
+"mejiro",
+"kibitaki",
+"shijukara"
+]
+},
+{
+"day": "2026-09-09",
+"dayIndex": 251,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"jou_bitaki",
+"mejiro",
+"ikaru",
+"yamagara"
+]
+},
+{
+"day": "2026-09-10",
+"dayIndex": 252,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"ikaru",
+"kawasemi",
+"hiyodori",
+"shijukara"
+]
+},
+{
+"day": "2026-09-11",
+"dayIndex": 253,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kogera",
+"kakesu",
+"aoji",
+"yamagara"
+]
+},
+{
+"day": "2026-09-12",
+"dayIndex": 254,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"jou_bitaki",
+"uguisu",
+"yamagara",
+"tsubame"
+]
+},
+{
+"day": "2026-09-13",
+"dayIndex": 255,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"ikaru",
+"kibitaki",
+"tsubame",
+"kakesu"
+]
+},
+{
+"day": "2026-09-14",
+"dayIndex": 256,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"yamagara",
+"kogera",
+"shirohara",
+"kawasemi"
+]
+},
+{
+"day": "2026-09-15",
+"dayIndex": 257,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"shirohara",
+"ikaru",
+"aoji",
+"enaga"
+]
+},
+{
+"day": "2026-09-16",
+"dayIndex": 258,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"enaga",
+"jou_bitaki",
+"ikaru",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-09-17",
+"dayIndex": 259,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"hibari",
+"uguisu",
+"hiyodori",
+"mejiro"
+]
+},
+{
+"day": "2026-09-18",
+"dayIndex": 260,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kijibato",
+"ikaru",
+"suzume",
+"tsubame"
+]
+},
+{
+"day": "2026-09-19",
+"dayIndex": 261,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"mejiro",
+"kijibato",
+"uguisu",
+"yamagara"
+]
+},
+{
+"day": "2026-09-20",
+"dayIndex": 262,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"hiyodori",
+"enaga",
+"tsubame",
+"shirohara"
+]
+},
+{
+"day": "2026-09-21",
+"dayIndex": 263,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"jou_bitaki",
+"hiyodori",
+"kijibato",
+"kogera"
+]
+},
+{
+"day": "2026-09-22",
+"dayIndex": 264,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"tsubame",
+"kawasemi",
+"shijukara",
+"ikaru"
+]
+},
+{
+"day": "2026-09-23",
+"dayIndex": 265,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"kijibato",
+"uguisu",
+"jou_bitaki",
+"mejiro"
+]
+},
+{
+"day": "2026-09-24",
+"dayIndex": 266,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"ikaru",
+"kawasemi",
+"hiyodori",
+"aoji"
+]
+},
+{
+"day": "2026-09-25",
+"dayIndex": 267,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kawasemi",
+"kakesu",
+"jou_bitaki",
+"ikaru"
+]
+},
+{
+"day": "2026-09-26",
+"dayIndex": 268,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"enaga",
+"tsubame",
+"suzume",
+"ikaru"
+]
+},
+{
+"day": "2026-09-27",
+"dayIndex": 269,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"shijukara",
+"enaga",
+"shirohara",
+"kibitaki"
+]
+},
+{
+"day": "2026-09-28",
+"dayIndex": 270,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"yamagara",
+"enaga",
+"kogera",
+"suzume"
+]
+},
+{
+"day": "2026-09-29",
+"dayIndex": 271,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kibitaki",
+"yamagara",
+"ikaru",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-09-30",
+"dayIndex": 272,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kakesu",
+"kogera",
+"kijibato",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-10-01",
+"dayIndex": 273,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"mejiro",
+"ikaru",
+"uguisu",
+"yamagara"
+]
+},
+{
+"day": "2026-10-02",
+"dayIndex": 274,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"hiyodori",
+"ikaru",
+"suzume",
+"mozu"
+]
+},
+{
+"day": "2026-10-03",
+"dayIndex": 275,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"uguisu",
+"hibari",
+"yamagara",
+"kawasemi"
+]
+},
+{
+"day": "2026-10-04",
+"dayIndex": 276,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kakesu",
+"ikaru",
+"kawarahiwa",
+"enaga"
+]
+},
+{
+"day": "2026-10-05",
+"dayIndex": 277,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"aoji",
+"hiyodori",
+"kawasemi",
+"mozu"
+]
+},
+{
+"day": "2026-10-06",
+"dayIndex": 278,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kawasemi",
+"hiyodori",
+"shijukara",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-10-07",
+"dayIndex": 279,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"enaga",
+"ikaru",
+"mejiro",
+"aoji"
+]
+},
+{
+"day": "2026-10-08",
+"dayIndex": 280,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"hibari",
+"tsubame",
+"kawasemi",
+"aoji"
+]
+},
+{
+"day": "2026-10-09",
+"dayIndex": 281,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"yamagara",
+"kakesu",
+"enaga",
+"tsubame"
+]
+},
+{
+"day": "2026-10-10",
+"dayIndex": 282,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"tsubame",
+"ikaru",
+"kijibato",
+"uguisu"
+]
+},
+{
+"day": "2026-10-11",
+"dayIndex": 283,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"enaga",
+"hiyodori",
+"jou_bitaki",
+"kibitaki"
+]
+},
+{
+"day": "2026-10-12",
+"dayIndex": 284,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kawasemi",
+"uguisu",
+"kogera",
+"ikaru"
+]
+},
+{
+"day": "2026-10-13",
+"dayIndex": 285,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kibitaki",
+"tsubame",
+"ikaru",
+"kijibato"
+]
+},
+{
+"day": "2026-10-14",
+"dayIndex": 286,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"hibari",
+"kakesu",
+"kawarahiwa",
+"shijukara"
+]
+},
+{
+"day": "2026-10-15",
+"dayIndex": 287,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"kawarahiwa",
+"mozu",
+"suzume",
+"uguisu"
+]
+},
+{
+"day": "2026-10-16",
+"dayIndex": 288,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"ikaru",
+"kogera",
+"suzume",
+"aoji"
+]
+},
+{
+"day": "2026-10-17",
+"dayIndex": 289,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kawarahiwa",
+"kibitaki",
+"yamagara",
+"kijibato"
+]
+},
+{
+"day": "2026-10-18",
+"dayIndex": 290,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"hibari",
+"kijibato",
+"tsubame",
+"enaga"
+]
+},
+{
+"day": "2026-10-19",
+"dayIndex": 291,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kawarahiwa",
+"hiyodori",
+"kogera",
+"aoji"
+]
+},
+{
+"day": "2026-10-20",
+"dayIndex": 292,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"suzume",
+"shijukara",
+"enaga",
+"hiyodori"
+]
+},
+{
+"day": "2026-10-21",
+"dayIndex": 293,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"mejiro",
+"kawasemi",
+"kakesu",
+"mozu"
+]
+},
+{
+"day": "2026-10-22",
+"dayIndex": 294,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"jou_bitaki",
+"kijibato",
+"enaga",
+"kawasemi"
+]
+},
+{
+"day": "2026-10-23",
+"dayIndex": 295,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kijibato",
+"kakesu",
+"hibari",
+"ikaru"
+]
+},
+{
+"day": "2026-10-24",
+"dayIndex": 296,
+"biome": "kyoto",
+"answer": "tsubame",
+"choices": [
+"kibitaki",
+"tsubame",
+"hiyodori",
+"mozu"
+]
+},
+{
+"day": "2026-10-25",
+"dayIndex": 297,
+"biome": "kyoto",
+"answer": "kibitaki",
+"choices": [
+"kibitaki",
+"kakesu",
+"shijukara",
+"hibari"
+]
+},
+{
+"day": "2026-10-26",
+"dayIndex": 298,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kibitaki",
+"hiyodori",
+"kawarahiwa",
+"kogera"
+]
+},
+{
+"day": "2026-10-27",
+"dayIndex": 299,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"shijukara",
+"kogera",
+"ikaru",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-10-28",
+"dayIndex": 300,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"ikaru",
+"kawarahiwa",
+"enaga",
+"yamagara"
+]
+},
+{
+"day": "2026-10-29",
+"dayIndex": 301,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"uguisu",
+"aoji",
+"shijukara",
+"kakesu"
+]
+},
+{
+"day": "2026-10-30",
+"dayIndex": 302,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kijibato",
+"jou_bitaki",
+"shirohara",
+"suzume"
+]
+},
+{
+"day": "2026-10-31",
+"dayIndex": 303,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"suzume",
+"kijibato",
+"yamagara",
+"aoji"
+]
+},
+{
+"day": "2026-11-01",
+"dayIndex": 304,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"uguisu",
+"ikaru",
+"enaga",
+"kakesu"
+]
+},
+{
+"day": "2026-11-02",
+"dayIndex": 305,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kawarahiwa",
+"aoji",
+"hiyodori",
+"uguisu"
+]
+},
+{
+"day": "2026-11-03",
+"dayIndex": 306,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"enaga",
+"shirohara",
+"hiyodori",
+"shijukara"
+]
+},
+{
+"day": "2026-11-04",
+"dayIndex": 307,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"hibari",
+"hiyodori",
+"mejiro",
+"aoji"
+]
+},
+{
+"day": "2026-11-05",
+"dayIndex": 308,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"enaga",
+"tsubame",
+"kawasemi",
+"hiyodori"
+]
+},
+{
+"day": "2026-11-06",
+"dayIndex": 309,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kogera",
+"mozu",
+"kakesu",
+"ikaru"
+]
+},
+{
+"day": "2026-11-07",
+"dayIndex": 310,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"tsubame",
+"kogera",
+"kijibato",
+"mozu"
+]
+},
+{
+"day": "2026-11-08",
+"dayIndex": 311,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kibitaki",
+"ikaru",
+"mejiro",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-11-09",
+"dayIndex": 312,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kawarahiwa",
+"aoji",
+"enaga",
+"ikaru"
+]
+},
+{
+"day": "2026-11-10",
+"dayIndex": 313,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"enaga",
+"kibitaki",
+"jou_bitaki",
+"uguisu"
+]
+},
+{
+"day": "2026-11-11",
+"dayIndex": 314,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kakesu",
+"suzume",
+"hibari",
+"kawasemi"
+]
+},
+{
+"day": "2026-11-12",
+"dayIndex": 315,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"uguisu",
+"yamagara",
+"ikaru",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-11-13",
+"dayIndex": 316,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"enaga",
+"kibitaki",
+"uguisu",
+"hiyodori"
+]
+},
+{
+"day": "2026-11-14",
+"dayIndex": 317,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kakesu",
+"tsubame",
+"enaga",
+"hiyodori"
+]
+},
+{
+"day": "2026-11-15",
+"dayIndex": 318,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kawasemi",
+"hibari",
+"shijukara",
+"aoji"
+]
+},
+{
+"day": "2026-11-16",
+"dayIndex": 319,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"hiyodori",
+"kijibato",
+"mejiro",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-11-17",
+"dayIndex": 320,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"hibari",
+"shijukara",
+"kogera",
+"kawasemi"
+]
+},
+{
+"day": "2026-11-18",
+"dayIndex": 321,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"shijukara",
+"kakesu",
+"kawarahiwa",
+"ikaru"
+]
+},
+{
+"day": "2026-11-19",
+"dayIndex": 322,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"shijukara",
+"kogera",
+"enaga",
+"yamagara"
+]
+},
+{
+"day": "2026-11-20",
+"dayIndex": 323,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kogera",
+"ikaru",
+"kawarahiwa",
+"aoji"
+]
+},
+{
+"day": "2026-11-21",
+"dayIndex": 324,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"kijibato",
+"kogera",
+"jou_bitaki",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-11-22",
+"dayIndex": 325,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"mozu",
+"uguisu",
+"aoji",
+"kawasemi"
+]
+},
+{
+"day": "2026-11-23",
+"dayIndex": 326,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kakesu",
+"suzume",
+"yamagara",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-11-24",
+"dayIndex": 327,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"yamagara",
+"hibari",
+"kawasemi",
+"mejiro"
+]
+},
+{
+"day": "2026-11-25",
+"dayIndex": 328,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kawarahiwa",
+"yamagara",
+"kawasemi",
+"enaga"
+]
+},
+{
+"day": "2026-11-26",
+"dayIndex": 329,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"ikaru",
+"hiyodori",
+"shirohara",
+"hibari"
+]
+},
+{
+"day": "2026-11-27",
+"dayIndex": 330,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"hibari",
+"shijukara",
+"ikaru",
+"yamagara"
+]
+},
+{
+"day": "2026-11-28",
+"dayIndex": 331,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"uguisu",
+"hiyodori",
+"shijukara",
+"mejiro"
+]
+},
+{
+"day": "2026-11-29",
+"dayIndex": 332,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"hiyodori",
+"kawasemi",
+"ikaru",
+"tsubame"
+]
+},
+{
+"day": "2026-11-30",
+"dayIndex": 333,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"jou_bitaki",
+"kakesu",
+"kijibato",
+"hiyodori"
+]
+},
+{
+"day": "2026-12-01",
+"dayIndex": 334,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kakesu",
+"kogera",
+"aoji",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-12-02",
+"dayIndex": 335,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"enaga",
+"jou_bitaki",
+"tsubame",
+"ikaru"
+]
+},
+{
+"day": "2026-12-03",
+"dayIndex": 336,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"ikaru",
+"kawarahiwa",
+"shirohara",
+"aoji"
+]
+},
+{
+"day": "2026-12-04",
+"dayIndex": 337,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"enaga",
+"uguisu",
+"suzume",
+"yamagara"
+]
+},
+{
+"day": "2026-12-05",
+"dayIndex": 338,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"hibari",
+"suzume",
+"kijibato",
+"uguisu"
+]
+},
+{
+"day": "2026-12-06",
+"dayIndex": 339,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"enaga",
+"suzume",
+"hibari",
+"yamagara"
+]
+},
+{
+"day": "2026-12-07",
+"dayIndex": 340,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"ikaru",
+"kijibato",
+"enaga",
+"mozu"
+]
+},
+{
+"day": "2026-12-08",
+"dayIndex": 341,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kawarahiwa",
+"jou_bitaki",
+"hiyodori",
+"hibari"
+]
+},
+{
+"day": "2026-12-09",
+"dayIndex": 342,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"tsubame",
+"hiyodori",
+"jou_bitaki",
+"shijukara"
+]
+},
+{
+"day": "2026-12-10",
+"dayIndex": 343,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"mozu",
+"mejiro",
+"hiyodori",
+"aoji"
+]
+},
+{
+"day": "2026-12-11",
+"dayIndex": 344,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"hiyodori",
+"kawasemi",
+"jou_bitaki",
+"aoji"
+]
+},
+{
+"day": "2026-12-12",
+"dayIndex": 345,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"kijibato",
+"aoji",
+"kakesu",
+"kibitaki"
+]
+},
+{
+"day": "2026-12-13",
+"dayIndex": 346,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kibitaki",
+"shijukara",
+"uguisu",
+"kogera"
+]
+},
+{
+"day": "2026-12-14",
+"dayIndex": 347,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"jou_bitaki",
+"ikaru",
+"uguisu",
+"kogera"
+]
+},
+{
+"day": "2026-12-15",
+"dayIndex": 348,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"shirohara",
+"kawarahiwa",
+"enaga",
+"aoji"
+]
+},
+{
+"day": "2026-12-16",
+"dayIndex": 349,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"kibitaki",
+"uguisu",
+"aoji",
+"ikaru"
+]
+},
+{
+"day": "2026-12-17",
+"dayIndex": 350,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"mejiro",
+"ikaru",
+"suzume",
+"kakesu"
+]
+},
+{
+"day": "2026-12-18",
+"dayIndex": 351,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"enaga",
+"kijibato",
+"yamagara",
+"aoji"
+]
+},
+{
+"day": "2026-12-19",
+"dayIndex": 352,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"hibari",
+"hiyodori",
+"enaga",
+"jou_bitaki"
+]
+},
+{
+"day": "2026-12-20",
+"dayIndex": 353,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kakesu",
+"ikaru",
+"hibari",
+"hiyodori"
+]
+},
+{
+"day": "2026-12-21",
+"dayIndex": 354,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kakesu",
+"ikaru",
+"shijukara",
+"kijibato"
+]
+},
+{
+"day": "2026-12-22",
+"dayIndex": 355,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"tsubame",
+"hiyodori",
+"mejiro",
+"kawasemi"
+]
+},
+{
+"day": "2026-12-23",
+"dayIndex": 356,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"shijukara",
+"ikaru",
+"kawasemi",
+"kakesu"
+]
+},
+{
+"day": "2026-12-24",
+"dayIndex": 357,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"jou_bitaki",
+"kawarahiwa",
+"shirohara",
+"kakesu"
+]
+},
+{
+"day": "2026-12-25",
+"dayIndex": 358,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"aoji",
+"kogera",
+"hiyodori",
+"shirohara"
+]
+},
+{
+"day": "2026-12-26",
+"dayIndex": 359,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"enaga",
+"suzume",
+"ikaru",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-12-27",
+"dayIndex": 360,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"enaga",
+"hibari",
+"hiyodori",
+"kawarahiwa"
+]
+},
+{
+"day": "2026-12-28",
+"dayIndex": 361,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"hibari",
+"mejiro",
+"uguisu",
+"ikaru"
+]
+},
+{
+"day": "2026-12-29",
+"dayIndex": 362,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"kijibato",
+"suzume",
+"enaga",
+"mozu"
+]
+},
+{
+"day": "2026-12-30",
+"dayIndex": 363,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"yamagara",
+"kakesu",
+"shijukara",
+"kibitaki"
+]
+},
+{
+"day": "2026-12-31",
+"dayIndex": 364,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"hibari",
+"hiyodori",
+"kijibato",
+"enaga"
+]
+},
+{
+"day": "2027-01-01",
+"dayIndex": 365,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"kogera",
+"tsubame",
+"hiyodori",
+"jou_bitaki"
+]
+},
+{
+"day": "2027-01-02",
+"dayIndex": 366,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"kawarahiwa",
+"jou_bitaki",
+"shijukara",
+"tsubame"
+]
+},
+{
+"day": "2027-01-03",
+"dayIndex": 367,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"tsubame",
+"mozu",
+"mejiro",
+"enaga"
+]
+},
+{
+"day": "2027-01-04",
+"dayIndex": 368,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"kogera",
+"jou_bitaki",
+"hiyodori",
+"kawasemi"
+]
+},
+{
+"day": "2027-01-05",
+"dayIndex": 369,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"ikaru",
+"hiyodori",
+"kakesu",
+"kibitaki"
+]
+},
+{
+"day": "2027-01-06",
+"dayIndex": 370,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"kakesu",
+"kogera",
+"aoji",
+"hibari"
+]
+},
+{
+"day": "2027-01-07",
+"dayIndex": 371,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kogera",
+"enaga",
+"hiyodori",
+"ikaru"
+]
+},
+{
+"day": "2027-01-08",
+"dayIndex": 372,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"ikaru",
+"kawarahiwa",
+"hibari",
+"aoji"
+]
+},
+{
+"day": "2027-01-09",
+"dayIndex": 373,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"tsubame",
+"uguisu",
+"yamagara",
+"kibitaki"
+]
+},
+{
+"day": "2027-01-10",
+"dayIndex": 374,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"suzume",
+"yamagara",
+"uguisu",
+"kakesu"
+]
+},
+{
+"day": "2027-01-11",
+"dayIndex": 375,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"hibari",
+"mejiro",
+"uguisu",
+"yamagara"
+]
+},
+{
+"day": "2027-01-12",
+"dayIndex": 376,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"kawasemi",
+"enaga",
+"hiyodori",
+"shirohara"
+]
+},
+{
+"day": "2027-01-13",
+"dayIndex": 377,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"shijukara",
+"hiyodori",
+"ikaru",
+"kakesu"
+]
+},
+{
+"day": "2027-01-14",
+"dayIndex": 378,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"shijukara",
+"ikaru",
+"mejiro",
+"hibari"
+]
+},
+{
+"day": "2027-01-15",
+"dayIndex": 379,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"jou_bitaki",
+"hiyodori",
+"uguisu",
+"mejiro"
+]
+},
+{
+"day": "2027-01-16",
+"dayIndex": 380,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"enaga",
+"kawasemi",
+"suzume",
+"kawarahiwa"
+]
+},
+{
+"day": "2027-01-17",
+"dayIndex": 381,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"enaga",
+"kakesu",
+"hibari",
+"shirohara"
+]
+},
+{
+"day": "2027-01-18",
+"dayIndex": 382,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"enaga",
+"ikaru",
+"hiyodori",
+"kogera"
+]
+},
+{
+"day": "2027-01-19",
+"dayIndex": 383,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"kogera",
+"ikaru",
+"aoji",
+"kibitaki"
+]
+},
+{
+"day": "2027-01-20",
+"dayIndex": 384,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"hiyodori",
+"kawarahiwa",
+"kogera",
+"yamagara"
+]
+},
+{
+"day": "2027-01-21",
+"dayIndex": 385,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"tsubame",
+"uguisu",
+"suzume",
+"aoji"
+]
+},
+{
+"day": "2027-01-22",
+"dayIndex": 386,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"enaga",
+"kawasemi",
+"kibitaki",
+"suzume"
+]
+},
+{
+"day": "2027-01-23",
+"dayIndex": 387,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kawarahiwa",
+"yamagara",
+"ikaru",
+"hibari"
+]
+},
+{
+"day": "2027-01-24",
+"dayIndex": 388,
+"biome": "kyoto",
+"answer": "enaga",
+"choices": [
+"ikaru",
+"enaga",
+"yamagara",
+"kawasemi"
+]
+},
+{
+"day": "2027-01-25",
+"dayIndex": 389,
+"biome": "kyoto",
+"answer": "hiyodori",
+"choices": [
+"hiyodori",
+"hibari",
+"tsubame",
+"jou_bitaki"
+]
+},
+{
+"day": "2027-01-26",
+"dayIndex": 390,
+"biome": "kyoto",
+"answer": "shijukara",
+"choices": [
+"uguisu",
+"shijukara",
+"yamagara",
+"kakesu"
+]
+},
+{
+"day": "2027-01-27",
+"dayIndex": 391,
+"biome": "kyoto",
+"answer": "mejiro",
+"choices": [
+"mozu",
+"mejiro",
+"jou_bitaki",
+"kawarahiwa"
+]
+},
+{
+"day": "2027-01-28",
+"dayIndex": 392,
+"biome": "kyoto",
+"answer": "kawasemi",
+"choices": [
+"hibari",
+"kawasemi",
+"shirohara",
+"enaga"
+]
+},
+{
+"day": "2027-01-29",
+"dayIndex": 393,
+"biome": "kyoto",
+"answer": "kakesu",
+"choices": [
+"yamagara",
+"mejiro",
+"uguisu",
+"kakesu"
+]
+},
+{
+"day": "2027-01-30",
+"dayIndex": 394,
+"biome": "kyoto",
+"answer": "kogera",
+"choices": [
+"ikaru",
+"kogera",
+"shirohara",
+"kijibato"
+]
+},
+{
+"day": "2027-01-31",
+"dayIndex": 395,
+"biome": "kyoto",
+"answer": "ikaru",
+"choices": [
+"enaga",
+"ikaru",
+"shijukara",
+"hiyodori"
+]
+},
+{
+"day": "2027-02-01",
+"dayIndex": 396,
+"biome": "kyoto",
+"answer": "kawarahiwa",
+"choices": [
+"hibari",
+"kawarahiwa",
+"kakesu",
+"kibitaki"
+]
+},
+{
+"day": "2027-02-02",
+"dayIndex": 397,
+"biome": "kyoto",
+"answer": "uguisu",
+"choices": [
+"kakesu",
+"hiyodori",
+"kijibato",
+"uguisu"
+]
+},
+{
+"day": "2027-02-03",
+"dayIndex": 398,
+"biome": "kyoto",
+"answer": "suzume",
+"choices": [
+"yamagara",
+"suzume",
+"tsubame",
+"kakesu"
+]
+},
+{
+"day": "2027-02-04",
+"dayIndex": 399,
+"biome": "kyoto",
+"answer": "yamagara",
+"choices": [
+"kawasemi",
+"yamagara",
+"aoji",
+"tsubame"
+]
+},
+{
+"day": "2026-01-01",
+"dayIndex": 0,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"mourning_dove",
+"song_sparrow",
+"brown_thrasher",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2026-01-02",
+"dayIndex": 1,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"carolina_wren",
+"blue_jay",
+"cedar_waxwing",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-01-03",
+"dayIndex": 2,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"american_robin",
+"downy_woodpecker",
+"brown_thrasher",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-01-04",
+"dayIndex": 3,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"american_robin",
+"american_goldfinch",
+"blue_jay",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-01-05",
+"dayIndex": 4,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"house_finch",
+"northern_cardinal",
+"american_robin",
+"mourning_dove"
+]
+},
+{
+"day": "2026-01-06",
+"dayIndex": 5,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"downy_woodpecker",
+"eastern_bluebird",
+"red_bellied_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-01-07",
+"dayIndex": 6,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"blue_jay",
+"american_goldfinch",
+"carolina_wren",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-01-08",
+"dayIndex": 7,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"northern_cardinal",
+"song_sparrow",
+"ruby_throated_hummingbird",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-01-09",
+"dayIndex": 8,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"ruby_throated_hummingbird",
+"song_sparrow",
+"american_robin",
+"carolina_wren"
+]
+},
+{
+"day": "2026-01-10",
+"dayIndex": 9,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"cedar_waxwing",
+"tufted_titmouse",
+"song_sparrow",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-01-11",
+"dayIndex": 10,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"mourning_dove",
+"carolina_chickadee",
+"pileated_woodpecker",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-01-12",
+"dayIndex": 11,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"american_robin",
+"downy_woodpecker",
+"northern_cardinal",
+"blue_jay"
+]
+},
+{
+"day": "2026-01-13",
+"dayIndex": 12,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"cedar_waxwing",
+"downy_woodpecker",
+"carolina_chickadee",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-01-14",
+"dayIndex": 13,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"carolina_chickadee",
+"pileated_woodpecker",
+"american_robin",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-01-15",
+"dayIndex": 14,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"carolina_chickadee",
+"blue_jay",
+"mourning_dove",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-01-16",
+"dayIndex": 15,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"tufted_titmouse",
+"brown_thrasher",
+"mourning_dove",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-01-17",
+"dayIndex": 16,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"mourning_dove",
+"american_goldfinch",
+"brown_thrasher",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-01-18",
+"dayIndex": 17,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"american_robin",
+"carolina_wren",
+"northern_cardinal",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-01-19",
+"dayIndex": 18,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_chickadee",
+"house_finch",
+"carolina_wren",
+"mourning_dove"
+]
+},
+{
+"day": "2026-01-20",
+"dayIndex": 19,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"ruby_throated_hummingbird",
+"house_finch",
+"brown_thrasher",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-01-21",
+"dayIndex": 20,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"american_robin",
+"pileated_woodpecker",
+"northern_cardinal",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-01-22",
+"dayIndex": 21,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"american_robin",
+"blue_jay",
+"northern_cardinal",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-01-23",
+"dayIndex": 22,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"carolina_wren",
+"house_finch",
+"ruby_throated_hummingbird",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-01-24",
+"dayIndex": 23,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"song_sparrow",
+"carolina_chickadee",
+"american_robin",
+"carolina_wren"
+]
+},
+{
+"day": "2026-01-25",
+"dayIndex": 24,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"red_bellied_woodpecker",
+"mourning_dove",
+"american_goldfinch",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-01-26",
+"dayIndex": 25,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"eastern_bluebird",
+"cedar_waxwing",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-01-27",
+"dayIndex": 26,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"blue_jay",
+"northern_cardinal",
+"ruby_throated_hummingbird",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-01-28",
+"dayIndex": 27,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"pileated_woodpecker",
+"song_sparrow",
+"northern_cardinal",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-01-29",
+"dayIndex": 28,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"northern_cardinal",
+"carolina_wren",
+"brown_thrasher",
+"house_finch"
+]
+},
+{
+"day": "2026-01-30",
+"dayIndex": 29,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"tufted_titmouse",
+"cedar_waxwing",
+"eastern_bluebird",
+"mourning_dove"
+]
+},
+{
+"day": "2026-01-31",
+"dayIndex": 30,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"blue_jay",
+"pileated_woodpecker",
+"downy_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-02-01",
+"dayIndex": 31,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"carolina_chickadee",
+"blue_jay",
+"ruby_throated_hummingbird",
+"carolina_wren"
+]
+},
+{
+"day": "2026-02-02",
+"dayIndex": 32,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"downy_woodpecker",
+"american_goldfinch",
+"blue_jay",
+"american_robin"
+]
+},
+{
+"day": "2026-02-03",
+"dayIndex": 33,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"blue_jay",
+"song_sparrow",
+"northern_cardinal",
+"american_robin"
+]
+},
+{
+"day": "2026-02-04",
+"dayIndex": 34,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"house_finch",
+"mourning_dove",
+"eastern_bluebird",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-02-05",
+"dayIndex": 35,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"carolina_wren",
+"eastern_bluebird",
+"tufted_titmouse",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-02-06",
+"dayIndex": 36,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"american_goldfinch",
+"brown_thrasher",
+"blue_jay",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-02-07",
+"dayIndex": 37,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"ruby_throated_hummingbird",
+"brown_thrasher",
+"song_sparrow",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-02-08",
+"dayIndex": 38,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_chickadee",
+"carolina_wren",
+"downy_woodpecker",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-02-09",
+"dayIndex": 39,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"american_robin",
+"tufted_titmouse",
+"brown_thrasher",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-02-10",
+"dayIndex": 40,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"cedar_waxwing",
+"brown_thrasher",
+"red_bellied_woodpecker",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2026-02-11",
+"dayIndex": 41,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"carolina_wren",
+"blue_jay",
+"song_sparrow",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-02-12",
+"dayIndex": 42,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"american_robin",
+"brown_thrasher",
+"downy_woodpecker",
+"song_sparrow"
+]
+},
+{
+"day": "2026-02-13",
+"dayIndex": 43,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"red_bellied_woodpecker",
+"american_goldfinch",
+"american_robin",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-02-14",
+"dayIndex": 44,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"carolina_wren",
+"american_robin",
+"song_sparrow",
+"mourning_dove"
+]
+},
+{
+"day": "2026-02-15",
+"dayIndex": 45,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"brown_thrasher",
+"eastern_bluebird",
+"american_goldfinch",
+"house_finch"
+]
+},
+{
+"day": "2026-02-16",
+"dayIndex": 46,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"blue_jay",
+"american_robin",
+"american_goldfinch",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-02-17",
+"dayIndex": 47,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"song_sparrow",
+"northern_cardinal",
+"eastern_bluebird",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-02-18",
+"dayIndex": 48,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"downy_woodpecker",
+"cedar_waxwing",
+"brown_thrasher",
+"carolina_wren"
+]
+},
+{
+"day": "2026-02-19",
+"dayIndex": 49,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"mourning_dove",
+"brown_thrasher",
+"tufted_titmouse",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-02-20",
+"dayIndex": 50,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"song_sparrow",
+"pileated_woodpecker",
+"red_bellied_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-02-21",
+"dayIndex": 51,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"mourning_dove",
+"carolina_chickadee",
+"brown_thrasher",
+"blue_jay"
+]
+},
+{
+"day": "2026-02-22",
+"dayIndex": 52,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"eastern_bluebird",
+"blue_jay",
+"downy_woodpecker",
+"house_finch"
+]
+},
+{
+"day": "2026-02-23",
+"dayIndex": 53,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"carolina_chickadee",
+"american_robin",
+"pileated_woodpecker",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-02-24",
+"dayIndex": 54,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"eastern_bluebird",
+"mourning_dove",
+"american_goldfinch",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-02-25",
+"dayIndex": 55,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"northern_cardinal",
+"downy_woodpecker",
+"brown_thrasher",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-02-26",
+"dayIndex": 56,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"american_robin",
+"american_goldfinch",
+"ruby_throated_hummingbird",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-02-27",
+"dayIndex": 57,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"tufted_titmouse",
+"northern_cardinal",
+"brown_thrasher",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-02-28",
+"dayIndex": 58,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_wren",
+"american_goldfinch",
+"american_robin",
+"blue_jay"
+]
+},
+{
+"day": "2026-03-01",
+"dayIndex": 59,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"song_sparrow",
+"carolina_chickadee",
+"american_robin",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-03-02",
+"dayIndex": 60,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"carolina_wren",
+"tufted_titmouse",
+"american_robin",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-03-03",
+"dayIndex": 61,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"pileated_woodpecker",
+"american_goldfinch",
+"house_finch",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-03-04",
+"dayIndex": 62,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"song_sparrow",
+"cedar_waxwing",
+"american_robin",
+"blue_jay"
+]
+},
+{
+"day": "2026-03-05",
+"dayIndex": 63,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"song_sparrow",
+"downy_woodpecker",
+"carolina_chickadee",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-03-06",
+"dayIndex": 64,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"cedar_waxwing",
+"american_robin",
+"song_sparrow",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-03-07",
+"dayIndex": 65,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"carolina_wren",
+"blue_jay",
+"mourning_dove",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-03-08",
+"dayIndex": 66,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"brown_thrasher",
+"mourning_dove",
+"cedar_waxwing",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-03-09",
+"dayIndex": 67,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"carolina_wren",
+"american_goldfinch",
+"brown_thrasher",
+"american_robin"
+]
+},
+{
+"day": "2026-03-10",
+"dayIndex": 68,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"tufted_titmouse",
+"northern_cardinal",
+"downy_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-03-11",
+"dayIndex": 69,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"blue_jay",
+"american_goldfinch",
+"carolina_wren",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-03-12",
+"dayIndex": 70,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"carolina_chickadee",
+"ruby_throated_hummingbird",
+"song_sparrow",
+"blue_jay"
+]
+},
+{
+"day": "2026-03-13",
+"dayIndex": 71,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"american_robin",
+"brown_thrasher",
+"tufted_titmouse",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-03-14",
+"dayIndex": 72,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"carolina_chickadee",
+"pileated_woodpecker",
+"american_goldfinch",
+"song_sparrow"
+]
+},
+{
+"day": "2026-03-15",
+"dayIndex": 73,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"house_finch",
+"american_robin",
+"mourning_dove",
+"blue_jay"
+]
+},
+{
+"day": "2026-03-16",
+"dayIndex": 74,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"blue_jay",
+"cedar_waxwing",
+"downy_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-03-17",
+"dayIndex": 75,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"blue_jay",
+"mourning_dove",
+"american_robin",
+"carolina_wren"
+]
+},
+{
+"day": "2026-03-18",
+"dayIndex": 76,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"house_finch",
+"mourning_dove",
+"carolina_chickadee",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-03-19",
+"dayIndex": 77,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"downy_woodpecker",
+"carolina_wren",
+"cedar_waxwing",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-03-20",
+"dayIndex": 78,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"carolina_chickadee",
+"brown_thrasher",
+"american_goldfinch",
+"carolina_wren"
+]
+},
+{
+"day": "2026-03-21",
+"dayIndex": 79,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"brown_thrasher",
+"downy_woodpecker",
+"northern_cardinal",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-03-22",
+"dayIndex": 80,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"house_finch",
+"blue_jay",
+"brown_thrasher",
+"carolina_wren"
+]
+},
+{
+"day": "2026-03-23",
+"dayIndex": 81,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"blue_jay",
+"ruby_throated_hummingbird",
+"eastern_bluebird",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-03-24",
+"dayIndex": 82,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"mourning_dove",
+"tufted_titmouse",
+"brown_thrasher",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-03-25",
+"dayIndex": 83,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"pileated_woodpecker",
+"american_goldfinch",
+"blue_jay",
+"mourning_dove"
+]
+},
+{
+"day": "2026-03-26",
+"dayIndex": 84,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"ruby_throated_hummingbird",
+"song_sparrow",
+"house_finch",
+"blue_jay"
+]
+},
+{
+"day": "2026-03-27",
+"dayIndex": 85,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"song_sparrow",
+"downy_woodpecker",
+"cedar_waxwing",
+"blue_jay"
+]
+},
+{
+"day": "2026-03-28",
+"dayIndex": 86,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"song_sparrow",
+"american_robin",
+"ruby_throated_hummingbird",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-03-29",
+"dayIndex": 87,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"mourning_dove",
+"american_goldfinch",
+"song_sparrow",
+"blue_jay"
+]
+},
+{
+"day": "2026-03-30",
+"dayIndex": 88,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"red_bellied_woodpecker",
+"downy_woodpecker",
+"mourning_dove",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-03-31",
+"dayIndex": 89,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"house_finch",
+"american_goldfinch",
+"cedar_waxwing",
+"american_robin"
+]
+},
+{
+"day": "2026-04-01",
+"dayIndex": 90,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"eastern_bluebird",
+"cedar_waxwing",
+"northern_cardinal",
+"mourning_dove"
+]
+},
+{
+"day": "2026-04-02",
+"dayIndex": 91,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"downy_woodpecker",
+"tufted_titmouse",
+"american_robin",
+"carolina_wren"
+]
+},
+{
+"day": "2026-04-03",
+"dayIndex": 92,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"brown_thrasher",
+"ruby_throated_hummingbird",
+"carolina_chickadee",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-04-04",
+"dayIndex": 93,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"pileated_woodpecker",
+"tufted_titmouse",
+"brown_thrasher",
+"mourning_dove"
+]
+},
+{
+"day": "2026-04-05",
+"dayIndex": 94,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"blue_jay",
+"carolina_chickadee",
+"pileated_woodpecker",
+"mourning_dove"
+]
+},
+{
+"day": "2026-04-06",
+"dayIndex": 95,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"american_robin",
+"carolina_chickadee",
+"brown_thrasher",
+"blue_jay"
+]
+},
+{
+"day": "2026-04-07",
+"dayIndex": 96,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"carolina_chickadee",
+"downy_woodpecker",
+"house_finch",
+"blue_jay"
+]
+},
+{
+"day": "2026-04-08",
+"dayIndex": 97,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"american_goldfinch",
+"american_robin",
+"tufted_titmouse",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-04-09",
+"dayIndex": 98,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"eastern_bluebird",
+"american_goldfinch",
+"mourning_dove",
+"blue_jay"
+]
+},
+{
+"day": "2026-04-10",
+"dayIndex": 99,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"ruby_throated_hummingbird",
+"brown_thrasher",
+"american_robin",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-04-11",
+"dayIndex": 100,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"downy_woodpecker",
+"american_goldfinch",
+"mourning_dove",
+"song_sparrow"
+]
+},
+{
+"day": "2026-04-12",
+"dayIndex": 101,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"house_finch",
+"american_robin",
+"northern_cardinal",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-04-13",
+"dayIndex": 102,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"american_robin",
+"carolina_chickadee",
+"carolina_wren",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-04-14",
+"dayIndex": 103,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"carolina_chickadee",
+"brown_thrasher",
+"carolina_wren",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-04-15",
+"dayIndex": 104,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"brown_thrasher",
+"tufted_titmouse",
+"blue_jay",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2026-04-16",
+"dayIndex": 105,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"american_robin",
+"brown_thrasher",
+"pileated_woodpecker",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-04-17",
+"dayIndex": 106,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"ruby_throated_hummingbird",
+"american_goldfinch",
+"blue_jay",
+"house_finch"
+]
+},
+{
+"day": "2026-04-18",
+"dayIndex": 107,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"eastern_bluebird",
+"american_robin",
+"brown_thrasher",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-04-19",
+"dayIndex": 108,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"red_bellied_woodpecker",
+"carolina_chickadee",
+"american_robin",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-04-20",
+"dayIndex": 109,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"american_robin",
+"carolina_chickadee",
+"mourning_dove",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-04-21",
+"dayIndex": 110,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"northern_cardinal",
+"brown_thrasher",
+"american_robin",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-04-22",
+"dayIndex": 111,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"downy_woodpecker",
+"northern_cardinal",
+"american_goldfinch",
+"american_robin"
+]
+},
+{
+"day": "2026-04-23",
+"dayIndex": 112,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"pileated_woodpecker",
+"northern_cardinal",
+"american_robin",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-04-24",
+"dayIndex": 113,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"american_robin",
+"carolina_wren",
+"song_sparrow",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-04-25",
+"dayIndex": 114,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"song_sparrow",
+"house_finch",
+"carolina_chickadee",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-04-26",
+"dayIndex": 115,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"ruby_throated_hummingbird",
+"carolina_chickadee",
+"tufted_titmouse",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-04-27",
+"dayIndex": 116,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"song_sparrow",
+"pileated_woodpecker",
+"brown_thrasher",
+"carolina_wren"
+]
+},
+{
+"day": "2026-04-28",
+"dayIndex": 117,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"blue_jay",
+"carolina_wren",
+"brown_thrasher",
+"mourning_dove"
+]
+},
+{
+"day": "2026-04-29",
+"dayIndex": 118,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"blue_jay",
+"brown_thrasher",
+"american_robin",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-04-30",
+"dayIndex": 119,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"northern_cardinal",
+"american_robin",
+"carolina_wren",
+"song_sparrow"
+]
+},
+{
+"day": "2026-05-01",
+"dayIndex": 120,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"mourning_dove",
+"cedar_waxwing",
+"carolina_wren",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-05-02",
+"dayIndex": 121,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"song_sparrow",
+"brown_thrasher",
+"house_finch",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-05-03",
+"dayIndex": 122,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"downy_woodpecker",
+"american_goldfinch",
+"brown_thrasher",
+"house_finch"
+]
+},
+{
+"day": "2026-05-04",
+"dayIndex": 123,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"eastern_bluebird",
+"northern_cardinal",
+"red_bellied_woodpecker",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-05-05",
+"dayIndex": 124,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_chickadee",
+"downy_woodpecker",
+"carolina_wren",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-05-06",
+"dayIndex": 125,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"house_finch",
+"pileated_woodpecker",
+"american_robin",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-05-07",
+"dayIndex": 126,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"pileated_woodpecker",
+"tufted_titmouse",
+"cedar_waxwing",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-05-08",
+"dayIndex": 127,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"song_sparrow",
+"pileated_woodpecker",
+"carolina_wren",
+"house_finch"
+]
+},
+{
+"day": "2026-05-09",
+"dayIndex": 128,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"carolina_wren",
+"american_goldfinch",
+"blue_jay",
+"song_sparrow"
+]
+},
+{
+"day": "2026-05-10",
+"dayIndex": 129,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"ruby_throated_hummingbird",
+"mourning_dove",
+"carolina_wren",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-05-11",
+"dayIndex": 130,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"blue_jay",
+"ruby_throated_hummingbird",
+"american_robin",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-05-12",
+"dayIndex": 131,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"carolina_chickadee",
+"eastern_bluebird",
+"mourning_dove",
+"american_robin"
+]
+},
+{
+"day": "2026-05-13",
+"dayIndex": 132,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"red_bellied_woodpecker",
+"house_finch",
+"brown_thrasher",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-05-14",
+"dayIndex": 133,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"ruby_throated_hummingbird",
+"song_sparrow",
+"american_goldfinch",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-05-15",
+"dayIndex": 134,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"american_robin",
+"american_goldfinch",
+"northern_cardinal",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-05-16",
+"dayIndex": 135,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"american_robin",
+"carolina_wren",
+"american_goldfinch",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-05-17",
+"dayIndex": 136,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"american_robin",
+"house_finch",
+"tufted_titmouse",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-05-18",
+"dayIndex": 137,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"blue_jay",
+"red_bellied_woodpecker",
+"tufted_titmouse",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-05-19",
+"dayIndex": 138,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"brown_thrasher",
+"american_robin",
+"pileated_woodpecker",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-05-20",
+"dayIndex": 139,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"mourning_dove",
+"blue_jay",
+"downy_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-05-21",
+"dayIndex": 140,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"song_sparrow",
+"blue_jay",
+"downy_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-05-22",
+"dayIndex": 141,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"carolina_chickadee",
+"american_robin",
+"mourning_dove",
+"carolina_wren"
+]
+},
+{
+"day": "2026-05-23",
+"dayIndex": 142,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"mourning_dove",
+"american_goldfinch",
+"blue_jay",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-05-24",
+"dayIndex": 143,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"blue_jay",
+"downy_woodpecker",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-05-25",
+"dayIndex": 144,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"american_robin",
+"american_goldfinch",
+"song_sparrow",
+"carolina_wren"
+]
+},
+{
+"day": "2026-05-26",
+"dayIndex": 145,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"carolina_wren",
+"northern_cardinal",
+"brown_thrasher",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-05-27",
+"dayIndex": 146,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_wren",
+"song_sparrow",
+"red_bellied_woodpecker",
+"blue_jay"
+]
+},
+{
+"day": "2026-05-28",
+"dayIndex": 147,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"blue_jay",
+"brown_thrasher",
+"song_sparrow",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-05-29",
+"dayIndex": 148,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"eastern_bluebird",
+"tufted_titmouse",
+"blue_jay",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-05-30",
+"dayIndex": 149,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"american_robin",
+"pileated_woodpecker",
+"american_goldfinch",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-05-31",
+"dayIndex": 150,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"song_sparrow",
+"downy_woodpecker",
+"american_robin",
+"blue_jay"
+]
+},
+{
+"day": "2026-06-01",
+"dayIndex": 151,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"blue_jay",
+"downy_woodpecker",
+"carolina_chickadee",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-06-02",
+"dayIndex": 152,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"mourning_dove",
+"american_robin",
+"carolina_chickadee",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-06-03",
+"dayIndex": 153,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"carolina_chickadee",
+"blue_jay",
+"mourning_dove",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-06-04",
+"dayIndex": 154,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"northern_cardinal",
+"carolina_wren",
+"cedar_waxwing",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-06-05",
+"dayIndex": 155,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"northern_cardinal",
+"american_goldfinch",
+"brown_thrasher",
+"song_sparrow"
+]
+},
+{
+"day": "2026-06-06",
+"dayIndex": 156,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"carolina_chickadee",
+"northern_cardinal",
+"tufted_titmouse",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-06-07",
+"dayIndex": 157,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"house_finch",
+"american_goldfinch",
+"carolina_wren",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-06-08",
+"dayIndex": 158,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"tufted_titmouse",
+"brown_thrasher",
+"carolina_wren",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-06-09",
+"dayIndex": 159,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"brown_thrasher",
+"tufted_titmouse",
+"carolina_chickadee",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-06-10",
+"dayIndex": 160,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"song_sparrow",
+"pileated_woodpecker",
+"red_bellied_woodpecker",
+"mourning_dove"
+]
+},
+{
+"day": "2026-06-11",
+"dayIndex": 161,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"mourning_dove",
+"carolina_wren",
+"downy_woodpecker",
+"blue_jay"
+]
+},
+{
+"day": "2026-06-12",
+"dayIndex": 162,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"northern_cardinal",
+"eastern_bluebird",
+"downy_woodpecker",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-06-13",
+"dayIndex": 163,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"blue_jay",
+"cedar_waxwing",
+"american_robin",
+"house_finch"
+]
+},
+{
+"day": "2026-06-14",
+"dayIndex": 164,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"american_robin",
+"mourning_dove",
+"red_bellied_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-06-15",
+"dayIndex": 165,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"downy_woodpecker",
+"cedar_waxwing",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-06-16",
+"dayIndex": 166,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"cedar_waxwing",
+"song_sparrow",
+"american_goldfinch",
+"american_robin"
+]
+},
+{
+"day": "2026-06-17",
+"dayIndex": 167,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"ruby_throated_hummingbird",
+"brown_thrasher",
+"northern_cardinal",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-06-18",
+"dayIndex": 168,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"red_bellied_woodpecker",
+"carolina_wren",
+"house_finch",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-06-19",
+"dayIndex": 169,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"pileated_woodpecker",
+"cedar_waxwing",
+"house_finch",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-06-20",
+"dayIndex": 170,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"ruby_throated_hummingbird",
+"tufted_titmouse",
+"downy_woodpecker",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-06-21",
+"dayIndex": 171,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"pileated_woodpecker",
+"american_goldfinch",
+"mourning_dove",
+"blue_jay"
+]
+},
+{
+"day": "2026-06-22",
+"dayIndex": 172,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"mourning_dove",
+"northern_cardinal",
+"american_robin",
+"blue_jay"
+]
+},
+{
+"day": "2026-06-23",
+"dayIndex": 173,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"mourning_dove",
+"downy_woodpecker",
+"house_finch",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-06-24",
+"dayIndex": 174,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"mourning_dove",
+"american_robin",
+"american_goldfinch",
+"song_sparrow"
+]
+},
+{
+"day": "2026-06-25",
+"dayIndex": 175,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"mourning_dove",
+"eastern_bluebird",
+"carolina_wren",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-06-26",
+"dayIndex": 176,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"cedar_waxwing",
+"northern_cardinal",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-06-27",
+"dayIndex": 177,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"northern_cardinal",
+"american_goldfinch",
+"red_bellied_woodpecker",
+"house_finch"
+]
+},
+{
+"day": "2026-06-28",
+"dayIndex": 178,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"eastern_bluebird",
+"northern_cardinal",
+"american_robin",
+"mourning_dove"
+]
+},
+{
+"day": "2026-06-29",
+"dayIndex": 179,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_wren",
+"american_goldfinch",
+"blue_jay",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-06-30",
+"dayIndex": 180,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"red_bellied_woodpecker",
+"ruby_throated_hummingbird",
+"blue_jay",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2026-07-01",
+"dayIndex": 181,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"northern_cardinal",
+"tufted_titmouse",
+"american_robin",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-07-02",
+"dayIndex": 182,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"red_bellied_woodpecker",
+"cedar_waxwing",
+"pileated_woodpecker",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-07-03",
+"dayIndex": 183,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"northern_cardinal",
+"carolina_chickadee",
+"cedar_waxwing",
+"blue_jay"
+]
+},
+{
+"day": "2026-07-04",
+"dayIndex": 184,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"mourning_dove",
+"downy_woodpecker",
+"red_bellied_woodpecker",
+"blue_jay"
+]
+},
+{
+"day": "2026-07-05",
+"dayIndex": 185,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"ruby_throated_hummingbird",
+"american_robin",
+"blue_jay",
+"mourning_dove"
+]
+},
+{
+"day": "2026-07-06",
+"dayIndex": 186,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"ruby_throated_hummingbird",
+"american_goldfinch",
+"mourning_dove",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-07-07",
+"dayIndex": 187,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"cedar_waxwing",
+"brown_thrasher",
+"downy_woodpecker",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-07-08",
+"dayIndex": 188,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"brown_thrasher",
+"american_goldfinch",
+"carolina_chickadee",
+"carolina_wren"
+]
+},
+{
+"day": "2026-07-09",
+"dayIndex": 189,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"american_robin",
+"northern_cardinal",
+"downy_woodpecker",
+"house_finch"
+]
+},
+{
+"day": "2026-07-10",
+"dayIndex": 190,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"song_sparrow",
+"downy_woodpecker",
+"brown_thrasher",
+"carolina_wren"
+]
+},
+{
+"day": "2026-07-11",
+"dayIndex": 191,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"song_sparrow",
+"cedar_waxwing",
+"ruby_throated_hummingbird",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-07-12",
+"dayIndex": 192,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"brown_thrasher",
+"american_robin",
+"tufted_titmouse",
+"carolina_wren"
+]
+},
+{
+"day": "2026-07-13",
+"dayIndex": 193,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"blue_jay",
+"pileated_woodpecker",
+"cedar_waxwing",
+"american_robin"
+]
+},
+{
+"day": "2026-07-14",
+"dayIndex": 194,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"american_robin",
+"carolina_chickadee",
+"ruby_throated_hummingbird",
+"blue_jay"
+]
+},
+{
+"day": "2026-07-15",
+"dayIndex": 195,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"eastern_bluebird",
+"cedar_waxwing",
+"downy_woodpecker",
+"blue_jay"
+]
+},
+{
+"day": "2026-07-16",
+"dayIndex": 196,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"blue_jay",
+"song_sparrow",
+"american_robin",
+"mourning_dove"
+]
+},
+{
+"day": "2026-07-17",
+"dayIndex": 197,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"american_robin",
+"mourning_dove",
+"cedar_waxwing",
+"blue_jay"
+]
+},
+{
+"day": "2026-07-18",
+"dayIndex": 198,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"ruby_throated_hummingbird",
+"mourning_dove",
+"downy_woodpecker",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-07-19",
+"dayIndex": 199,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"carolina_wren",
+"carolina_chickadee",
+"american_goldfinch",
+"american_robin"
+]
+},
+{
+"day": "2026-07-20",
+"dayIndex": 200,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"american_robin",
+"northern_cardinal",
+"eastern_bluebird",
+"mourning_dove"
+]
+},
+{
+"day": "2026-07-21",
+"dayIndex": 201,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"ruby_throated_hummingbird",
+"northern_cardinal",
+"carolina_wren",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-07-22",
+"dayIndex": 202,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"house_finch",
+"carolina_wren",
+"american_robin",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-07-23",
+"dayIndex": 203,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"cedar_waxwing",
+"tufted_titmouse",
+"mourning_dove",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-07-24",
+"dayIndex": 204,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"brown_thrasher",
+"pileated_woodpecker",
+"carolina_chickadee",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-07-25",
+"dayIndex": 205,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"downy_woodpecker",
+"carolina_wren",
+"blue_jay",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-07-26",
+"dayIndex": 206,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"cedar_waxwing",
+"brown_thrasher",
+"carolina_wren",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-07-27",
+"dayIndex": 207,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"red_bellied_woodpecker",
+"american_robin",
+"carolina_wren",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-07-28",
+"dayIndex": 208,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"american_goldfinch",
+"mourning_dove",
+"downy_woodpecker",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-07-29",
+"dayIndex": 209,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"house_finch",
+"song_sparrow",
+"eastern_bluebird",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-07-30",
+"dayIndex": 210,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"brown_thrasher",
+"red_bellied_woodpecker",
+"american_goldfinch",
+"american_robin"
+]
+},
+{
+"day": "2026-07-31",
+"dayIndex": 211,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"mourning_dove",
+"american_robin",
+"northern_cardinal",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-08-01",
+"dayIndex": 212,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"song_sparrow",
+"carolina_wren",
+"blue_jay",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-08-02",
+"dayIndex": 213,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"song_sparrow",
+"mourning_dove",
+"red_bellied_woodpecker",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-08-03",
+"dayIndex": 214,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"downy_woodpecker",
+"blue_jay",
+"tufted_titmouse",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-08-04",
+"dayIndex": 215,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"american_robin",
+"song_sparrow",
+"pileated_woodpecker",
+"carolina_wren"
+]
+},
+{
+"day": "2026-08-05",
+"dayIndex": 216,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"red_bellied_woodpecker",
+"blue_jay",
+"american_goldfinch",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-08-06",
+"dayIndex": 217,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"northern_cardinal",
+"eastern_bluebird",
+"cedar_waxwing",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-08-07",
+"dayIndex": 218,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"pileated_woodpecker",
+"red_bellied_woodpecker",
+"american_robin",
+"song_sparrow"
+]
+},
+{
+"day": "2026-08-08",
+"dayIndex": 219,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"downy_woodpecker",
+"song_sparrow",
+"mourning_dove",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-08-09",
+"dayIndex": 220,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"blue_jay",
+"song_sparrow",
+"northern_cardinal",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-08-10",
+"dayIndex": 221,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"northern_cardinal",
+"american_goldfinch",
+"brown_thrasher",
+"carolina_wren"
+]
+},
+{
+"day": "2026-08-11",
+"dayIndex": 222,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"american_robin",
+"northern_cardinal",
+"house_finch",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2026-08-12",
+"dayIndex": 223,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_wren",
+"blue_jay",
+"house_finch",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-08-13",
+"dayIndex": 224,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"american_robin",
+"brown_thrasher",
+"pileated_woodpecker",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-08-14",
+"dayIndex": 225,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"blue_jay",
+"tufted_titmouse",
+"red_bellied_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-08-15",
+"dayIndex": 226,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"brown_thrasher",
+"pileated_woodpecker",
+"american_robin",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-08-16",
+"dayIndex": 227,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"blue_jay",
+"american_goldfinch",
+"northern_cardinal",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-08-17",
+"dayIndex": 228,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"american_robin",
+"ruby_throated_hummingbird",
+"carolina_wren",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-08-18",
+"dayIndex": 229,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"american_goldfinch",
+"american_robin",
+"downy_woodpecker",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-08-19",
+"dayIndex": 230,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"cedar_waxwing",
+"red_bellied_woodpecker",
+"mourning_dove",
+"american_robin"
+]
+},
+{
+"day": "2026-08-20",
+"dayIndex": 231,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"downy_woodpecker",
+"carolina_wren",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-08-21",
+"dayIndex": 232,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"carolina_chickadee",
+"american_goldfinch",
+"downy_woodpecker",
+"house_finch"
+]
+},
+{
+"day": "2026-08-22",
+"dayIndex": 233,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"red_bellied_woodpecker",
+"northern_cardinal",
+"ruby_throated_hummingbird",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-08-23",
+"dayIndex": 234,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"american_robin",
+"carolina_chickadee",
+"carolina_wren",
+"house_finch"
+]
+},
+{
+"day": "2026-08-24",
+"dayIndex": 235,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"blue_jay",
+"brown_thrasher",
+"american_robin",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-08-25",
+"dayIndex": 236,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"blue_jay",
+"tufted_titmouse",
+"carolina_chickadee",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-08-26",
+"dayIndex": 237,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"american_robin",
+"pileated_woodpecker",
+"red_bellied_woodpecker",
+"house_finch"
+]
+},
+{
+"day": "2026-08-27",
+"dayIndex": 238,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"carolina_wren",
+"brown_thrasher",
+"blue_jay",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-08-28",
+"dayIndex": 239,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"american_robin",
+"brown_thrasher",
+"blue_jay",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-08-29",
+"dayIndex": 240,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"carolina_chickadee",
+"blue_jay",
+"american_robin",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-08-30",
+"dayIndex": 241,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"cedar_waxwing",
+"mourning_dove",
+"american_goldfinch",
+"song_sparrow"
+]
+},
+{
+"day": "2026-08-31",
+"dayIndex": 242,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"brown_thrasher",
+"cedar_waxwing",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-09-01",
+"dayIndex": 243,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"carolina_chickadee",
+"house_finch",
+"american_goldfinch",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-09-02",
+"dayIndex": 244,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"red_bellied_woodpecker",
+"carolina_wren",
+"northern_cardinal",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-09-03",
+"dayIndex": 245,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"cedar_waxwing",
+"carolina_wren",
+"downy_woodpecker",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-09-04",
+"dayIndex": 246,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"blue_jay",
+"brown_thrasher",
+"northern_cardinal",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-09-05",
+"dayIndex": 247,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"blue_jay",
+"brown_thrasher",
+"tufted_titmouse",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-09-06",
+"dayIndex": 248,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"red_bellied_woodpecker",
+"pileated_woodpecker",
+"house_finch",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-09-07",
+"dayIndex": 249,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"song_sparrow",
+"blue_jay",
+"brown_thrasher",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-09-08",
+"dayIndex": 250,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"red_bellied_woodpecker",
+"downy_woodpecker",
+"house_finch",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-09-09",
+"dayIndex": 251,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"ruby_throated_hummingbird",
+"american_robin",
+"blue_jay",
+"song_sparrow"
+]
+},
+{
+"day": "2026-09-10",
+"dayIndex": 252,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"mourning_dove",
+"blue_jay",
+"american_robin",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-09-11",
+"dayIndex": 253,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"song_sparrow",
+"ruby_throated_hummingbird",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-09-12",
+"dayIndex": 254,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"song_sparrow",
+"american_goldfinch",
+"red_bellied_woodpecker",
+"american_robin"
+]
+},
+{
+"day": "2026-09-13",
+"dayIndex": 255,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"ruby_throated_hummingbird",
+"northern_cardinal",
+"american_robin",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-09-14",
+"dayIndex": 256,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_wren",
+"american_goldfinch",
+"downy_woodpecker",
+"mourning_dove"
+]
+},
+{
+"day": "2026-09-15",
+"dayIndex": 257,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"american_robin",
+"red_bellied_woodpecker",
+"carolina_wren",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-09-16",
+"dayIndex": 258,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"pileated_woodpecker",
+"tufted_titmouse",
+"carolina_chickadee",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-09-17",
+"dayIndex": 259,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"house_finch",
+"pileated_woodpecker",
+"carolina_chickadee",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-09-18",
+"dayIndex": 260,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"american_robin",
+"carolina_wren",
+"ruby_throated_hummingbird",
+"blue_jay"
+]
+},
+{
+"day": "2026-09-19",
+"dayIndex": 261,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"carolina_chickadee",
+"downy_woodpecker",
+"song_sparrow",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-09-20",
+"dayIndex": 262,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"house_finch",
+"american_robin",
+"mourning_dove",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-09-21",
+"dayIndex": 263,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"ruby_throated_hummingbird",
+"blue_jay",
+"mourning_dove",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-09-22",
+"dayIndex": 264,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"house_finch",
+"blue_jay",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-09-23",
+"dayIndex": 265,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"downy_woodpecker",
+"american_goldfinch",
+"brown_thrasher",
+"american_robin"
+]
+},
+{
+"day": "2026-09-24",
+"dayIndex": 266,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"eastern_bluebird",
+"brown_thrasher",
+"northern_cardinal",
+"carolina_wren"
+]
+},
+{
+"day": "2026-09-25",
+"dayIndex": 267,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"blue_jay",
+"american_goldfinch",
+"carolina_wren",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-09-26",
+"dayIndex": 268,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"cedar_waxwing",
+"song_sparrow",
+"brown_thrasher",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-09-27",
+"dayIndex": 269,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"pileated_woodpecker",
+"tufted_titmouse",
+"american_goldfinch",
+"mourning_dove"
+]
+},
+{
+"day": "2026-09-28",
+"dayIndex": 270,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"carolina_chickadee",
+"pileated_woodpecker",
+"american_goldfinch",
+"mourning_dove"
+]
+},
+{
+"day": "2026-09-29",
+"dayIndex": 271,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"northern_cardinal",
+"downy_woodpecker",
+"carolina_chickadee",
+"blue_jay"
+]
+},
+{
+"day": "2026-09-30",
+"dayIndex": 272,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"blue_jay",
+"house_finch",
+"downy_woodpecker",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-10-01",
+"dayIndex": 273,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"house_finch",
+"american_robin",
+"american_goldfinch",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-10-02",
+"dayIndex": 274,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"northern_cardinal",
+"mourning_dove",
+"carolina_chickadee",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-10-03",
+"dayIndex": 275,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"carolina_wren",
+"song_sparrow",
+"ruby_throated_hummingbird",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-10-04",
+"dayIndex": 276,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"carolina_chickadee",
+"brown_thrasher",
+"american_goldfinch",
+"carolina_wren"
+]
+},
+{
+"day": "2026-10-05",
+"dayIndex": 277,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"brown_thrasher",
+"northern_cardinal",
+"american_robin",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-10-06",
+"dayIndex": 278,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"blue_jay",
+"carolina_wren",
+"american_goldfinch",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-10-07",
+"dayIndex": 279,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"american_robin",
+"carolina_wren",
+"mourning_dove",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-10-08",
+"dayIndex": 280,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"american_robin",
+"tufted_titmouse",
+"downy_woodpecker",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2026-10-09",
+"dayIndex": 281,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"pileated_woodpecker",
+"red_bellied_woodpecker",
+"blue_jay",
+"mourning_dove"
+]
+},
+{
+"day": "2026-10-10",
+"dayIndex": 282,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"northern_cardinal",
+"carolina_chickadee",
+"pileated_woodpecker",
+"blue_jay"
+]
+},
+{
+"day": "2026-10-11",
+"dayIndex": 283,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"red_bellied_woodpecker",
+"downy_woodpecker",
+"brown_thrasher",
+"song_sparrow"
+]
+},
+{
+"day": "2026-10-12",
+"dayIndex": 284,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"pileated_woodpecker",
+"american_robin",
+"house_finch",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-10-13",
+"dayIndex": 285,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"mourning_dove",
+"red_bellied_woodpecker",
+"eastern_bluebird",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-10-14",
+"dayIndex": 286,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"carolina_wren",
+"downy_woodpecker",
+"mourning_dove",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-10-15",
+"dayIndex": 287,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"ruby_throated_hummingbird",
+"american_goldfinch",
+"carolina_wren",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-10-16",
+"dayIndex": 288,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"ruby_throated_hummingbird",
+"northern_cardinal",
+"brown_thrasher",
+"carolina_wren"
+]
+},
+{
+"day": "2026-10-17",
+"dayIndex": 289,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_wren",
+"blue_jay",
+"northern_cardinal",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-10-18",
+"dayIndex": 290,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"cedar_waxwing",
+"ruby_throated_hummingbird",
+"song_sparrow",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-10-19",
+"dayIndex": 291,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"downy_woodpecker",
+"carolina_chickadee",
+"tufted_titmouse",
+"carolina_wren"
+]
+},
+{
+"day": "2026-10-20",
+"dayIndex": 292,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"red_bellied_woodpecker",
+"carolina_chickadee",
+"pileated_woodpecker",
+"mourning_dove"
+]
+},
+{
+"day": "2026-10-21",
+"dayIndex": 293,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"northern_cardinal",
+"mourning_dove",
+"red_bellied_woodpecker",
+"blue_jay"
+]
+},
+{
+"day": "2026-10-22",
+"dayIndex": 294,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"house_finch",
+"downy_woodpecker",
+"american_goldfinch",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-10-23",
+"dayIndex": 295,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"blue_jay",
+"pileated_woodpecker",
+"american_robin",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-10-24",
+"dayIndex": 296,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"carolina_chickadee",
+"song_sparrow",
+"mourning_dove",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-10-25",
+"dayIndex": 297,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"song_sparrow",
+"northern_cardinal",
+"brown_thrasher",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-10-26",
+"dayIndex": 298,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"red_bellied_woodpecker",
+"american_goldfinch",
+"carolina_chickadee",
+"american_robin"
+]
+},
+{
+"day": "2026-10-27",
+"dayIndex": 299,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"house_finch",
+"american_goldfinch",
+"northern_cardinal",
+"carolina_wren"
+]
+},
+{
+"day": "2026-10-28",
+"dayIndex": 300,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_wren",
+"blue_jay",
+"house_finch",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-10-29",
+"dayIndex": 301,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"song_sparrow",
+"mourning_dove",
+"american_robin",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-10-30",
+"dayIndex": 302,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"american_goldfinch",
+"tufted_titmouse",
+"red_bellied_woodpecker",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-10-31",
+"dayIndex": 303,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"house_finch",
+"pileated_woodpecker",
+"american_robin",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-11-01",
+"dayIndex": 304,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"blue_jay",
+"american_goldfinch",
+"song_sparrow",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-11-02",
+"dayIndex": 305,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"cedar_waxwing",
+"brown_thrasher",
+"tufted_titmouse",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-11-03",
+"dayIndex": 306,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"ruby_throated_hummingbird",
+"american_robin",
+"downy_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-11-04",
+"dayIndex": 307,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"american_goldfinch",
+"mourning_dove",
+"carolina_chickadee",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-11-05",
+"dayIndex": 308,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"eastern_bluebird",
+"cedar_waxwing",
+"ruby_throated_hummingbird",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-11-06",
+"dayIndex": 309,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"cedar_waxwing",
+"carolina_chickadee",
+"house_finch",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-11-07",
+"dayIndex": 310,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"brown_thrasher",
+"downy_woodpecker",
+"northern_cardinal",
+"carolina_wren"
+]
+},
+{
+"day": "2026-11-08",
+"dayIndex": 311,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"red_bellied_woodpecker",
+"blue_jay",
+"carolina_wren",
+"house_finch"
+]
+},
+{
+"day": "2026-11-09",
+"dayIndex": 312,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"american_robin",
+"brown_thrasher",
+"carolina_chickadee",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-11-10",
+"dayIndex": 313,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"eastern_bluebird",
+"tufted_titmouse",
+"blue_jay",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-11-11",
+"dayIndex": 314,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"song_sparrow",
+"brown_thrasher",
+"pileated_woodpecker",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-11-12",
+"dayIndex": 315,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"brown_thrasher",
+"american_goldfinch",
+"blue_jay",
+"american_robin"
+]
+},
+{
+"day": "2026-11-13",
+"dayIndex": 316,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"song_sparrow",
+"american_robin",
+"cedar_waxwing",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-11-14",
+"dayIndex": 317,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"northern_cardinal",
+"american_robin",
+"american_goldfinch",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-11-15",
+"dayIndex": 318,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"eastern_bluebird",
+"american_goldfinch",
+"mourning_dove",
+"carolina_wren"
+]
+},
+{
+"day": "2026-11-16",
+"dayIndex": 319,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"carolina_wren",
+"song_sparrow",
+"eastern_bluebird",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-11-17",
+"dayIndex": 320,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"carolina_wren",
+"carolina_chickadee",
+"american_goldfinch",
+"american_robin"
+]
+},
+{
+"day": "2026-11-18",
+"dayIndex": 321,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"carolina_wren",
+"northern_cardinal",
+"american_goldfinch",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-11-19",
+"dayIndex": 322,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"house_finch",
+"carolina_wren",
+"blue_jay",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-11-20",
+"dayIndex": 323,
+"biome": "charlotte",
+"answer": "ruby_throated_hummingbird",
+"choices": [
+"cedar_waxwing",
+"red_bellied_woodpecker",
+"house_finch",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2026-11-21",
+"dayIndex": 324,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"mourning_dove",
+"blue_jay",
+"tufted_titmouse",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-11-22",
+"dayIndex": 325,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"brown_thrasher",
+"pileated_woodpecker",
+"song_sparrow",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-11-23",
+"dayIndex": 326,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"song_sparrow",
+"blue_jay",
+"northern_cardinal",
+"carolina_wren"
+]
+},
+{
+"day": "2026-11-24",
+"dayIndex": 327,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"american_robin",
+"eastern_bluebird",
+"brown_thrasher",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-11-25",
+"dayIndex": 328,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"carolina_chickadee",
+"red_bellied_woodpecker",
+"american_robin",
+"brown_thrasher"
+]
+},
+{
+"day": "2026-11-26",
+"dayIndex": 329,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"american_robin",
+"mourning_dove",
+"brown_thrasher",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-11-27",
+"dayIndex": 330,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"mourning_dove",
+"ruby_throated_hummingbird",
+"eastern_bluebird"
+]
+},
+{
+"day": "2026-11-28",
+"dayIndex": 331,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"american_robin",
+"american_goldfinch",
+"cedar_waxwing",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-11-29",
+"dayIndex": 332,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"carolina_wren",
+"northern_cardinal",
+"mourning_dove",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-11-30",
+"dayIndex": 333,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"carolina_wren",
+"american_goldfinch",
+"house_finch",
+"song_sparrow"
+]
+},
+{
+"day": "2026-12-01",
+"dayIndex": 334,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"house_finch",
+"brown_thrasher",
+"carolina_chickadee",
+"tufted_titmouse"
+]
+},
+{
+"day": "2026-12-02",
+"dayIndex": 335,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"downy_woodpecker",
+"pileated_woodpecker",
+"red_bellied_woodpecker",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-12-03",
+"dayIndex": 336,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"pileated_woodpecker",
+"blue_jay",
+"carolina_chickadee",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-12-04",
+"dayIndex": 337,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"downy_woodpecker",
+"red_bellied_woodpecker",
+"northern_cardinal",
+"house_finch"
+]
+},
+{
+"day": "2026-12-05",
+"dayIndex": 338,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"carolina_chickadee",
+"tufted_titmouse",
+"downy_woodpecker",
+"american_robin"
+]
+},
+{
+"day": "2026-12-06",
+"dayIndex": 339,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"song_sparrow",
+"mourning_dove",
+"northern_cardinal",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-12-07",
+"dayIndex": 340,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"blue_jay",
+"american_goldfinch",
+"eastern_bluebird",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-12-08",
+"dayIndex": 341,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"pileated_woodpecker",
+"song_sparrow",
+"downy_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-12-09",
+"dayIndex": 342,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"brown_thrasher",
+"northern_cardinal",
+"song_sparrow",
+"blue_jay"
+]
+},
+{
+"day": "2026-12-10",
+"dayIndex": 343,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"american_robin",
+"eastern_bluebird",
+"carolina_wren",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-12-11",
+"dayIndex": 344,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"mourning_dove",
+"american_goldfinch",
+"tufted_titmouse",
+"blue_jay"
+]
+},
+{
+"day": "2026-12-12",
+"dayIndex": 345,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"blue_jay",
+"american_robin",
+"carolina_wren",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2026-12-13",
+"dayIndex": 346,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"house_finch",
+"blue_jay",
+"red_bellied_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-12-14",
+"dayIndex": 347,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"carolina_wren",
+"american_goldfinch",
+"downy_woodpecker",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2026-12-15",
+"dayIndex": 348,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"mourning_dove",
+"carolina_wren",
+"american_robin",
+"house_finch"
+]
+},
+{
+"day": "2026-12-16",
+"dayIndex": 349,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"carolina_wren",
+"blue_jay",
+"brown_thrasher",
+"mourning_dove"
+]
+},
+{
+"day": "2026-12-17",
+"dayIndex": 350,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"brown_thrasher",
+"eastern_bluebird",
+"pileated_woodpecker",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-12-18",
+"dayIndex": 351,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"blue_jay",
+"american_goldfinch",
+"brown_thrasher",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-12-19",
+"dayIndex": 352,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"american_robin",
+"red_bellied_woodpecker",
+"brown_thrasher",
+"northern_cardinal"
+]
+},
+{
+"day": "2026-12-20",
+"dayIndex": 353,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"song_sparrow",
+"northern_cardinal",
+"carolina_wren",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-12-21",
+"dayIndex": 354,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"american_robin",
+"tufted_titmouse",
+"brown_thrasher",
+"mourning_dove"
+]
+},
+{
+"day": "2026-12-22",
+"dayIndex": 355,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"red_bellied_woodpecker",
+"pileated_woodpecker",
+"american_goldfinch",
+"carolina_chickadee"
+]
+},
+{
+"day": "2026-12-23",
+"dayIndex": 356,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"downy_woodpecker",
+"carolina_chickadee",
+"american_robin",
+"blue_jay"
+]
+},
+{
+"day": "2026-12-24",
+"dayIndex": 357,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"blue_jay",
+"cedar_waxwing",
+"downy_woodpecker",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2026-12-25",
+"dayIndex": 358,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"blue_jay",
+"american_robin",
+"mourning_dove",
+"downy_woodpecker"
+]
+},
+{
+"day": "2026-12-26",
+"dayIndex": 359,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"mourning_dove",
+"blue_jay",
+"american_robin",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-12-27",
+"dayIndex": 360,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"downy_woodpecker",
+"eastern_bluebird",
+"house_finch",
+"american_goldfinch"
+]
+},
+{
+"day": "2026-12-28",
+"dayIndex": 361,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"cedar_waxwing",
+"american_goldfinch",
+"blue_jay",
+"house_finch"
+]
+},
+{
+"day": "2026-12-29",
+"dayIndex": 362,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"northern_cardinal",
+"red_bellied_woodpecker",
+"american_robin",
+"cedar_waxwing"
+]
+},
+{
+"day": "2026-12-30",
+"dayIndex": 363,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"brown_thrasher",
+"northern_cardinal",
+"eastern_bluebird",
+"carolina_wren"
+]
+},
+{
+"day": "2026-12-31",
+"dayIndex": 364,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"blue_jay",
+"tufted_titmouse",
+"ruby_throated_hummingbird",
+"carolina_chickadee"
+]
+},
+{
+"day": "2027-01-01",
+"dayIndex": 365,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"brown_thrasher",
+"pileated_woodpecker",
+"american_robin",
+"carolina_wren"
+]
+},
+{
+"day": "2027-01-02",
+"dayIndex": 366,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"blue_jay",
+"american_goldfinch",
+"brown_thrasher",
+"american_robin"
+]
+},
+{
+"day": "2027-01-03",
+"dayIndex": 367,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"american_robin",
+"brown_thrasher",
+"pileated_woodpecker",
+"downy_woodpecker"
+]
+},
+{
+"day": "2027-01-04",
+"dayIndex": 368,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"downy_woodpecker",
+"american_robin",
+"american_goldfinch",
+"northern_cardinal"
+]
+},
+{
+"day": "2027-01-05",
+"dayIndex": 369,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"cedar_waxwing",
+"mourning_dove",
+"american_robin",
+"song_sparrow"
+]
+},
+{
+"day": "2027-01-06",
+"dayIndex": 370,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"northern_cardinal",
+"red_bellied_woodpecker",
+"brown_thrasher",
+"eastern_bluebird"
+]
+},
+{
+"day": "2027-01-07",
+"dayIndex": 371,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"downy_woodpecker",
+"american_goldfinch",
+"carolina_chickadee",
+"american_robin"
+]
+},
+{
+"day": "2027-01-08",
+"dayIndex": 372,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"red_bellied_woodpecker",
+"carolina_wren",
+"northern_cardinal",
+"tufted_titmouse"
+]
+},
+{
+"day": "2027-01-09",
+"dayIndex": 373,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"cedar_waxwing",
+"downy_woodpecker",
+"carolina_wren",
+"house_finch"
+]
+},
+{
+"day": "2027-01-10",
+"dayIndex": 374,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"mourning_dove",
+"red_bellied_woodpecker",
+"carolina_wren",
+"tufted_titmouse"
+]
+},
+{
+"day": "2027-01-11",
+"dayIndex": 375,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"brown_thrasher",
+"pileated_woodpecker",
+"carolina_chickadee",
+"american_goldfinch"
+]
+},
+{
+"day": "2027-01-12",
+"dayIndex": 376,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"carolina_chickadee",
+"house_finch",
+"blue_jay",
+"eastern_bluebird"
+]
+},
+{
+"day": "2027-01-13",
+"dayIndex": 377,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"blue_jay",
+"downy_woodpecker",
+"carolina_chickadee",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2027-01-14",
+"dayIndex": 378,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"northern_cardinal",
+"carolina_chickadee",
+"cedar_waxwing",
+"american_robin"
+]
+},
+{
+"day": "2027-01-15",
+"dayIndex": 379,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"ruby_throated_hummingbird",
+"carolina_chickadee",
+"mourning_dove",
+"blue_jay"
+]
+},
+{
+"day": "2027-01-16",
+"dayIndex": 380,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"northern_cardinal",
+"eastern_bluebird",
+"cedar_waxwing",
+"american_robin"
+]
+},
+{
+"day": "2027-01-17",
+"dayIndex": 381,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"red_bellied_woodpecker",
+"carolina_chickadee",
+"blue_jay",
+"american_goldfinch"
+]
+},
+{
+"day": "2027-01-18",
+"dayIndex": 382,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"cedar_waxwing",
+"american_goldfinch",
+"northern_cardinal",
+"blue_jay"
+]
+},
+{
+"day": "2027-01-19",
+"dayIndex": 383,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"american_robin",
+"carolina_wren",
+"tufted_titmouse",
+"brown_thrasher"
+]
+},
+{
+"day": "2027-01-20",
+"dayIndex": 384,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"cedar_waxwing",
+"tufted_titmouse",
+"american_goldfinch",
+"blue_jay"
+]
+},
+{
+"day": "2027-01-21",
+"dayIndex": 385,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"american_robin",
+"northern_cardinal",
+"song_sparrow",
+"pileated_woodpecker"
+]
+},
+{
+"day": "2027-01-22",
+"dayIndex": 386,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"mourning_dove",
+"blue_jay",
+"downy_woodpecker",
+"american_goldfinch"
+]
+},
+{
+"day": "2027-01-23",
+"dayIndex": 387,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"carolina_chickadee",
+"downy_woodpecker",
+"ruby_throated_hummingbird",
+"red_bellied_woodpecker"
+]
+},
+{
+"day": "2027-01-24",
+"dayIndex": 388,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"american_robin",
+"song_sparrow",
+"blue_jay",
+"american_goldfinch"
+]
+},
+{
+"day": "2027-01-25",
+"dayIndex": 389,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"northern_cardinal",
+"pileated_woodpecker",
+"carolina_chickadee",
+"mourning_dove"
+]
+},
+{
+"day": "2027-01-26",
+"dayIndex": 390,
+"biome": "charlotte",
+"answer": "eastern_bluebird",
+"choices": [
+"american_robin",
+"eastern_bluebird",
+"carolina_wren",
+"american_goldfinch"
+]
+},
+{
+"day": "2027-01-27",
+"dayIndex": 391,
+"biome": "charlotte",
+"answer": "american_goldfinch",
+"choices": [
+"american_goldfinch",
+"american_robin",
+"carolina_wren",
+"house_finch"
+]
+},
+{
+"day": "2027-01-28",
+"dayIndex": 392,
+"biome": "charlotte",
+"answer": "northern_cardinal",
+"choices": [
+"song_sparrow",
+"blue_jay",
+"carolina_wren",
+"northern_cardinal"
+]
+},
+{
+"day": "2027-01-29",
+"dayIndex": 393,
+"biome": "charlotte",
+"answer": "carolina_wren",
+"choices": [
+"northern_cardinal",
+"carolina_wren",
+"house_finch",
+"blue_jay"
+]
+},
+{
+"day": "2027-01-30",
+"dayIndex": 394,
+"biome": "charlotte",
+"answer": "tufted_titmouse",
+"choices": [
+"brown_thrasher",
+"tufted_titmouse",
+"eastern_bluebird",
+"ruby_throated_hummingbird"
+]
+},
+{
+"day": "2027-01-31",
+"dayIndex": 395,
+"biome": "charlotte",
+"answer": "pileated_woodpecker",
+"choices": [
+"carolina_wren",
+"american_goldfinch",
+"pileated_woodpecker",
+"mourning_dove"
+]
+},
+{
+"day": "2027-02-01",
+"dayIndex": 396,
+"biome": "charlotte",
+"answer": "blue_jay",
+"choices": [
+"american_robin",
+"song_sparrow",
+"cedar_waxwing",
+"blue_jay"
+]
+},
+{
+"day": "2027-02-02",
+"dayIndex": 397,
+"biome": "charlotte",
+"answer": "downy_woodpecker",
+"choices": [
+"blue_jay",
+"downy_woodpecker",
+"brown_thrasher",
+"american_goldfinch"
+]
+},
+{
+"day": "2027-02-03",
+"dayIndex": 398,
+"biome": "charlotte",
+"answer": "american_robin",
+"choices": [
+"cedar_waxwing",
+"american_robin",
+"blue_jay",
+"carolina_chickadee"
+]
+},
+{
+"day": "2027-02-04",
+"dayIndex": 399,
+"biome": "charlotte",
+"answer": "mourning_dove",
+"choices": [
+"carolina_wren",
+"cedar_waxwing",
+"mourning_dove",
+"american_goldfinch"
+]
+}
+]
+}

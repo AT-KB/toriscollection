@@ -181,6 +181,12 @@ class L10n {
     'Plant something': '何か植えてみる',
     'Plant two things': '2つ植えてみる',
     'A new bird': 'はじめての鳥',
+    "🎧 Today's bird": '🎧 きょうの一羽',
+    'Listen, and guess which bird it is.': '鳴き声を聴いて、どの鳥か当ててみる',
+    'Play the call': '鳴き声を聴く',
+    '✨ Correct!': '✨ 正解!',
+    'Stop the radio to listen.': 'ラジオを止めると聴けます',
+    'This bird has not visited your garden yet.': 'この鳥は、まだ庭に来ていません。',
     'New birds': '新しい鳥',
     'Want a note when a new bird comes?': 'はじめての鳥が来たら、お知らせしましょうか?',
     'Once a day at most, in the daytime. You can turn it off any time in your phone settings.':
@@ -490,6 +496,21 @@ String plantHintWait() => L10n.lang.value == Lang.ja
 String newBirdNoticeBody(String bird) => L10n.lang.value == Lang.ja
     ? '$birdが、はじめて庭に来ていました'
     : '$bird visited your garden for the first time';
+
+/// きょうの一羽:外れたとき。
+String dailyWrongLine(String bird) => L10n.lang.value == Lang.ja
+    ? 'ちがいました。正解は$bird'
+    : 'Not quite. It was $bird';
+
+/// きょうの一羽:答えたあとのカード。
+String dailyDoneLine(String bird, bool ok) => L10n.lang.value == Lang.ja
+    ? 'きょうは$birdでした${ok ? '。正解 ✨' : ''}。また明日'
+    : "Today's bird was $bird${ok ? ' ✨' : ''}. See you tomorrow";
+
+/// きょうの一羽:当てた日の合計(減らない)。
+String dailyTotalLine(int n) => L10n.lang.value == Lang.ja
+    ? '当てた日: $n日'
+    : 'Days you guessed right: $n';
 
 /// 次の名前の枠まで。
 String nextNameLine(int left) => L10n.lang.value == Lang.ja

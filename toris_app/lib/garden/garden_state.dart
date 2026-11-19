@@ -489,6 +489,81 @@ class Garden {
     return t;
   }
 
+  /// まだ来ていない鳥を呼ぶヒント(機能の戦略 F2)。図鑑ときょうの一羽で共通。
+  ///
+  /// 計算は `core.suggestForBird`(Python の `suggest_for_bird` と突き合わせ済み)を
+  /// そのまま使う。**新しい判定は作らない**(原則4: 食物網どおりのことしか言わない)。
+  /// 今の土地に来ない鳥・今は来られない鳥には何も言わない。
+  ({String line, String? plantShort})? plantHintFor(String id) {
+    final pref = ((data.birds[id] as Map?)?['biome_pref'] as List?) ?? const [];
+    if (!pref.map((e) => '$e').contains(biomeId)) return null;
+    final s = core.suggestForBird(
+      targetBirdId: id,
+      plantedPlants: planted,
+      biomeId: biomeId,
+      month: month,
+      plantsData: data.plants,
+      insectsData: data.insects,
+      birdsData: data.birds,
+      biomes: data.biomes,
+      seasonOffset: data.seasonOffset,
+    );
+    if (s == null) return null;
+    if (s.suggestions.isNotEmpty) {
+      final p = s.suggestions.first;
+      final plant = nameOf(data.plants[p.plantId], p.plantId);
+      final icon = '${data.plants[p.plantId]?['icon'] ?? '🌱'}';
+      final insect = p.insectId == null
+          ? null
+          : nameOf(data.insects[p.insectId!], p.insectId!);
+      return (
+        line: plantHintLine(plant, insect: insect),
+        plantShort: '$icon $plant'
+      );
+    }
+    if (s.currentProbability > 0) {
+      return (line: plantHintWait(), plantShort: null);
+    }
+    return null;
+  }
+
+  // ── きょうの一羽(戦略 統合版 P1、CEO 2026-11-19)──
+  // 答えても、鳥の来やすさ・会った回数・図鑑は**何も変えない**(水増ししない)。
+  // 連続正解は数えない(途切れた人が離れる)。当てた日の合計だけ。
+
+  /// 答えた日(`土地|日の番号`)。同じ日に二度は答えない。
+  String? quizDay;
+
+  /// その日に選んだ鳥。
+  String? quizPick;
+
+  /// 当てた日の合計。**減らない**。
+  int quizCorrect = 0;
+
+  /// きょうの一羽。絵がある鳥から選ぶ(動画と同じ鳥にするため)。
+  core.DailyBirdQuiz? dailyQuiz({DateTime? now}) => core.dailyBirdQuiz(
+        day: now ?? DateTime.now(),
+        biomeId: biomeId,
+        birds: data.birds,
+        biomes: data.biomes,
+        seasonOffset: data.seasonOffset,
+        withArt: spriteIds,
+      );
+
+  static String _quizKey(core.DailyBirdQuiz q) => '${q.biomeId}|${q.dayIndex}';
+
+  bool answeredToday(core.DailyBirdQuiz q) => quizDay == _quizKey(q);
+
+  /// 答える。当たれば true。**同じ日に二度目は何もしない**。
+  bool answerDaily(core.DailyBirdQuiz q, String pick) {
+    if (answeredToday(q)) return quizPick == q.answer;
+    quizDay = _quizKey(q);
+    quizPick = pick;
+    final ok = pick == q.answer;
+    if (ok) quizCorrect += 1;
+    return ok;
+  }
+
   /// **戻ってきた庭を、空っぽにしない**(CEO 2026-11-17)。
   ///
   /// 6日ぶりに開いたら「スズメ、エナガは旅立っていきました」→「まだ誰も
@@ -624,6 +699,9 @@ class Garden {
   static const _staleKey = 'toris_stale_visits';
   static const _noticeKey = 'toris_new_bird_notice';
   static const _noticeOptKey = 'toris_new_bird_notice_on';
+  static const _quizDayKey = 'toris_quiz_day';
+  static const _quizPickKey = 'toris_quiz_pick';
+  static const _quizCorrectKey = 'toris_quiz_correct';
 
   /// その種に、あといくつ名前をつけられるか。
   int freeNameSlots(String birdId) =>
@@ -705,6 +783,11 @@ class Garden {
     } else {
       await p.setString(_noticeKey, jsonEncode(nb.toJson()));
     }
+    final qd = quizDay;
+    if (qd != null) await p.setString(_quizDayKey, qd);
+    final qp = quizPick;
+    if (qp != null) await p.setString(_quizPickKey, qp);
+    await p.setInt(_quizCorrectKey, quizCorrect);
     final on = noticeOptIn;
     if (on == null) {
       await p.remove(_noticeOptKey);
@@ -723,6 +806,9 @@ class Garden {
       ..addAll(p.getStringList(_hintsKey) ?? const []);
     staleVisits = p.getInt(_staleKey) ?? 0;
     noticeOptIn = p.getBool(_noticeOptKey);
+    quizDay = p.getString(_quizDayKey);
+    quizPick = p.getString(_quizPickKey);
+    quizCorrect = p.getInt(_quizCorrectKey) ?? 0;
     try {
       final raw = p.getString(_noticeKey);
       notice = raw == null

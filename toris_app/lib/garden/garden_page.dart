@@ -24,6 +24,7 @@ import '../radio/radio_engine.dart' show radioIsPlaying;
 import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
+import 'daily_bird_card.dart';
 import 'garden_state.dart';
 import 'new_bird_notifier.dart';
 import '../alarm/alarm.dart' show Alarm;
@@ -660,6 +661,16 @@ class _GardenPageState extends State<GardenPage>
                   ),
               ],
               const SizedBox(height: 20),
+
+              // ── きょうの一羽(戦略 統合版 P1)──
+              // 1日1問の鳴き声の当てっこ。案内の途中は出さない。
+              if (!g.tutorialRunning) ...[
+                DailyBirdCard(g, onChanged: () async {
+                  await _save();
+                  if (mounted) setState(() {});
+                }),
+                const SizedBox(height: 20),
+              ],
 
               // ── ② 留守のあいだの出来事 ──
               // **ここには出さない。ポップアップにだけ出す**(CEO 2026-08-16

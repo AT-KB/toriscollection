@@ -138,32 +138,8 @@ class _Entry extends StatelessWidget {
   /// 計算は `core.suggestForBird`(Python の `suggest_for_bird` と突き合わせ済み)を
   /// そのまま使う。**新しい判定は作らない**(原則4: 食物網どおりのことしか言わない)。
   /// 今の土地に来ない鳥・今は来られない鳥には何も言わない。
-  ({String line, String? plantShort})? _hint() {
-    final pref = ((g.data.birds[id] as Map?)?['biome_pref'] as List?) ?? const [];
-    if (!pref.map((e) => '$e').contains(g.biomeId)) return null;
-    final s = core.suggestForBird(
-      targetBirdId: id,
-      plantedPlants: g.planted,
-      biomeId: g.biomeId,
-      month: g.month,
-      plantsData: g.data.plants,
-      insectsData: g.data.insects,
-      birdsData: g.data.birds,
-      biomes: g.data.biomes,
-      seasonOffset: g.data.seasonOffset,
-    );
-    if (s == null) return null;
-    if (s.suggestions.isNotEmpty) {
-      final p = s.suggestions.first;
-      final plant = _name(g.data.plants, p.plantId);
-      final icon = '${g.data.plants[p.plantId]?['icon'] ?? '🌱'}';
-      final insect =
-          p.insectId == null ? null : _name(g.data.insects, p.insectId!);
-      return (line: plantHintLine(plant, insect: insect), plantShort: '$icon $plant');
-    }
-    if (s.currentProbability > 0) return (line: plantHintWait(), plantShort: null);
-    return null;
-  }
+  /// 計算は `Garden.plantHintFor`(きょうの一羽と共通)。
+  ({String line, String? plantShort})? _hint() => g.plantHintFor(id);
 
   @override
   Widget build(BuildContext context) {
