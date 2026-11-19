@@ -32,10 +32,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kijibato",
+"kogera",
 "hiyodori",
-"aoji",
-"kibitaki"
+"uguisu",
+"aoji"
 ]
 },
 {
@@ -44,10 +44,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kawarahiwa",
-"kibitaki",
-"kakesu",
-"enaga"
+"aosagi",
+"enaga",
+"yamagara",
+"hiyodori"
 ]
 },
 {
@@ -56,10 +56,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"tsubame",
 "yamagara",
-"kawasemi",
-"kijibato"
+"kijibato",
+"enaga",
+"hashibuto"
 ]
 },
 {
@@ -68,10 +68,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"yamagara",
-"ikaru",
-"shirohara",
-"hiyodori"
+"enaga",
+"kogera",
+"aosagi",
+"ikaru"
 ]
 },
 {
@@ -80,10 +80,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
+"isohiyodori",
+"suzume",
 "kawarahiwa",
-"aoji",
-"ikaru",
-"hibari"
+"aoji"
 ]
 },
 {
@@ -92,10 +92,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"yamagara",
-"kijibato",
-"hiyodori",
-"kawasemi"
+"aosagi",
+"shime",
+"kawasemi",
+"isohiyodori"
 ]
 },
 {
@@ -104,10 +104,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kakesu",
+"kijibato",
 "suzume",
-"hibari",
-"kawasemi"
+"mejiro",
+"shijukara"
 ]
 },
 {
@@ -116,10 +116,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"jou_bitaki",
-"shijukara",
-"enaga",
-"yamagara"
+"kibitaki",
+"tsubame",
+"kawasemi",
+"shijukara"
 ]
 },
 {
@@ -128,10 +128,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
+"hashibuto",
 "mejiro",
-"aoji",
-"yamagara",
-"shirohara"
+"enaga",
+"hiyodori"
 ]
 },
 {
@@ -140,10 +140,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kogera",
-"kawasemi",
-"shijukara",
-"kakesu"
+"hakusekirei",
+"kakesu",
+"aosagi",
+"suzume"
 ]
 },
 {
@@ -152,10 +152,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"hiyodori",
-"uguisu",
-"enaga",
-"shijukara"
+"isohiyodori",
+"shirohara",
+"ikaru",
+"uguisu"
 ]
 },
 {
@@ -164,10 +164,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"jou_bitaki",
+"ikaru",
+"shime",
 "hiyodori",
-"shirohara",
-"kawarahiwa"
+"aoji"
 ]
 },
 {
@@ -176,10 +176,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kawasemi",
-"tsubame",
-"kibitaki",
-"enaga"
+"aosagi",
+"hiyodori",
+"enaga",
+"kakesu"
 ]
 },
 {
@@ -188,10 +188,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kakesu",
+"kibitaki",
+"isohiyodori",
 "yamagara",
-"kijibato",
-"hibari"
+"tsubame"
 ]
 },
 {
@@ -200,10 +200,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
+"hibari",
+"aosagi",
 "kibitaki",
-"ikaru",
-"enaga",
-"tsubame"
+"ikaru"
 ]
 },
 {
@@ -212,10 +212,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"jou_bitaki",
+"enaga",
 "kawarahiwa",
-"hibari",
-"tsubame"
+"kakesu",
+"aoji"
 ]
 },
 {
@@ -224,10 +224,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"uguisu",
-"kogera",
-"mozu",
-"kawasemi"
+"shijukara",
+"kawasemi",
+"hakusekirei",
+"jou_bitaki"
 ]
 },
 {
@@ -236,10 +236,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"ikaru",
 "suzume",
-"shijukara",
-"hibari"
+"enaga",
+"kawasemi",
+"kijibato"
 ]
 },
 {
@@ -248,10 +248,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"kawasemi",
-"shijukara",
-"shirohara",
-"yamagara"
+"mejiro",
+"kawarahiwa",
+"yamagara",
+"shijukara"
 ]
 },
 {
@@ -260,10 +260,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
+"enaga",
 "mejiro",
-"hibari",
-"mozu",
-"kakesu"
+"kijibato",
+"shime"
 ]
 },
 {
@@ -272,10 +272,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"yamagara",
 "kakesu",
-"hibari",
-"aoji"
+"aoji",
+"mozu",
+"shime"
 ]
 },
 {
@@ -284,10 +284,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"enaga",
-"uguisu",
+"aosagi",
 "hiyodori",
-"jou_bitaki"
+"hakusekirei",
+"uguisu"
 ]
 },
 {
@@ -296,10 +296,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"tsubame",
+"shime",
 "hiyodori",
-"aoji",
-"jou_bitaki"
+"jou_bitaki",
+"kibitaki"
 ]
 },
 {
@@ -308,10 +308,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kogera",
-"ikaru",
+"uso",
+"enaga",
 "kawarahiwa",
-"enaga"
+"isohiyodori"
 ]
 },
 {
@@ -320,10 +320,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kakesu",
+"hibari",
 "yamagara",
 "mejiro",
-"aoji"
+"shijukara"
 ]
 },
 {
@@ -332,10 +332,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"kogera",
-"ikaru",
-"hiyodori",
-"aoji"
+"kawasemi",
+"hibari",
+"kibitaki",
+"ikaru"
 ]
 },
 {
@@ -344,10 +344,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"hibari",
+"suzume",
+"hashibuto",
 "kawarahiwa",
-"aoji",
-"yamagara"
+"hiyodori"
 ]
 },
 {
@@ -356,10 +356,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"enaga",
-"kogera",
-"hiyodori",
-"kawasemi"
+"suzume",
+"aosagi",
+"kawasemi",
+"kibitaki"
 ]
 },
 {
@@ -368,10 +368,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"hibari",
+"enaga",
+"yamagara",
 "suzume",
-"ikaru",
-"aoji"
+"kakesu"
 ]
 },
 {
@@ -380,10 +380,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
+"uso",
 "mejiro",
-"shijukara",
-"kibitaki",
-"hiyodori"
+"hibari",
+"shijukara"
 ]
 },
 {
@@ -392,10 +392,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"hiyodori",
-"tsubame",
-"enaga",
-"mejiro"
+"uso",
+"jou_bitaki",
+"mejiro",
+"hashibuto"
 ]
 },
 {
@@ -404,10 +404,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kibitaki",
-"hibari",
+"kogera",
+"aoji",
 "kakesu",
-"aoji"
+"hashibuto"
 ]
 },
 {
@@ -416,10 +416,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"mejiro",
-"ikaru",
-"uguisu",
-"suzume"
+"kakesu",
+"hakusekirei",
+"enaga",
+"uguisu"
 ]
 },
 {
@@ -428,9 +428,9 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"shirohara",
-"aoji",
+"kawarahiwa",
 "hiyodori",
+"kogera",
 "kibitaki"
 ]
 },
@@ -440,10 +440,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kogera",
-"shijukara",
-"hibari",
-"enaga"
+"hiyodori",
+"enaga",
+"aosagi",
+"hashibuto"
 ]
 },
 {
@@ -452,10 +452,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kakesu",
 "yamagara",
-"hiyodori",
-"kijibato"
+"enaga",
+"shijukara",
+"aoji"
 ]
 },
 {
@@ -464,10 +464,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"shirohara",
-"ikaru",
+"kijibato",
 "kakesu",
-"kawasemi"
+"jou_bitaki",
+"ikaru"
 ]
 },
 {
@@ -476,10 +476,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
+"kakesu",
 "enaga",
-"aoji",
 "kawarahiwa",
-"hibari"
+"aoji"
 ]
 },
 {
@@ -488,10 +488,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"enaga",
-"tsubame",
-"ikaru",
-"kawasemi"
+"aosagi",
+"kawasemi",
+"yamagara",
+"hibari"
 ]
 },
 {
@@ -500,10 +500,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kawasemi",
+"hibari",
 "suzume",
-"ikaru",
-"mejiro"
+"mejiro",
+"hiyodori"
 ]
 },
 {
@@ -512,10 +512,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
+"isohiyodori",
+"hashibuto",
 "shijukara",
-"kakesu",
-"kijibato",
-"mejiro"
+"enaga"
 ]
 },
 {
@@ -524,10 +524,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kijibato",
-"kawasemi",
-"enaga",
-"mejiro"
+"hashibuto",
+"hakusekirei",
+"mejiro",
+"aoji"
 ]
 },
 {
@@ -536,10 +536,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"yamagara",
-"tsubame",
+"jou_bitaki",
 "kakesu",
-"hibari"
+"isohiyodori",
+"mozu"
 ]
 },
 {
@@ -548,10 +548,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"mozu",
-"enaga",
-"uguisu",
-"ikaru"
+"aosagi",
+"suzume",
+"hibari",
+"uguisu"
 ]
 },
 {
@@ -560,10 +560,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"jou_bitaki",
-"hibari",
+"hashibuto",
 "hiyodori",
-"kogera"
+"hakusekirei",
+"uguisu"
 ]
 },
 {
@@ -572,10 +572,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"hibari",
-"ikaru",
-"kakesu",
-"enaga"
+"jou_bitaki",
+"enaga",
+"mejiro",
+"uso"
 ]
 },
 {
@@ -584,10 +584,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kawarahiwa",
-"kakesu",
+"mejiro",
+"aoji",
 "yamagara",
-"hibari"
+"aosagi"
 ]
 },
 {
@@ -596,10 +596,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"enaga",
-"kawasemi",
-"ikaru",
-"kakesu"
+"hakusekirei",
+"suzume",
+"kijibato",
+"ikaru"
 ]
 },
 {
@@ -608,10 +608,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"shirohara",
-"mozu",
+"isohiyodori",
 "kawarahiwa",
-"aoji"
+"hiyodori",
+"enaga"
 ]
 },
 {
@@ -620,10 +620,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"ikaru",
-"shirohara",
-"tsubame",
-"kawasemi"
+"aosagi",
+"kawasemi",
+"hashibuto",
+"suzume"
 ]
 },
 {
@@ -632,10 +632,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"mejiro",
-"suzume",
-"enaga",
-"jou_bitaki"
+"aosagi",
+"hakusekirei",
+"kibitaki",
+"suzume"
 ]
 },
 {
@@ -644,10 +644,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
+"hashibuto",
 "shijukara",
-"mejiro",
-"yamagara",
-"shirohara"
+"enaga",
+"aoji"
 ]
 },
 {
@@ -656,10 +656,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"uguisu",
-"kijibato",
-"shirohara",
-"mejiro"
+"kogera",
+"mejiro",
+"aoji",
+"hakusekirei"
 ]
 },
 {
@@ -668,9 +668,9 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kibitaki",
-"tsubame",
+"hiyodori",
 "kakesu",
+"enaga",
 "aoji"
 ]
 },
@@ -680,10 +680,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"hiyodori",
-"uguisu",
-"enaga",
-"mozu"
+"aosagi",
+"hakusekirei",
+"kakesu",
+"uguisu"
 ]
 },
 {
@@ -692,10 +692,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
+"hakusekirei",
+"enaga",
 "hiyodori",
-"aoji",
-"hibari",
-"jou_bitaki"
+"shime"
 ]
 },
 {
@@ -704,10 +704,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"mozu",
-"shirohara",
-"ikaru",
-"enaga"
+"aosagi",
+"jou_bitaki",
+"enaga",
+"uso"
 ]
 },
 {
@@ -716,10 +716,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"hibari",
-"mejiro",
+"kijibato",
+"hiyodori",
 "yamagara",
-"aoji"
+"shijukara"
 ]
 },
 {
@@ -728,10 +728,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"kawasemi",
-"tsubame",
-"ikaru",
-"hiyodori"
+"kawarahiwa",
+"kogera",
+"hiyodori",
+"ikaru"
 ]
 },
 {
@@ -741,9 +741,9 @@
 "answer": "kawarahiwa",
 "choices": [
 "kogera",
-"aoji",
 "kawarahiwa",
-"ikaru"
+"shirohara",
+"aoji"
 ]
 },
 {
@@ -752,10 +752,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kogera",
+"kakesu",
+"aoji",
 "kawasemi",
-"hibari",
-"shirohara"
+"uguisu"
 ]
 },
 {
@@ -764,10 +764,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kijibato",
-"suzume",
+"aosagi",
 "enaga",
-"kawarahiwa"
+"shime",
+"suzume"
 ]
 },
 {
@@ -776,10 +776,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"tsubame",
+"kijibato",
 "shijukara",
-"kawasemi",
-"kijibato"
+"hibari",
+"aoji"
 ]
 },
 {
@@ -788,10 +788,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"uguisu",
-"kawasemi",
-"jou_bitaki",
-"mejiro"
+"isohiyodori",
+"mejiro",
+"hakusekirei",
+"hibari"
 ]
 },
 {
@@ -800,10 +800,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kijibato",
 "kakesu",
-"kibitaki",
-"yamagara"
+"hiyodori",
+"enaga",
+"aosagi"
 ]
 },
 {
@@ -812,10 +812,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"enaga",
-"uguisu",
-"hiyodori",
-"kibitaki"
+"mejiro",
+"tsubame",
+"kibitaki",
+"uguisu"
 ]
 },
 {
@@ -824,10 +824,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
+"kibitaki",
 "hiyodori",
-"yamagara",
-"kakesu",
-"hibari"
+"uguisu",
+"enaga"
 ]
 },
 {
@@ -836,10 +836,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kibitaki",
-"ikaru",
-"shirohara",
-"enaga"
+"aosagi",
+"enaga",
+"hashibuto",
+"kawarahiwa"
 ]
 },
 {
@@ -848,9 +848,9 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kijibato",
+"hashibuto",
 "yamagara",
-"hibari",
+"kijibato",
 "kawasemi"
 ]
 },
@@ -860,10 +860,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"enaga",
-"ikaru",
-"kibitaki",
-"tsubame"
+"shime",
+"kogera",
+"mozu",
+"ikaru"
 ]
 },
 {
@@ -872,10 +872,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"hibari",
-"enaga",
-"tsubame",
-"kawarahiwa"
+"uso",
+"kawarahiwa",
+"mozu",
+"tsubame"
 ]
 },
 {
@@ -884,10 +884,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"shirohara",
+"uguisu",
 "kawasemi",
-"kibitaki",
-"ikaru"
+"enaga",
+"kogera"
 ]
 },
 {
@@ -896,10 +896,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"ikaru",
-"suzume",
-"uguisu",
-"jou_bitaki"
+"aosagi",
+"hibari",
+"kakesu",
+"suzume"
 ]
 },
 {
@@ -908,10 +908,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
+"tsubame",
 "enaga",
 "shijukara",
-"hibari",
-"aoji"
+"hashibuto"
 ]
 },
 {
@@ -920,10 +920,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"enaga",
-"jou_bitaki",
-"ikaru",
-"mejiro"
+"hibari",
+"suzume",
+"mejiro",
+"shirohara"
 ]
 },
 {
@@ -932,10 +932,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kijibato",
-"kakesu",
+"hashibuto",
 "aoji",
-"kawarahiwa"
+"kakesu",
+"kibitaki"
 ]
 },
 {
@@ -945,9 +945,9 @@
 "answer": "uguisu",
 "choices": [
 "kibitaki",
-"uguisu",
-"suzume",
-"jou_bitaki"
+"mozu",
+"enaga",
+"uguisu"
 ]
 },
 {
@@ -956,10 +956,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"enaga",
+"kogera",
 "hiyodori",
-"hibari",
-"aoji"
+"uguisu",
+"ikaru"
 ]
 },
 {
@@ -968,10 +968,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"mejiro",
-"shirohara",
-"ikaru",
-"enaga"
+"aoji",
+"enaga",
+"aosagi",
+"hiyodori"
 ]
 },
 {
@@ -980,10 +980,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"shijukara",
 "yamagara",
-"aoji",
-"kijibato"
+"kawasemi",
+"aosagi",
+"aoji"
 ]
 },
 {
@@ -992,10 +992,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"kogera",
-"yamagara",
+"kawarahiwa",
 "ikaru",
-"kibitaki"
+"enaga",
+"aoji"
 ]
 },
 {
@@ -1004,10 +1004,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"hibari",
-"kawasemi",
-"kogera",
-"kawarahiwa"
+"aosagi",
+"kawarahiwa",
+"uguisu",
+"hashibuto"
 ]
 },
 {
@@ -1016,8 +1016,8 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"yamagara",
 "kawasemi",
+"hiyodori",
 "mozu",
 "aoji"
 ]
@@ -1028,10 +1028,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"enaga",
-"suzume",
 "kawarahiwa",
-"ikaru"
+"uguisu",
+"hakusekirei",
+"suzume"
 ]
 },
 {
@@ -1040,9 +1040,9 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"ikaru",
+"uso",
+"hiyodori",
 "shijukara",
-"aoji",
 "enaga"
 ]
 },
@@ -1052,10 +1052,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"jou_bitaki",
-"kibitaki",
-"enaga",
-"mejiro"
+"aosagi",
+"mejiro",
+"shijukara",
+"hibari"
 ]
 },
 {
@@ -1066,8 +1066,8 @@
 "choices": [
 "hiyodori",
 "kakesu",
-"yamagara",
-"kawarahiwa"
+"aoji",
+"shime"
 ]
 },
 {
@@ -1076,10 +1076,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"kogera",
-"uguisu",
-"mejiro",
-"suzume"
+"aosagi",
+"hibari",
+"hakusekirei",
+"uguisu"
 ]
 },
 {
@@ -1088,10 +1088,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kibitaki",
+"shime",
 "hiyodori",
-"mozu",
-"enaga"
+"jou_bitaki",
+"mozu"
 ]
 },
 {
@@ -1100,10 +1100,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"hibari",
-"ikaru",
-"tsubame",
-"enaga"
+"hashibuto",
+"aosagi",
+"enaga",
+"aoji"
 ]
 },
 {
@@ -1112,10 +1112,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"shijukara",
-"mejiro",
-"tsubame",
-"mozu"
+"hibari",
+"jou_bitaki",
+"hakusekirei",
+"tsubame"
 ]
 },
 {
@@ -1124,10 +1124,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"enaga",
-"kakesu",
+"yamagara",
 "kibitaki",
-"ikaru"
+"suzume",
+"shime"
 ]
 },
 {
@@ -1136,10 +1136,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kawarahiwa",
-"kijibato",
-"kibitaki",
-"yamagara"
+"suzume",
+"yamagara",
+"uguisu",
+"mozu"
 ]
 },
 {
@@ -1148,10 +1148,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"kibitaki",
+"hashibuto",
+"kogera",
 "ikaru",
-"mozu",
-"aoji"
+"kakesu"
 ]
 },
 {
@@ -1160,10 +1160,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"suzume",
+"jou_bitaki",
+"yamagara",
 "enaga",
-"kawarahiwa",
-"kibitaki"
+"kawarahiwa"
 ]
 },
 {
@@ -1172,10 +1172,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"jou_bitaki",
-"aoji",
+"kakesu",
 "kawasemi",
-"tsubame"
+"shime",
+"enaga"
 ]
 },
 {
@@ -1184,10 +1184,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"enaga",
-"jou_bitaki",
-"kawasemi",
-"suzume"
+"aosagi",
+"suzume",
+"kibitaki",
+"mozu"
 ]
 },
 {
@@ -1196,10 +1196,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"hibari",
 "shijukara",
-"kakesu",
-"yamagara"
+"isohiyodori",
+"hibari",
+"aoji"
 ]
 },
 {
@@ -1208,10 +1208,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kibitaki",
-"mejiro",
-"shijukara",
-"jou_bitaki"
+"aosagi",
+"jou_bitaki",
+"kogera",
+"mejiro"
 ]
 },
 {
@@ -1220,10 +1220,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
+"kogera",
 "enaga",
-"aoji",
 "kakesu",
-"kibitaki"
+"hiyodori"
 ]
 },
 {
@@ -1232,10 +1232,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"kijibato",
-"mejiro",
-"yamagara",
-"uguisu"
+"kogera",
+"uguisu",
+"hibari",
+"shirohara"
 ]
 },
 {
@@ -1244,10 +1244,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kawarahiwa",
+"aosagi",
 "hiyodori",
-"kibitaki",
-"aoji"
+"aoji",
+"yamagara"
 ]
 },
 {
@@ -1256,10 +1256,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"shirohara",
-"enaga",
-"ikaru",
-"kogera"
+"suzume",
+"aosagi",
+"hashibuto",
+"enaga"
 ]
 },
 {
@@ -1268,10 +1268,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
+"enaga",
 "tsubame",
-"aoji",
-"ikaru",
-"kakesu"
+"hakusekirei",
+"kawasemi"
 ]
 },
 {
@@ -1280,10 +1280,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"shirohara",
-"enaga",
-"shijukara",
-"kibitaki"
+"isohiyodori",
+"kibitaki",
+"mozu",
+"hibari"
 ]
 },
 {
@@ -1292,9 +1292,9 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"ikaru",
-"yamagara",
+"shijukara",
 "kijibato",
+"yamagara",
 "aoji"
 ]
 },
@@ -1304,10 +1304,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"suzume",
-"ikaru",
-"hiyodori",
-"mozu"
+"hakusekirei",
+"jou_bitaki",
+"shijukara",
+"ikaru"
 ]
 },
 {
@@ -1316,10 +1316,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"kawarahiwa",
 "aoji",
-"uguisu",
-"kibitaki"
+"kawarahiwa",
+"hashibuto",
+"uguisu"
 ]
 },
 {
@@ -1328,10 +1328,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kawarahiwa",
-"yamagara",
-"enaga",
-"kawasemi"
+"suzume",
+"kawasemi",
+"shijukara",
+"ikaru"
 ]
 },
 {
@@ -1340,10 +1340,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"ikaru",
-"hibari",
 "suzume",
-"kakesu"
+"aoji",
+"shijukara",
+"enaga"
 ]
 },
 {
@@ -1352,10 +1352,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"enaga",
+"hashibuto",
 "shijukara",
-"hibari",
-"kawasemi"
+"kibitaki",
+"kakesu"
 ]
 },
 {
@@ -1364,10 +1364,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"enaga",
-"kijibato",
-"uguisu",
-"mejiro"
+"aosagi",
+"mejiro",
+"kakesu",
+"hakusekirei"
 ]
 },
 {
@@ -1376,10 +1376,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"yamagara",
 "kakesu",
-"aoji",
-"hibari"
+"enaga",
+"kawarahiwa",
+"hashibuto"
 ]
 },
 {
@@ -1388,10 +1388,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"mejiro",
-"uguisu",
-"hiyodori",
-"suzume"
+"shime",
+"hakusekirei",
+"mozu",
+"uguisu"
 ]
 },
 {
@@ -1401,9 +1401,9 @@
 "answer": "hiyodori",
 "choices": [
 "kogera",
+"ikaru",
 "hiyodori",
-"hibari",
-"shirohara"
+"kibitaki"
 ]
 },
 {
@@ -1412,10 +1412,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kogera",
-"kakesu",
-"suzume",
-"enaga"
+"uguisu",
+"mozu",
+"enaga",
+"kakesu"
 ]
 },
 {
@@ -1424,10 +1424,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"hiyodori",
+"hashibuto",
 "tsubame",
-"kawasemi",
-"hibari"
+"isohiyodori",
+"mozu"
 ]
 },
 {
@@ -1436,10 +1436,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"kawasemi",
-"kibitaki",
-"enaga",
-"tsubame"
+"jou_bitaki",
+"hiyodori",
+"ikaru",
+"kibitaki"
 ]
 },
 {
@@ -1448,10 +1448,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
+"kawarahiwa",
 "yamagara",
-"hibari",
-"kawasemi",
-"aoji"
+"isohiyodori",
+"kakesu"
 ]
 },
 {
@@ -1460,10 +1460,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"enaga",
-"shijukara",
-"hiyodori",
-"ikaru"
+"hibari",
+"ikaru",
+"aosagi",
+"suzume"
 ]
 },
 {
@@ -1472,10 +1472,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"kakesu",
-"kawarahiwa",
-"jou_bitaki",
-"hiyodori"
+"hibari",
+"hiyodori",
+"hakusekirei",
+"kawarahiwa"
 ]
 },
 {
@@ -1484,10 +1484,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"hibari",
-"mozu",
+"enaga",
 "kawasemi",
-"enaga"
+"hakusekirei",
+"kibitaki"
 ]
 },
 {
@@ -1496,10 +1496,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"yamagara",
-"hibari",
-"enaga",
-"suzume"
+"mejiro",
+"suzume",
+"hakusekirei",
+"hibari"
 ]
 },
 {
@@ -1508,10 +1508,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"kibitaki",
 "shijukara",
-"hibari",
-"aoji"
+"enaga",
+"hashibuto",
+"yamagara"
 ]
 },
 {
@@ -1520,10 +1520,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"shijukara",
-"mejiro",
-"kawarahiwa",
-"hiyodori"
+"jou_bitaki",
+"tsubame",
+"aosagi",
+"mejiro"
 ]
 },
 {
@@ -1532,10 +1532,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"hibari",
+"enaga",
 "kakesu",
-"kogera",
-"ikaru"
+"hashibuto",
+"kibitaki"
 ]
 },
 {
@@ -1544,10 +1544,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"tsubame",
-"hiyodori",
-"jou_bitaki",
-"uguisu"
+"aosagi",
+"uguisu",
+"hakusekirei",
+"jou_bitaki"
 ]
 },
 {
@@ -1556,10 +1556,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"mejiro",
-"hiyodori",
 "yamagara",
-"aoji"
+"hiyodori",
+"jou_bitaki",
+"suzume"
 ]
 },
 {
@@ -1568,10 +1568,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"hibari",
-"enaga",
+"suzume",
 "kawarahiwa",
-"ikaru"
+"tsubame",
+"enaga"
 ]
 },
 {
@@ -1580,10 +1580,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"ikaru",
+"enaga",
+"shijukara",
 "tsubame",
-"aoji",
-"mejiro"
+"kijibato"
 ]
 },
 {
@@ -1593,9 +1593,9 @@
 "answer": "kibitaki",
 "choices": [
 "hiyodori",
-"kawasemi",
 "kibitaki",
-"aoji"
+"aoji",
+"hashibuto"
 ]
 },
 {
@@ -1604,10 +1604,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"ikaru",
-"mozu",
-"yamagara",
-"kawasemi"
+"suzume",
+"enaga",
+"hakusekirei",
+"yamagara"
 ]
 },
 {
@@ -1616,10 +1616,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"tsubame",
-"aoji",
+"kawarahiwa",
+"hashibuto",
 "ikaru",
-"mozu"
+"aoji"
 ]
 },
 {
@@ -1628,10 +1628,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"shirohara",
-"kogera",
-"kakesu",
-"kawarahiwa"
+"hashibuto",
+"jou_bitaki",
+"kawarahiwa",
+"ikaru"
 ]
 },
 {
@@ -1640,10 +1640,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"tsubame",
+"enaga",
+"aoji",
 "kawasemi",
-"mozu",
-"kogera"
+"isohiyodori"
 ]
 },
 {
@@ -1652,10 +1652,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"yamagara",
-"enaga",
-"suzume",
-"jou_bitaki"
+"shirohara",
+"hibari",
+"kibitaki",
+"suzume"
 ]
 },
 {
@@ -1664,10 +1664,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"ikaru",
-"aoji",
+"yamagara",
 "shijukara",
-"tsubame"
+"aoji",
+"hiyodori"
 ]
 },
 {
@@ -1676,10 +1676,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"shijukara",
-"hiyodori",
-"kibitaki",
-"mejiro"
+"uguisu",
+"mejiro",
+"jou_bitaki",
+"hakusekirei"
 ]
 },
 {
@@ -1688,10 +1688,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"aoji",
 "kakesu",
-"uguisu",
-"kawarahiwa"
+"kibitaki",
+"suzume",
+"shime"
 ]
 },
 {
@@ -1700,10 +1700,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"kogera",
-"uguisu",
-"enaga",
-"aoji"
+"kawarahiwa",
+"hakusekirei",
+"yamagara",
+"uguisu"
 ]
 },
 {
@@ -1712,10 +1712,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"enaga",
 "kakesu",
-"shirohara",
-"hiyodori"
+"hiyodori",
+"tsubame",
+"kawasemi"
 ]
 },
 {
@@ -1724,10 +1724,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"mejiro",
-"aoji",
 "enaga",
-"hiyodori"
+"hakusekirei",
+"aosagi",
+"kawarahiwa"
 ]
 },
 {
@@ -1736,10 +1736,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"enaga",
-"mozu",
-"tsubame",
-"jou_bitaki"
+"aosagi",
+"yamagara",
+"kijibato",
+"tsubame"
 ]
 },
 {
@@ -1748,10 +1748,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
+"hashibuto",
 "enaga",
-"hibari",
 "kibitaki",
-"kakesu"
+"suzume"
 ]
 },
 {
@@ -1760,10 +1760,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"enaga",
-"tsubame",
-"jou_bitaki",
-"yamagara"
+"aosagi",
+"yamagara",
+"kawasemi",
+"aoji"
 ]
 },
 {
@@ -1772,10 +1772,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"hiyodori",
-"kibitaki",
+"kakesu",
 "ikaru",
-"hibari"
+"hashibuto",
+"enaga"
 ]
 },
 {
@@ -1784,10 +1784,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"enaga",
-"kibitaki",
-"kawarahiwa",
-"jou_bitaki"
+"suzume",
+"hibari",
+"hakusekirei",
+"kawarahiwa"
 ]
 },
 {
@@ -1796,10 +1796,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"hibari",
-"shirohara",
+"enaga",
 "kawasemi",
-"kogera"
+"kogera",
+"isohiyodori"
 ]
 },
 {
@@ -1808,10 +1808,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"hibari",
-"hiyodori",
-"enaga",
-"suzume"
+"mozu",
+"jou_bitaki",
+"suzume",
+"kawarahiwa"
 ]
 },
 {
@@ -1820,10 +1820,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"kawasemi",
+"yamagara",
+"hiyodori",
 "shijukara",
-"hibari",
-"kijibato"
+"aoji"
 ]
 },
 {
@@ -1832,10 +1832,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
+"enaga",
 "mejiro",
-"aoji",
-"kakesu",
-"shijukara"
+"shirohara",
+"aoji"
 ]
 },
 {
@@ -1844,10 +1844,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"enaga",
 "kijibato",
-"mejiro",
-"kakesu"
+"aosagi",
+"kakesu",
+"mozu"
 ]
 },
 {
@@ -1856,10 +1856,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"ikaru",
+"shirohara",
+"aoji",
 "uguisu",
-"mejiro",
-"aoji"
+"isohiyodori"
 ]
 },
 {
@@ -1868,10 +1868,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
+"shime",
 "shijukara",
-"hiyodori",
-"yamagara",
-"kawarahiwa"
+"kogera",
+"hiyodori"
 ]
 },
 {
@@ -1880,10 +1880,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
+"aoji",
 "enaga",
-"yamagara",
-"tsubame",
-"kijibato"
+"hashibuto",
+"hakusekirei"
 ]
 },
 {
@@ -1892,10 +1892,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"kakesu",
-"mozu",
+"uguisu",
+"tsubame",
 "jou_bitaki",
-"tsubame"
+"mejiro"
 ]
 },
 {
@@ -1904,10 +1904,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"hiyodori",
-"kawasemi",
 "kibitaki",
-"aoji"
+"hiyodori",
+"hashibuto",
+"shime"
 ]
 },
 {
@@ -1916,10 +1916,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"enaga",
-"mozu",
-"yamagara",
-"hiyodori"
+"aosagi",
+"hakusekirei",
+"kijibato",
+"yamagara"
 ]
 },
 {
@@ -1928,10 +1928,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
+"hashibuto",
+"enaga",
 "ikaru",
-"aoji",
-"kogera",
-"hibari"
+"yamagara"
 ]
 },
 {
@@ -1940,10 +1940,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"enaga",
-"jou_bitaki",
-"kogera",
-"kawarahiwa"
+"isohiyodori",
+"aosagi",
+"kawarahiwa",
+"kakesu"
 ]
 },
 {
@@ -1952,10 +1952,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"mozu",
-"kawasemi",
-"hiyodori",
-"aoji"
+"kibitaki",
+"hakusekirei",
+"tsubame",
+"kawasemi"
 ]
 },
 {
@@ -1964,10 +1964,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"mozu",
-"suzume",
 "tsubame",
-"kawasemi"
+"enaga",
+"suzume",
+"shirohara"
 ]
 },
 {
@@ -1977,9 +1977,9 @@
 "answer": "shijukara",
 "choices": [
 "hibari",
-"mejiro",
-"ikaru",
-"shijukara"
+"kawasemi",
+"shijukara",
+"kijibato"
 ]
 },
 {
@@ -1988,10 +1988,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kawasemi",
+"enaga",
 "mejiro",
-"shirohara",
-"aoji"
+"hashibuto",
+"aosagi"
 ]
 },
 {
@@ -2000,10 +2000,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"shirohara",
-"kakesu",
-"ikaru",
-"aoji"
+"kogera",
+"kawasemi",
+"shime",
+"kakesu"
 ]
 },
 {
@@ -2012,10 +2012,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
+"kawasemi",
 "uguisu",
-"ikaru",
-"kakesu",
-"kawasemi"
+"shijukara",
+"shirohara"
 ]
 },
 {
@@ -2024,10 +2024,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"shijukara",
-"kawarahiwa",
-"kakesu",
-"hiyodori"
+"isohiyodori",
+"hiyodori",
+"mozu",
+"hibari"
 ]
 },
 {
@@ -2036,10 +2036,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"mejiro",
+"kibitaki",
+"hibari",
 "enaga",
-"aoji",
-"kogera"
+"kawarahiwa"
 ]
 },
 {
@@ -2048,10 +2048,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"enaga",
-"tsubame",
-"ikaru",
-"kawarahiwa"
+"mejiro",
+"jou_bitaki",
+"kibitaki",
+"tsubame"
 ]
 },
 {
@@ -2060,10 +2060,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
+"enaga",
 "kibitaki",
-"kogera",
-"yamagara",
-"mozu"
+"isohiyodori",
+"shime"
 ]
 },
 {
@@ -2072,10 +2072,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kawasemi",
 "yamagara",
-"tsubame",
-"hibari"
+"uso",
+"enaga",
+"kijibato"
 ]
 },
 {
@@ -2084,10 +2084,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"shijukara",
-"ikaru",
-"hiyodori",
-"mozu"
+"hakusekirei",
+"yamagara",
+"aosagi",
+"ikaru"
 ]
 },
 {
@@ -2096,10 +2096,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"yamagara",
+"uguisu",
 "kawarahiwa",
-"aoji",
-"mozu"
+"suzume",
+"enaga"
 ]
 },
 {
@@ -2108,10 +2108,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kijibato",
-"jou_bitaki",
-"uguisu",
-"kawasemi"
+"suzume",
+"kawasemi",
+"hiyodori",
+"aoji"
 ]
 },
 {
@@ -2120,10 +2120,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"ikaru",
+"kijibato",
 "suzume",
-"kibitaki",
-"aoji"
+"aoji",
+"kakesu"
 ]
 },
 {
@@ -2132,10 +2132,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"yamagara",
-"shijukara",
-"tsubame",
-"kijibato"
+"hiyodori",
+"hakusekirei",
+"ikaru",
+"shijukara"
 ]
 },
 {
@@ -2144,10 +2144,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kijibato",
+"enaga",
+"yamagara",
 "mejiro",
-"aoji",
-"jou_bitaki"
+"hiyodori"
 ]
 },
 {
@@ -2156,10 +2156,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"enaga",
-"kijibato",
-"shijukara",
-"kakesu"
+"hakusekirei",
+"kawasemi",
+"kakesu",
+"kijibato"
 ]
 },
 {
@@ -2168,10 +2168,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"kijibato",
+"enaga",
+"hashibuto",
 "uguisu",
-"shijukara",
-"kakesu"
+"isohiyodori"
 ]
 },
 {
@@ -2180,10 +2180,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kibitaki",
-"hiyodori",
-"enaga",
-"kakesu"
+"kogera",
+"hakusekirei",
+"uguisu",
+"hiyodori"
 ]
 },
 {
@@ -2192,10 +2192,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"tsubame",
-"hiyodori",
-"kibitaki",
-"enaga"
+"shime",
+"hashibuto",
+"enaga",
+"suzume"
 ]
 },
 {
@@ -2204,10 +2204,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
+"hashibuto",
 "shijukara",
 "tsubame",
-"yamagara",
-"ikaru"
+"yamagara"
 ]
 },
 {
@@ -2216,10 +2216,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"ikaru",
-"kibitaki",
-"jou_bitaki",
-"hiyodori"
+"aosagi",
+"kakesu",
+"suzume",
+"kibitaki"
 ]
 },
 {
@@ -2228,10 +2228,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"tsubame",
-"ikaru",
+"mejiro",
 "yamagara",
-"hibari"
+"aoji",
+"hashibuto"
 ]
 },
 {
@@ -2240,10 +2240,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"kakesu",
-"jou_bitaki",
+"uguisu",
+"kawarahiwa",
 "shijukara",
-"kawarahiwa"
+"hashibuto"
 ]
 },
 {
@@ -2252,9 +2252,9 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kakesu",
 "kawasemi",
-"hiyodori",
+"isohiyodori",
+"suzume",
 "aoji"
 ]
 },
@@ -2264,10 +2264,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"uguisu",
-"suzume",
-"kakesu",
-"yamagara"
+"aosagi",
+"hakusekirei",
+"hibari",
+"suzume"
 ]
 },
 {
@@ -2276,10 +2276,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"jou_bitaki",
+"kakesu",
 "shijukara",
-"aoji",
-"kijibato"
+"ikaru",
+"aoji"
 ]
 },
 {
@@ -2288,10 +2288,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kijibato",
-"shijukara",
-"uguisu",
-"mejiro"
+"aosagi",
+"mejiro",
+"suzume",
+"shirohara"
 ]
 },
 {
@@ -2300,9 +2300,9 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"ikaru",
+"enaga",
 "kakesu",
-"kawasemi",
+"aoji",
 "yamagara"
 ]
 },
@@ -2312,10 +2312,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"yamagara",
-"hibari",
+"hashibuto",
+"aoji",
 "uguisu",
-"kawasemi"
+"enaga"
 ]
 },
 {
@@ -2324,10 +2324,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"enaga",
-"ikaru",
-"kijibato",
-"hiyodori"
+"jou_bitaki",
+"hiyodori",
+"hakusekirei",
+"kogera"
 ]
 },
 {
@@ -2336,10 +2336,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"yamagara",
-"jou_bitaki",
+"shijukara",
 "enaga",
-"hiyodori"
+"kibitaki",
+"yamagara"
 ]
 },
 {
@@ -2348,10 +2348,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
+"mozu",
+"jou_bitaki",
 "hiyodori",
-"shirohara",
-"tsubame",
-"jou_bitaki"
+"tsubame"
 ]
 },
 {
@@ -2360,10 +2360,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"uguisu",
-"hibari",
+"kogera",
 "kibitaki",
-"shirohara"
+"hakusekirei",
+"shime"
 ]
 },
 {
@@ -2372,10 +2372,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"ikaru",
-"kogera",
-"mejiro",
-"yamagara"
+"hakusekirei",
+"hiyodori",
+"yamagara",
+"mejiro"
 ]
 },
 {
@@ -2384,10 +2384,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"aoji",
+"jou_bitaki",
+"enaga",
 "kawarahiwa",
-"hiyodori",
-"mozu"
+"uguisu"
 ]
 },
 {
@@ -2396,10 +2396,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"tsubame",
-"kawasemi",
 "kakesu",
-"uguisu"
+"hibari",
+"ikaru",
+"kawasemi"
 ]
 },
 {
@@ -2408,10 +2408,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kakesu",
-"ikaru",
+"aoji",
 "suzume",
-"aoji"
+"kakesu",
+"hashibuto"
 ]
 },
 {
@@ -2420,10 +2420,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"enaga",
-"yamagara",
-"shirohara",
-"shijukara"
+"hakusekirei",
+"shijukara",
+"jou_bitaki",
+"hibari"
 ]
 },
 {
@@ -2432,10 +2432,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kibitaki",
+"hibari",
 "mejiro",
-"kawasemi",
-"yamagara"
+"hiyodori",
+"kawasemi"
 ]
 },
 {
@@ -2444,10 +2444,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"enaga",
-"kakesu",
-"tsubame",
-"hiyodori"
+"yamagara",
+"suzume",
+"jou_bitaki",
+"kakesu"
 ]
 },
 {
@@ -2457,9 +2457,9 @@
 "answer": "uguisu",
 "choices": [
 "enaga",
-"aoji",
 "uguisu",
-"hibari"
+"mozu",
+"shirohara"
 ]
 },
 {
@@ -2468,10 +2468,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"ikaru",
-"yamagara",
-"shijukara",
-"hiyodori"
+"kakesu",
+"hiyodori",
+"hakusekirei",
+"kibitaki"
 ]
 },
 {
@@ -2480,10 +2480,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kawarahiwa",
+"hiyodori",
+"jou_bitaki",
 "enaga",
-"ikaru",
-"tsubame"
+"hibari"
 ]
 },
 {
@@ -2492,10 +2492,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"enaga",
-"tsubame",
+"hakusekirei",
+"hibari",
 "shijukara",
-"hiyodori"
+"tsubame"
 ]
 },
 {
@@ -2504,10 +2504,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"ikaru",
-"kibitaki",
 "aoji",
-"kawasemi"
+"kibitaki",
+"mejiro",
+"hashibuto"
 ]
 },
 {
@@ -2516,10 +2516,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"enaga",
-"kijibato",
-"kawarahiwa",
-"yamagara"
+"aosagi",
+"yamagara",
+"shijukara",
+"shirohara"
 ]
 },
 {
@@ -2528,10 +2528,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"hibari",
 "kawarahiwa",
-"kakesu",
-"kogera"
+"aoji",
+"isohiyodori",
+"hiyodori"
 ]
 },
 {
@@ -2540,10 +2540,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"enaga",
-"kawasemi",
-"aoji",
-"hiyodori"
+"hibari",
+"hashibuto",
+"aosagi",
+"kawasemi"
 ]
 },
 {
@@ -2552,10 +2552,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kibitaki",
-"kawarahiwa",
-"enaga",
-"suzume"
+"jou_bitaki",
+"suzume",
+"yamagara",
+"shirohara"
 ]
 },
 {
@@ -2564,10 +2564,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"kijibato",
-"mejiro",
+"hashibuto",
 "shijukara",
-"hibari"
+"kijibato",
+"kawasemi"
 ]
 },
 {
@@ -2576,10 +2576,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"tsubame",
-"enaga",
-"mejiro",
-"kijibato"
+"aosagi",
+"kijibato",
+"shijukara",
+"mejiro"
 ]
 },
 {
@@ -2588,10 +2588,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"yamagara",
-"hibari",
+"hakusekirei",
+"enaga",
 "kakesu",
-"aoji"
+"isohiyodori"
 ]
 },
 {
@@ -2600,10 +2600,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"suzume",
 "hiyodori",
-"hibari",
-"uguisu"
+"mejiro",
+"uguisu",
+"uso"
 ]
 },
 {
@@ -2612,9 +2612,9 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kogera",
+"suzume",
+"jou_bitaki",
 "hiyodori",
-"shijukara",
 "hibari"
 ]
 },
@@ -2624,10 +2624,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kawarahiwa",
-"hibari",
-"enaga",
-"mozu"
+"hiyodori",
+"uguisu",
+"hashibuto",
+"enaga"
 ]
 },
 {
@@ -2636,10 +2636,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"kawasemi",
-"yamagara",
+"hashibuto",
 "tsubame",
-"kijibato"
+"aoji",
+"uguisu"
 ]
 },
 {
@@ -2648,10 +2648,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"enaga",
-"hiyodori",
-"jou_bitaki",
-"kibitaki"
+"uso",
+"kibitaki",
+"aosagi",
+"kawasemi"
 ]
 },
 {
@@ -2660,10 +2660,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"aoji",
 "yamagara",
-"uguisu",
-"mejiro"
+"mejiro",
+"kibitaki",
+"hashibuto"
 ]
 },
 {
@@ -2672,10 +2672,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
+"mozu",
 "kawarahiwa",
-"kakesu",
-"kibitaki",
-"enaga"
+"hakusekirei",
+"hashibuto"
 ]
 },
 {
@@ -2684,10 +2684,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"enaga",
-"mejiro",
-"kijibato",
-"kawasemi"
+"shime",
+"kawasemi",
+"hashibuto",
+"mozu"
 ]
 },
 {
@@ -2696,10 +2696,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"hibari",
-"kijibato",
 "suzume",
-"aoji"
+"uguisu",
+"kakesu",
+"shijukara"
 ]
 },
 {
@@ -2708,10 +2708,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"enaga",
-"kibitaki",
-"shijukara",
-"kawarahiwa"
+"uguisu",
+"kawasemi",
+"hibari",
+"shijukara"
 ]
 },
 {
@@ -2720,10 +2720,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"yamagara",
-"aoji",
+"isohiyodori",
 "mejiro",
-"shirohara"
+"hakusekirei",
+"aoji"
 ]
 },
 {
@@ -2732,10 +2732,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"mejiro",
-"hiyodori",
-"hibari",
-"kakesu"
+"aosagi",
+"kakesu",
+"hashibuto",
+"shirohara"
 ]
 },
 {
@@ -2744,10 +2744,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"kijibato",
-"shijukara",
+"isohiyodori",
 "uguisu",
-"aoji"
+"aoji",
+"shijukara"
 ]
 },
 {
@@ -2756,10 +2756,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"mejiro",
-"shirohara",
-"hiyodori",
-"jou_bitaki"
+"kakesu",
+"aosagi",
+"hakusekirei",
+"hiyodori"
 ]
 },
 {
@@ -2768,10 +2768,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"hiyodori",
-"shirohara",
+"kawarahiwa",
+"tsubame",
 "enaga",
-"kawarahiwa"
+"aoji"
 ]
 },
 {
@@ -2780,10 +2780,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"kakesu",
-"hiyodori",
-"enaga",
-"tsubame"
+"ikaru",
+"aosagi",
+"tsubame",
+"suzume"
 ]
 },
 {
@@ -2792,10 +2792,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"tsubame",
-"kibitaki",
-"enaga",
-"kogera"
+"kakesu",
+"ikaru",
+"isohiyodori",
+"kibitaki"
 ]
 },
 {
@@ -2804,10 +2804,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"yamagara",
-"aoji",
 "enaga",
-"ikaru"
+"tsubame",
+"yamagara",
+"aoji"
 ]
 },
 {
@@ -2816,10 +2816,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"kakesu",
-"jou_bitaki",
-"tsubame",
-"kawarahiwa"
+"ikaru",
+"aosagi",
+"kawarahiwa",
+"kijibato"
 ]
 },
 {
@@ -2828,10 +2828,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kijibato",
+"hiyodori",
+"aoji",
 "kawasemi",
-"kakesu",
-"aoji"
+"suzume"
 ]
 },
 {
@@ -2840,10 +2840,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"yamagara",
-"suzume",
-"shijukara",
-"kawarahiwa"
+"kakesu",
+"jou_bitaki",
+"isohiyodori",
+"suzume"
 ]
 },
 {
@@ -2852,10 +2852,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
+"mozu",
 "shijukara",
-"mejiro",
-"shirohara",
-"kawasemi"
+"hashibuto",
+"kijibato"
 ]
 },
 {
@@ -2864,10 +2864,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"enaga",
-"kakesu",
 "kibitaki",
-"mejiro"
+"mejiro",
+"aosagi",
+"uso"
 ]
 },
 {
@@ -2876,10 +2876,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"mozu",
-"hibari",
 "kakesu",
-"aoji"
+"hashibuto",
+"shijukara",
+"enaga"
 ]
 },
 {
@@ -2888,10 +2888,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
+"shijukara",
+"shime",
 "enaga",
-"mozu",
-"uguisu",
-"hiyodori"
+"uguisu"
 ]
 },
 {
@@ -2900,10 +2900,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
+"kibitaki",
 "hiyodori",
-"aoji",
-"mozu",
-"kawarahiwa"
+"ikaru",
+"aoji"
 ]
 },
 {
@@ -2912,10 +2912,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"yamagara",
 "enaga",
-"aoji",
-"jou_bitaki"
+"hibari",
+"aosagi",
+"yamagara"
 ]
 },
 {
@@ -2924,10 +2924,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"hiyodori",
-"tsubame",
-"yamagara",
-"jou_bitaki"
+"aosagi",
+"hibari",
+"shijukara",
+"tsubame"
 ]
 },
 {
@@ -2936,10 +2936,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"enaga",
+"jou_bitaki",
+"uguisu",
 "kibitaki",
-"ikaru",
-"aoji"
+"isohiyodori"
 ]
 },
 {
@@ -2948,10 +2948,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"tsubame",
-"enaga",
-"shijukara",
-"ikaru"
+"aosagi",
+"ikaru",
+"hibari",
+"aoji"
 ]
 },
 {
@@ -2960,10 +2960,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kibitaki",
+"enaga",
 "yamagara",
 "kawasemi",
-"kijibato"
+"isohiyodori"
 ]
 },
 {
@@ -2972,10 +2972,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"kibitaki",
-"kawarahiwa",
-"shijukara",
-"uguisu"
+"enaga",
+"isohiyodori",
+"shime",
+"kawarahiwa"
 ]
 },
 {
@@ -2984,10 +2984,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
+"enaga",
 "kawasemi",
-"hibari",
-"tsubame",
-"aoji"
+"uguisu",
+"shime"
 ]
 },
 {
@@ -2996,10 +2996,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kibitaki",
-"enaga",
-"ikaru",
-"suzume"
+"aosagi",
+"jou_bitaki",
+"suzume",
+"kawasemi"
 ]
 },
 {
@@ -3008,10 +3008,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"kakesu",
+"mejiro",
+"enaga",
 "shijukara",
-"aoji",
-"hibari"
+"isohiyodori"
 ]
 },
 {
@@ -3020,10 +3020,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"enaga",
-"mejiro",
 "hiyodori",
-"kawasemi"
+"ikaru",
+"kijibato",
+"mejiro"
 ]
 },
 {
@@ -3032,10 +3032,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kogera",
-"mozu",
-"kijibato",
-"kakesu"
+"shime",
+"kakesu",
+"mejiro",
+"kawasemi"
 ]
 },
 {
@@ -3044,10 +3044,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"jou_bitaki",
+"kijibato",
+"mejiro",
 "uguisu",
-"ikaru",
-"yamagara"
+"shirohara"
 ]
 },
 {
@@ -3056,10 +3056,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"jou_bitaki",
-"hiyodori",
 "ikaru",
-"shijukara"
+"kogera",
+"aosagi",
+"hiyodori"
 ]
 },
 {
@@ -3068,10 +3068,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kogera",
+"uguisu",
 "enaga",
-"aoji",
-"yamagara"
+"kijibato",
+"ikaru"
 ]
 },
 {
@@ -3080,10 +3080,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"jou_bitaki",
-"uguisu",
-"yamagara",
-"tsubame"
+"kogera",
+"tsubame",
+"mejiro",
+"hakusekirei"
 ]
 },
 {
@@ -3092,10 +3092,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"ikaru",
 "kibitaki",
-"tsubame",
-"kakesu"
+"hashibuto",
+"isohiyodori",
+"enaga"
 ]
 },
 {
@@ -3104,10 +3104,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
+"tsubame",
+"hakusekirei",
 "yamagara",
-"ikaru",
-"shirohara",
-"kibitaki"
+"ikaru"
 ]
 },
 {
@@ -3116,10 +3116,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"shijukara",
+"hashibuto",
+"hiyodori",
 "yamagara",
-"aoji",
-"enaga"
+"kawasemi"
 ]
 },
 {
@@ -3128,10 +3128,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"enaga",
-"jou_bitaki",
-"ikaru",
-"kawarahiwa"
+"kakesu",
+"kibitaki",
+"kawarahiwa",
+"aoji"
 ]
 },
 {
@@ -3140,10 +3140,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"hibari",
+"enaga",
 "kawasemi",
-"hiyodori",
-"mozu"
+"aoji",
+"jou_bitaki"
 ]
 },
 {
@@ -3152,10 +3152,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kijibato",
-"ikaru",
+"kibitaki",
+"enaga",
 "suzume",
-"tsubame"
+"aoji"
 ]
 },
 {
@@ -3164,10 +3164,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"mejiro",
-"kijibato",
-"yamagara",
-"shijukara"
+"aosagi",
+"hakusekirei",
+"shijukara",
+"kawarahiwa"
 ]
 },
 {
@@ -3176,10 +3176,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"hibari",
+"isohiyodori",
+"kijibato",
 "mejiro",
-"tsubame",
-"shirohara"
+"hashibuto"
 ]
 },
 {
@@ -3188,10 +3188,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"ikaru",
-"kakesu",
-"kijibato",
-"kogera"
+"hibari",
+"aosagi",
+"tsubame",
+"kakesu"
 ]
 },
 {
@@ -3200,10 +3200,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"suzume",
-"kawasemi",
+"enaga",
 "uguisu",
-"ikaru"
+"kawasemi",
+"aoji"
 ]
 },
 {
@@ -3212,10 +3212,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kogera",
-"uguisu",
-"kakesu",
-"hiyodori"
+"hibari",
+"hiyodori",
+"aosagi",
+"mejiro"
 ]
 },
 {
@@ -3224,10 +3224,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"jou_bitaki",
 "enaga",
-"ikaru",
-"aoji"
+"yamagara",
+"jou_bitaki",
+"kogera"
 ]
 },
 {
@@ -3236,10 +3236,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"kawarahiwa",
-"tsubame",
-"jou_bitaki",
-"ikaru"
+"shime",
+"yamagara",
+"aosagi",
+"tsubame"
 ]
 },
 {
@@ -3248,10 +3248,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"enaga",
+"suzume",
 "kibitaki",
-"tsubame",
-"ikaru"
+"kawasemi",
+"aoji"
 ]
 },
 {
@@ -3260,10 +3260,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"shijukara",
-"enaga",
-"shirohara",
-"ikaru"
+"kakesu",
+"ikaru",
+"hakusekirei",
+"kawarahiwa"
 ]
 },
 {
@@ -3272,10 +3272,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"uguisu",
+"hakusekirei",
 "enaga",
-"yamagara",
-"shirohara"
+"suzume",
+"yamagara"
 ]
 },
 {
@@ -3284,10 +3284,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"kibitaki",
-"yamagara",
+"hiyodori",
 "kawarahiwa",
-"ikaru"
+"hakusekirei",
+"enaga"
 ]
 },
 {
@@ -3296,10 +3296,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kakesu",
-"kogera",
+"isohiyodori",
+"kawasemi",
 "kijibato",
-"kawasemi"
+"hibari"
 ]
 },
 {
@@ -3308,10 +3308,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"mejiro",
-"ikaru",
+"kijibato",
 "suzume",
-"yamagara"
+"kakesu",
+"mejiro"
 ]
 },
 {
@@ -3320,10 +3320,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"hiyodori",
-"ikaru",
-"shijukara",
-"mozu"
+"kibitaki",
+"kogera",
+"yamagara",
+"shijukara"
 ]
 },
 {
@@ -3332,10 +3332,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"yamagara",
-"hibari",
+"kijibato",
+"isohiyodori",
 "mejiro",
-"kawasemi"
+"hiyodori"
 ]
 },
 {
@@ -3344,10 +3344,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"jou_bitaki",
-"hiyodori",
-"kawarahiwa",
-"kakesu"
+"hashibuto",
+"shirohara",
+"kakesu",
+"hibari"
 ]
 },
 {
@@ -3356,10 +3356,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"aoji",
+"mejiro",
+"isohiyodori",
 "uguisu",
-"kawarahiwa",
-"mejiro"
+"hibari"
 ]
 },
 {
@@ -3368,10 +3368,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kibitaki",
-"ikaru",
-"hiyodori",
-"kakesu"
+"hakusekirei",
+"kakesu",
+"aosagi",
+"hiyodori"
 ]
 },
 {
@@ -3380,10 +3380,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"hibari",
-"jou_bitaki",
+"hashibuto",
 "enaga",
-"aoji"
+"aoji",
+"hakusekirei"
 ]
 },
 {
@@ -3392,10 +3392,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
-"hibari",
-"suzume",
+"enaga",
+"aoji",
 "tsubame",
-"aoji"
+"hashibuto"
 ]
 },
 {
@@ -3404,10 +3404,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"yamagara",
-"kibitaki",
-"enaga",
-"tsubame"
+"aosagi",
+"shirohara",
+"uso",
+"kibitaki"
 ]
 },
 {
@@ -3416,10 +3416,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"ikaru",
 "jou_bitaki",
-"kogera",
-"uguisu"
+"ikaru",
+"suzume",
+"enaga"
 ]
 },
 {
@@ -3428,10 +3428,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"enaga",
-"hiyodori",
-"jou_bitaki",
-"yamagara"
+"kibitaki",
+"yamagara",
+"shime",
+"shirohara"
 ]
 },
 {
@@ -3440,10 +3440,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"kibitaki",
-"uguisu",
 "kawarahiwa",
-"ikaru"
+"mozu",
+"isohiyodori",
+"aoji"
 ]
 },
 {
@@ -3452,10 +3452,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kibitaki",
-"tsubame",
-"kawasemi",
-"kijibato"
+"aosagi",
+"kijibato",
+"enaga",
+"kawasemi"
 ]
 },
 {
@@ -3464,10 +3464,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"hibari",
-"kakesu",
+"kijibato",
 "suzume",
-"mozu"
+"shijukara",
+"hiyodori"
 ]
 },
 {
@@ -3476,10 +3476,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"kawarahiwa",
-"mozu",
-"tsubame",
-"shijukara"
+"kakesu",
+"shijukara",
+"shime",
+"isohiyodori"
 ]
 },
 {
@@ -3488,10 +3488,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"ikaru",
-"kogera",
+"yamagara",
 "mejiro",
-"aoji"
+"kijibato",
+"aosagi"
 ]
 },
 {
@@ -3500,10 +3500,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kawasemi",
-"kijibato",
-"kakesu",
-"kogera"
+"kawarahiwa",
+"hibari",
+"hakusekirei",
+"kakesu"
 ]
 },
 {
@@ -3512,10 +3512,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"enaga",
-"kibitaki",
-"suzume",
-"uguisu"
+"shirohara",
+"uguisu",
+"ikaru",
+"suzume"
 ]
 },
 {
@@ -3524,10 +3524,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kawarahiwa",
+"shime",
 "hiyodori",
-"kogera",
-"aoji"
+"aoji",
+"ikaru"
 ]
 },
 {
@@ -3536,10 +3536,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"suzume",
-"enaga",
-"hibari",
-"ikaru"
+"hakusekirei",
+"mejiro",
+"kijibato",
+"enaga"
 ]
 },
 {
@@ -3548,10 +3548,10 @@
 "biome": "kyoto",
 "answer": "tsubame",
 "choices": [
+"shijukara",
 "tsubame",
-"kawasemi",
-"kakesu",
-"mejiro"
+"kijibato",
+"hiyodori"
 ]
 },
 {
@@ -3560,10 +3560,10 @@
 "biome": "kyoto",
 "answer": "kibitaki",
 "choices": [
-"jou_bitaki",
-"kijibato",
-"enaga",
-"kibitaki"
+"uguisu",
+"isohiyodori",
+"kibitaki",
+"hashibuto"
 ]
 },
 {
@@ -3572,10 +3572,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"kijibato",
+"kawarahiwa",
+"enaga",
 "ikaru",
-"hibari",
-"jou_bitaki"
+"mozu"
 ]
 },
 {
@@ -3584,10 +3584,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kibitaki",
-"yamagara",
-"hiyodori",
-"mozu"
+"hakusekirei",
+"enaga",
+"aosagi",
+"yamagara"
 ]
 },
 {
@@ -3596,10 +3596,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
+"kogera",
 "kawarahiwa",
-"kakesu",
-"shijukara",
-"hibari"
+"hiyodori",
+"isohiyodori"
 ]
 },
 {
@@ -3608,10 +3608,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kijibato",
-"hiyodori",
-"kawarahiwa",
-"kawasemi"
+"mejiro",
+"kawasemi",
+"aosagi",
+"aoji"
 ]
 },
 {
@@ -3620,10 +3620,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"mozu",
-"kijibato",
 "suzume",
-"ikaru"
+"aoji",
+"shijukara",
+"enaga"
 ]
 },
 {
@@ -3632,10 +3632,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"ikaru",
-"shijukara",
-"enaga",
-"yamagara"
+"kawarahiwa",
+"aosagi",
+"hiyodori",
+"shijukara"
 ]
 },
 {
@@ -3644,10 +3644,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
+"enaga",
 "mejiro",
-"aoji",
-"shirohara",
-"kakesu"
+"hiyodori",
+"shime"
 ]
 },
 {
@@ -3656,10 +3656,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kogera",
-"jou_bitaki",
-"suzume",
-"kakesu"
+"hashibuto",
+"kakesu",
+"aosagi",
+"hakusekirei"
 ]
 },
 {
@@ -3668,8 +3668,8 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"suzume",
-"kijibato",
+"hashibuto",
+"enaga",
 "uguisu",
 "aoji"
 ]
@@ -3680,10 +3680,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"uguisu",
-"ikaru",
-"hiyodori",
-"kakesu"
+"hakusekirei",
+"enaga",
+"shime",
+"hiyodori"
 ]
 },
 {
@@ -3692,10 +3692,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kawarahiwa",
-"aoji",
+"kogera",
 "enaga",
-"uguisu"
+"hashibuto",
+"aoji"
 ]
 },
 {
@@ -3704,10 +3704,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"enaga",
-"shirohara",
-"hiyodori",
-"ikaru"
+"aosagi",
+"ikaru",
+"hakusekirei",
+"shijukara"
 ]
 },
 {
@@ -3716,10 +3716,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"hibari",
-"hiyodori",
 "yamagara",
-"aoji"
+"aoji",
+"tsubame",
+"kawasemi"
 ]
 },
 {
@@ -3728,10 +3728,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"enaga",
-"tsubame",
-"kawarahiwa",
-"hiyodori"
+"suzume",
+"jou_bitaki",
+"shime",
+"kawarahiwa"
 ]
 },
 {
@@ -3740,10 +3740,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kogera",
-"mozu",
+"kibitaki",
+"hashibuto",
 "kawasemi",
-"ikaru"
+"mozu"
 ]
 },
 {
@@ -3752,9 +3752,9 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"tsubame",
+"shijukara",
 "suzume",
-"kijibato",
+"hiyodori",
 "mejiro"
 ]
 },
@@ -3764,10 +3764,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"kawasemi",
-"shijukara",
-"kogera",
-"ikaru"
+"hashibuto",
+"shime",
+"jou_bitaki",
+"shijukara"
 ]
 },
 {
@@ -3776,10 +3776,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
+"kijibato",
+"hiyodori",
 "mejiro",
-"aoji",
-"enaga",
-"ikaru"
+"yamagara"
 ]
 },
 {
@@ -3788,10 +3788,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"enaga",
-"kijibato",
-"jou_bitaki",
-"kakesu"
+"shijukara",
+"hashibuto",
+"kakesu",
+"jou_bitaki"
 ]
 },
 {
@@ -3800,10 +3800,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"kakesu",
+"hashibuto",
+"mejiro",
 "uguisu",
-"hibari",
-"kawasemi"
+"kibitaki"
 ]
 },
 {
@@ -3812,10 +3812,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"yamagara",
-"hiyodori",
-"jou_bitaki",
-"kakesu"
+"suzume",
+"kakesu",
+"enaga",
+"hiyodori"
 ]
 },
 {
@@ -3824,10 +3824,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
+"mejiro",
 "enaga",
-"kibitaki",
-"uguisu",
-"hiyodori"
+"kogera",
+"suzume"
 ]
 },
 {
@@ -3836,10 +3836,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"kakesu",
-"tsubame",
-"enaga",
-"ikaru"
+"aoji",
+"ikaru",
+"aosagi",
+"uso"
 ]
 },
 {
@@ -3848,10 +3848,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kawasemi",
-"hibari",
 "yamagara",
-"aoji"
+"mejiro",
+"suzume",
+"shirohara"
 ]
 },
 {
@@ -3860,10 +3860,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"hiyodori",
 "kogera",
-"kawarahiwa",
-"jou_bitaki"
+"hakusekirei",
+"mejiro",
+"kawarahiwa"
 ]
 },
 {
@@ -3873,9 +3873,9 @@
 "answer": "kawasemi",
 "choices": [
 "hibari",
+"kawasemi",
 "shijukara",
-"kogera",
-"kawasemi"
+"hakusekirei"
 ]
 },
 {
@@ -3884,10 +3884,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"mozu",
 "suzume",
-"kakesu",
-"ikaru"
+"enaga",
+"hashibuto",
+"aoji"
 ]
 },
 {
@@ -3896,10 +3896,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"mozu",
-"shijukara",
-"enaga",
-"yamagara"
+"kawarahiwa",
+"kijibato",
+"hakusekirei",
+"shijukara"
 ]
 },
 {
@@ -3908,10 +3908,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kijibato",
+"enaga",
 "mejiro",
-"kakesu",
-"aoji"
+"hashibuto",
+"suzume"
 ]
 },
 {
@@ -3920,10 +3920,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kijibato",
-"kogera",
-"jou_bitaki",
-"kakesu"
+"kawasemi",
+"kakesu",
+"shirohara",
+"tsubame"
 ]
 },
 {
@@ -3932,10 +3932,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"mozu",
+"aosagi",
 "uguisu",
-"aoji",
-"kawasemi"
+"kakesu",
+"enaga"
 ]
 },
 {
@@ -3944,10 +3944,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kawarahiwa",
-"hiyodori",
-"yamagara",
-"kakesu"
+"kijibato",
+"aosagi",
+"hakusekirei",
+"hiyodori"
 ]
 },
 {
@@ -3956,10 +3956,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
+"hakusekirei",
+"suzume",
 "enaga",
-"hiyodori",
-"kibitaki",
-"mozu"
+"jou_bitaki"
 ]
 },
 {
@@ -3968,10 +3968,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"kawarahiwa",
-"yamagara",
-"kawasemi",
-"ikaru"
+"isohiyodori",
+"shijukara",
+"ikaru",
+"kawarahiwa"
 ]
 },
 {
@@ -3980,10 +3980,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"hiyodori",
+"mejiro",
+"tsubame",
 "yamagara",
-"shijukara",
-"hibari"
+"hashibuto"
 ]
 },
 {
@@ -3992,10 +3992,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"hibari",
+"hiyodori",
 "kawarahiwa",
 "ikaru",
-"yamagara"
+"aoji"
 ]
 },
 {
@@ -4004,10 +4004,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"uguisu",
-"hiyodori",
-"shijukara",
-"kawasemi"
+"hashibuto",
+"aosagi",
+"kawasemi",
+"mejiro"
 ]
 },
 {
@@ -4016,9 +4016,9 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"hiyodori",
+"mejiro",
+"aoji",
 "suzume",
-"ikaru",
 "tsubame"
 ]
 },
@@ -4028,10 +4028,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"jou_bitaki",
-"shijukara",
-"kibitaki",
-"hiyodori"
+"shirohara",
+"kawasemi",
+"hiyodori",
+"shijukara"
 ]
 },
 {
@@ -4040,10 +4040,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kakesu",
+"hiyodori",
 "mejiro",
-"aoji",
-"jou_bitaki"
+"hibari",
+"kakesu"
 ]
 },
 {
@@ -4052,10 +4052,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"enaga",
-"ikaru",
-"tsubame",
-"kakesu"
+"hibari",
+"kakesu",
+"aosagi",
+"hakusekirei"
 ]
 },
 {
@@ -4064,10 +4064,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"ikaru",
 "uguisu",
-"shijukara",
-"aoji"
+"aoji",
+"mozu",
+"enaga"
 ]
 },
 {
@@ -4076,10 +4076,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"enaga",
-"hiyodori",
-"tsubame",
-"yamagara"
+"uguisu",
+"suzume",
+"hibari",
+"hiyodori"
 ]
 },
 {
@@ -4088,10 +4088,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"hiyodori",
+"kawarahiwa",
+"isohiyodori",
 "enaga",
-"kogera",
-"uguisu"
+"aoji"
 ]
 },
 {
@@ -4100,10 +4100,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"enaga",
-"tsubame",
-"hibari",
-"ikaru"
+"uso",
+"ikaru",
+"aosagi",
+"isohiyodori"
 ]
 },
 {
@@ -4112,10 +4112,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"hiyodori",
-"kibitaki",
-"yamagara",
-"mejiro"
+"kakesu",
+"hakusekirei",
+"hibari",
+"yamagara"
 ]
 },
 {
@@ -4124,10 +4124,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"kakesu",
-"ikaru",
+"suzume",
+"shime",
 "kawarahiwa",
-"hibari"
+"aoji"
 ]
 },
 {
@@ -4136,10 +4136,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"tsubame",
-"hiyodori",
 "jou_bitaki",
-"kawasemi"
+"kawasemi",
+"hakusekirei",
+"hibari"
 ]
 },
 {
@@ -4148,10 +4148,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"mejiro",
+"enaga",
 "suzume",
-"hiyodori",
-"aoji"
+"hashibuto",
+"isohiyodori"
 ]
 },
 {
@@ -4160,10 +4160,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"hiyodori",
-"shijukara",
-"jou_bitaki",
-"aoji"
+"shime",
+"tsubame",
+"kakesu",
+"shijukara"
 ]
 },
 {
@@ -4172,10 +4172,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"kibitaki",
-"aoji",
+"kakesu",
 "mejiro",
-"kawasemi"
+"hakusekirei",
+"hiyodori"
 ]
 },
 {
@@ -4184,10 +4184,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kijibato",
-"shijukara",
-"uguisu",
-"kakesu"
+"hibari",
+"kakesu",
+"isohiyodori",
+"kawasemi"
 ]
 },
 {
@@ -4196,10 +4196,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"ikaru",
+"mozu",
+"hashibuto",
 "uguisu",
-"tsubame",
-"kijibato"
+"aoji"
 ]
 },
 {
@@ -4208,10 +4208,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"shirohara",
-"hiyodori",
-"enaga",
-"aoji"
+"kogera",
+"hibari",
+"isohiyodori",
+"hiyodori"
 ]
 },
 {
@@ -4220,10 +4220,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kijibato",
+"hibari",
 "enaga",
-"aoji",
-"jou_bitaki"
+"shirohara",
+"yamagara"
 ]
 },
 {
@@ -4232,10 +4232,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
+"aosagi",
 "mozu",
-"jou_bitaki",
 "ikaru",
-"kawarahiwa"
+"aoji"
 ]
 },
 {
@@ -4244,10 +4244,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"enaga",
+"hibari",
 "kijibato",
-"yamagara",
-"aoji"
+"aosagi",
+"yamagara"
 ]
 },
 {
@@ -4256,10 +4256,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"enaga",
-"hibari",
+"uguisu",
 "kawarahiwa",
-"ikaru"
+"isohiyodori",
+"suzume"
 ]
 },
 {
@@ -4268,10 +4268,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"jou_bitaki",
-"hiyodori",
-"hibari",
-"kawasemi"
+"aosagi",
+"kawasemi",
+"hakusekirei",
+"shime"
 ]
 },
 {
@@ -4280,10 +4280,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kakesu",
-"ikaru",
 "suzume",
-"kijibato"
+"yamagara",
+"kakesu",
+"enaga"
 ]
 },
 {
@@ -4292,10 +4292,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"tsubame",
-"hiyodori",
-"shijukara",
-"kawasemi"
+"mejiro",
+"mozu",
+"hibari",
+"shijukara"
 ]
 },
 {
@@ -4304,10 +4304,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"shijukara",
-"ikaru",
+"kijibato",
+"isohiyodori",
 "mejiro",
-"kakesu"
+"aoji"
 ]
 },
 {
@@ -4316,10 +4316,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"jou_bitaki",
-"kawarahiwa",
+"hakusekirei",
 "shirohara",
-"kakesu"
+"kakesu",
+"kogera"
 ]
 },
 {
@@ -4328,10 +4328,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"aoji",
+"enaga",
 "uguisu",
-"hiyodori",
-"shijukara"
+"aoji",
+"hibari"
 ]
 },
 {
@@ -4340,10 +4340,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"enaga",
+"aosagi",
+"hakusekirei",
 "suzume",
-"hiyodori",
-"kawarahiwa"
+"hiyodori"
 ]
 },
 {
@@ -4352,10 +4352,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"hibari",
-"hiyodori",
-"ikaru",
-"enaga"
+"kijibato",
+"kibitaki",
+"enaga",
+"aoji"
 ]
 },
 {
@@ -4364,10 +4364,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"hibari",
-"mozu",
+"enaga",
+"hashibuto",
 "ikaru",
-"jou_bitaki"
+"hiyodori"
 ]
 },
 {
@@ -4376,10 +4376,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"kijibato",
-"yamagara",
 "enaga",
-"mozu"
+"ikaru",
+"kawarahiwa",
+"yamagara"
 ]
 },
 {
@@ -4388,10 +4388,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
+"kogera",
 "kawarahiwa",
-"kakesu",
-"shirohara",
-"kijibato"
+"hashibuto",
+"kibitaki"
 ]
 },
 {
@@ -4400,10 +4400,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"enaga",
-"hibari",
-"kijibato",
-"kawasemi"
+"isohiyodori",
+"kawasemi",
+"jou_bitaki",
+"hakusekirei"
 ]
 },
 {
@@ -4412,10 +4412,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kijibato",
-"tsubame",
 "suzume",
-"ikaru"
+"hiyodori",
+"mozu",
+"aoji"
 ]
 },
 {
@@ -4424,10 +4424,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
-"kawarahiwa",
 "jou_bitaki",
-"shijukara",
-"tsubame"
+"hibari",
+"aosagi",
+"shijukara"
 ]
 },
 {
@@ -4436,10 +4436,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
-"tsubame",
-"mozu",
+"hiyodori",
 "mejiro",
-"enaga"
+"hakusekirei",
+"kakesu"
 ]
 },
 {
@@ -4448,10 +4448,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"kogera",
-"jou_bitaki",
-"hiyodori",
-"kakesu"
+"kijibato",
+"kakesu",
+"hashibuto",
+"uso"
 ]
 },
 {
@@ -4460,10 +4460,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"ikaru",
-"hiyodori",
+"enaga",
 "uguisu",
-"kawasemi"
+"shijukara",
+"aosagi"
 ]
 },
 {
@@ -4472,10 +4472,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"kawarahiwa",
-"hiyodori",
 "aoji",
-"hibari"
+"hiyodori",
+"tsubame",
+"ikaru"
 ]
 },
 {
@@ -4484,10 +4484,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"kogera",
-"hibari",
-"ikaru",
-"enaga"
+"kawasemi",
+"enaga",
+"hashibuto",
+"hiyodori"
 ]
 },
 {
@@ -4496,10 +4496,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"jou_bitaki",
+"hashibuto",
 "ikaru",
-"hibari",
-"aoji"
+"mozu",
+"enaga"
 ]
 },
 {
@@ -4508,10 +4508,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"tsubame",
-"yamagara",
-"uguisu",
-"kibitaki"
+"kawarahiwa",
+"aosagi",
+"hakusekirei",
+"yamagara"
 ]
 },
 {
@@ -4520,10 +4520,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
+"isohiyodori",
+"kakesu",
 "kawarahiwa",
-"yamagara",
-"uguisu",
-"kakesu"
+"aoji"
 ]
 },
 {
@@ -4532,10 +4532,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"hibari",
-"mozu",
-"yamagara",
-"kawasemi"
+"hakusekirei",
+"aosagi",
+"kawasemi",
+"kawarahiwa"
 ]
 },
 {
@@ -4544,10 +4544,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kawarahiwa",
+"aosagi",
+"enaga",
 "suzume",
-"hibari",
-"shijukara"
+"aoji"
 ]
 },
 {
@@ -4556,10 +4556,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
+"kibitaki",
 "mozu",
-"shijukara",
-"hiyodori",
-"jou_bitaki"
+"shirohara",
+"shijukara"
 ]
 },
 {
@@ -4568,10 +4568,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
+"kijibato",
 "mejiro",
-"ikaru",
-"mozu",
-"hibari"
+"shime",
+"enaga"
 ]
 },
 {
@@ -4580,10 +4580,10 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"jou_bitaki",
-"hiyodori",
-"uguisu",
-"kakesu"
+"hakusekirei",
+"kakesu",
+"uso",
+"hiyodori"
 ]
 },
 {
@@ -4592,10 +4592,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"enaga",
-"uguisu",
-"shirohara",
-"kawarahiwa"
+"tsubame",
+"hakusekirei",
+"kakesu",
+"uguisu"
 ]
 },
 {
@@ -4604,10 +4604,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"enaga",
+"aoji",
 "hiyodori",
-"hibari",
-"shirohara"
+"shime",
+"yamagara"
 ]
 },
 {
@@ -4616,10 +4616,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"hibari",
-"jou_bitaki",
-"ikaru",
-"enaga"
+"mejiro",
+"enaga",
+"aosagi",
+"shijukara"
 ]
 },
 {
@@ -4628,10 +4628,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"kogera",
 "ikaru",
-"aoji",
-"kibitaki"
+"hashibuto",
+"aosagi",
+"kogera"
 ]
 },
 {
@@ -4640,10 +4640,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"hiyodori",
-"yamagara",
-"kijibato",
-"uguisu"
+"aosagi",
+"ikaru",
+"shime",
+"yamagara"
 ]
 },
 {
@@ -4652,10 +4652,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"uguisu",
+"ikaru",
+"shime",
 "kawarahiwa",
-"tsubame",
-"aoji"
+"kibitaki"
 ]
 },
 {
@@ -4664,10 +4664,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"enaga",
-"kibitaki",
-"kijibato",
-"kawasemi"
+"ikaru",
+"kawasemi",
+"aosagi",
+"hibari"
 ]
 },
 {
@@ -4676,10 +4676,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"kawarahiwa",
+"hiyodori",
 "suzume",
-"ikaru",
-"hibari"
+"kawasemi",
+"mejiro"
 ]
 },
 {
@@ -4688,10 +4688,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
+"mozu",
 "hiyodori",
-"shijukara",
-"yamagara",
-"kawarahiwa"
+"kawasemi",
+"shijukara"
 ]
 },
 {
@@ -4700,10 +4700,10 @@
 "biome": "kyoto",
 "answer": "mejiro",
 "choices": [
+"kogera",
 "mejiro",
-"hibari",
-"tsubame",
-"ikaru"
+"suzume",
+"uguisu"
 ]
 },
 {
@@ -4712,9 +4712,9 @@
 "biome": "kyoto",
 "answer": "kakesu",
 "choices": [
-"uguisu",
+"suzume",
 "kakesu",
-"yamagara",
+"aoji",
 "kawarahiwa"
 ]
 },
@@ -4724,10 +4724,10 @@
 "biome": "kyoto",
 "answer": "uguisu",
 "choices": [
-"mejiro",
-"uguisu",
-"jou_bitaki",
-"kawarahiwa"
+"hashibuto",
+"kibitaki",
+"kogera",
+"uguisu"
 ]
 },
 {
@@ -4736,10 +4736,10 @@
 "biome": "kyoto",
 "answer": "hiyodori",
 "choices": [
-"hibari",
+"enaga",
 "hiyodori",
-"shirohara",
-"enaga"
+"hashibuto",
+"kibitaki"
 ]
 },
 {
@@ -4748,10 +4748,10 @@
 "biome": "kyoto",
 "answer": "enaga",
 "choices": [
-"yamagara",
+"shirohara",
 "mejiro",
-"uguisu",
-"enaga"
+"enaga",
+"hiyodori"
 ]
 },
 {
@@ -4760,10 +4760,10 @@
 "biome": "kyoto",
 "answer": "ikaru",
 "choices": [
-"jou_bitaki",
+"mozu",
+"enaga",
 "ikaru",
-"shirohara",
-"kogera"
+"jou_bitaki"
 ]
 },
 {
@@ -4772,10 +4772,10 @@
 "biome": "kyoto",
 "answer": "yamagara",
 "choices": [
-"enaga",
-"yamagara",
-"mozu",
-"hiyodori"
+"mejiro",
+"hibari",
+"kijibato",
+"yamagara"
 ]
 },
 {
@@ -4784,10 +4784,10 @@
 "biome": "kyoto",
 "answer": "kawarahiwa",
 "choices": [
-"hibari",
+"suzume",
 "kawarahiwa",
 "kakesu",
-"kibitaki"
+"kogera"
 ]
 },
 {
@@ -4796,10 +4796,10 @@
 "biome": "kyoto",
 "answer": "kawasemi",
 "choices": [
-"kakesu",
-"hiyodori",
-"kogera",
-"kawasemi"
+"suzume",
+"kawasemi",
+"jou_bitaki",
+"shijukara"
 ]
 },
 {
@@ -4808,10 +4808,10 @@
 "biome": "kyoto",
 "answer": "suzume",
 "choices": [
-"yamagara",
 "suzume",
-"tsubame",
-"kakesu"
+"aoji",
+"aosagi",
+"hashibuto"
 ]
 },
 {
@@ -4820,10 +4820,10 @@
 "biome": "kyoto",
 "answer": "shijukara",
 "choices": [
+"mozu",
 "kawasemi",
-"shijukara",
-"aoji",
-"uguisu"
+"shirohara",
+"shijukara"
 ]
 },
 {

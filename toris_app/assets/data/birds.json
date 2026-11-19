@@ -70,6 +70,27 @@
   ],
   "wariness": 0.5
  },
+ "aosagi": {
+  "biome_pref": [
+   "kyoto"
+  ],
+  "color": "#8a9aaa",
+  "description": "田んぼや川で、じっと立ってカエルや魚を待つ大きなサギ。",
+  "description_en": "A large heron that stands still in rice fields and rivers, waiting for frogs and fish.",
+  "eats_insects": [
+   "ama_gaeru"
+  ],
+  "eats_plants": [],
+  "english": "Grey Heron",
+  "name": "アオサギ",
+  "rarity": 0.5,
+  "scientific": "Ardea cinerea",
+  "temp_fit": [
+   -2,
+   30
+  ],
+  "wariness": 0.75
+ },
  "blue_jay": {
   "biome_pref": [
    "charlotte"
@@ -262,6 +283,55 @@
   ],
   "wariness": 0.5
  },
+ "hakusekirei": {
+  "biome_pref": [
+   "kyoto"
+  ],
+  "color": "#8c8c8c",
+  "description": "長い尾を上下に振りながら地面を歩く白黒の鳥。街の駐車場や川原で虫を捕る。",
+  "description_en": "A black-and-white bird that walks the ground, wagging its long tail. It catches insects in parking lots and on riverbanks.",
+  "eats_insects": [
+   "shio_kara_tonbo",
+   "ao_imo_mushi",
+   "ageha_chou"
+  ],
+  "eats_plants": [],
+  "english": "White Wagtail",
+  "name": "ハクセキレイ",
+  "rarity": 0.25,
+  "scientific": "Motacilla alba",
+  "temp_fit": [
+   -5,
+   30
+  ],
+  "wariness": 0.3
+ },
+ "hashibuto": {
+  "biome_pref": [
+   "kyoto"
+  ],
+  "color": "#2a2a3a",
+  "description": "太いくちばしの、街でいちばん身近なカラス。木の実も虫も食べる、かしこい鳥。",
+  "description_en": "The thick-billed crow most familiar in towns. A clever bird that eats both fruit and insects.",
+  "eats_insects": [
+   "kuwagata",
+   "nihon_mitsubachi"
+  ],
+  "eats_plants": [
+   "kaki",
+   "kuwa",
+   "kobushi"
+  ],
+  "english": "Large-billed Crow",
+  "name": "ハシブトガラス",
+  "rarity": 0.3,
+  "scientific": "Corvus macrorhynchos",
+  "temp_fit": [
+   -5,
+   30
+  ],
+  "wariness": 0.7
+ },
  "hibari": {
   "biome_pref": [
    "kyoto"
@@ -355,6 +425,32 @@
    22
   ],
   "wariness": 0.55
+ },
+ "isohiyodori": {
+  "biome_pref": [
+   "kyoto"
+  ],
+  "color": "#3a5a9a",
+  "description": "もとは海辺の鳥だが、近ごろは街でも澄んだ声でさえずる。オスは青と赤茶の羽。",
+  "description_en": "Once a bird of rocky shores, it now sings its clear song in towns too. Males are blue and chestnut.",
+  "eats_insects": [
+   "ama_gaeru"
+  ],
+  "eats_plants": [
+   "noibara",
+   "sakura",
+   "ume",
+   "enoki"
+  ],
+  "english": "Blue Rock Thrush",
+  "name": "イソヒヨドリ",
+  "rarity": 0.55,
+  "scientific": "Monticola solitarius",
+  "temp_fit": [
+   -2,
+   30
+  ],
+  "wariness": 0.45
  },
  "jou_bitaki": {
   "biome_pref": [
@@ -709,6 +805,32 @@
   ],
   "wariness": 0.3
  },
+ "shime": {
+  "biome_pref": [
+   "kyoto"
+  ],
+  "color": "#b07a4a",
+  "description": "冬に来る、太いくちばしの鳥。サクラやカエデの硬い種を割って食べる。",
+  "description_en": "A winter visitor with a thick bill. It cracks the hard seeds of cherries and maples.",
+  "eats_insects": [
+   "ao_imo_mushi"
+  ],
+  "eats_plants": [
+   "sakura",
+   "ume",
+   "noibara",
+   "momiji"
+  ],
+  "english": "Hawfinch",
+  "name": "シメ",
+  "rarity": 0.55,
+  "scientific": "Coccothraustes coccothraustes",
+  "temp_fit": [
+   -8,
+   16
+  ],
+  "wariness": 0.6
+ },
  "shirohara": {
   "biome_pref": [
    "kyoto"
@@ -851,6 +973,31 @@
    28
   ],
   "wariness": 0.7
+ },
+ "uso": {
+  "biome_pref": [
+   "kyoto"
+  ],
+  "color": "#d08080",
+  "description": "冬に山から下りてくる。口笛のような声で鳴き、サクラやウメのつぼみを食べる。",
+  "description_en": "It comes down from the mountains in winter. It whistles softly and eats the buds of cherry and plum.",
+  "eats_insects": [],
+  "eats_plants": [
+   "sakura",
+   "ume",
+   "noibara",
+   "momiji",
+   "pine"
+  ],
+  "english": "Eurasian Bullfinch",
+  "name": "ウソ",
+  "rarity": 0.6,
+  "scientific": "Pyrrhula pyrrhula",
+  "temp_fit": [
+   -8,
+   14
+  ],
+  "wariness": 0.35
  },
  "yamagara": {
   "biome_pref": [

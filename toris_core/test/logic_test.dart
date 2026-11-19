@@ -76,7 +76,7 @@ void main() {
     }
   });
 
-  test('生態(共起ネットワーク): 37種の全ペアで Python 版と一致する', () {
+  test('生態(共起ネットワーク): 全種の全ペアで Python 版と一致する', () {
     // 顔ぶれの選び方の根っこ。1組でもズレると、出てくる鳥が変わる。
     final birds = jsonDecode(File('test/fixtures/birds.json').readAsStringSync())
         as Map<String, dynamic>;
@@ -96,7 +96,7 @@ void main() {
           reason: '$a×$b の共起しやすさが違う');
       n++;
     }
-    expect(n, 666, reason: '37種の全ペア(666組)を見ているはず');
+    expect(n, 903, reason: '43種の全ペア(903組)を見ているはず(2026-11-19 に37→43種)');
   });
 
   test('顔ぶれの抽選: 重みが効き、同じ鳥を二度選ばない', () {
@@ -121,7 +121,7 @@ void main() {
     expect(b.first, only, reason: '基礎重みが効いていない');
   });
 
-  test('到来の仕組み: 実データ4440通りで Python 版と一致する', () {
+  test('到来の仕組み: 実データ全通り(5160)で Python 版と一致する', () {
     // 「植える→虫→鳥」はこの商品の背骨。ここがズレると別物になる。
     Map<String, dynamic> load(String n) =>
         (jsonDecode(File('test/fixtures/$n.json').readAsStringSync()) as Map)
@@ -162,7 +162,7 @@ void main() {
         checked++;
       });
     }
-    expect(checked, 4440, reason: '4440通りを見ているはず');
+    expect(checked, 5160, reason: '5160通りを見ているはず(2026-11-19 に37→43種で4440→5160)');
   });
 
   // ラジオは**会った鳥だけ**で鳴る。`radio.py` 冒頭の背骨で、
@@ -385,7 +385,7 @@ void main() {
     expect(kSeeWhatHappened, fx['see_what']);
   });
 
-  test('図鑑プロフィール: 37種すべてで Python 版と一致する', () {
+  test('図鑑プロフィール: 全種で Python 版と一致する', () {
     // ⚠️ ここは Dart 側に分類の表を**手で書いて間違えた**ところ。
     // 実データが使う crow/falcon/fox/rodent/weasel が表に無く、逆に
     // mammal/corvid/other という存在しない分類を書いていた。表ごと比べる。
@@ -449,7 +449,7 @@ void main() {
     expect(predatorCategories('no_such_bird', dirty), u['missing_bird']);
   });
 
-  test('食物網の統計と「足りないもの」の提案が Python 版と一致する(40状況 × 37種)', () {
+  test('食物網の統計と「足りないもの」の提案が Python 版と一致する(40状況 × 全種)', () {
     // 「どうすればあの鳥が来るか」。順序も含めて比べる — 提案の順序は
     //   ① 直接食べる植物 → ② 目当ての虫を成り立たせる植物
     // で、そこがズレると案内が変わる。
@@ -568,7 +568,7 @@ void main() {
         isNull);
   });
 
-  test('中心性: レア度係数の上書きが Python 版と一致する(19状況 × 37種)', () {
+  test('中心性: レア度係数の上書きが Python 版と一致する(19状況 × 全種)', () {
     // ⚠️ 元データはリポジトリに無く、ふだんは発動しない道。だから
     // fixtures 側で値を注入して**実際に発動させた**答えと突き合わせる。
     // 「動作が同じだから」と式を省くと、データが来た日にズレる。

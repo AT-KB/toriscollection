@@ -466,5 +466,83 @@
   "type": "song",
   "quality": "A",
   "bytes": 353516
+ },
+ {
+  "id": "hakusekirei",
+  "english": "White Wagtail",
+  "scientific": "Motacilla alba",
+  "xc_id": "799205",
+  "recordist": "Francesco Sottile",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_class": "noncommercial",
+  "url": "https://xeno-canto.org/799205",
+  "type": "song",
+  "quality": "A",
+  "bytes": 281898
+ },
+ {
+  "id": "isohiyodori",
+  "english": "Blue Rock Thrush",
+  "scientific": "Monticola solitarius",
+  "xc_id": "994843",
+  "recordist": "Feather V",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_class": "noncommercial",
+  "url": "https://xeno-canto.org/994843",
+  "type": "song",
+  "quality": "A",
+  "bytes": 392437
+ },
+ {
+  "id": "shime",
+  "english": "Hawfinch",
+  "scientific": "Coccothraustes coccothraustes",
+  "xc_id": "713042",
+  "recordist": "Lars Edenius",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_class": "noncommercial",
+  "url": "https://xeno-canto.org/713042",
+  "type": "song",
+  "quality": "A",
+  "bytes": 340066
+ },
+ {
+  "id": "uso",
+  "english": "Eurasian Bullfinch",
+  "scientific": "Pyrrhula pyrrhula",
+  "xc_id": "377650",
+  "recordist": "Timo Schnabel",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_class": "noncommercial",
+  "url": "https://xeno-canto.org/377650",
+  "type": "song",
+  "quality": "A",
+  "bytes": 342456
+ },
+ {
+  "id": "hashibuto",
+  "english": "Large-billed Crow",
+  "scientific": "Corvus macrorhynchos",
+  "xc_id": "1164574",
+  "recordist": "Zsombor Károlyi",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_class": "noncommercial",
+  "url": "https://xeno-canto.org/1164574",
+  "type": "song",
+  "quality": "A",
+  "bytes": 355532
+ },
+ {
+  "id": "aosagi",
+  "english": "Grey Heron",
+  "scientific": "Ardea cinerea",
+  "xc_id": "1063806",
+  "recordist": "Nelson Conceição",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_class": "noncommercial",
+  "url": "https://xeno-canto.org/1063806",
+  "type": "song",
+  "quality": "B",
+  "bytes": 407096
  }
 ]

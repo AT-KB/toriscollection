@@ -499,12 +499,20 @@ def ritual_audio():
 # ⑤ 図鑑 — 会うと絵が育つ
 # ══════════════════════════════════════════════════════════
 # `garden/guide_page.dart`:
-#  - **全37種**(`data.py` の BIRDS が 37 件。実行して数えた)。
+#  - **全種の数は data.py から数える**(37 → 2026-11-19 に 43。手で書くと古くなる)。
 #  - 印は3段階 ❓ まだ来ていない / 🐦 来訪済み / 🪶 近くで出会った。
 #    近くで出会うと図版が**アイコンから詳細画に入れ替わる**。
 #  - 庭が痩せても図鑑の記録は減らない(交渉不能の原則2)。
 GUIDE_L1 = "Meet a bird, it joins your guide."
-GUIDE_L2 = "37 birds. Nothing is ever taken away."
+def _n_birds():
+    import json as _json
+    with open(os.path.join(ROOT, "toris_app", "assets", "data", "birds.json"),
+              encoding="utf-8") as _f:
+        return len(_json.load(_f))
+
+
+N_BIRDS = _n_birds()
+GUIDE_L2 = f"{N_BIRDS} birds. Nothing is ever taken away."
 # ⚠️ **1行目は 0.3 秒で出す。** 診断書(2026-08-08)の「冒頭1秒で動く」。
 # 0.8 にしていたら、最初の1秒がただの ??? の一覧で止まって見えた。
 GUIDE_ROWS = [
@@ -522,7 +530,7 @@ def render_guide(t, credit):
     im = Image.new("RGBA", (W, H), (251, 250, 243, 255))
 
     shown = sum(1 for _b, _n, at in GUIDE_ROWS if t >= at)
-    text_a(im, (int(W * 0.08), int(H * 0.070)), f"Guide  {shown}/37",
+    text_a(im, (int(W * 0.08), int(H * 0.070)), f"Guide  {shown}/{N_BIRDS}",
            ImageFont.truetype(FT, int(W * 0.052)), INK, 1.0)
 
     uk = ease((t - GUIDE_UPGRADE) / 0.7)

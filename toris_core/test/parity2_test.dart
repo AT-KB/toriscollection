@@ -73,9 +73,9 @@ void main() {
     }
   });
 
-  test('profileLikes / profileHome / profileFears は Python と同じ(全37種)', () {
+  test('profileLikes / profileHome / profileFears は Python と同じ(全種)', () {
     final rows = fx['bird_profile'] as List;
-    expect(rows.length, 37);
+    expect(rows.length, 43); // 2026-11-19 に37→43種
     for (final c in rows) {
       final id = c['id'] as String;
       final b = (birds[id] as Map).cast<String, dynamic>();

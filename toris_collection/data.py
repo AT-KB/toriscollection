@@ -566,6 +566,77 @@ BIRDS = {
         "description_en": "It pecks at seeds along the thicket's edge in winter. A quiet, greenish member of the bunting family.",
         "wariness": 0.5,
     },
+    # ── 京都の追加種(2026-11-19、CEO「鳥の数がまだ少ない」→「全部OK」)──
+    # 食べるものは **GloBI の記録(eats / preysOn)を、京都にある植物の属・虫の属/科と
+    # 突き合わせて一致したものだけ**を入れた(原則4)。記録が0件だったツグミ・ルリビタキ・
+    # ホオジロは入れていない。突き合わせの件数は各行の末尾のコメント。
+    # 季節(temp_fit)は京都での渡りの区分(留鳥・冬鳥)に合わせた。絵は未作成(代役で出る)。
+    "hakusekirei": {
+        "name": "ハクセキレイ", "scientific": "Motacilla alba", "english": "White Wagtail",
+        "color": "#8c8c8c",
+        "eats_plants": [],
+        "eats_insects": ["shio_kara_tonbo", "ao_imo_mushi", "ageha_chou"],  # GloBI: トンボ科5・シロチョウ科16・アゲハチョウ科5
+        "temp_fit": (-5, 30), "biome_pref": ["kyoto"],
+        "rarity": 0.25,
+        "description": "長い尾を上下に振りながら地面を歩く白黒の鳥。街の駐車場や川原で虫を捕る。",
+        "description_en": "A black-and-white bird that walks the ground, wagging its long tail. It catches insects in parking lots and on riverbanks.",
+        "wariness": 0.3,
+    },
+    "isohiyodori": {
+        "name": "イソヒヨドリ", "scientific": "Monticola solitarius", "english": "Blue Rock Thrush",
+        "color": "#3a5a9a",
+        "eats_plants": ["noibara", "sakura", "ume", "enoki"],  # GloBI: バラ属1・サクラ属2・エノキ属1
+        "eats_insects": ["ama_gaeru"],  # GloBI: アマガエル属48
+        "temp_fit": (-2, 30), "biome_pref": ["kyoto"],
+        "rarity": 0.55,
+        "description": "もとは海辺の鳥だが、近ごろは街でも澄んだ声でさえずる。オスは青と赤茶の羽。",
+        "description_en": "Once a bird of rocky shores, it now sings its clear song in towns too. Males are blue and chestnut.",
+        "wariness": 0.45,
+    },
+    "shime": {
+        "name": "シメ", "scientific": "Coccothraustes coccothraustes", "english": "Hawfinch",
+        "color": "#b07a4a",
+        "eats_plants": ["sakura", "ume", "noibara", "momiji"],  # GloBI: サクラ属15・バラ属35・カエデ属7
+        "eats_insects": ["ao_imo_mushi"],  # GloBI: シロチョウ科13
+        "temp_fit": (-8, 16), "biome_pref": ["kyoto"],
+        "rarity": 0.55,
+        "description": "冬に来る、太いくちばしの鳥。サクラやカエデの硬い種を割って食べる。",
+        "description_en": "A winter visitor with a thick bill. It cracks the hard seeds of cherries and maples.",
+        "wariness": 0.6,
+    },
+    "uso": {
+        "name": "ウソ", "scientific": "Pyrrhula pyrrhula", "english": "Eurasian Bullfinch",
+        "color": "#d08080",
+        "eats_plants": ["sakura", "ume", "noibara", "momiji", "pine"],  # GloBI: サクラ属10・バラ属14・カエデ属8・マツ属4
+        "eats_insects": [],
+        "temp_fit": (-8, 14), "biome_pref": ["kyoto"],
+        "rarity": 0.6,
+        "description": "冬に山から下りてくる。口笛のような声で鳴き、サクラやウメのつぼみを食べる。",
+        "description_en": "It comes down from the mountains in winter. It whistles softly and eats the buds of cherry and plum.",
+        "wariness": 0.35,
+    },
+    "aosagi": {
+        "name": "アオサギ", "scientific": "Ardea cinerea", "english": "Grey Heron",
+        "color": "#8a9aaa",
+        "eats_plants": [],
+        "eats_insects": ["ama_gaeru"],  # GloBI: アマガエル科/無尾目55
+        "temp_fit": (-2, 30), "biome_pref": ["kyoto"],
+        "rarity": 0.5,
+        "description": "田んぼや川で、じっと立ってカエルや魚を待つ大きなサギ。",
+        "description_en": "A large heron that stands still in rice fields and rivers, waiting for frogs and fish.",
+        "wariness": 0.75,
+    },
+    "hashibuto": {
+        "name": "ハシブトガラス", "scientific": "Corvus macrorhynchos", "english": "Large-billed Crow",
+        "color": "#2a2a3a",
+        "eats_plants": ["kaki", "kuwa", "kobushi"],  # GloBI: カキノキ属1・クワ属1・モクレン属1
+        "eats_insects": ["kuwagata", "nihon_mitsubachi"],  # GloBI: クワガタムシ科1・ミツバチ属1
+        "temp_fit": (-5, 30), "biome_pref": ["kyoto"],
+        "rarity": 0.3,
+        "description": "太いくちばしの、街でいちばん身近なカラス。木の実も虫も食べる、かしこい鳥。",
+        "description_en": "The thick-billed crow most familiar in towns. A clever bird that eats both fruit and insects.",
+        "wariness": 0.7,
+    },
 }
 
 
@@ -584,6 +655,13 @@ SPRITE_ALIASES = {
     "jou_bitaki":             "kibitaki",
     "shirohara":              "american_robin",
     "aoji":                   "kawarahiwa",
+    # 京都の追加種(2026-11-19)。専用の絵ができるまで、色や形の近い種を借りる
+    "hakusekirei":            "shijukara",
+    "isohiyodori":            "eastern_bluebird",
+    "shime":                  "ikaru",
+    "uso":                    "kawarahiwa",
+    "aosagi":                 "kawasemi",
+    "hashibuto":              "hiyodori",
 }
 
 
