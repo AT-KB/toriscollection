@@ -1,0 +1,18 @@
+<ja-JP>
+・タブを3つ(庭・図鑑・音)にまとめました
+・毎日1問「きょうの一羽」。本物の鳴き声を聴いて、どの鳥か当ててみてください
+・はじめての鳥が庭に来たら、お知らせできるようになりました(受け取るかは選べます)
+・目覚ましを止めると、今朝来てくれた鳥を1枚にして見せます
+・図鑑のまだ来ていない鳥に、植えると来やすくなる植物を出しました
+・鳥に名前をつけられるのが早くなりました(近くで3回会うと)
+・久しぶりに開いた庭が、空っぽになりにくくなりました
+</ja-JP>
+<en-US>
+- Three tabs: Garden, Guide, Sounds
+- "Today's bird": one call a day. Listen to a real recording and guess the bird
+- Get a note when a new bird visits your garden (you choose whether to)
+- Stop the alarm to see a card of the birds that woke you
+- The Guide now suggests what to plant for birds that haven't come yet
+- You can name a bird sooner (after meeting it up close 3 times)
+- Your garden is less likely to be empty when you come back after a while
+</en-US>
