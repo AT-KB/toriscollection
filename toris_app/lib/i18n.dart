@@ -181,6 +181,9 @@ class L10n {
     'Plant something': '何か植えてみる',
     'Plant two things': '2つ植えてみる',
     'A new bird': 'はじめての鳥',
+    '🌙 Before bed, you can play the birds you have met, with rain or a campfire. There is a sleep timer.':
+        '🌙 寝る前に、会えた鳥の声を流せます。雨や焚き火の音と重ねて、寝落ちタイマーつき。',
+    'Play the radio': 'ラジオを聴く',
     "🎧 Today's bird": '🎧 きょうの一羽',
     'Listen, and guess which bird it is.': '鳴き声を聴いて、どの鳥か当ててみる',
     'Play the call': '鳴き声を聴く',
@@ -511,6 +514,29 @@ String dailyDoneLine(String bird, bool ok) => L10n.lang.value == Lang.ja
 String dailyTotalLine(int n) => L10n.lang.value == Lang.ja
     ? '当てた日: $n日'
     : 'Days you guessed right: $n';
+
+/// 庭のなじみの段が上がった(毎日続く仕組み D4)。合計なので減らない。
+String familiarLevelLine(int lv) => L10n.lang.value == Lang.ja
+    ? '🌿 庭のなじみが $lv になりました。珍しい鳥が、また少し来やすくなります。'
+    : '🌿 Your garden is now familiar level $lv. Rare birds come a little more often.';
+
+/// 会った日数の節目(10・30・100日)。原文は `toris_core` の badges。
+String badgeMomentLine(String bird, int threshold, String icon) {
+  if (L10n.lang.value == Lang.ja) {
+    final tmpl = switch (threshold) {
+      100 => '{bird}とはすっかり顔なじみです。',
+      30 => '{bird}とはよく会う仲になりました。',
+      _ => '{bird}とはおなじみになってきました。',
+    };
+    return '$icon ${tmpl.replaceAll('{bird}', bird)}(会った日 $threshold日)';
+  }
+  final tmpl = switch (threshold) {
+    100 => '{bird} is an old friend now.',
+    30 => 'You and {bird} meet often now.',
+    _ => "You're getting to know {bird}.",
+  };
+  return '$icon ${tmpl.replaceAll('{bird}', bird)} ($threshold days together)';
+}
 
 /// 次の名前の枠まで。
 String nextNameLine(int left) => L10n.lang.value == Lang.ja

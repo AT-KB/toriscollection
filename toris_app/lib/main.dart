@@ -138,6 +138,11 @@ class _HomeShellState extends State<HomeShell> {
           _index = _sounds;
           _soundSub = 1;
         }),
+        // 夜の一言から、ラジオへ(毎日続く仕組み D1)。
+        onOpenRadio: () => setState(() {
+          _index = _sounds;
+          _soundSub = 0;
+        }),
       ),
       IndexedStack(index: _guideSub, children: [
         GuidePage(garden: _garden, switcher: guideSwitch),

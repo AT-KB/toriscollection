@@ -39,7 +39,11 @@ class GardenPage extends StatefulWidget {
 
   /// 目覚ましのタブへ移る(チュートリアルの最後の段から)。
   final VoidCallback? onOpenAlarm;
-  const GardenPage({super.key, this.onChanged, this.onOpenAlarm});
+
+  /// 夜の一言から、ラジオへ(毎日続く仕組み D1)。
+  final VoidCallback? onOpenRadio;
+  const GardenPage(
+      {super.key, this.onChanged, this.onOpenAlarm, this.onOpenRadio});
 
   @override
   State<GardenPage> createState() => _GardenPageState();
@@ -250,6 +254,28 @@ class _GardenPageState extends State<GardenPage>
       await _offerNotice(g);
       return;
     }
+    // ── 夜の錨(毎日続く仕組み D1、CEO 2026-11-19)──
+    // 夜に開いた人に、寝落ちラジオを**一度だけ**勧める。会えた鳥がいないと
+    // ラジオは鳴らないので、会えた鳥がいる人だけ。ほかの一言を出した日は出さない。
+    final hour = DateTime.now().hour;
+    if (hint == null &&
+        (hour >= 21 || hour < 3) &&
+        g.observed.isNotEmpty &&
+        !g.tutorialRunning &&
+        widget.onOpenRadio != null &&
+        g.takeHint('night_radio')) {
+      await _save();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          duration: const Duration(seconds: 10),
+          content: Text(t('🌙 Before bed, you can play the birds you have met, '
+              'with rain or a campfire. There is a sleep timer.')),
+          action: SnackBarAction(
+              label: t('Play the radio'), onPressed: widget.onOpenRadio!),
+        ));
+      }
+      return;
+    }
     if (hint == null && report.worthShowing) {
       // 一言を出した日はお願いしない(1回に1つ)。
       if (takeReviewChance(g, justNamed: false)) {
@@ -266,20 +292,7 @@ class _GardenPageState extends State<GardenPage>
   // 文書: docs/team/proposals/2026-11-08_説明戦略_最初の4分と最初の30日.md
 
   /// おかえりのときの一言。優先順に1つだけ。
-  String? _welcomeHint(Garden g, AwayReport r) {
-    if (r.arrivals.isNotEmpty && g.takeHint('first_arrival')) {
-      return t('👂 Listen closely, and they may come right up to you.');
-    }
-    if (core.gardenFamiliarityLevel(g.openDays) >= 1 &&
-        g.takeHint('familiar_lv1')) {
-      return t('🌿 Your garden is settling in. Rare birds come a little more often now.');
-    }
-    if (g.staleVisits >= 5 && g.takeHint('plant_variety')) {
-      return t('🌱 Plant something different, and different birds will come. '
-          'See "Who eats what" in the Guide.');
-    }
-    return null;
-  }
+  String? _welcomeHint(Garden g, AwayReport r) => welcomeHintFor(g, r);
 
   /// 近くで会えたときの一言。優先順に1つだけ。
   String? _metHint(Garden g, List<MetBird> met) {
@@ -1000,4 +1013,33 @@ class _Label extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// おかえりのときの一言。優先順に1つだけ(説明戦略 2026-11-08 / 毎日続く仕組み D4)。
+/// 画面の外に出してあるのは、試験から呼ぶため。
+String? welcomeHintFor(Garden g, AwayReport r) {
+  if (r.arrivals.isNotEmpty && g.takeHint('first_arrival')) {
+    return t('👂 Listen closely, and they may come right up to you.');
+  }
+  if (core.gardenFamiliarityLevel(g.openDays) >= 1 &&
+      g.takeHint('familiar_lv1')) {
+    return t('🌿 Your garden is settling in. Rare birds come a little more often now.');
+  }
+  // ── 積み上がりを見せる(毎日続く仕組み D4、CEO 2026-11-19)──
+  // 段が上がった瞬間・節目に届いた瞬間に、一度だけ。**合計なので休んでも減らない。**
+  final lv = core.gardenFamiliarityLevel(g.openDays);
+  if (lv >= 2 && g.takeHint('familiar_lv$lv')) {
+    return familiarLevelLine(lv);
+  }
+  for (final b in g.visiting) {
+    final tier = core.badgeForDays(g.birdDays[b]);
+    if (tier != null && g.takeHint('badge_${b}_${tier.threshold}')) {
+      return badgeMomentLine(g.labelFor(b), tier.threshold, tier.icon);
+    }
+  }
+  if (g.staleVisits >= 5 && g.takeHint('plant_variety')) {
+    return t('🌱 Plant something different, and different birds will come. '
+        'See "Who eats what" in the Guide.');
+  }
+  return null;
 }
