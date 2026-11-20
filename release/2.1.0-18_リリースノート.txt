@@ -1,4 +1,5 @@
 <ja-JP>
+・京都に6種の鳥が加わりました(ハクセキレイ・イソヒヨドリ・シメ・ウソ・アオサギ・ハシブトガラス)
 ・タブを3つ(庭・図鑑・音)にまとめました
 ・毎日1問「きょうの一羽」。本物の鳴き声を聴いて、どの鳥か当ててみてください
 ・はじめての鳥が庭に来たら、お知らせできるようになりました(受け取るかは選べます)
@@ -8,6 +9,7 @@
 ・久しぶりに開いた庭が、空っぽになりにくくなりました
 </ja-JP>
 <en-US>
+- Six new birds in Kyoto
 - Three tabs: Garden, Guide, Sounds
 - "Today's bird": one call a day. Listen to a real recording and guess the bird
 - Get a note when a new bird visits your garden (you choose whether to)
