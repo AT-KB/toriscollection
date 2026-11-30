@@ -16,7 +16,9 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
+import '../credits.dart' show photoIds, recordingIds;
 import '../i18n.dart';
+import 'chibi.dart';
 
 class GardenData {
   final Map<String, dynamic> birds;
@@ -234,9 +236,20 @@ class Garden {
     return 'b3';
   }
 
-  /// ドット絵。無い種は null(丸で代用する)。
+  /// ドット絵(64px。図鑑の一覧・チップ)。無い種は null(丸で代用する)。
   String? spriteFor(String birdId) =>
       spriteIds.contains(birdId) ? 'assets/sprites/$birdId.png' : null;
+
+  /// ちびドット(庭の枝の鳥・きょうの一羽の答え合わせ)。無い種は null。
+  String? chibiFor(String birdId) =>
+      chibiDots.containsKey(birdId) ? 'assets/sprites/chibi/$birdId.png' : null;
+
+  /// ちびドットの大きさ(ドット)。無い種は null。
+  ChibiSize? chibiSizeOf(String birdId) => chibiDots[birdId];
+
+  /// この土地で、いちばん絵の幅が広い4種の幅の合計(庭の枝の幅の見積もりに使う)。
+  int get landWidestFourDots =>
+      widestFourDots(core.landBirds(biomeId, data.birds), chibiDots);
 
   /// 図鑑用の大きい絵。無ければ null。
   String? detailSpriteFor(String birdId) => detailIds.contains(birdId)
@@ -249,22 +262,45 @@ class Garden {
   /// 同梱しているドット絵の種ID。起動時に一度だけ読む。
   static Set<String> spriteIds = {};
 
+  /// 同梱しているちびドットの種ID → 大きさ(ドット)。起動時に一度だけ読む。
+  /// 庭の席は鳥ごとの絵の幅で割るので、絵を描く前に大きさが要る。
+  static Map<String, ChibiSize> chibiDots = {};
+
   /// アプリに入っているドット絵を数える(AssetManifest から)。
   static Future<void> loadSpriteIds() async {
     try {
       final m = await AssetManifest.loadFromAssetBundle(rootBundle);
-      final all = m.listAssets().where(
-          (k) => k.startsWith('assets/sprites/') && k.endsWith('.png'));
+      const dir = 'assets/sprites/';
+      // ⚠️ **直下のファイルだけ**。下の階層(chibi/)まで数えると、
+      // 「chibi/mejiro」という種があることになってしまう。
+      final all = m.listAssets().where((k) =>
+          k.startsWith(dir) &&
+          k.endsWith('.png') &&
+          !k.substring(dir.length).contains('/'));
       spriteIds = {
         for (final k in all)
           if (!k.endsWith('_detail.png'))
-            k.substring('assets/sprites/'.length, k.length - 4)
+            k.substring(dir.length, k.length - 4)
       };
       detailIds = {
         for (final k in all)
           if (k.endsWith('_detail.png'))
-            k.substring('assets/sprites/'.length, k.length - '_detail.png'.length)
+            k.substring(dir.length, k.length - '_detail.png'.length)
       };
+      const chibiDir = '${dir}chibi/';
+      final chibi = <String, ChibiSize>{};
+      for (final k in m.listAssets()) {
+        if (!k.startsWith(chibiDir) || !k.endsWith('.png')) continue;
+        final id = k.substring(chibiDir.length, k.length - 4);
+        if (id.contains('/')) continue;
+        try {
+          final size = pngSize((await rootBundle.load(k)).buffer.asUint8List());
+          if (size != null) chibi[id] = size;
+        } catch (_) {
+          // 1枚読めなくても、その鳥が代役で出るだけ。
+        }
+      }
+      chibiDots = chibi;
     } catch (_) {}
   }
 
@@ -540,16 +576,21 @@ class Garden {
   /// 当てた日の合計。**減らない**。
   int quizCorrect = 0;
 
-  /// きょうの一羽。**小さい絵と大きい絵の両方がある鳥**から選ぶ
-  /// (動画の答え合わせで大きい絵を使う。動画と同じ鳥にするため)。
+  /// きょうの一羽。**ちびドット・写真・録音の3つがそろう鳥**から選ぶ
+  /// (2026-11-29「庭の見た目」§9。答え合わせは「ちびドット+本物の写真」、問いは本物の録音)。
+  /// 材料は毎朝の動画(Python `tools/daily_bird.py`)と同じ3つ。大きい絵は見ない(Q1)。
   core.DailyBirdQuiz? dailyQuiz({DateTime? now}) => core.dailyBirdQuiz(
         day: now ?? DateTime.now(),
         biomeId: biomeId,
         birds: data.birds,
         biomes: data.biomes,
         seasonOffset: data.seasonOffset,
-        withArt: spriteIds.intersection(detailIds),
+        eligible: dailyEligibleIds,
       );
+
+  /// きょうの一羽の答えになれる鳥(土地と季節は問わない)。
+  static Set<String> get dailyEligibleIds => core.dailyEligible(
+      chibi: chibiDots.keys, photos: photoIds, recordings: recordingIds);
 
   static String _quizKey(core.DailyBirdQuiz q) => '${q.biomeId}|${q.dayIndex}';
 

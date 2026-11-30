@@ -19,6 +19,13 @@
 /// 開放型を置けば 🐿️ が餌台の下に現れ、リスが 🦅 を呼ぶ。
 /// かご型に替えれば両方消える。文字で説明せず、絵で見せる。
 /// **動物と植物は絵文字**。塗りで描くと、小さいと潰れ、大きいと鳥と紛れた。
+///
+/// ## 枝の鳥は**ちびドット**(2026-11-29 ドット絵の戦略 C・仕様 §1-2・§3-7)
+/// 1ドット = round(2 × 端末の倍率) **物理px**(Pixel 6a は5px)。拡大は整数倍・最近傍だけ。
+/// 位置もドットの格子にそろえ、情景ごと物理pxにそろえて描く([PixelSnap])。
+/// **奥行きは大きさで出さない**(整数倍が崩れるため)。位置(枝の高さ・枝の太さ)と
+/// **空気の色**(奥10%・中5%・手前0%、空の地平の色に寄せる)で出す。**半透明にしない**。
+/// 席は**鳥ごとの絵の幅で**割る(大きい鳥は1.2倍・1.4倍の枠)。
 library;
 
 import 'dart:math';
@@ -26,6 +33,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../ui/bird_mark.dart';
+import 'chibi.dart';
 
 class TreeSpec {
   final double branchTop; // 枝の高さ(情景の高さに対する%)
@@ -43,9 +51,14 @@ class TreeSpec {
 /// 枝の張り出し(halfWidth)は**滞在の上限4羽が重ならない幅**が要る。
 /// 木を右に寄せたときに奥の枝を狭くしすぎ、4羽で重なって試験に落ちた。
 /// 変えるときは `test/tree_scene_test.dart` を必ず走らせること。
+///
+/// 2026-11-29 奥 26%→31%・中 30%→32%(仕様 §3-7)。ちびドットは奥でも小さくしないので、
+/// 儀式の始まり(全員が奥の枝)に大きい鳥4羽が並んでも、庭の幅320で重ならない幅
+/// (奥: 2×(99.2−7)=184.4論理px ≥ 京都の幅の広い4種 94ドット≒179論理px)。
+/// 上ほど短い木の形(31 < 32 < 34)は保つ。opacity は木の絵の濃さで、鳥には使わない。
 const List<TreeSpec> kTreeSpecs = [
-  TreeSpec(30, 26, 14, 6, 78, 0.70, 'b3'), // 奥の枝
-  TreeSpec(44, 30, 19, 9, 102, 0.86, 'b2'),
+  TreeSpec(30, 31, 14, 6, 78, 0.70, 'b3'), // 奥の枝
+  TreeSpec(44, 32, 19, 9, 102, 0.86, 'b2'),
   TreeSpec(58, 34, 26, 12, 130, 1.00, 'b1'), // 手前の枝
 ];
 
@@ -69,6 +82,10 @@ const Color _kRoof = Color(0xFF9A7F6A);
 const Color _kLeaf = Color(0xFF9CBF8A);
 const Color _kBranch = Color(0xFF7A6A55);
 
+/// 空の地平の色(空のグラデーションの下端)。奥行きの「空気の色」はこれに寄せる。
+/// いまは昼の色だけ(本物の太陽 B が入ったら、そのときの地平の色を渡す)。
+const Color kSkyHorizon = _kSkyLow;
+
 /// 枝にとまっている鳥。
 class PerchedBird {
   final String id;
@@ -77,8 +94,11 @@ class PerchedBird {
   /// 近さ。b1 が手前。会った回数で決まる(現行の _obs_to_depth)。
   final String depth;
 
-  /// ドット絵のパス(無ければ `BirdMark` で代用)。
-  final String? sprite;
+  /// ちびドットのパス(`assets/sprites/chibi/{id}.png`)。無ければ `BirdMark` で代用。
+  final String? chibi;
+
+  /// ちびドットの大きさ(ドット)。無ければ小さい鳥の枠(18×16)。
+  final ChibiSize? dots;
 
   /// 種データ(絵が無いとき、その鳥の色で代役を描くのに使う)。
   final Map<String, dynamic>? data;
@@ -87,7 +107,8 @@ class PerchedBird {
       required this.english,
       required this.depth,
       this.data,
-      this.sprite});
+      this.chibi,
+      this.dots});
 }
 
 class TreeScene extends StatefulWidget {
@@ -105,6 +126,11 @@ class TreeScene extends StatefulWidget {
   /// 猛禽が居るか(空にタカを描く)。
   final bool hasRaptor;
 
+  /// この土地でいちばん絵の幅が広い4種の幅の合計(ドット)。
+  /// この4羽が1本の枝に並んでも重ならないように、ドットの大きさを決める
+  /// (ふつうの幅の端末では効かない。とても狭い画面のときだけ、1ドットを小さくする)。
+  final int reserveDots;
+
   /// いま驚かされているか。'squirrel' / 'hawk' / null。
   ///
   /// CEO 2026-08-18「リスや鷹が木に近づいて、鳥が逃げていくアクション」。
@@ -121,6 +147,7 @@ class TreeScene extends StatefulWidget {
     this.feeder,
     this.hasSquirrel = false,
     this.hasRaptor = false,
+    this.reserveDots = 0,
   });
 
   @override
@@ -231,67 +258,73 @@ class _TreeSceneState extends State<TreeScene> {
       // **同じ枝の鳥は重ねない。** 以前は位置を鳥ごとの乱数で決めていたため、
       // たまたま近い値を引くと2羽が重なって、どちらも読めなくなっていた
       // (実機で Blue Jay と Song Sparrow が重なった)。
-      // 枝の使える幅を**ピクセルで**割って席にする。
+      // 枝の使える幅を**ドットで**割って席にする([layoutPerches])。
       //
       // ⚠️ **席は枝ごとではなく、全羽で1列に配る**(2026-11-03)。
       // 前は「その枝に何羽いるか」で席を割っていたので、1羽が枝を移ると
       // **移った先と元の枝の鳥まで横にずれた**。1羽が跳ぶたびに2〜3羽が
       // 動いて見え、CEO の「全部同じタイミングで動いている」の正体だった。
       // 全羽の並びで席を決めれば、跳んだ1羽しか動かない(席が違うので重ならない)。
-      final mates = [...widget.birds]
-        ..sort((a, b) => a.id.compareTo(b.id)); // 並びを毎回同じにする
+      final layout = layoutPerches(
+        width: w,
+        devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
+        reserveDots: widget.reserveDots,
+        birds: [
+          for (final b in widget.birds)
+            PerchInput(b.id, b.depth, b.dots ?? kChibiFallback,
+                _pos.putIfAbsent(b.id, () => _rng.nextDouble())),
+        ],
+      );
+      final dot = layout.dot;
 
       for (final b in widget.birds) {
-        final spec = kTreeSpecs.firstWhere((t) => t.depth == b.depth,
-            orElse: () => kTreeSpecs.first);
-        final slot = mates.indexWhere((m) => m.id == b.id);
-        final size = 34.0 * (spec.opacity * 0.5 + 0.6);
-
-        final seg = branchSegments(spec, w);
-        final usable = (seg[0][1] - seg[0][0]) + (seg[1][1] - seg[1][0]) - size;
-        final seat = usable / mates.length;
-        // 持ち場が絵より狭ければ揺らさない(それ以上は枝の広さの問題)。
-        final room = (seat - size).clamp(0.0, seat);
-        final jitter = _pos.putIfAbsent(b.id, () => _rng.nextDouble());
-        var offset = seat * slot + (room > 0 ? jitter * room : 0.0);
-        offset = offset.clamp(0.0, usable > 0 ? usable : 0.0);
-
-        // 使える幅の中の位置を、左の枝 → 右の枝の順に割り当てる。
-        final leftRoom = seg[0][1] - seg[0][0];
-        final left = offset < leftRoom
-            ? seg[0][0] + offset
-            : seg[1][0] + (offset - leftRoom);
+        final spot = layout.spots[b.id]!;
+        // 奥行きは空気の色で(半透明にしない。B14)。
+        final air = airTintStrength(b.depth);
+        final tint = air > 0 ? kSkyHorizon.withValues(alpha: air) : null;
+        final art = b.chibi != null
+            ? ChibiImage(b.chibi!,
+                key: ValueKey('perch_img_${b.id}'),
+                size: spot.dots,
+                dot: dot,
+                tint: tint)
+            // 絵が無い種は、その鳥の色をした小鳥のかたちで代える。
+            // (以前は Flutter のマスコットが出ていた)
+            : SizedBox(
+                key: ValueKey('perch_img_${b.id}'),
+                width: spot.dots.w * dot,
+                height: spot.dots.h * dot,
+                child: ColorFiltered(
+                  colorFilter: ColorFilter.mode(
+                      tint ?? Colors.transparent, BlendMode.srcATop),
+                  child: Center(
+                      child: BirdMark.forBird(b.data, size: spot.dots.h * dot)),
+                ),
+              );
 
         children.add(AnimatedPositioned(
           duration: const Duration(milliseconds: 700),
           curve: Curves.easeOutCubic,
-          top: spec.branchTop / 100 * kSceneHeight - size + spec.branchH,
-          left: left.clamp(0.0, w - size),
+          top: spot.y * dot,
+          left: spot.x * dot,
           child: GestureDetector(
             // 試験から1羽ずつ拾えるようにする(重なっていないことを見るため)
             key: ValueKey('perch_${b.id}'),
             // つついて跳ねさせる。急かす仕掛けではなく、ただの反応。
             onTap: () => setState(() => _pos[b.id] = _rng.nextDouble()),
-            child: Opacity(
-              opacity: spec.opacity,
-              child: b.sprite != null
-                  ? Image.asset(b.sprite!,
-                      width: size,
-                      height: size,
-                      filterQuality: FilterQuality.none)
-                  // 絵が無い種は、その鳥の色をした小鳥のかたちで代える。
-                  // (以前は Flutter のマスコットが出ていた)
-                  : BirdMark.forBird(b.data, size: size),
-            ),
+            child: art,
           ),
         ));
       }
 
       return SizedBox(
         height: kSceneHeight,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(18),
-          child: Stack(children: children),
+        // 情景ごと物理pxにそろえる(庭の原点 20論理px は Pixel 6a で 52.5物理px と半端)。
+        child: PixelSnap(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Stack(children: children),
+          ),
         ),
       );
     });
@@ -307,6 +340,101 @@ List<List<double>> branchSegments(TreeSpec t, double w) {
     [trunk - reach, trunk - half],
     [trunk + half, trunk + reach],
   ];
+}
+
+/// 並べ方の計算に渡す1羽。
+class PerchInput {
+  final String id;
+  final String depth;
+
+  /// 絵の大きさ(ドット)。
+  final ChibiSize dots;
+
+  /// 席の中でのゆらぎ(0〜1)。つつくと引き直す。
+  final double jitter;
+  const PerchInput(this.id, this.depth, this.dots, this.jitter);
+}
+
+/// 1羽の置き場所。**ドット単位**で、情景の左上から。
+class PerchSpot {
+  final int x;
+  final int y;
+  final ChibiSize dots;
+  const PerchSpot(this.x, this.y, this.dots);
+}
+
+class PerchLayout {
+  /// 1ドットの物理px(ふつうは round(2 × 端末の倍率))。
+  final int dotPhysical;
+
+  /// 1ドットの論理px。
+  final double dot;
+  final Map<String, PerchSpot> spots;
+  const PerchLayout(this.dotPhysical, this.dot, this.spots);
+}
+
+/// その枝の、鳥が止まれる区間(幹の左側・右側)を**ドット**で。
+/// 情景の左端を0として、ドットの格子に内側へ丸める。
+List<(int, int)> branchDotSegments(TreeSpec t, double w, double dot) {
+  const eps = 1e-9;
+  return [
+    for (final seg in branchSegments(t, w))
+      ((seg[0] / dot - eps).ceil(), (seg[1] / dot + eps).floor()),
+  ];
+}
+
+/// その枝に並べられる幅(ドット。幹の左右の合計)。
+int branchDots(TreeSpec t, double w, double dot) => branchDotSegments(t, w, dot)
+    .fold(0, (a, s) => a + max(0, s.$2 - s.$1));
+
+/// 枝の鳥の並べ方。**純粋な関数**(試験から幅と倍率を変えて回す)。
+///
+/// 1. 1ドット = round(2 × 端末の倍率) 物理px。いちばん短い枝に
+///    max([reserveDots], 来ている鳥の幅の合計) が並ばないとき(とても狭い画面)だけ、
+///    1物理pxずつ小さくする(整数のまま)。
+/// 2. 席は**全羽で1列**(ID 順)。席の長さは「その鳥の絵の幅 + 余りの等分」。
+///    同じ枝の鳥は席が別なので重ならない。1羽が枝を移っても、ほかの鳥の席は変わらない。
+/// 3. 足(絵のいちばん下の行)を枝の厚みの真ん中にそろえる。
+PerchLayout layoutPerches({
+  required double width,
+  required double devicePixelRatio,
+  required List<PerchInput> birds,
+  int reserveDots = 0,
+}) {
+  final sorted = [...birds]..sort((a, b) => a.id.compareTo(b.id));
+  final total = sorted.fold(0, (a, b) => a + b.dots.w);
+  final need = max(reserveDots, total);
+  var px = gardenDotPhysical(devicePixelRatio);
+  int shortest(double dot) =>
+      kTreeSpecs.map((t) => branchDots(t, width, dot)).reduce(min);
+  while (px > 1 && shortest(px / devicePixelRatio) < need) {
+    px -= 1;
+  }
+  final dot = px / devicePixelRatio;
+  final n = sorted.length;
+  final spots = <String, PerchSpot>{};
+  for (final b in sorted) {
+    final spec = kTreeSpecs.firstWhere((t) => t.depth == b.depth,
+        orElse: () => kTreeSpecs.first);
+    final segs = branchDotSegments(spec, width, dot);
+    final len0 = max(0, segs[0].$2 - segs[0].$1);
+    final len1 = max(0, segs[1].$2 - segs[1].$1);
+    final slack = max(0, len0 + len1 - total);
+    final each = slack ~/ n;
+    var start = 0;
+    for (final o in sorted) {
+      if (o.id == b.id) break;
+      start += o.dots.w + each;
+    }
+    final at = start + (b.jitter.clamp(0.0, 1.0) * each).round();
+    var x = at < len0 ? segs[0].$1 + at : segs[1].$1 + (at - len0);
+    // とても狭くて収まらないときでも、情景の外には出さない。
+    x = x.clamp(0, max(0, (width / dot).floor() - b.dots.w));
+    final feet =
+        ((spec.branchTop / 100 * kSceneHeight + spec.branchH / 2) / dot).round();
+    spots[b.id] = PerchSpot(x, feet - b.dots.h, b.dots);
+  }
+  return PerchLayout(px, dot, spots);
 }
 
 /// 裏庭を描く。奥から手前へ順番に。

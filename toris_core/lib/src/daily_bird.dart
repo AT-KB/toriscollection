@@ -7,8 +7,12 @@
 /// 突き合わせは `toris_core/test/fixtures/daily_bird.json`(Python が書く)。
 ///
 /// 決まりごと:
-///  - 答えになるのは、**その土地の鳥で、絵があり、その月の適温の幅に入る鳥**。
-///    季節外れの鳥は出さない(原則4)。絵が無い鳥は動画に出せないので外す。
+///  - 答えになるのは、**その土地の鳥で、ちびドット・写真・録音の3つがそろい、
+///    その月の適温の幅に入る鳥**([dailyEligible])。季節外れの鳥は出さない(原則4)。
+///    答え合わせは「ちびドット+本物の写真」で、問いは本物の録音なので、
+///    どれかが欠ける鳥は出せない。**大きい絵の有無は問わない**
+///    (2026-11-29「庭の見た目」§9 Q1。それまでは「小さい絵と大きい絵の両方がある鳥」で、
+///    京都26種のうち半分しか出せず、録音の無い鳥(イカル)まで出していた)。
 ///  - いちばん長く出ていない鳥を選ぶ(候補を1巡するまで、同じ鳥は出ない)。
 ///  - 選択肢は、答え + 同じ土地の鳥から3つ(絵の有無は問わない)。
 library;
@@ -83,19 +87,32 @@ List<String> landBirds(String biomeId, Map<String, dynamic> birds) {
   return ids;
 }
 
-/// 答えの候補(ID の昇順):その土地・絵がある・その月の適温。
+/// 答えになれる鳥:**ちびドット・写真・録音の3つがそろう鳥**(土地と季節は問わない)。
+///
+/// 材料は Python(`tools/daily_bird.py` の `eligible_ids()`)と同じ3つ:
+/// `assets/sprites/chibi/` の絵 / `assets/data/photo_credits.json`(撮影者・ライセンス・
+/// 出典がそろう写真)/ `assets/birds/_credits.json`(録音者のある録音)。
+/// 大きい絵(`_detail.png`)は材料に入れない(Q1: 大きい絵を消しても候補が同じ)。
+Set<String> dailyEligible({
+  required Iterable<String> chibi,
+  required Iterable<String> photos,
+  required Iterable<String> recordings,
+}) =>
+    chibi.toSet().intersection(photos.toSet()).intersection(recordings.toSet());
+
+/// 答えの候補(ID の昇順):その土地・[eligible](ちびドット・写真・録音)・その月の適温。
 List<String> dailyPool({
   required String biomeId,
   required int month,
   required Map<String, dynamic> birds,
   required Map<String, dynamic> biomes,
   required Map<String, dynamic> seasonOffset,
-  required Set<String> withArt,
+  required Set<String> eligible,
 }) {
   final temp = currentTemperature(biomeId, month, biomes, seasonOffset);
   return [
     for (final id in landBirds(biomeId, birds))
-      if (withArt.contains(id) &&
+      if (eligible.contains(id) &&
           temperatureFit(temp, (birds[id] as Map)['temp_fit'] as List?) >
               kDailyFitMin)
         id
@@ -112,7 +129,7 @@ String? dailyAnswer({
   required Map<String, dynamic> birds,
   required Map<String, dynamic> biomes,
   required Map<String, dynamic> seasonOffset,
-  required Set<String> withArt,
+  required Set<String> eligible,
 }) {
   final last = <String, int>{};
   String? ans;
@@ -124,7 +141,7 @@ String? dailyAnswer({
         birds: birds,
         biomes: biomes,
         seasonOffset: seasonOffset,
-        withArt: withArt);
+        eligible: eligible);
     if (p.isEmpty) {
       ans = null;
       continue;
@@ -153,7 +170,7 @@ DailyBirdQuiz? dailyBirdQuiz({
   required Map<String, dynamic> birds,
   required Map<String, dynamic> biomes,
   required Map<String, dynamic> seasonOffset,
-  required Set<String> withArt,
+  required Set<String> eligible,
 }) {
   final d = dailyIndex(day);
   if (d < 0) return null;
@@ -163,7 +180,7 @@ DailyBirdQuiz? dailyBirdQuiz({
       birds: birds,
       biomes: biomes,
       seasonOffset: seasonOffset,
-      withArt: withArt);
+      eligible: eligible);
   if (answer == null) return null;
 
   final rng = DailyRng(dailyHash('$biomeId|$d|c'));

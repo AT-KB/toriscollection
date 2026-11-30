@@ -606,6 +606,8 @@ class _GardenPageState extends State<GardenPage>
                 feeder: g.feeders.isEmpty ? null : g.feeders.first,
                 hasSquirrel: g.chain.animals.isNotEmpty,
                 hasRaptor: g.chain.raptors.isNotEmpty,
+                // 土地のいちばん大きい4種が奥の枝に並んでも重ならない幅で、ドットを決める。
+                reserveDots: g.landWidestFourDots,
                 birds: [
                   for (final b in g.visiting)
                     PerchedBird(
@@ -615,7 +617,10 @@ class _GardenPageState extends State<GardenPage>
                       depth: _ritual != null
                           ? Ritual.depthName(_ritual!.branch[b] ?? 0)
                           : g.depthOf(b),
-                      sprite: g.spriteFor(b),
+                      // 枝の鳥はちびドット(2026-11-29 ドット絵の戦略 C)。
+                      // 下のチップは今までどおり64pxの絵。
+                      chibi: g.chibiFor(b),
+                      dots: g.chibiSizeOf(b),
                       data: g.data.birds[b] as Map<String, dynamic>?,
                     ),
                 ],
@@ -771,21 +776,13 @@ class _GardenPageState extends State<GardenPage>
               // 正しく作られているが、「植える → 鳥が来る → 本物の声」の一本を
               // 見えにくくしていた。仕組み(`feeder_chain`)は core に残してある。
               // 湧いている虫。鳥が来る理由そのものなので、庭にも出す。
+              // **種名は出さず、アイコン数個で「虫がいる」だけ**(CEO 2026-11-29
+              // 「虫は区別いらない、出すとしても数種類のアイコン程度」)。
+              // 食物網の計算(`engine.dart`)と食物網の画面はそのまま。
               if (web.insects.isNotEmpty) ...[
                 const SizedBox(height: 20),
                 _Label(t('Insects')),
-                Wrap(
-                  key: _insectKey,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final i in web.insects.keys)
-                      Chip(
-                        avatar: const Text('🐛'),
-                        label: Text(_name(g.data.insects, i)),
-                      ),
-                  ],
-                ),
+                GardenInsects(web.insects.length, key: _insectKey),
               ],
 
               // ── 今日の道具(広告リワード)も、いまは出さない(2026-11-17)──
@@ -993,6 +990,41 @@ class _GardenPageState extends State<GardenPage>
       body: body,
       nextLabel: content.nextLabel,
       onNext: content.nextLabel == null ? null : advance,
+    );
+  }
+}
+
+/// 庭の虫のアイコン。**種を表さない**「虫」の印(チョウ・ハチ・甲虫)。
+const List<String> kInsectIcons = ['🦋', '🐝', '🐞'];
+
+/// 食物網の虫の数 → 庭に出すアイコン(最大3つ)。0匹なら空(何も出さない)。
+/// 画面の外に出してあるのは、試験(ゼロ状態)から呼ぶため。
+List<String> insectIconsFor(int insectCount) =>
+    kInsectIcons.take(insectCount.clamp(0, kInsectIcons.length)).toList();
+
+/// 庭の「虫がいる」。種名は出さない(押しても何も起きない。数えない)。
+class GardenInsects extends StatelessWidget {
+  /// 食物網にいる虫の数(`FoodWeb.insects.length`)。
+  final int count;
+  const GardenInsects(this.count, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final icons = insectIconsFor(count);
+    if (icons.isEmpty) return const SizedBox.shrink();
+    return Semantics(
+      label: t('Insects have come to your garden.'),
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final i in icons)
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: Text(i, style: const TextStyle(fontSize: 22)),
+            ),
+        ],
+      ),
     );
   }
 }

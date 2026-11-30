@@ -15,12 +15,12 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
 import '../credits.dart';
 import '../i18n.dart';
 import '../ui/bird_mark.dart';
+import '../ui/open_link.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
 import 'garden_state.dart';
@@ -110,11 +110,14 @@ class _GuidePageState extends State<GuidePage> {
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 32),
-            itemCount: ids.length,
-            itemBuilder: (_, i) => _Entry(g, ids[i], () async {
-              setState(() {});
-              await g.save();
-            }),
+            // 最後の1行は写真のクレジットへの入口(副次的な操作は下に小さく)。
+            itemCount: ids.length + (hasPhotoCredits ? 1 : 0),
+            itemBuilder: (_, i) => i == ids.length
+                ? _PhotoCreditsLink(g)
+                : _Entry(g, ids[i], () async {
+                    setState(() {});
+                    await g.save();
+                  }),
           ),
         ),
       ]),
@@ -154,6 +157,8 @@ class _Entry extends StatelessWidget {
     final icon = observed ? '🪶' : (discovered ? '🐦' : '❓');
     final title = discovered ? nameOf(b, id) : '???';
     final hint = discovered ? null : _hint();
+    // 本物の写真は、**近くで会った鳥だけ**(大きいドット絵が出るのと同じ時)。
+    final photo = showGuidePhoto(id, observed: observed);
 
     // **表を自分で書かない。** `toris_core` の移植をそのまま使う。
     // 以前は Dart 側に7分類を手で書いていて、実データが使う
@@ -240,16 +245,30 @@ class _Entry extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // 見出し: 図版 + 英名 + 学名。図鑑の版面らしく左に絵。
+                        // 近くで会った鳥は、ドット絵の下に**本物の写真**を小さく
+                        // (「この子は、本物はこう」。主役はドット絵のまま)。
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _plate(observed),
+                            Column(mainAxisSize: MainAxisSize.min, children: [
+                              _plate(observed),
+                              if (photo) ...[
+                                const SizedBox(height: 8),
+                                BirdPhoto(id, width: 112, maxHeight: 112),
+                              ],
+                            ]),
                             const SizedBox(width: 14),
                             Expanded(
                                 child: _heading(
                                     context, b, stars, days, observed)),
                           ],
                         ),
+                        // 写真の撮影者・ライセンス・出典を1行で(押すと出典を開く)。
+                        if (photo)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: PhotoCreditLine(id, size: 10.5),
+                          ),
                         const _Rule(),
                         _Row(t('Likes'), likes),
                         _Row(t('Home'), home),
@@ -420,6 +439,43 @@ class _Entry extends StatelessWidget {
   }
 }
 
+/// 図鑑に本物の写真を出すか。**近くで会った鳥で、写真がある**ときだけ。
+///
+/// 来ただけの鳥・まだ来ていない鳥には出さない(会う前は「何も明かさない」/
+/// 会うと絵が育つ、と同じ扱い)。写真が無い種は今までどおりの表示。
+bool showGuidePhoto(String birdId, {required bool observed}) =>
+    observed && photoPathFor(birdId) != null;
+
+/// 図鑑の一番下の、写真のクレジットへの入口。
+class _PhotoCreditsLink extends StatelessWidget {
+  final Garden g;
+  const _PhotoCreditsLink(this.g);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Center(
+          child: TextButton.icon(
+            key: const ValueKey('open_photo_credits'),
+            style: TextButton.styleFrom(foregroundColor: kSub),
+            icon: const Icon(Icons.photo_library_outlined, size: 16),
+            label: Text(t('Photo credits'), style: const TextStyle(fontSize: 13)),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => PhotoCreditsPage(
+                birds: g.data.birds,
+                // まだ来ていない鳥は、ここでも名前と写真を伏せる。
+                known: {
+                  ...g.discovered,
+                  for (final e in g.observed.entries)
+                    if (e.value > 0) e.key,
+                },
+              ),
+            )),
+          ),
+        ),
+      );
+}
+
 /// 項目のあいだの罫線。図鑑らしい区切り。
 class _Rule extends StatelessWidget {
   const _Rule();
@@ -497,24 +553,9 @@ class _OutLinks extends StatelessWidget {
   final Map bird;
   const _OutLinks(this.bird);
 
-  /// 外のブラウザで開く。
-  ///
-  /// ⚠️ `canLaunchUrl` の結果だけで諦めない。Android 11 以降は
-  /// AndroidManifest の `<queries>` に VIEW/https を宣言しないと false が
-  /// 返り、**押しても無言で何も起きない**(2026-08-19 に実機で発覚)。
-  /// 宣言は入れたが、ここでも**まず開いてみる**ようにして、同じ抜け方を防ぐ。
-  Future<void> _open(String url) async {
-    final u = Uri.parse(url);
-    try {
-      final ok = await launchUrl(u, mode: LaunchMode.externalApplication);
-      if (ok) return;
-    } catch (_) {
-      // 落ちたら下の道へ
-    }
-    if (await canLaunchUrl(u)) {
-      await launchUrl(u);
-    }
-  }
+  /// 外のブラウザで開く。開き方の注意は `ui/open_link.dart`
+  /// (写真の出典を開くところと共通にした)。
+  Future<void> _open(String url) => openOutside(url);
 
   @override
   Widget build(BuildContext context) {

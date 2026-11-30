@@ -15,7 +15,14 @@
 /// **画面を足したら、ここに「ゼロ状態で何が無いか」を1つ足すこと。**
 library;
 
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toris_app/credits.dart';
+import 'package:toris_app/garden/garden_page.dart' show GardenInsects, insectIconsFor;
+import 'package:toris_app/garden/guide_page.dart';
 import 'package:toris_app/radio/radio_engine.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
@@ -73,6 +80,48 @@ void main() {
       final chain = core.resolveFeeders(const [], const []);
       expect(chain.animals, isEmpty);
       expect(chain.raptors, isEmpty);
+    });
+
+    // 2026-11-29 本物の写真(「庭の見た目」F)を足したので2行足す。
+    test('図鑑: 近くで会っていない鳥には、本物の写真を出さない', () {
+      final raw = File('assets/data/photo_credits.json').readAsStringSync();
+      setPhotoCreditsForTest(parsePhotoCredits(raw));
+      final ids = (jsonDecode(raw) as Map).keys.map((e) => '$e').toList();
+      expect(ids, isNotEmpty);
+      for (final id in ids) {
+        // 画面(guide_page.dart の _Entry)が呼ぶ条件そのもの。
+        expect(showGuidePhoto(id, observed: false), isFalse, reason: id);
+        expect(showGuidePhoto(id, observed: true), isTrue, reason: id);
+      }
+    });
+
+    testWidgets('写真のクレジット: 誰にも会っていなければ、鳥の名前も写真も伏せる',
+        (tester) async {
+      final raw = File('assets/data/photo_credits.json').readAsStringSync();
+      setPhotoCreditsForTest(parsePhotoCredits(raw));
+      final birds = (jsonDecode(File('assets/data/birds.json').readAsStringSync())
+              as Map)
+          .cast<String, dynamic>();
+      tester.view.physicalSize = const Size(1080, 60000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(
+          home: PhotoCreditsPage(birds: birds, known: const {})));
+      await tester.pumpAndSettle();
+      expect(find.byWidgetPredicate((w) => w is Image), findsNothing,
+          reason: '会っていない鳥の写真が見えている');
+      for (final b in birds.values) {
+        expect(find.text('${(b as Map)['english']}'), findsNothing,
+            reason: '会っていない鳥の名前が見えている');
+      }
+    });
+
+    // 2026-11-29 庭の虫を種名のチップからアイコンに替えた(CEO「虫は区別いらない」)。
+    testWidgets('庭: 何も植えていなければ(虫が0匹なら)、虫のアイコンは出ない', (tester) async {
+      expect(insectIconsFor(0), isEmpty);
+      await tester.pumpWidget(
+          const MaterialApp(home: Scaffold(body: GardenInsects(0))));
+      expect(find.byType(Text), findsNothing);
     });
   });
 }

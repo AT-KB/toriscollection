@@ -960,6 +960,20 @@ def run_tests() -> list:
     if flutter:
         jobs.append(("toris_app (庭の状態の往復・画面)",
                      [flutter, "test"], os.path.join(ROOT, "toris_app")))
+    # 庭の小さい絵が、大きい絵から道具で作ったままか(2026-11-29「庭の見た目」A)。
+    # 大きい絵を描き直したのに小さい絵を作り直し忘れる、を捕まえる。
+    # 形・色数・足元の行は toris_app の sprite_from_detail_test.dart が見る。
+    jobs.append(("庭の小さい絵 (大きい絵から作ったままか)",
+                 [sys.executable,
+                  os.path.join(ROOT, "tools", "sprite_from_detail.py"), "--check"],
+                 ROOT))
+    # 庭の鳥のちびドット(2026-11-29 ドット絵の戦略 C)が、道具の出力のままか。
+    # 鳥を足したのに描き忘れる/手続きを直したのに書き出し忘れる、を捕まえる。
+    # 枠の大きさ・足元の行・アルファは toris_app の chibi_test.dart が見る。
+    jobs.append(("庭のちびドット (道具で作ったままか・43種そろっているか)",
+                 [sys.executable,
+                  os.path.join(ROOT, "tools", "chibi_sprites.py"), "--check"],
+                 ROOT))
 
     for label, cmd, cwd in jobs:
         if not os.path.isdir(cwd):

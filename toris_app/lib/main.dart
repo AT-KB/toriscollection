@@ -50,6 +50,8 @@ void main() async {
   await L10n.restore();
   // 目覚ましなど、庭のデータを持たない画面でも和名が引けるように。
   await loadBirdCredits();
+  // 本物の写真のクレジット(図鑑・きょうの一羽)。読めなければ写真が出ないだけ。
+  await loadPhotoCredits();
   try {
     registerSpeciesNames(await loadBirdsData());
   } catch (_) {

@@ -261,6 +261,8 @@ class L10n {
     // 庭の見出しと餌台。辞書には 'Feeder' があったのに、画面が `const` のまま
     // `t()` を通っていなかった(10/20 の const の罠の取り残し)
     'Insects': '虫',
+    // 庭の虫は種名を出さず、アイコンだけ(CEO 2026-11-29)。読み上げ用の一言。
+    'Insects have come to your garden.': '庭に虫が来ています。',
     'Open feeder': '開いた餌台',
     'Caged feeder': 'かご型の餌台',
 
@@ -356,6 +358,15 @@ class L10n {
             'stays away and shy birds come closer.':
         '開いた餌台にリスが来なくなり、リスを追うタカも寄りません。'
             '用心深い鳥が近づきやすくなります。',
+
+    // ── 本物の写真(credits.dart。「庭の見た目」F、2026-11-29)──
+    // 写真の下の1行は「📷 写真: 撮影者 · ライセンス · Wikimedia Commons」。
+    // 撮影者名・ライセンス名・Wikimedia Commons は訳さない(固有の名前)。
+    'Photo': '写真',
+    'Photo credits': '写真のクレジット',
+    'Photos from Wikimedia Commons, resized for this app.':
+        'Wikimedia Commons の写真を、縮小して使っています。',
+    'Resized': '縮小して使用',
 
     // ── 言語の切り替え(guide_page.dart の先頭) ──
     'Language': '言語',

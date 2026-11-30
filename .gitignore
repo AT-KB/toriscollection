@@ -33,3 +33,6 @@ release/*.apk
 # Flutter/Dart のビルド生成物(2026-09-22 に誤ってコミットしたので追加)
 toris_app/build/
 toris_core/build/
+
+# 写真を取る道具(tools/photo_fetch.py)のキャッシュ。取った元の写真と API の応答
+tools/.photo_cache/

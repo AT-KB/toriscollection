@@ -7,7 +7,11 @@
 ///  - 鳴らすのは**答えの鳥の本物の録音**(試聴。ラジオでも儀式でもない)。
 ///  - 答えても、来やすさ・会った回数・図鑑は変えない。連続正解は数えない。
 ///  - 外れても何も減らない。通知もしない。開いたときにあるだけ。
+///  - 答え合わせは**ちびドット(大きく、整数倍)+本物の写真**(2026-11-29「庭の見た目」§9)。
+///    図鑑の会った鳥の詳細は今までどおり大きい絵+写真。
 library;
+
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:toris_core/toris_core.dart' as core;
@@ -17,6 +21,7 @@ import '../i18n.dart';
 import '../radio/radio_engine.dart' show radioIsPlaying;
 import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
+import 'chibi.dart';
 import 'garden_state.dart';
 
 class DailyBirdCard extends StatelessWidget {
@@ -81,6 +86,78 @@ Widget _plate(Garden g, String id, double size) {
   );
 }
 
+/// 答え合わせのちびドットは、庭の1ドットの何倍で描くか(仕様 §9-2「庭の4倍」。
+/// Pixel 6a で1ドット20物理px、18ドットの鳥で約137論理px)。
+const int kRevealDotMultiplier = 4;
+
+/// 写真の幅(論理px)。ドット絵が主役なので小さく。大きい鳥のときは横に詰める。
+const double kRevealPhotoMax = 112;
+const double kRevealPhotoMin = 80;
+const double kRevealGap = 10;
+
+/// 答え合わせの倍率(庭の1ドットの何倍か)。**整数のまま**。
+///
+/// 庭の4倍を基本にし、いちばん幅の広い鳥([widestDots])と写真(最小
+/// [kRevealPhotoMin])が横に並ばないほど狭い画面のときだけ下げる。倍率は鳥ごとに
+/// 変えない(変えると、大きい鳥が小さい鳥より小さく見えて、大きさの順番が崩れる)。
+int revealMultiplier({
+  required double contentWidth,
+  required double gardenDot,
+  required int widestDots,
+}) {
+  for (var m = kRevealDotMultiplier; m > 1; m--) {
+    if (widestDots * m * gardenDot + kRevealGap + kRevealPhotoMin <= contentWidth) {
+      return m;
+    }
+  }
+  return 1;
+}
+
+/// 答え合わせの絵。**ちびドットと本物の写真を並べる**(「この子は、本物はこう」)。
+/// ちびドットが主役なので大きく(庭のドットの整数倍)、写真は横に小さく。
+/// 候補は写真がある鳥だけ(§9 Q4)だが、写真が無ければちびドットだけを出す。
+Widget _answerArt(BuildContext context, Garden g, String id) {
+  final chibi = g.chibiFor(id);
+  final size = g.chibiSizeOf(id);
+  if (chibi == null || size == null) {
+    // ちびドットが無い鳥は候補に入らない。念のための代役(今までの絵)。
+    if (photoPathFor(id) == null) return _plate(g, id, 160);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _plate(g, id, 128),
+        const SizedBox(width: kRevealGap),
+        Flexible(child: BirdPhoto(id, width: kRevealPhotoMax, maxHeight: 112)),
+      ],
+    );
+  }
+  final dpr = MediaQuery.devicePixelRatioOf(context);
+  final gardenDot = gardenDotPhysical(dpr) / dpr;
+  // 答え合わせは AlertDialog の中。中身の幅 = 画面 − 外の余白40×2 − 内の余白24×2。
+  final content = MediaQuery.sizeOf(context).width - 128;
+  final widest = Garden.chibiDots.values.fold(size.w, (a, s) => max(a, s.w));
+  final dot = gardenDot *
+      revealMultiplier(
+          contentWidth: content, gardenDot: gardenDot, widestDots: widest);
+  final art = PixelSnap(
+    child: ChibiImage(chibi,
+        key: ValueKey('daily_chibi_$id'), size: size, dot: dot),
+  );
+  if (photoPathFor(id) == null) return art;
+  final photoW = (content - size.w * dot - kRevealGap)
+      .clamp(kRevealPhotoMin, kRevealPhotoMax)
+      .toDouble();
+  return Row(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      art,
+      const SizedBox(width: kRevealGap),
+      Flexible(child: BirdPhoto(id, width: photoW, maxHeight: 112)),
+    ],
+  );
+}
+
 /// 当てっこの画面。答えたあとは、答え合わせだけを見せる。
 Future<void> showDailyBirdDialog(
     BuildContext context, Garden g, core.DailyBirdQuiz q) {
@@ -126,7 +203,7 @@ Future<void> showDailyBirdDialog(
                     style: const TextStyle(
                         fontSize: 17, fontWeight: FontWeight.w700, color: kInk)),
                 const SizedBox(height: 12),
-                _plate(g, q.answer, 160),
+                _answerArt(ctx, g, q.answer),
                 const SizedBox(height: 8),
                 Text(name,
                     style: const TextStyle(
@@ -137,6 +214,13 @@ Future<void> showDailyBirdDialog(
                     child: Text(line,
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontSize: 12, color: kSub)),
+                  ),
+                // 写真の撮影者・ライセンス・出典(写真がある鳥だけ)。
+                if (photoPathFor(q.answer) != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: PhotoCreditLine(q.answer,
+                        align: TextAlign.center, size: 11),
                   ),
                 if (!g.discovered.contains(q.answer)) ...[
                   const SizedBox(height: 10),

@@ -5,7 +5,9 @@
 だから、見た人がアプリを開くと**同じ鳥**が待っている。
 
 決まりごと(Dart と同じ):
-  - 答えは、その土地の鳥で、絵があり、その月の適温の幅に入る鳥(fit >= 0.5)
+  - 答えは、その土地の鳥で、**ちびドット・写真・録音の3つがそろい**、その月の適温の幅に
+    入る鳥(fit > 0.5)。大きい絵の有無は問わない(2026-11-29「庭の見た目」§9 Q1)。
+    材料は `eligible_ids()` の3つだけ(アプリの `dailyEligible` と同じ)
   - いちばん長く出ていない鳥を選ぶ(候補を1巡するまで同じ鳥は出ない)
   - 選択肢は、答え + 同じ土地の鳥から3つ
   - 乱数は自前の線形合同法(言語の乱数は使わない)
@@ -21,7 +23,10 @@ from datetime import date, timedelta
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "toris_app", "assets", "data")
-SPRITES = os.path.join(ROOT, "toris_app", "assets", "sprites")
+# 答えになれる鳥の材料(§9-2「Python と Dart が同じ材料から同じ候補を作る」)。
+CHIBI = os.path.join(ROOT, "toris_app", "assets", "sprites", "chibi")
+PHOTO_CREDITS = os.path.join(DATA, "photo_credits.json")
+REC_CREDITS = os.path.join(ROOT, "toris_app", "assets", "birds", "_credits.json")
 FIXTURE = os.path.join(ROOT, "toris_core", "test", "fixtures", "daily_bird.json")
 
 EPOCH = date(2026, 1, 1)
@@ -34,12 +39,40 @@ def load(name):
         return json.load(f)
 
 
-def art_ids():
-    """**小さい絵と大きい絵の両方がある鳥**。動画の答え合わせで大きい絵を使うため。"""
-    fs = os.listdir(SPRITES)
-    small = {f[:-4] for f in fs if f.endswith(".png") and not f.endswith("_detail.png")}
-    big = {f[:-11] for f in fs if f.endswith("_detail.png")}
-    return sorted(small & big)
+def _text(v):
+    """Dart の `'${v ?? ''}'.trim()` と同じ読み方(null は空)。"""
+    return "" if v is None else str(v).strip()
+
+
+def chibi_ids():
+    """ちびドットがある鳥(`tools/chibi_sprites.py` が書いた `assets/sprites/chibi/{id}.png`)。"""
+    return sorted(f[:-4] for f in os.listdir(CHIBI) if f.endswith(".png"))
+
+
+def photo_ids():
+    """本物の写真がある鳥。**撮影者・ライセンス・出典の3つがそろう写真だけ**
+    (アプリの `parsePhotoCredits` と同じ。クレジットを出せない写真は出さない)。"""
+    with open(PHOTO_CREDITS, encoding="utf-8") as f:
+        m = json.load(f)
+    return sorted(k for k, v in m.items() if isinstance(v, dict)
+                  and all(_text(v.get(x)) for x in ("author", "license", "file_page_url")))
+
+
+def recording_ids():
+    """録音がある鳥。**録音者が空でない録音だけ**(アプリの `parseBirdCredits` と同じ)。"""
+    with open(REC_CREDITS, encoding="utf-8") as f:
+        lst = json.load(f)
+    return sorted({_text(e.get("id")) for e in lst
+                   if isinstance(e, dict) and _text(e.get("id")) and _text(e.get("recordist"))})
+
+
+def eligible_ids():
+    """答えになれる鳥: **ちびドット・写真・録音の3つがそろう鳥**(土地と季節は問わない)。
+
+    答え合わせは「ちびドット+本物の写真」、問いは本物の録音なので、どれかが欠ける鳥は
+    出せない。**大きい絵(`_detail.png`)は見ない**(Q1)。アプリの `dailyEligible` と同じ。
+    """
+    return sorted(set(chibi_ids()) & set(photo_ids()) & set(recording_ids()))
 
 
 def day_index(d):
@@ -93,15 +126,15 @@ def land_birds(biome_id, birds):
     return sorted(k for k, v in birds.items() if biome_id in v.get("biome_pref", []))
 
 
-def pool(biome_id, month, birds, biomes, offsets, art):
+def pool(biome_id, month, birds, biomes, offsets, eligible):
     t = current_temperature(biome_id, month, biomes, offsets)
     return [b for b in land_birds(biome_id, birds)
-            if b in art and temperature_fit(t, birds[b].get("temp_fit")) > FIT_MIN]
+            if b in eligible and temperature_fit(t, birds[b].get("temp_fit")) > FIT_MIN]
 
 
 
 
-def answer_for(d_index, biome_id, birds, biomes, offsets, art):
+def answer_for(d_index, biome_id, birds, biomes, offsets, eligible):
     """その日の答え。**いちばん長く出ていない鳥**を選ぶ(起点の日から順に数える)。
 
     まだ一度も出ていない鳥 → 最後に出た日が古い鳥、の順。同じなら、その日の並びで先の鳥。
@@ -111,7 +144,7 @@ def answer_for(d_index, biome_id, birds, biomes, offsets, art):
     ans = None
     for i in range(d_index + 1):
         day = EPOCH + timedelta(days=i)
-        p = pool(biome_id, day.month, birds, biomes, offsets, art)
+        p = pool(biome_id, day.month, birds, biomes, offsets, eligible)
         if not p:
             ans = None
             continue
@@ -121,9 +154,9 @@ def answer_for(d_index, biome_id, birds, biomes, offsets, art):
     return ans
 
 
-def quiz(day, biome_id, birds, biomes, offsets, art):
+def quiz(day, biome_id, birds, biomes, offsets, eligible):
     d = day_index(day)
-    answer = answer_for(d, biome_id, birds, biomes, offsets, art)
+    answer = answer_for(d, biome_id, birds, biomes, offsets, eligible)
     if answer is None:
         return None
     rng = Rng(dhash(f"{biome_id}|{d}|c"))
@@ -135,20 +168,24 @@ def quiz(day, biome_id, birds, biomes, offsets, art):
 
 def schedule(start, days, biome_id):
     birds, biomes, offsets = load("birds"), load("biomes"), load("season_offset")
-    art = set(art_ids())
-    return [quiz(start + timedelta(days=i), biome_id, birds, biomes, offsets, art)
+    eligible = set(eligible_ids())
+    return [quiz(start + timedelta(days=i), biome_id, birds, biomes, offsets, eligible)
             for i in range(days)]
 
 
 def write_fixture():
-    art = art_ids()
+    """Dart の突き合わせ用。**材料(3つ)と、そこから作った候補**も書く
+    (Dart が同じ材料から同じ候補を作るか = `dailyEligible` を見るため)。"""
+    materials = {"chibi": chibi_ids(), "photos": photo_ids(), "recordings": recording_ids()}
+    eligible = eligible_ids()
     cases = []
     for biome in ("kyoto", "charlotte"):
         # 1年と少し。月の変わり目・巡の変わり目・年の変わり目を含む。
         cases += [q for q in schedule(date(2026, 1, 1), 400, biome) if q]
     with open(FIXTURE, "w", encoding="utf-8") as f:
-        json.dump({"art": art, "cases": cases}, f, ensure_ascii=False, indent=0)
-    print(f"wrote {os.path.relpath(FIXTURE, ROOT)}  {len(cases)} 件")
+        json.dump({"materials": materials, "eligible": eligible, "cases": cases},
+                  f, ensure_ascii=False, indent=0)
+    print(f"wrote {os.path.relpath(FIXTURE, ROOT)}  {len(cases)} 件(候補 {len(eligible)} 種)")
 
 
 if __name__ == "__main__":
