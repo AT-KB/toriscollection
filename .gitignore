@@ -36,3 +36,7 @@ toris_core/build/
 
 # 写真を取る道具(tools/photo_fetch.py)のキャッシュ。取った元の写真と API の応答
 tools/.photo_cache/
+
+# garden render pipeline: downloaded CC0 assets (re-fetch with tools/garden_render/fetch_assets.py)
+tools/garden_render/assets/
+tools/garden_render/out/

@@ -22,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/credits.dart';
 import 'package:toris_app/garden/garden_page.dart' show GardenInsects, insectIconsFor;
+import 'package:toris_app/garden/garden_state.dart' show Garden;
 import 'package:toris_app/garden/guide_page.dart';
 import 'package:toris_app/radio/radio_engine.dart';
 import 'package:toris_core/toris_core.dart' as core;
@@ -80,6 +81,16 @@ void main() {
       final chain = core.resolveFeeders(const [], const []);
       expect(chain.animals, isEmpty);
       expect(chain.raptors, isEmpty);
+    });
+
+    // 2026-12-02 シャーロットに最初から開放型の餌台を置いた(CEO 2026-12-01)ので1行足す。
+    // はじめての人の土地(京都)には、餌台もリスもタカも出ない。シャーロットを選んだ人には
+    // 最初から開放型の餌台がある(これは「持っている人向け」ではなく、その土地の庭の作り)。
+    test('餌台: はじめての人の庭(京都)には、餌台もリスもタカも出ない', () {
+      expect(Garden.feedersForLand('kyoto', const []), isEmpty);
+      expect(core.resolveFeeders(Garden.feedersForLand('kyoto', const []), const [])
+          .animals, isEmpty);
+      expect(Garden.feedersForLand('charlotte', const []), ['feeder_open']);
     });
 
     // 2026-11-29 本物の写真(「庭の見た目」F)を足したので2行足す。

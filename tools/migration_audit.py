@@ -22,9 +22,12 @@
 
 **作業を1つ終えるたびに必ず走らせること。**
 
-    py -3 tools/migration_audit.py            # 一覧・画面の検査・テスト
-    py -3 tools/migration_audit.py --update   # 新しい関数を台帳に todo で足す
-    py -3 tools/migration_audit.py --no-test  # テストを飛ばす(急ぐときだけ)
+    py -3 tools/migration_audit.py               # 一覧・画面の検査・テスト
+    py -3 tools/migration_audit.py --update      # 新しい関数を台帳に todo で足す
+    py -3 tools/migration_audit.py --skip-tests  # テストをわざと飛ばす(急ぐときだけ。前の名前 --no-test も可)
+
+**テストを走らせられなかったら exit 1**(flutter / dart が見つからない等。2026-12-02)。
+flutter と dart は PATH → FLUTTER_ROOT → `~/flutter/bin` の順に探す(`find_tool`)。
 """
 import ast
 import json
@@ -942,16 +945,56 @@ def material_ledger_audit() -> list:
 # 遅いのが嫌なときだけ --no-test。ふだんは付けないこと。
 # ─────────────────────────────────────────────────────────────
 
-def run_tests() -> list:
-    """テストを走らせる。落ちたものの一覧を返す(空なら合格)。"""
+def find_tool(name: str):
+    """`flutter` / `dart` の実行ファイルを探す。見つからなければ None。
+
+    1. PATH(`name` と `name.bat`)
+    2. 環境変数 FLUTTER_ROOT の bin
+    3. いつもの置き場 `~/flutter/bin`(この開発機は C:\\Users\\<user>\\flutter\\bin)
+
+    ## なぜ PATH の外も探すか(2026-12-02)
+    Git Bash から走らせると PATH に flutter が無く、テストが1本も走らなかった。
+    探す先を増やしても「走らせられない」を隠すわけではない — 見つからなければ
+    `run_tests` が**落ちたものとして数える**(下)。
+    """
     import shutil
+    for n in (name, name + ".bat"):
+        p = shutil.which(n)
+        if p:
+            return p
+    dirs = []
+    if os.environ.get("FLUTTER_ROOT"):
+        dirs.append(os.path.join(os.environ["FLUTTER_ROOT"], "bin"))
+    dirs.append(os.path.join(os.path.expanduser("~"), "flutter", "bin"))
+    for d in dirs:
+        for n in (name + ".bat", name + ".exe", name):
+            p = os.path.join(d, n)
+            if os.path.isfile(p):
+                return p
+    return None
+
+
+def run_tests() -> list:
+    """テストを走らせる。落ちたものの一覧を返す(空なら合格)。
+
+    ⚠️ **走らせられなかったテストは「落ちた」と数える**(2026-12-02)。
+    前は flutter と dart の**片方だけ**見つかると、もう片方のテストを黙って飛ばし、
+    両方無いときは絵の `--check`(Python だけで回せる)まで飛ばしていた。
+    テストを走らせずに「監査を通った」と言えてしまう穴だった。
+    わざと飛ばすときは `--skip-tests` を付ける(`main` が扱う)。
+    """
     import subprocess
 
     failures = []
-    flutter = shutil.which("flutter") or shutil.which("flutter.bat")
-    dart = shutil.which("dart") or shutil.which("dart.bat")
-    if not dart and not flutter:
-        return ["dart / flutter が PATH に無いのでテストを走らせられない"]
+    flutter = find_tool("flutter")
+    dart = find_tool("dart")
+    for name, path, what in (("dart", dart, "toris_core"), ("flutter", flutter, "toris_app")):
+        if path:
+            print(f"  {name}: {path}")
+        else:
+            failures.append(f"{name} が見つからないので {what} のテストを走らせられない"
+                            "(PATH・FLUTTER_ROOT・~/flutter/bin を探した。"
+                            "わざと飛ばすなら --skip-tests)")
 
     jobs = []
     if dart:
@@ -1082,9 +1125,14 @@ def main() -> None:
         print(f"  問題なし(主張 {len(_c or []) - 1} 件 / 素材 {len(_m or []) - 1} 件)")
 
     # ── テスト ──
+    # わざと飛ばすのは --skip-tests(前の名前 --no-test も受ける)を付けたときだけ。
+    # 走らせられなかったテストは run_tests が「落ちた」と数えるので exit 1 になる。
     test_failures = []
-    if "--no-test" not in sys.argv:
-        print("\n── テスト ──")
+    print("\n── テスト ──")
+    if "--skip-tests" in sys.argv or "--no-test" in sys.argv:
+        print("  飛ばした(--skip-tests)。テストを走らせていないので、"
+              "この結果で『監査を通った』とは言わないこと")
+    else:
         test_failures = run_tests()
         for f in test_failures:
             print(f"  !! {f}" if not f.startswith("  ") else f)

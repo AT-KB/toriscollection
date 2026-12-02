@@ -83,7 +83,10 @@ class _TransferSheetState extends State<_TransferSheet> {
     );
     if (ok != true) return;
 
-    widget.garden.applyState(state);
+    widget.garden
+      ..applyState(state)
+      // 餌台を土地の決まりに(シャーロットで空なら開放型、京都は置かない)。
+      ..settleFeeders();
     await widget.garden.save();
     await widget.onRestored();
     if (!mounted) return;

@@ -51,7 +51,15 @@ class Garden {
 
   /// 置いた餌台。開放型はリスが届き、リスがタカを呼ぶ(`feeder_chain`)。
   /// かご型ならリスは届かない — これが唯一の駆け引き。
+  ///
+  /// **シャーロットの裏庭には、最初から開放型が置いてある**(CEO 2026-12-01)。
+  /// 京都には置かない。土地ごとの決まりは [feedersForLand]、当てはめるのは
+  /// [settleFeeders](起動・引っ越しのあと)と [setBiome]。
   final List<String> feeders = [];
+
+  /// 土地ごとに置いていた餌台(切り替えて戻ったときに戻すため。端末ローカル)。
+  /// かご型を置いている庭が、京都を見て戻ってきたら開放型に変わっていた、を防ぐ。
+  final Map<String, List<String>> feedersByLand = {};
 
   /// **今日の道具**(広告リワード。6時間だけ効く)。`garden_items`。
   ///
@@ -214,6 +222,7 @@ class Garden {
   void setBiome(String id) {
     if (biomeId == id) return;
     plantedByLand[biomeId] = List<String>.from(planted);
+    feedersByLand[biomeId] = List<String>.from(feeders);
     biomeId = id;
     final back = plantedByLand[id] ?? const <String>[];
     planted
@@ -223,7 +232,40 @@ class Garden {
             .map((e) => '$e');
         return b.contains(id);
       }));
+    // 餌台もその土地の決まりに(シャーロットは前に置いていたもの、無ければ開放型)。
+    feeders
+      ..clear()
+      ..addAll(feedersForLand(id, feedersByLand[id] ?? const []));
   }
+
+  /// その土地に置く餌台(CEO 2026-12-01「シャーロットに最初から開放型の餌台」)。
+  ///
+  ///  - **シャーロット**: 置いていなければ**開放型**(`feeder_open`)。かご型を置いている庭は
+  ///    そのまま。餌台は1つだけ(開放型とかご型は同時に置けない — [setFeeder] と同じ約束)。
+  ///  - **それ以外(京都)**: 置かない。餌台・リス・タカはアメリカの裏庭のもの。
+  ///
+  /// 計算は今までの `feeder_chain` のまま(種や実を食べる鳥が来やすくなる/リスが来る/
+  /// リスがいるとタカが来る)。ここが決めるのは「何が置いてあるか」だけ。
+  static List<String> feedersForLand(String biomeId, List<String> current) {
+    if (biomeId != 'charlotte') return const [];
+    for (final f in current) {
+      if (core.kFeeders.containsKey(f)) return [f];
+    }
+    return const ['feeder_open'];
+  }
+
+  /// いまの土地の決まりを、置いてある餌台に当てはめる(起動・引っ越しコードで戻したあと)。
+  /// 前の版は起動時に餌台を全部片づけていた(2026-11-17〜)。シャーロットで空なら開放型が戻る。
+  void settleFeeders() {
+    final next = feedersForLand(biomeId, feeders);
+    feeders
+      ..clear()
+      ..addAll(next);
+  }
+
+  /// 庭の絵にリス・タカを描くか。**`feeder_chain` が「いる」と言うときだけ**(作らない)。
+  ({bool squirrel, bool hawk}) get sceneAnimals =>
+      (squirrel: chain.animals.isNotEmpty, hawk: chain.raptors.isNotEmpty);
 
   /// 土地ごとに植えていたもの(切り替えて戻ったときに戻すため)。端末ローカル。
   final Map<String, List<String>> plantedByLand = {};
@@ -738,6 +780,7 @@ class Garden {
   static const _visitingNameKey = 'toris_visiting_name';
   static const _hintsKey = 'toris_hints';
   static const _plantedByLandKey = 'toris_planted_by_land';
+  static const _feedersByLandKey = 'toris_feeders_by_land';
   static const _staleKey = 'toris_stale_visits';
   static const _noticeKey = 'toris_new_bird_notice';
   static const _noticeOptKey = 'toris_new_bird_notice_on';
@@ -819,6 +862,7 @@ class Garden {
     await p.setStringList(_hintsKey, shownHints.toList());
     await p.setInt(_staleKey, staleVisits);
     await p.setString(_plantedByLandKey, jsonEncode(plantedByLand));
+    await p.setString(_feedersByLandKey, jsonEncode(feedersByLand));
     final nb = notice;
     if (nb == null) {
       await p.remove(_noticeKey);
@@ -869,6 +913,17 @@ class Garden {
         });
       }
     } catch (_) {}
+    try {
+      final raw = p.getString(_feedersByLandKey);
+      if (raw != null) {
+        feedersByLand.clear();
+        (jsonDecode(raw) as Map).forEach((k, v) {
+          if (v is List) feedersByLand['$k'] = [for (final x in v) '$x'];
+        });
+      }
+    } catch (_) {
+      // 読めなければ覚えていないだけ(シャーロットは開放型から)。
+    }
     lastOpenDay = p.getString(_openDayKey);
     try {
       final raw = p.getString(_nicknamesKey);
@@ -900,9 +955,15 @@ class Garden {
       }
     }
     final code = p.getString(_key);
-    if (code == null) return;
+    if (code == null) {
+      settleFeeders();
+      return;
+    }
     final s = core.decodeSave(code);
     if (s != null) applyState(s);
+    // 餌台を土地の決まりに(シャーロットで空なら開放型。かご型はそのまま。京都は置かない)。
+    // ⚠️ `applyState` の中ではやらない — 状態の往復(書いたものがそのまま読み戻せる)を崩さないため。
+    settleFeeders();
     // **前の版から使っている人の通った日数を埋める。** 数え始めたのは 2.0.7 からなので、
     // そのままだと何週間も使ってきた人が「1日目」から始まる。会った日数(鳥ごと)の
     // 最大は、少なくともその日数は開いていた証拠になる。増やすだけで減らさない。

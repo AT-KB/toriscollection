@@ -131,20 +131,32 @@ class _HomeShellState extends State<HomeShell> {
       selected: _soundSub,
       onChanged: (i) => setState(() => _soundSub = i),
     );
+    // ── チュートリアル中は、庭だけ ──
+    // 他のタブは押しても反応しない(CEO 2026-08-16「ほか押せない」)。
+    // やることが1つに定まるまで、選択肢を出さない。
+    final tutorial = _garden?.tutorialRunning ?? false;
+    if (tutorial && _index != _garden0) _index = _garden0;
+    final shown = tutorial ? _garden0 : _index;
+
     // IndexedStack にしているのは、タブや切り替えを移ってもラジオを鳴らし続けるため。
     final pages = [
-      GardenPage(
-        onChanged: (g) => setState(() => _garden = g),
-        // チュートリアルの最後で「目覚ましをセット」を選んだら、目覚ましへ。
-        onOpenAlarm: () => setState(() {
-          _index = _sounds;
-          _soundSub = 1;
-        }),
-        // 夜の一言から、ラジオへ(毎日続く仕組み D1)。
-        onOpenRadio: () => setState(() {
-          _index = _sounds;
-          _soundSub = 0;
-        }),
+      // 庭のタブが選ばれていない間は、庭の動きを止める(電池の約束 §1-3・D7)。
+      // IndexedStack は隠れたタブも作ったまま持つので、ここで知らせる。
+      TickerMode(
+        enabled: shown == _garden0,
+        child: GardenPage(
+          onChanged: (g) => setState(() => _garden = g),
+          // チュートリアルの最後で「目覚ましをセット」を選んだら、目覚ましへ。
+          onOpenAlarm: () => setState(() {
+            _index = _sounds;
+            _soundSub = 1;
+          }),
+          // 夜の一言から、ラジオへ(毎日続く仕組み D1)。
+          onOpenRadio: () => setState(() {
+            _index = _sounds;
+            _soundSub = 0;
+          }),
+        ),
       ),
       IndexedStack(index: _guideSub, children: [
         GuidePage(garden: _garden, switcher: guideSwitch),
@@ -164,14 +176,9 @@ class _HomeShellState extends State<HomeShell> {
         ),
       ]),
     ];
-    // ── チュートリアル中は、庭だけ ──
-    // 他のタブは押しても反応しない(CEO 2026-08-16「ほか押せない」)。
-    // やることが1つに定まるまで、選択肢を出さない。
-    final tutorial = _garden?.tutorialRunning ?? false;
-    if (tutorial && _index != _garden0) _index = _garden0;
 
     return Scaffold(
-      body: IndexedStack(index: tutorial ? _garden0 : _index, children: pages),
+      body: IndexedStack(index: shown, children: pages),
       bottomNavigationBar: IgnorePointer(
         ignoring: tutorial,
         child: Opacity(

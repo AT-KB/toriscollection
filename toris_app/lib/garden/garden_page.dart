@@ -164,10 +164,10 @@ class _GardenPageState extends State<GardenPage>
     await Garden.loadSpriteIds();
     final d = await GardenData.load();
     final g = Garden(d);
+    // 餌台は `restore` の中で土地の決まりに当てはめる(`Garden.settleFeeders`)。
+    // シャーロットの裏庭には最初から開放型の餌台がある(CEO 2026-12-01)。京都には置かない。
+    // ⚠️ 2026-11-17〜12-01 はここで餌台を全部片づけていた(選ぶ画面を外したため)。
     await g.restore();
-    // 餌台の選択を画面から外したので、置いたままの餌台も片づける
-    // (外したのに、庭にリスとタカだけが残って説明も操作も無い、を避ける)。
-    if (g.feeders.isNotEmpty) g.setFeeder(null);
     await _advance(g);
   }
 
@@ -604,8 +604,9 @@ class _GardenPageState extends State<GardenPage>
                     (g.data.plants[p]?['icon'] as String?) ?? '🌱',
                 ],
                 feeder: g.feeders.isEmpty ? null : g.feeders.first,
-                hasSquirrel: g.chain.animals.isNotEmpty,
-                hasRaptor: g.chain.raptors.isNotEmpty,
+                // リスとタカは `feeder_chain` が「いる」と言うときだけ(`Garden.sceneAnimals`)。
+                hasSquirrel: g.sceneAnimals.squirrel,
+                hasRaptor: g.sceneAnimals.hawk,
                 // 土地のいちばん大きい4種が奥の枝に並んでも重ならない幅で、ドットを決める。
                 reserveDots: g.landWidestFourDots,
                 birds: [

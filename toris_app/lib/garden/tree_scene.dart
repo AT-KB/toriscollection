@@ -26,6 +26,12 @@
 /// **奥行きは大きさで出さない**(整数倍が崩れるため)。位置(枝の高さ・枝の太さ)と
 /// **空気の色**(奥10%・中5%・手前0%、空の地平の色に寄せる)で出す。**半透明にしない**。
 /// 席は**鳥ごとの絵の幅で**割る(大きい鳥は1.2倍・1.4倍の枠)。
+///
+/// ## 電池の約束(2026-12-02、仕様 §1-3・§1-4・D5〜D8)
+/// 鳥・リス・タカが移る動きは [SceneMotion] が刻む(**毎秒30回まで**、鳥はドットの格子のまま)。
+/// 動くのは **アプリが前面・庭のタブが選ばれている・庭の絵が画面に見えている** 間だけ。
+/// 見えていない間・「動きを減らす」のときは、移る物をその場で行き先に置く(描き直しを頼まない)。
+/// 「動きを減らす」のときにつつくと、跳ねずに**その場で向きだけ変える**(D5)。
 library;
 
 import 'dart:math';
@@ -34,6 +40,7 @@ import 'package:flutter/material.dart';
 
 import '../ui/bird_mark.dart';
 import 'chibi.dart';
+import 'scene_motion.dart';
 
 class TreeSpec {
   final double branchTop; // 枝の高さ(情景の高さに対する%)
@@ -154,10 +161,89 @@ class TreeScene extends StatefulWidget {
   State<TreeScene> createState() => _TreeSceneState();
 }
 
-class _TreeSceneState extends State<TreeScene> {
+class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   /// 鳥ごとの、席の中でのゆらぎ(0〜1)。つつくと引き直す。
   final Map<String, double> _pos = {};
+
+  /// 「動きを減らす」のときに、つついて向きを変えた鳥(左右を反転して描く)。
+  final Map<String, bool> _flip = {};
   final Random _rng = Random();
+
+  /// 鳥・リス・タカの移動(毎秒30回まで。見えていない間は動かさない)。
+  final SceneMotion _motion = SceneMotion();
+
+  /// 庭の絵が入っているスクロール(画面から外れたら止めるため)。
+  ScrollPosition? _scroll;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _motion.updateGate(_motion.gate.copyWith(
+        foreground: isForeground(WidgetsBinding.instance.lifecycleState)));
+  }
+
+  /// 「アプリが前面」か。`inactive`(通知を引き下ろしている等)は、まだ画面に見えているので前面。
+  static bool isForeground(AppLifecycleState? s) =>
+      s == null ||
+      s == AppLifecycleState.resumed ||
+      s == AppLifecycleState.inactive;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _setGate(_motion.gate.copyWith(foreground: isForeground(state)));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final pos = Scrollable.maybeOf(context)?.position;
+    if (!identical(pos, _scroll)) {
+      _scroll?.removeListener(_checkOnScreen);
+      _scroll = pos;
+      _scroll?.addListener(_checkOnScreen);
+    }
+    // タブ(TickerMode)と「動きを減らす」。このあと作り直されるので、ここで setState は要らない。
+    _motion.updateGate(_motion.gate.copyWith(
+      tabVisible: TickerMode.valuesOf(context).enabled,
+      reduceMotion: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
+    ));
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkOnScreen());
+  }
+
+  void _setGate(MotionGate g) {
+    if (_motion.updateGate(g) && mounted) setState(() {});
+  }
+
+  void _checkOnScreen() {
+    if (!mounted) return;
+    _setGate(_motion.gate.copyWith(onScreen: _measureOnScreen()));
+  }
+
+  /// 庭の絵が、入っているスクロールの見える範囲と1pxでも重なっているか。
+  /// スクロールに入っていない・まだ大きさが決まっていないときは「見えている」。
+  bool _measureOnScreen() {
+    final box = context.findRenderObject();
+    final scrollable = Scrollable.maybeOf(context);
+    if (box is! RenderBox || !box.hasSize || !box.attached || scrollable == null) {
+      return true;
+    }
+    final vp = scrollable.context.findRenderObject();
+    if (vp is! RenderBox || !vp.hasSize || !vp.attached) return true;
+    final a = MatrixUtils.transformRect(
+        box.getTransformTo(null), Offset.zero & box.size);
+    final b = MatrixUtils.transformRect(
+        vp.getTransformTo(null), Offset.zero & vp.size);
+    return a.overlaps(b);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _scroll?.removeListener(_checkOnScreen);
+    _motion.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -230,27 +316,45 @@ class _TreeSceneState extends State<TreeScene> {
       // 庭に入れれないか」)。塗りで描いた版もあったが、小さくすると潰れ、
       // 大きくすると枝の鳥と紛れた。絵文字なら小さくても何か分かる。
       // 驚かせている間は**木に寄る**。終われば元の場所へ戻る。
+      // 動きは [SceneMotion](毎秒30回まで。見えていない間は飛んで置く)。
       final scared = widget.scare;
+      final animals = <Widget Function()>[];
+      final keep = <String>{};
       if (widget.feeder != null && widget.hasSquirrel) {
         final near = scared == 'squirrel';
-        children.add(AnimatedPositioned(
-          duration: const Duration(milliseconds: 700),
-          curve: Curves.easeOut,
-          left: near ? w * 0.42 : w * 0.20,
-          top: kGroundTop / 100 * kSceneHeight - (near ? 34 : 6),
-          child: Text('🐿️', style: TextStyle(fontSize: near ? 34 : 26)),
-        ));
+        keep.add('squirrel');
+        _motion.place(
+            'squirrel',
+            Offset(near ? w * 0.42 : w * 0.20,
+                kGroundTop / 100 * kSceneHeight - (near ? 34 : 6)));
+        animals.add(() {
+          final at = _motion.shown('squirrel')!;
+          return Positioned(
+            key: const ValueKey('scene_squirrel'),
+            left: at.dx,
+            top: at.dy,
+            child: Text('🐿️', style: TextStyle(fontSize: near ? 34 : 26)),
+          );
+        });
       }
       if (widget.hasRaptor) {
         // 空の右上。枝の届かないところ(重なると「大きい鳥」に見える)。
+        // 位置は右端からの距離で持つ(前と同じ置き方)。
         final near = scared == 'hawk';
-        children.add(AnimatedPositioned(
-          duration: const Duration(milliseconds: 700),
-          curve: Curves.easeOut,
-          right: near ? w * 0.34 : w * 0.05,
-          top: near ? kSceneHeight * 0.20 : kSceneHeight * 0.06,
-          child: Text('🦅', style: TextStyle(fontSize: near ? 40 : 24)),
-        ));
+        keep.add('hawk');
+        _motion.place(
+            'hawk',
+            Offset(near ? w * 0.34 : w * 0.05,
+                near ? kSceneHeight * 0.20 : kSceneHeight * 0.06));
+        animals.add(() {
+          final at = _motion.shown('hawk')!;
+          return Positioned(
+            key: const ValueKey('scene_hawk'),
+            right: at.dx,
+            top: at.dy,
+            child: Text('🦅', style: TextStyle(fontSize: near ? 40 : 24)),
+          );
+        });
       }
 
       // 鳥を枝に置く。
@@ -277,8 +381,13 @@ class _TreeSceneState extends State<TreeScene> {
       );
       final dot = layout.dot;
 
+      final perched = <Widget Function()>[];
       for (final b in widget.birds) {
         final spot = layout.spots[b.id]!;
+        // 行き先(ドット)。移る間はドットの格子のまま、毎秒30回まで刻む。
+        final key = 'bird:${b.id}';
+        keep.add(key);
+        _motion.place(key, Offset(spot.x.toDouble(), spot.y.toDouble()));
         // 奥行きは空気の色で(半透明にしない。B14)。
         final air = airTintStrength(b.depth);
         final tint = air > 0 ? kSkyHorizon.withValues(alpha: air) : null;
@@ -302,20 +411,47 @@ class _TreeSceneState extends State<TreeScene> {
                 ),
               );
 
-        children.add(AnimatedPositioned(
-          duration: const Duration(milliseconds: 700),
-          curve: Curves.easeOutCubic,
-          top: spot.y * dot,
-          left: spot.x * dot,
-          child: GestureDetector(
-            // 試験から1羽ずつ拾えるようにする(重なっていないことを見るため)
-            key: ValueKey('perch_${b.id}'),
-            // つついて跳ねさせる。急かす仕掛けではなく、ただの反応。
-            onTap: () => setState(() => _pos[b.id] = _rng.nextDouble()),
-            child: art,
-          ),
-        ));
+        perched.add(() {
+          final at = _motion.shown(key)!;
+          return Positioned(
+            top: at.dy * dot,
+            left: at.dx * dot,
+            child: GestureDetector(
+              // 試験から1羽ずつ拾えるようにする(重なっていないことを見るため)
+              key: ValueKey('perch_${b.id}'),
+              // つついて跳ねさせる。急かす仕掛けではなく、ただの反応。
+              // 「動きを減らす」のときは跳ねずに、その場で向きだけ変える(D5)。
+              onTap: () => setState(() {
+                if (_motion.gate.reduceMotion) {
+                  _flip[b.id] = !(_flip[b.id] ?? false);
+                } else {
+                  _pos[b.id] = _rng.nextDouble();
+                }
+              }),
+              child: Transform.flip(
+                key: ValueKey('perch_flip_${b.id}'),
+                flipX: _flip[b.id] ?? false,
+                child: art,
+              ),
+            ),
+          );
+        });
       }
+      _motion.forgetExcept(keep);
+
+      // リス・タカ・鳥は、移る間だけ毎秒30回まで描き直す(ほかの絵は描き直さない)。
+      children.add(Positioned.fill(
+        child: ListenableBuilder(
+          listenable: _motion,
+          builder: (context, _) => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              for (final a in animals) a(),
+              for (final p in perched) p(),
+            ],
+          ),
+        ),
+      ));
 
       return SizedBox(
         height: kSceneHeight,
