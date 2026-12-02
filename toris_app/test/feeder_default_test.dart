@@ -21,6 +21,8 @@ import 'package:toris_app/garden/garden_state.dart';
 import 'package:toris_app/garden/tree_scene.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
+import 'garden_scene_fixture.dart' show loadScene;
+
 Map<String, dynamic> _j(String n) =>
     (jsonDecode(File('assets/data/$n.json').readAsStringSync()) as Map)
         .cast<String, dynamic>();
@@ -146,9 +148,10 @@ void main() {
         home: Scaffold(
           body: SizedBox(
             width: 400,
+            // 庭の絵は土地ごと(餌台は裏庭の絵に描き込んである。設計 2026-12-02 §5)。
             child: TreeScene(
+              scene: loadScene(g.sceneName!),
               birds: const [],
-              feeder: g.feeders.isEmpty ? null : g.feeders.first,
               hasSquirrel: g.sceneAnimals.squirrel,
               hasRaptor: g.sceneAnimals.hawk,
             ),

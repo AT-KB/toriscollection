@@ -15,6 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/scene_motion.dart';
 import 'package:toris_app/garden/tree_scene.dart';
 
+import 'garden_scene_fixture.dart' show loadScene;
+
 /// 1羽(絵の無い代役)を [depth] の枝に。
 List<PerchedBird> _one(String depth) =>
     [PerchedBird(id: 'b0', english: 'Bird', depth: depth)];
@@ -31,7 +33,10 @@ Widget _scene(List<PerchedBird> birds,
               child: SingleChildScrollView(
                 controller: scroll,
                 child: Column(children: [
-                  SizedBox(width: 400, child: TreeScene(birds: birds)),
+                  // 庭は京都の里山の絵(鳥はその上の場所に置かれる)。
+                  SizedBox(
+                      width: 400,
+                      child: TreeScene(scene: loadScene('satoyama'), birds: birds)),
                   const SizedBox(height: 3000),
                 ]),
               ),
@@ -257,9 +262,10 @@ void main() {
               enabled: tab,
               child: SizedBox(
                 width: 400,
+                // リスとタカの居場所があるのはシャーロットの裏庭の絵。
                 child: TreeScene(
+                    scene: loadScene('backyard'),
                     birds: const [],
-                    feeder: 'feeder_open',
                     hasSquirrel: true,
                     hasRaptor: true,
                     scare: scare),

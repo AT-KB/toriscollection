@@ -34,6 +34,8 @@ import 'package:toris_app/i18n.dart';
 import 'package:toris_app/ui/bird_mark.dart';
 import 'package:toris_app/ui/theme.dart';
 
+import 'garden_scene_fixture.dart' show loadScene;
+
 Map<String, dynamic> _j(String n) =>
     (jsonDecode(File('assets/data/$n.json').readAsStringSync()) as Map)
         .cast<String, dynamic>();
@@ -204,16 +206,19 @@ void main() {
     data: (data.birds[id] as Map).cast<String, dynamic>(),
   );
 
-  testWidgets('庭の枝の上はちびドット(京都・シャーロット)と、チップ・虫のアイコン', (tester) async {
-    _phone(tester, h: 700, dpr: _pixel6a);
+  testWidgets('庭の絵の上のちびドット(京都・シャーロット)と、チップ・虫のアイコン', (tester) async {
+    _phone(tester, h: 1000, dpr: _pixel6a);
     addTearDown(tester.view.reset);
-    final plants = ['🌸', '🍇', '🌲', '🟣'];
     await _loadFonts(tester);
     await _preload(tester, [
       ..._allArt(),
       for (final f in Directory('assets/sprites/chibi').listSync())
         if (f.path.endsWith('.png'))
           'assets/sprites/chibi/${f.uri.pathSegments.last}',
+      'assets/garden/satoyama.jpg',
+      'assets/garden/backyard.jpg',
+      'assets/sprites/animals/squirrel.png',
+      'assets/sprites/animals/hawk.png',
     ]);
     for (final (name, land, birds) in [
       (
@@ -248,22 +253,34 @@ void main() {
         ],
       ),
     ]) {
-      final g = Garden(data, biomeId: land);
+      final g = Garden(data, biomeId: land)..settleFeeders();
       await tester.pumpWidget(
         _app(
           Scaffold(
             backgroundColor: kBg,
-            body: Padding(
-              // 庭の画面と同じ左右の余白(garden_page.dart の 20)。
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TreeScene(
-                    birds: birds,
-                    plants: plants,
-                    reserveDots: g.landWidestFourDots,
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 12),
+                // 庭の絵は幅いっぱい(garden_page.dart と同じ。下の一覧だけ左右 20 の余白)。
+                // 動きは止める(跳んでいる途中を写さない)。
+                Builder(
+                  builder: (ctx) => MediaQuery(
+                    data: MediaQuery.of(ctx).copyWith(disableAnimations: true),
+                    child: TreeScene(
+                      scene: loadScene(g.sceneName!),
+                      birds: birds,
+                      bound: g.landBirdBound,
+                      hasSquirrel: g.sceneAnimals.squirrel,
+                      hasRaptor: g.sceneAnimals.hawk,
+                    ),
                   ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                   const SizedBox(height: 12),
                   // 庭の下の「いま来ている鳥」のチップ(garden_page.dart と同じ作り)。
                   Wrap(
@@ -300,8 +317,10 @@ void main() {
                   ),
                   const SizedBox(height: 10),
                   const GardenInsects(5),
-                ],
-              ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),

@@ -19,6 +19,7 @@ import 'package:toris_core/toris_core.dart' as core;
 import '../credits.dart' show photoIds, recordingIds;
 import '../i18n.dart';
 import 'chibi.dart';
+import 'garden_scene.dart' show kSceneOfBiome, landBound;
 
 class GardenData {
   final Map<String, dynamic> birds;
@@ -289,9 +290,12 @@ class Garden {
   /// ちびドットの大きさ(ドット)。無い種は null。
   ChibiSize? chibiSizeOf(String birdId) => chibiDots[birdId];
 
-  /// この土地で、いちばん絵の幅が広い4種の幅の合計(庭の枝の幅の見積もりに使う)。
-  int get landWidestFourDots =>
-      widestFourDots(core.landBirds(biomeId, data.birds), chibiDots);
+  /// この土地でいちばん大きい鳥の枠(庭の絵の上の置き場所の先読みに使う。`landBound`)。
+  ChibiSize get landBirdBound =>
+      landBound(core.landBirds(biomeId, data.birds), chibiDots);
+
+  /// この土地の庭の絵の名前(京都 = 里山、シャーロット = 裏庭。`kSceneOfBiome`)。
+  String? get sceneName => kSceneOfBiome[biomeId];
 
   /// 図鑑用の大きい絵。無ければ null。
   String? detailSpriteFor(String birdId) => detailIds.contains(birdId)

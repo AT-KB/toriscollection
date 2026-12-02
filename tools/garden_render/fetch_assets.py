@@ -8,7 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STANDARD = ["model:island_tree_01:1k", "model:moss_01:1k", "model:grass_medium_01:1k", "model:fern_02:1k", "model:rock_moss_set_01:1k",
             "model:rock_moss_set_02:1k", "model:shrub_03:1k", "model:tree_stump_01:1k", "hdri:kloofendal_48d_partly_cloudy_puresky:2k",
             "hdri:qwantani_dusk_2_puresky:2k", "tex:leafy_grass:2k", "tex:gravel:2k", "tex:forest_ground_04:2k", "tex:clay_plaster:2k",
-            "tex:grey_roof_tiles:2k", "tex:mossy_rock:2k"]
+            "tex:grey_roof_tiles:2k", "tex:mossy_rock:2k",
+            # 2026-12-02 app pictures: a second tree shape, bushes, a fallen log, the Charlotte backyard (lawn, table, bench, feeder wood)
+            "model:island_tree_02:1k", "model:shrub_01:1k", "model:shrub_02:1k", "model:shrub_04:1k", "model:dead_tree_trunk_02:1k",
+            "model:tree_stump_02:1k", "model:grass_bermuda_01:1k", "model:wooden_picnic_table:1k", "model:painted_wooden_bench:1k",
+            "model:boulder_01:1k", "model:rock_07:1k", "hdri:qwantani_mid_morning_puresky:2k",
+            "tex:brown_planks_04:2k", "tex:bark_brown_02:2k", "tex:old_planks_02:2k", "model:fir_sapling:1k"]
 out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith(("model:", "hdri:", "tex:")) else os.path.join(HERE, "assets")
 specs = [a for a in sys.argv[1:] if a.startswith(("model:", "hdri:", "tex:"))] or STANDARD
 os.makedirs(out, exist_ok=True)

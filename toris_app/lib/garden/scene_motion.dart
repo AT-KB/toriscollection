@@ -15,6 +15,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' show pi, sin;
 import 'dart:ui' show Offset;
 
 import 'package:flutter/foundation.dart';
@@ -98,7 +99,10 @@ class _Move {
   final Offset from;
   final Offset to;
   final double t0;
-  const _Move(this.from, this.to, this.t0);
+
+  /// 途中で上へふくらませる高さ(弧。単位は位置と同じ)。
+  final double arc;
+  const _Move(this.from, this.to, this.t0, this.arc);
 }
 
 /// いまの2Dの庭の、物(鳥・リス・タカ)の移動。
@@ -157,22 +161,34 @@ class SceneMotion extends ChangeNotifier {
   /// [key] が移っている途中か。
   bool isMoving(String key) => _moves.containsKey(key);
 
+  /// [key] の移動がどこまで進んだか(0〜1。止まっていれば 1)。
+  /// 庭の鳥は、半分を過ぎたら行き先のドットの大きさにする(設計 §4)。
+  double progress(String key) {
+    final m = _moves[key];
+    if (m == null) return 1;
+    final dur = duration.inMicroseconds / 1e6;
+    return dur <= 0 ? 1 : ((_t - m.t0) / dur).clamp(0.0, 1.0);
+  }
+
   /// [key] の物の行き先を [target] にする。前と違えば、動いてよい間は [duration] かけて
   /// 移る(初めての物はその場に置く)。動けない間はその場で行き先に置く。いまの位置を返す。
   /// 位置は [snap] の倍数にそろえる(ドット単位なら 1)。
-  Offset place(String key, Offset target, {double snap = 1}) {
+  /// [arc] は途中で上へふくらませる高さ(少し弧を描いて跳ぶ。0 ならまっすぐ)。
+  /// [instant] なら動かさずにその場で置く(画面の幅が変わって、全部の位置が変わったとき)。
+  Offset place(String key, Offset target,
+      {double snap = 1, double arc = 0, bool instant = false}) {
     _snap[key] = snap;
     final old = _target[key];
     if (old == target && _shown.containsKey(key)) return _shown[key]!;
     _target[key] = target;
     final now = _shown[key];
-    if (now == null || !_gate.animate) {
+    if (now == null || instant || !_gate.animate) {
       _moves.remove(key);
       _shown[key] = target;
       if (!_gate.visible) _stale = true;
       return target;
     }
-    _moves[key] = _Move(now, target, _t);
+    _moves[key] = _Move(now, target, _t, arc);
     _reschedule();
     return now;
   }
@@ -229,7 +245,7 @@ class SceneMotion extends ChangeNotifier {
       final next = p >= 1
           ? m.to
           : Offset(q(m.from.dx + (m.to.dx - m.from.dx) * k),
-              q(m.from.dy + (m.to.dy - m.from.dy) * k));
+              q(m.from.dy + (m.to.dy - m.from.dy) * k - sin(pi * p) * m.arc));
       if (next != _shown[key]) {
         _shown[key] = next;
         changed = true;

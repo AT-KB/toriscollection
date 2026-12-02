@@ -25,6 +25,7 @@ import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
 import 'daily_bird_card.dart';
+import 'garden_scene.dart';
 import 'garden_state.dart';
 import 'new_bird_notifier.dart';
 import '../alarm/alarm.dart' show Alarm;
@@ -162,6 +163,10 @@ class _GardenPageState extends State<GardenPage>
 
   Future<void> _boot() async {
     await Garden.loadSpriteIds();
+    // 庭の絵の場所の一覧(土地ごと)。読めない絵は null のまま(庭は平均色の箱。落ちない)。
+    for (final name in kSceneOfBiome.values) {
+      await GardenSceneData.load(name);
+    }
     final d = await GardenData.load();
     final g = Garden(d);
     // 餌台は `restore` の中で土地の決まりに当てはめる(`Garden.settleFeeders`)。
@@ -593,22 +598,21 @@ class _GardenPageState extends State<GardenPage>
       body: Stack(
         children: [
           ListView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            // 情景は画面の幅いっぱい(左右の余白なし。設計 2026-12-02 §3)。
+            // 下の一覧は今までどおり左右 20px の余白(下の `_pad`)。
+            padding: const EdgeInsets.fromLTRB(0, 12, 0, 32),
             children: [
-              // ── ① 裏庭の情景。ここが庭の顔。 ──
-              // 餌台・リス・タカ・植生は、**選択とそのまま連動する**。
+              // ── ① 庭の情景。ここが庭の顔。 ──
+              // 先に描いた1枚の絵(土地ごと)と、その上のちびドットの鳥。
+              // 植えたものは情景に置かない(下の「植えたもの」の一覧に出る)。
               TreeScene(
+                scene: GardenSceneData.cached(g.sceneName ?? ''),
                 scare: _ritual?.scare,
-                plants: [
-                  for (final p in g.planted)
-                    (g.data.plants[p]?['icon'] as String?) ?? '🌱',
-                ],
-                feeder: g.feeders.isEmpty ? null : g.feeders.first,
                 // リスとタカは `feeder_chain` が「いる」と言うときだけ(`Garden.sceneAnimals`)。
                 hasSquirrel: g.sceneAnimals.squirrel,
                 hasRaptor: g.sceneAnimals.hawk,
-                // 土地のいちばん大きい4種が奥の枝に並んでも重ならない幅で、ドットを決める。
-                reserveDots: g.landWidestFourDots,
+                // 土地のいちばん大きい鳥の枠(4羽まで重ならずに置ける場所を残すため)。
+                bound: g.landBirdBound,
                 birds: [
                   for (final b in g.visiting)
                     PerchedBird(
@@ -618,7 +622,7 @@ class _GardenPageState extends State<GardenPage>
                       depth: _ritual != null
                           ? Ritual.depthName(_ritual!.branch[b] ?? 0)
                           : g.depthOf(b),
-                      // 枝の鳥はちびドット(2026-11-29 ドット絵の戦略 C)。
+                      // 庭の鳥はちびドット(2026-11-29 ドット絵の戦略 C)。
                       // 下のチップは今までどおり64pxの絵。
                       chibi: g.chibiFor(b),
                       dots: g.chibiSizeOf(b),
@@ -626,6 +630,7 @@ class _GardenPageState extends State<GardenPage>
                     ),
                 ],
               ),
+              ...<Widget>[
               const SizedBox(height: 12),
               // いま来ている鳥。**虫と同じ形**(絵 + 名前のチップ)で下に出す
               // (CEO 2026-08-16「land の鳥も insects みたいに名前とアイコンを
@@ -798,6 +803,7 @@ class _GardenPageState extends State<GardenPage>
                       ads.QuietBanner(radioPlaying: playing),
                 ),
               ),
+              ].map(_pad),
             ],
           ),
 
@@ -807,6 +813,10 @@ class _GardenPageState extends State<GardenPage>
       ),
     );
   }
+
+  /// 情景の下の一覧は、今までどおり左右 20px の余白(情景だけ幅いっぱい)。
+  static Widget _pad(Widget w) =>
+      Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: w);
 
   /// 今日の道具。**押さなくても何も損しない**ことが見て分かる置き方にする。
   ///

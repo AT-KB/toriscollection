@@ -1,34 +1,26 @@
-/// 庭の情景 — **アメリカの裏庭**。
+/// 庭の情景 — **先に描いた1枚の絵**と、その上の**ちびドットの鳥**
+/// (設計 `2026-12-02_庭の絵をアプリに入れる_設計.md`。CEO 12/02「理解した 続けて 実装ベースで」)。
 ///
-/// コンセプト: 植生をつくって鳥を呼び、その鳥で朝を迎える。その舞台が
-/// 「餌台を置いていそうな裏庭」だと一目で分かること
-/// (CEO 2026-08-16「アメリカの庭のバックヤードの Feeder をおいていそうな感じ」)。
+/// - 絵は土地ごとに1枚(京都 = 里山、シャーロット = 裏庭。`garden_scene.dart`)。
+///   **朝昼夜・季節で変えない。** 画面の幅いっぱい(左右の余白なし・角丸なし)、高さは幅 × h / w。
+///   タブレットでは幅を 560 論理px までにして真ん中に置く。読み込み中は絵の平均色で埋める。
+/// - 植えたものは**情景に置かない**(1枚の写実の絵に絵文字を置くと、そこだけ浮く。設計 §3)。
+///   下の「植えたもの」の一覧には今までどおり出る。
+/// - 鳥は一覧の場所(足の点)に、くっきり置く([placeBirds])。近さの3段(b1 手前・b2 中・b3 奥)は
+///   `depthOf` と儀式の `branch` のまま。1ドット = max(1, round(`dot` × 情景の物理px幅 / `w`))
+///   物理px。位置も物理pxにそろえる([PixelSnap])。**近さで大きさが変わる**(設計 §4)。
+/// - 空気の色: b3 は絵の霞の色に10%、b2 は5%、b1 は0%寄せる。**半透明にしない**(B10)。
+/// - 影: 平らな面(`surface`)の上の鳥だけ、足元にぼかした暗い楕円。枝の上は描かない。
+/// - 描く順は遠い鳥(`d` が大きい)から。
 ///
-/// 奥から手前へ:
-///   空 → 家の端 → 木(3層の枝)→ 餌台 → 植えたもの → 芝生
+/// **鳥は場所を移って近づいてくる。** つつくと同じ段の別の空いた場所へ跳ぶ
+/// (CEO「ぴょんぴょん飛ぶのはいい感じ」)。**1羽が動いても、ほかは動かない。**
 ///
-/// フェンスは**置かない**(CEO 2026-08-16「フェンス要らない」)。
-/// 植えたものは**チップと同じアイコンをそのまま**置く(同「なんかアイコンと
-/// 同じとかでいい」)。形と色を描き分ける版は作ったが、要らないと判断された。
+/// **リスとタカは `feeder_chain` が「いる」と言うときだけ**、絵の `anchors` の場所に出す
+/// (シャーロット。鳥と同じちびドット `assets/sprites/animals/`)。驚かせている間は鳥のいる木に寄る。
 ///
-/// **鳥は木の枝に止まり、枝を移って近づいてくる。** 枝の3層はそのまま
-/// 「近さ」(b1 が手前)で、会った回数で決まる(`radio.py` の _obs_to_depth)。
-/// つつくと跳ねるのもそのまま(CEO「ぴょんぴょん飛ぶのはいい感じ」)。
-///
-/// **餌台・リス・タカは選択とそのまま連動する**(`feeder_chain`)。
-/// 開放型を置けば 🐿️ が餌台の下に現れ、リスが 🦅 を呼ぶ。
-/// かご型に替えれば両方消える。文字で説明せず、絵で見せる。
-/// **動物と植物は絵文字**。塗りで描くと、小さいと潰れ、大きいと鳥と紛れた。
-///
-/// ## 枝の鳥は**ちびドット**(2026-11-29 ドット絵の戦略 C・仕様 §1-2・§3-7)
-/// 1ドット = round(2 × 端末の倍率) **物理px**(Pixel 6a は5px)。拡大は整数倍・最近傍だけ。
-/// 位置もドットの格子にそろえ、情景ごと物理pxにそろえて描く([PixelSnap])。
-/// **奥行きは大きさで出さない**(整数倍が崩れるため)。位置(枝の高さ・枝の太さ)と
-/// **空気の色**(奥10%・中5%・手前0%、空の地平の色に寄せる)で出す。**半透明にしない**。
-/// 席は**鳥ごとの絵の幅で**割る(大きい鳥は1.2倍・1.4倍の枠)。
-///
-/// ## 電池の約束(2026-12-02、仕様 §1-3・§1-4・D5〜D8)
-/// 鳥・リス・タカが移る動きは [SceneMotion] が刻む(**毎秒30回まで**、鳥はドットの格子のまま)。
+/// ## 電池の約束(仕様 §1-3・§1-4・D5〜D8)
+/// 鳥・リス・タカが移る動きは [SceneMotion] が刻む(**毎秒30回まで**、700ms、少し弧を描く)。
 /// 動くのは **アプリが前面・庭のタブが選ばれている・庭の絵が画面に見えている** 間だけ。
 /// 見えていない間・「動きを減らす」のときは、移る物をその場で行き先に置く(描き直しを頼まない)。
 /// 「動きを減らす」のときにつつくと、跳ねずに**その場で向きだけ変える**(D5)。
@@ -40,60 +32,10 @@ import 'package:flutter/material.dart';
 
 import '../ui/bird_mark.dart';
 import 'chibi.dart';
+import 'garden_scene.dart';
 import 'scene_motion.dart';
 
-class TreeSpec {
-  final double branchTop; // 枝の高さ(情景の高さに対する%)
-  final double halfWidth; // 枝の張り出し(幅に対する%、幹から左右へ)
-  final double trunkW; // 幹の太さ(px)
-  final double branchH; // 枝の厚み(px)
-  final double canopy; // 樹冠の径(px)
-  final double opacity;
-  final String depth;
-  const TreeSpec(this.branchTop, this.halfWidth, this.trunkW, this.branchH,
-      this.canopy, this.opacity, this.depth);
-}
-
-/// 奥 → 手前。木は1本で、枝が3段。
-/// 枝の張り出し(halfWidth)は**滞在の上限4羽が重ならない幅**が要る。
-/// 木を右に寄せたときに奥の枝を狭くしすぎ、4羽で重なって試験に落ちた。
-/// 変えるときは `test/tree_scene_test.dart` を必ず走らせること。
-///
-/// 2026-11-29 奥 26%→31%・中 30%→32%(仕様 §3-7)。ちびドットは奥でも小さくしないので、
-/// 儀式の始まり(全員が奥の枝)に大きい鳥4羽が並んでも、庭の幅320で重ならない幅
-/// (奥: 2×(99.2−7)=184.4論理px ≥ 京都の幅の広い4種 94ドット≒179論理px)。
-/// 上ほど短い木の形(31 < 32 < 34)は保つ。opacity は木の絵の濃さで、鳥には使わない。
-const List<TreeSpec> kTreeSpecs = [
-  TreeSpec(30, 31, 14, 6, 78, 0.70, 'b3'), // 奥の枝
-  TreeSpec(44, 32, 19, 9, 102, 0.86, 'b2'),
-  TreeSpec(58, 34, 26, 12, 130, 1.00, 'b1'), // 手前の枝
-];
-
-/// 幹の位置(幅に対する%)。左に餌台、**右端はタカの席**として空ける。
-/// 右に寄せすぎると、右上のタカが奥の枝と重なって「大きい鳥」にしか
-/// 見えなくなる(実際にそうなった)。
-const double kTrunkX = 55.0;
-
-/// 情景の高さ(px)。裏庭にしたぶん、以前(195)より高い。
-const double kSceneHeight = 260;
-
-/// 地面の上端(情景の高さに対する%)。ここから下が芝生。
-const double kGroundTop = 76.0;
-
-const Color _kSky = Color(0xFFE3EFF4);
-const Color _kSkyLow = Color(0xFFF2F6E8);
-const Color _kLawn = Color(0xFF8FB56A);
-const Color _kLawnDark = Color(0xFF83AA61);
-const Color _kHouse = Color(0xFFE9E2D5);
-const Color _kRoof = Color(0xFF9A7F6A);
-const Color _kLeaf = Color(0xFF9CBF8A);
-const Color _kBranch = Color(0xFF7A6A55);
-
-/// 空の地平の色(空のグラデーションの下端)。奥行きの「空気の色」はこれに寄せる。
-/// いまは昼の色だけ(本物の太陽 B が入ったら、そのときの地平の色を渡す)。
-const Color kSkyHorizon = _kSkyLow;
-
-/// 枝にとまっている鳥。
+/// 来ている鳥。
 class PerchedBird {
   final String id;
   final String english;
@@ -118,25 +60,24 @@ class PerchedBird {
       this.dots});
 }
 
+/// 影の色(#141A12 の35%)。
+const Color kSceneShadow = Color(0x59141A12);
+
+
 class TreeScene extends StatefulWidget {
   final List<PerchedBird> birds;
 
-  /// 植えたもののアイコン(`plants.json` の icon)。芝から**少し立ち上げて**置く。
-  final List<String> plants;
+  /// 土地の絵と場所の一覧。null(読み込み中・まだ無い)なら、絵の無い箱だけ。
+  final GardenSceneData? scene;
 
-  /// 置いている餌台。`feeder_open` / `feeder_cage` / null。
-  final String? feeder;
-
-  /// 餌台に来ている動物が居るか(リスを描く)。
+  /// 餌台に来ている動物が居るか(リスを描く)。`feeder_chain` の結果そのもの。
   final bool hasSquirrel;
 
-  /// 猛禽が居るか(空にタカを描く)。
+  /// 猛禽が居るか(タカを描く)。`feeder_chain` の結果そのもの。
   final bool hasRaptor;
 
-  /// この土地でいちばん絵の幅が広い4種の幅の合計(ドット)。
-  /// この4羽が1本の枝に並んでも重ならないように、ドットの大きさを決める
-  /// (ふつうの幅の端末では効かない。とても狭い画面のときだけ、1ドットを小さくする)。
-  final int reserveDots;
+  /// その土地でいちばん大きい鳥の枠(置き場所の先読みに使う。[landBound])。
+  final ChibiSize bound;
 
   /// いま驚かされているか。'squirrel' / 'hawk' / null。
   ///
@@ -149,12 +90,11 @@ class TreeScene extends StatefulWidget {
   const TreeScene({
     super.key,
     required this.birds,
+    this.scene,
     this.scare,
-    this.plants = const [],
-    this.feeder,
     this.hasSquirrel = false,
     this.hasRaptor = false,
-    this.reserveDots = 0,
+    this.bound = kChibiFallback,
   });
 
   @override
@@ -162,8 +102,21 @@ class TreeScene extends StatefulWidget {
 }
 
 class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
-  /// 鳥ごとの、席の中でのゆらぎ(0〜1)。つつくと引き直す。
+  /// 鳥ごとの、場所を選ぶゆらぎ(0〜1)。つつくと引き直す。
   final Map<String, double> _pos = {};
+
+  /// いま置いている場所(鳥ID → 一覧の番号)。**動いた鳥だけ選び直す**ために覚えておく。
+  Map<String, int> _placed = {};
+
+  /// つつかれて、別の場所を選び直す鳥。
+  final Set<String> _reroll = {};
+
+  /// 跳んでいる鳥の、跳ぶ前の場所(半分までは前のドットの大きさで描く)。
+  final Map<String, int> _hopFrom = {};
+
+  /// リス・タカがいまいる anchor の名前と、移る前の anchor。
+  final Map<String, String> _animalAt = {};
+  final Map<String, String> _animalFrom = {};
 
   /// 「動きを減らす」のときに、つついて向きを変えた鳥(左右を反転して描く)。
   final Map<String, bool> _flip = {};
@@ -171,6 +124,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
   /// 鳥・リス・タカの移動(毎秒30回まで。見えていない間は動かさない)。
   final SceneMotion _motion = SceneMotion();
+
+  /// 前に描いたときの縮尺(幅が変わったら、動かさずに置き直す)。
+  double? _lastScale;
 
   /// 庭の絵が入っているスクロール(画面から外れたら止めるため)。
   ScrollPosition? _scroll;
@@ -208,7 +164,28 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       tabVisible: TickerMode.valuesOf(context).enabled,
       reduceMotion: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
     ));
+    _precache();
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkOnScreen());
+  }
+
+  @override
+  void didUpdateWidget(TreeScene old) {
+    super.didUpdateWidget(old);
+    if (old.scene?.name != widget.scene?.name) {
+      // 土地が変わった。前の絵の場所は使わない。
+      _placed = {};
+      _hopFrom.clear();
+      _animalAt.clear();
+      _animalFrom.clear();
+      _precache();
+    }
+  }
+
+  /// 最初に出るときに白く抜けないよう、絵を先に読み始める(設計 §3)。
+  void _precache() {
+    final s = widget.scene;
+    if (s == null) return;
+    precacheImage(AssetImage(s.imageAsset), context).catchError((_) {});
   }
 
   void _setGate(MotionGate g) {
@@ -248,473 +225,259 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, c) {
-      final w = c.maxWidth;
+      final maxW = c.maxWidth.isFinite ? c.maxWidth : kSceneMaxWidth;
+      final w = min(maxW, kSceneMaxWidth);
+      final scene = widget.scene;
+      final h = scene == null ? w * 1350 / 1080 : w * scene.h / scene.w;
+      final dpr = MediaQuery.devicePixelRatioOf(context);
+
       final children = <Widget>[
-        // 裏庭そのもの(空・家・木・餌台・芝生・リス・タカ)
+        // 読み込み中は絵の平均色(白く抜けない)。
         Positioned.fill(
-          child: CustomPaint(
-            painter: _BackyardPainter(
-              feeder: widget.feeder,
-              hasSquirrel: widget.hasSquirrel,
-              hasRaptor: widget.hasRaptor,
+          child: ColoredBox(
+              key: const ValueKey('scene_backdrop'),
+              color: scene?.bg ?? const Color(0xFF7D836E)),
+        ),
+        if (scene != null)
+          Positioned.fill(
+            child: Image.asset(
+              scene.imageAsset,
+              key: const ValueKey('scene_image'),
+              fit: BoxFit.fill,
+              filterQuality: FilterQuality.medium,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
-        ),
       ];
-
-      // 植えたものを、地面にアイコンのまま並べる。
-      // **重ならない間隔**で置く(鳥と同じ理由。詰めると何が生えているか
-      // 分からなくなる)。手前・奥に振って、平らに見えないようにする。
-      if (widget.plants.isNotEmpty) {
-        const iconSize = 30.0;
-        final ground = kGroundTop / 100 * kSceneHeight;
-        final from = widget.feeder != null ? w * 0.30 : w * 0.20;
-        // 絵文字は指定より横に広い。右端で切れないよう余白を多めに取る。
-        final to = w - iconSize * 1.4;
-        final span = (to - from - iconSize).clamp(0.0, w);
-        final step = widget.plants.length == 1
-            ? 0.0
-            : span / (widget.plants.length - 1);
-        for (var i = 0; i < widget.plants.length; i++) {
-          // **茎で少し持ち上げる**(CEO 2026-08-20「今地面に置いている感じに
-          // なっていて、少しだけ高さほしい」)。絵文字だけだと芝に転がって
-          // 見えて、植わっている感じにならなかった。
-          //
-          // 長さは一定にしない。同じ丈で並ぶと生垣のように見える。
-          // ⚠️ **芝より濃く、長めに。** 最初 3px・11〜21px・芝と同系色で
-          // 描いたら、実機では**まったく見えなかった**(2026-08-20)。
-          // 茎は芝の上に重なるので、明度差が無いと存在しないのと同じ。
-          final stem = 20.0 + (i % 3) * 7.0;
-          // 足元は今までと同じ場所。**伸びた分だけ上に置き直す**ので、
-          // 並びの奥行き(手前・奥の振り分け)は変わらない。
-          final base = ground +
-              (kSceneHeight - ground) * (i.isEven ? 0.10 : 0.46) -
-              iconSize * 0.2;
-          children.add(Positioned(
-            left: from + step * i,
-            top: base - stem,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(widget.plants[i],
-                    style: const TextStyle(fontSize: iconSize)),
-                Container(
-                  width: 4,
-                  height: stem,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF3F6B2E),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ],
-            ),
-          ));
-        }
+      if (scene != null) {
+        children.add(Positioned.fill(child: _creatures(scene, w, dpr)));
       }
-
-      // リスとタカは**絵文字**で置く(CEO 2026-08-16「リス 鷹は絵文字のを
-      // 庭に入れれないか」)。塗りで描いた版もあったが、小さくすると潰れ、
-      // 大きくすると枝の鳥と紛れた。絵文字なら小さくても何か分かる。
-      // 驚かせている間は**木に寄る**。終われば元の場所へ戻る。
-      // 動きは [SceneMotion](毎秒30回まで。見えていない間は飛んで置く)。
-      final scared = widget.scare;
-      final animals = <Widget Function()>[];
-      final keep = <String>{};
-      if (widget.feeder != null && widget.hasSquirrel) {
-        final near = scared == 'squirrel';
-        keep.add('squirrel');
-        _motion.place(
-            'squirrel',
-            Offset(near ? w * 0.42 : w * 0.20,
-                kGroundTop / 100 * kSceneHeight - (near ? 34 : 6)));
-        animals.add(() {
-          final at = _motion.shown('squirrel')!;
-          return Positioned(
-            key: const ValueKey('scene_squirrel'),
-            left: at.dx,
-            top: at.dy,
-            child: Text('🐿️', style: TextStyle(fontSize: near ? 34 : 26)),
-          );
-        });
-      }
-      if (widget.hasRaptor) {
-        // 空の右上。枝の届かないところ(重なると「大きい鳥」に見える)。
-        // 位置は右端からの距離で持つ(前と同じ置き方)。
-        final near = scared == 'hawk';
-        keep.add('hawk');
-        _motion.place(
-            'hawk',
-            Offset(near ? w * 0.34 : w * 0.05,
-                near ? kSceneHeight * 0.20 : kSceneHeight * 0.06));
-        animals.add(() {
-          final at = _motion.shown('hawk')!;
-          return Positioned(
-            key: const ValueKey('scene_hawk'),
-            right: at.dx,
-            top: at.dy,
-            child: Text('🦅', style: TextStyle(fontSize: near ? 40 : 24)),
-          );
-        });
-      }
-
-      // 鳥を枝に置く。
-      //
-      // **同じ枝の鳥は重ねない。** 以前は位置を鳥ごとの乱数で決めていたため、
-      // たまたま近い値を引くと2羽が重なって、どちらも読めなくなっていた
-      // (実機で Blue Jay と Song Sparrow が重なった)。
-      // 枝の使える幅を**ドットで**割って席にする([layoutPerches])。
-      //
-      // ⚠️ **席は枝ごとではなく、全羽で1列に配る**(2026-11-03)。
-      // 前は「その枝に何羽いるか」で席を割っていたので、1羽が枝を移ると
-      // **移った先と元の枝の鳥まで横にずれた**。1羽が跳ぶたびに2〜3羽が
-      // 動いて見え、CEO の「全部同じタイミングで動いている」の正体だった。
-      // 全羽の並びで席を決めれば、跳んだ1羽しか動かない(席が違うので重ならない)。
-      final layout = layoutPerches(
-        width: w,
-        devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
-        reserveDots: widget.reserveDots,
-        birds: [
-          for (final b in widget.birds)
-            PerchInput(b.id, b.depth, b.dots ?? kChibiFallback,
-                _pos.putIfAbsent(b.id, () => _rng.nextDouble())),
-        ],
-      );
-      final dot = layout.dot;
-
-      final perched = <Widget Function()>[];
-      for (final b in widget.birds) {
-        final spot = layout.spots[b.id]!;
-        // 行き先(ドット)。移る間はドットの格子のまま、毎秒30回まで刻む。
-        final key = 'bird:${b.id}';
-        keep.add(key);
-        _motion.place(key, Offset(spot.x.toDouble(), spot.y.toDouble()));
-        // 奥行きは空気の色で(半透明にしない。B14)。
-        final air = airTintStrength(b.depth);
-        final tint = air > 0 ? kSkyHorizon.withValues(alpha: air) : null;
-        final art = b.chibi != null
-            ? ChibiImage(b.chibi!,
-                key: ValueKey('perch_img_${b.id}'),
-                size: spot.dots,
-                dot: dot,
-                tint: tint)
-            // 絵が無い種は、その鳥の色をした小鳥のかたちで代える。
-            // (以前は Flutter のマスコットが出ていた)
-            : SizedBox(
-                key: ValueKey('perch_img_${b.id}'),
-                width: spot.dots.w * dot,
-                height: spot.dots.h * dot,
-                child: ColorFiltered(
-                  colorFilter: ColorFilter.mode(
-                      tint ?? Colors.transparent, BlendMode.srcATop),
-                  child: Center(
-                      child: BirdMark.forBird(b.data, size: spot.dots.h * dot)),
-                ),
-              );
-
-        perched.add(() {
-          final at = _motion.shown(key)!;
-          return Positioned(
-            top: at.dy * dot,
-            left: at.dx * dot,
-            child: GestureDetector(
-              // 試験から1羽ずつ拾えるようにする(重なっていないことを見るため)
-              key: ValueKey('perch_${b.id}'),
-              // つついて跳ねさせる。急かす仕掛けではなく、ただの反応。
-              // 「動きを減らす」のときは跳ねずに、その場で向きだけ変える(D5)。
-              onTap: () => setState(() {
-                if (_motion.gate.reduceMotion) {
-                  _flip[b.id] = !(_flip[b.id] ?? false);
-                } else {
-                  _pos[b.id] = _rng.nextDouble();
-                }
-              }),
-              child: Transform.flip(
-                key: ValueKey('perch_flip_${b.id}'),
-                flipX: _flip[b.id] ?? false,
-                child: art,
-              ),
-            ),
-          );
-        });
-      }
-      _motion.forgetExcept(keep);
-
-      // リス・タカ・鳥は、移る間だけ毎秒30回まで描き直す(ほかの絵は描き直さない)。
-      children.add(Positioned.fill(
-        child: ListenableBuilder(
-          listenable: _motion,
-          builder: (context, _) => Stack(
-            clipBehavior: Clip.none,
-            children: [
-              for (final a in animals) a(),
-              for (final p in perched) p(),
-            ],
-          ),
-        ),
-      ));
-
-      return SizedBox(
-        height: kSceneHeight,
-        // 情景ごと物理pxにそろえる(庭の原点 20論理px は Pixel 6a で 52.5物理px と半端)。
-        child: PixelSnap(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(18),
-            child: Stack(children: children),
+      // 横は真ん中(タブレットで幅が 560 を超えるとき)。縦は絵の高さちょうど(広がらない)。
+      return Align(
+        alignment: Alignment.topCenter,
+        heightFactor: 1,
+        child: SizedBox(
+          width: w,
+          height: h,
+          // 情景ごと物理pxにそろえる(鳥の位置が物理pxの整数になる)。
+          child: PixelSnap(
+            child: ClipRect(child: Stack(children: children)),
           ),
         ),
       );
     });
   }
-}
 
-/// その枝の、鳥が止まれる区間(幹の左側・右側)。絵と鳥の配置で同じものを使う。
-List<List<double>> branchSegments(TreeSpec t, double w) {
-  final trunk = kTrunkX / 100 * w;
-  final reach = t.halfWidth / 100 * w;
-  final half = t.trunkW / 2;
-  return [
-    [trunk - reach, trunk - half],
-    [trunk + half, trunk + reach],
-  ];
-}
+  /// 鳥・リス・タカ。置き場所を決め(動いた鳥だけ)、移る動きは [SceneMotion] で刻む。
+  Widget _creatures(GardenSceneData scene, double w, double dpr) {
+    final scale = sceneScale(scene, w, dpr);
+    final rescaled = _lastScale != null && _lastScale != scale;
+    _lastScale = scale;
+    final perches = scene.perches;
 
-/// 並べ方の計算に渡す1羽。
-class PerchInput {
-  final String id;
-  final String depth;
+    // ── 置き場所(純粋な関数。動いた鳥だけ選び直す)──
+    final before = _placed;
+    _placed = placeBirds(
+      scene: scene,
+      scale: scale,
+      birds: [
+        for (final b in widget.birds)
+          SceneBird(b.id, b.depth, b.dots ?? kChibiFallback,
+              _pos.putIfAbsent(b.id, () => _rng.nextDouble())),
+      ],
+      previous: before,
+      reroll: _reroll,
+      bound: widget.bound,
+    );
+    _reroll.clear();
 
-  /// 絵の大きさ(ドット)。
-  final ChibiSize dots;
-
-  /// 席の中でのゆらぎ(0〜1)。つつくと引き直す。
-  final double jitter;
-  const PerchInput(this.id, this.depth, this.dots, this.jitter);
-}
-
-/// 1羽の置き場所。**ドット単位**で、情景の左上から。
-class PerchSpot {
-  final int x;
-  final int y;
-  final ChibiSize dots;
-  const PerchSpot(this.x, this.y, this.dots);
-}
-
-class PerchLayout {
-  /// 1ドットの物理px(ふつうは round(2 × 端末の倍率))。
-  final int dotPhysical;
-
-  /// 1ドットの論理px。
-  final double dot;
-  final Map<String, PerchSpot> spots;
-  const PerchLayout(this.dotPhysical, this.dot, this.spots);
-}
-
-/// その枝の、鳥が止まれる区間(幹の左側・右側)を**ドット**で。
-/// 情景の左端を0として、ドットの格子に内側へ丸める。
-List<(int, int)> branchDotSegments(TreeSpec t, double w, double dot) {
-  const eps = 1e-9;
-  return [
-    for (final seg in branchSegments(t, w))
-      ((seg[0] / dot - eps).ceil(), (seg[1] / dot + eps).floor()),
-  ];
-}
-
-/// その枝に並べられる幅(ドット。幹の左右の合計)。
-int branchDots(TreeSpec t, double w, double dot) => branchDotSegments(t, w, dot)
-    .fold(0, (a, s) => a + max(0, s.$2 - s.$1));
-
-/// 枝の鳥の並べ方。**純粋な関数**(試験から幅と倍率を変えて回す)。
-///
-/// 1. 1ドット = round(2 × 端末の倍率) 物理px。いちばん短い枝に
-///    max([reserveDots], 来ている鳥の幅の合計) が並ばないとき(とても狭い画面)だけ、
-///    1物理pxずつ小さくする(整数のまま)。
-/// 2. 席は**全羽で1列**(ID 順)。席の長さは「その鳥の絵の幅 + 余りの等分」。
-///    同じ枝の鳥は席が別なので重ならない。1羽が枝を移っても、ほかの鳥の席は変わらない。
-/// 3. 足(絵のいちばん下の行)を枝の厚みの真ん中にそろえる。
-PerchLayout layoutPerches({
-  required double width,
-  required double devicePixelRatio,
-  required List<PerchInput> birds,
-  int reserveDots = 0,
-}) {
-  final sorted = [...birds]..sort((a, b) => a.id.compareTo(b.id));
-  final total = sorted.fold(0, (a, b) => a + b.dots.w);
-  final need = max(reserveDots, total);
-  var px = gardenDotPhysical(devicePixelRatio);
-  int shortest(double dot) =>
-      kTreeSpecs.map((t) => branchDots(t, width, dot)).reduce(min);
-  while (px > 1 && shortest(px / devicePixelRatio) < need) {
-    px -= 1;
-  }
-  final dot = px / devicePixelRatio;
-  final n = sorted.length;
-  final spots = <String, PerchSpot>{};
-  for (final b in sorted) {
-    final spec = kTreeSpecs.firstWhere((t) => t.depth == b.depth,
-        orElse: () => kTreeSpecs.first);
-    final segs = branchDotSegments(spec, width, dot);
-    final len0 = max(0, segs[0].$2 - segs[0].$1);
-    final len1 = max(0, segs[1].$2 - segs[1].$1);
-    final slack = max(0, len0 + len1 - total);
-    final each = slack ~/ n;
-    var start = 0;
-    for (final o in sorted) {
-      if (o.id == b.id) break;
-      start += o.dots.w + each;
+    final keep = <String>{};
+    final birdFoot = <String, String>{};
+    for (final b in widget.birds) {
+      final at = _placed[b.id];
+      if (at == null) continue;
+      final key = 'bird:${b.id}';
+      keep.add(key);
+      birdFoot[b.id] = key;
+      final prev = before[b.id];
+      if (prev != null && prev != at && !rescaled) _hopFrom[b.id] = prev;
+      final f = footPhysical(perches[at].x, perches[at].y, scale);
+      final from = _motion.shown(key);
+      final dist = from == null
+          ? 0.0
+          : (Offset(f.x.toDouble(), f.y.toDouble()) - from).distance;
+      // 少し弧を描いて跳ぶ(跳ぶ距離の15%だけ上へふくらむ)。
+      _motion.place(key, Offset(f.x.toDouble(), f.y.toDouble()),
+          arc: dist * 0.15, instant: rescaled);
     }
-    final at = start + (b.jitter.clamp(0.0, 1.0) * each).round();
-    var x = at < len0 ? segs[0].$1 + at : segs[1].$1 + (at - len0);
-    // とても狭くて収まらないときでも、情景の外には出さない。
-    x = x.clamp(0, max(0, (width / dot).floor() - b.dots.w));
-    final feet =
-        ((spec.branchTop / 100 * kSceneHeight + spec.branchH / 2) / dot).round();
-    spots[b.id] = PerchSpot(x, feet - b.dots.h, b.dots);
+    _hopFrom.removeWhere((id, _) => !_placed.containsKey(id));
+
+    // ── リスとタカ(feeder_chain が「いる」と言うときだけ。絵の anchors の場所)──
+    // ふだんは squirrel / hawk、驚かせているときは squirrel_near / hawk_near へ移る(設計 §5)。
+    final animals = <({String key, String anchor})>[];
+    void animal(String name, bool present, bool near) {
+      if (!present) return;
+      final anchor = (near && scene.anchors.containsKey('${name}_near'))
+          ? '${name}_near'
+          : name;
+      final a = scene.anchors[anchor];
+      if (a == null) return; // この絵には居場所が無い(京都など)
+      keep.add(name);
+      final was = _animalAt[name];
+      if (was != null && was != anchor && !rescaled) _animalFrom[name] = was;
+      _animalAt[name] = anchor;
+      final f = footPhysical(a.x, a.y, scale);
+      _motion.place(name, Offset(f.x.toDouble(), f.y.toDouble()), instant: rescaled);
+      animals.add((key: name, anchor: anchor));
+    }
+
+    animal('squirrel', widget.hasSquirrel, widget.scare == 'squirrel');
+    animal('hawk', widget.hasRaptor, widget.scare == 'hawk');
+    _animalAt.removeWhere((k, _) => !keep.contains(k));
+    _animalFrom.removeWhere((k, _) => !keep.contains(k));
+    _motion.forgetExcept(keep);
+
+    // 鳥・リス・タカは、移る間だけ毎秒30回まで描き直す(絵は描き直さない)。
+    return ListenableBuilder(
+      listenable: _motion,
+      builder: (context, _) {
+        final layers = <({double d, List<Widget> ws})>[];
+        for (final a in animals) {
+          final foot = _motion.shown(a.key)!;
+          final moving = _motion.isMoving(a.key);
+          // 半分を過ぎたら行き先のドットの大きさ(鳥と同じ)。
+          final anchorKey = (moving && _motion.progress(a.key) < 0.5)
+              ? (_animalFrom[a.key] ?? a.anchor)
+              : a.anchor;
+          final at = scene.anchors[anchorKey]!;
+          final size = kAnimalDots[a.key]!;
+          final dotPx = perchDotPhysical(at.dot, scale);
+          final bx = boxAt(foot.dx.round(), foot.dy.round(), size, dotPx);
+          layers.add((
+            d: at.d,
+            ws: [
+              Positioned(
+                key: ValueKey('scene_${a.key}'),
+                left: bx.left / dpr,
+                top: bx.top / dpr,
+                child: IgnorePointer(
+                  child: ChibiImage('assets/sprites/animals/${a.key}.png',
+                      key: ValueKey('scene_img_${a.key}'),
+                      size: size,
+                      dot: dotPx / dpr),
+                ),
+              ),
+            ]
+          ));
+        }
+        for (final b in widget.birds) {
+          final at = _placed[b.id];
+          if (at == null) continue;
+          final key = birdFoot[b.id]!;
+          final foot = _motion.shown(key)!;
+          final p = _motion.progress(key);
+          final moving = _motion.isMoving(key);
+          // 半分を過ぎたら行き先のドットの大きさ。
+          final shownAt = (p < 0.5 && moving) ? (_hopFrom[b.id] ?? at) : at;
+          final perch = perches[shownAt];
+          final size = b.dots ?? kChibiFallback;
+          final dotPx = perchDotPhysical(perch.dot, scale);
+          final bx = boxAt(foot.dx.round(), foot.dy.round(), size, dotPx);
+          final ws = <Widget>[];
+          // 影: 平らな面の上にとまっているときだけ(枝の上・跳んでいる間は描かない)。
+          final rest = perches[at];
+          if (!moving && rest.surface) {
+            // 幅 = 鳥の絵の幅 × 0.68、高さ = × 0.18。影の向きの半分だけずらす(設計 §4)。
+            final sw = bx.width * 0.68, sh = bx.width * 0.18;
+            final cx = foot.dx + rest.shadowX * scale / 2;
+            final cy = foot.dy + rest.shadowY * scale / 2;
+            ws.add(Positioned(
+              key: ValueKey('shadow_${b.id}'),
+              left: (cx - sw / 2) / dpr,
+              top: (cy - sh / 2) / dpr,
+              width: sw / dpr,
+              height: sh / dpr,
+              child: const IgnorePointer(
+                  child: CustomPaint(painter: _ShadowPainter())),
+            ));
+          }
+          ws.add(_bird(b, bx, dpr, scene));
+          layers.add((d: perch.d, ws: ws));
+        }
+        // 遠い鳥から描く(手前の鳥が上に来る)。
+        layers.sort((x, y) => y.d.compareTo(x.d));
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [for (final l in layers) ...l.ws],
+        );
+      },
+    );
   }
-  return PerchLayout(px, dot, spots);
+
+  /// 鳥1羽。
+  Widget _bird(PerchedBird b, BirdBox bx, double dpr, GardenSceneData scene) {
+    final dot = bx.dot / dpr;
+    final size = b.dots ?? kChibiFallback;
+    // 奥行きは空気の色で(半透明にしない。B10)。
+    final air = airTintStrength(b.depth);
+    final tint = air > 0 ? scene.air.withValues(alpha: air) : null;
+    final art = b.chibi != null
+        ? ChibiImage(b.chibi!,
+            key: ValueKey('perch_img_${b.id}'),
+            size: size,
+            dot: dot,
+            tint: tint)
+        // 絵が無い種は、その鳥の色をした小鳥のかたちで代える。
+        : SizedBox(
+            key: ValueKey('perch_img_${b.id}'),
+            width: size.w * dot,
+            height: size.h * dot,
+            child: ColorFiltered(
+              colorFilter: ColorFilter.mode(
+                  tint ?? Colors.transparent, BlendMode.srcATop),
+              child: Center(child: BirdMark.forBird(b.data, size: size.h * dot)),
+            ),
+          );
+    return Positioned(
+      left: bx.left / dpr,
+      top: bx.top / dpr,
+      child: GestureDetector(
+        // 試験から1羽ずつ拾えるようにする(重なっていないことを見るため)
+        key: ValueKey('perch_${b.id}'),
+        // つつくと、同じ段の別の空いた場所へ跳ぶ。急かす仕掛けではなく、ただの反応。
+        // 「動きを減らす」のときは跳ねずに、その場で向きだけ変える(D5)。
+        onTap: () => setState(() {
+          if (_motion.gate.reduceMotion) {
+            _flip[b.id] = !(_flip[b.id] ?? false);
+          } else {
+            _pos[b.id] = _rng.nextDouble();
+            _reroll.add(b.id);
+          }
+        }),
+        child: Transform.flip(
+          key: ValueKey('perch_flip_${b.id}'),
+          flipX: _flip[b.id] ?? false,
+          child: art,
+        ),
+      ),
+    );
+  }
 }
 
-/// 裏庭を描く。奥から手前へ順番に。
-class _BackyardPainter extends CustomPainter {
-  final String? feeder;
-  final bool hasSquirrel;
-  final bool hasRaptor;
-  const _BackyardPainter({
-    required this.feeder,
-    required this.hasSquirrel,
-    required this.hasRaptor,
-  });
+/// 足元の影。ぼかした暗い楕円(絵には描き込まない。設計 §4)。
+class _ShadowPainter extends CustomPainter {
+  const _ShadowPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final ground = kGroundTop / 100 * h;
-
-    // ── 空 ──
-    canvas.drawRect(
-        Rect.fromLTWH(0, 0, w, ground),
+    canvas.drawOval(
+        Offset.zero & size,
         Paint()
-          ..shader = const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [_kSky, _kSkyLow],
-          ).createShader(Rect.fromLTWH(0, 0, w, ground)));
-
-    // ── 家の端(左) ──
-    // 全部は描かない。**角だけ**見せて「自分の家の裏」だと伝える。
-    final houseW = w * 0.15;
-    final eaves = h * 0.08;
-    canvas.drawRect(Rect.fromLTWH(0, eaves, houseW, ground - eaves),
-        Paint()..color = _kHouse);
-    canvas.drawRect(Rect.fromLTWH(0, eaves, houseW, h * 0.035),
-        Paint()..color = _kRoof);
-    final win =
-        Rect.fromLTWH(houseW * 0.24, eaves + h * 0.09, houseW * 0.52, h * 0.12);
-    canvas.drawRRect(RRect.fromRectAndRadius(win, const Radius.circular(2)),
-        Paint()..color = const Color(0xFFC6D6DA));
-    canvas.drawLine(
-        Offset(win.center.dx, win.top),
-        Offset(win.center.dx, win.bottom),
-        Paint()
-          ..color = _kHouse
-          ..strokeWidth = 2);
-
-    // ── 芝生 ──
-    canvas.drawRect(
-        Rect.fromLTWH(0, ground, w, h - ground), Paint()..color = _kLawn);
-    for (var i = 0; i < 3; i++) {
-      canvas.drawRect(
-          Rect.fromLTWH(
-              0, ground + (h - ground) * (i * 2 + 1) / 6, w, (h - ground) / 12),
-          Paint()..color = _kLawnDark);
-    }
-
-    // ── 木(奥の枝から手前へ) ──
-    final trunkX = kTrunkX / 100 * w;
-    for (final t in kTreeSpecs) {
-      final topPx = t.branchTop / 100 * h;
-      canvas.drawCircle(Offset(trunkX, topPx - t.canopy * 0.30), t.canopy / 2,
-          Paint()..color = _kLeaf.withValues(alpha: t.opacity * 0.9));
-      for (final seg in branchSegments(t, w)) {
-        canvas.drawRRect(
-            RRect.fromRectAndRadius(
-                Rect.fromLTWH(
-                    seg[0], topPx, (seg[1] - seg[0]).clamp(0, w), t.branchH),
-                Radius.circular(t.branchH / 2)),
-            Paint()..color = _kBranch.withValues(alpha: t.opacity));
-      }
-      canvas.drawRect(
-          Rect.fromLTWH(trunkX - t.trunkW / 2, topPx, t.trunkW, ground - topPx),
-          Paint()..color = _kBranch.withValues(alpha: t.opacity));
-    }
-
-    // ── 餌台 ──
-    final poleX = w * 0.17;
-    if (feeder != null) {
-      final poleTop = h * 0.44;
-      canvas.drawRect(
-          Rect.fromLTWH(poleX - 3, poleTop, 6, ground + h * 0.06 - poleTop),
-          Paint()..color = const Color(0xFF6E6152));
-      _paintFeeder(canvas, Offset(poleX, poleTop), h, feeder!);
-    }
-  }
-
-  /// 餌台。開放型は皿、かご型は筒に金網。
-  void _paintFeeder(Canvas canvas, Offset top, double h, String kind) {
-    final roof = Paint()..color = const Color(0xFF6E5638);
-    final s = h * 0.12;
-
-    if (kind == 'feeder_cage') {
-      // 筒 + 金網。リスは中身に届かない。
-      canvas.drawRRect(
-          RRect.fromRectAndRadius(
-              Rect.fromLTWH(top.dx - s * 0.28, top.dy, s * 0.56, s * 1.10),
-              Radius.circular(s * 0.16)),
-          Paint()..color = const Color(0xFFCBAE7E));
-      final mesh = Paint()
-        ..color = const Color(0xFF5E5646)
-        ..strokeWidth = 1.1
-        ..style = PaintingStyle.stroke;
-      final cage = RRect.fromRectAndRadius(
-          Rect.fromLTWH(
-              top.dx - s * 0.52, top.dy - s * 0.08, s * 1.04, s * 1.26),
-          Radius.circular(s * 0.20));
-      canvas.drawRRect(cage, mesh);
-      for (var i = 1; i < 4; i++) {
-        final x = top.dx - s * 0.52 + s * 1.04 * i / 4;
-        canvas.drawLine(
-            Offset(x, top.dy - s * 0.08), Offset(x, top.dy + s * 1.18), mesh);
-      }
-      canvas.drawPath(
-          Path()
-            ..moveTo(top.dx - s * 0.62, top.dy - s * 0.08)
-            ..lineTo(top.dx, top.dy - s * 0.52)
-            ..lineTo(top.dx + s * 0.62, top.dy - s * 0.08)
-            ..close(),
-          roof);
-    } else {
-      // 開放型。皿に種が見えていて、誰でも来られる。
-      canvas.drawRect(
-          Rect.fromLTWH(
-              top.dx - s * 0.62, top.dy + s * 0.42, s * 1.24, s * 0.32),
-          Paint()..color = const Color(0xFF8B6F4E));
-      canvas.drawRect(
-          Rect.fromLTWH(
-              top.dx - s * 0.50, top.dy + s * 0.26, s * 1.00, s * 0.18),
-          Paint()..color = const Color(0xFFD8BE86)); // 種
-      canvas.drawPath(
-          Path()
-            ..moveTo(top.dx - s * 0.72, top.dy + s * 0.22)
-            ..lineTo(top.dx, top.dy - s * 0.30)
-            ..lineTo(top.dx + s * 0.72, top.dy + s * 0.22)
-            ..close(),
-          roof);
-    }
+          ..color = kSceneShadow
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, size.height * 0.25));
   }
 
   @override
-  bool shouldRepaint(_BackyardPainter old) =>
-      old.feeder != feeder ||
-      old.hasSquirrel != hasSquirrel ||
-      old.hasRaptor != hasRaptor;
+  bool shouldRepaint(_ShadowPainter old) => false;
 }

@@ -1017,6 +1017,11 @@ def run_tests() -> list:
                  [sys.executable,
                   os.path.join(ROOT, "tools", "chibi_sprites.py"), "--check"],
                  ROOT))
+    # 庭に出る鳥でない仲間(リス・タカ)のちびドット(2026-12-02 庭の絵)。道具の出力のままか。
+    jobs.append(("庭のリスとタカのちびドット (道具で作ったままか)",
+                 [sys.executable,
+                  os.path.join(ROOT, "tools", "chibi_animals.py"), "--check"],
+                 ROOT))
 
     for label, cmd, cwd in jobs:
         if not os.path.isdir(cwd):

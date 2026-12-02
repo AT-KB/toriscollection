@@ -80,6 +80,11 @@ flutter:
     # 庭の鳥のちびドット(全43種。18×16 ほか)。`tools/chibi_sprites.py` が書く。
     # ⚠️ フォルダの指定は下の階層を含まないので、別に1行要る。
     - assets/sprites/chibi/
+    # 庭に出る鳥でない仲間(リス・タカ)のちびドット。`tools/chibi_animals.py` が書く。
+    - assets/sprites/animals/
+    # 庭の情景(土地ごとに先に描いた1枚の絵と、鳥の止まれる場所の一覧)。
+    # `tools/garden_render/render.py --app` が書く。京都 = satoyama、シャーロット = backyard。
+    - assets/garden/
     # 本物の写真(Wikimedia Commons。CC0・PD・CC BY・CC BY-SA だけ)。
     # 長辺 640px の WebP。撮影者・ライセンス・出典は assets/data/photo_credits.json
     # (`tools/photo_fetch.py` が書く)。
