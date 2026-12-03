@@ -240,6 +240,28 @@ Arrival arrivalProbability({
   );
 }
 
+/// 到来の加点(餌台・今日の道具)を、この鳥に足してよいか。
+/// `engine.arrival_bonus_applies` の移植(2026-12-03)。
+///
+/// 加点は**その土地の鳥**(`biome_pref` にその土地がある)で、かつ
+/// **加点前の到来確率が 0 より大きい**鳥にだけ足す。
+/// ほかの土地の鳥・いまは来られない鳥(その庭・その季節に食べ物が無いなど)を、
+/// 加点だけで呼び込まない(原則4)。
+///
+/// ## なぜ要るか
+/// 加点は確率に**足す**ので、元の確率が 0 の鳥も来られるようになっていた。
+/// 2026-12-02 にシャーロットへ最初から開放型の餌台を置いてから、京都の植物を
+/// 食べる鳥がシャーロットの庭に来ていた(14日で8〜9割の回)。
+///
+/// [baseProbability] は**加点を足す前**の値([runTurn] では arrivalScaleFn を掛けたあと)。
+bool arrivalBonusApplies(Object? bird, String biomeId, double baseProbability) {
+  if (bird is! Map) return false;
+  final prefs =
+      ((bird['biome_pref'] as List?) ?? const []).map((e) => '$e');
+  if (!prefs.contains(biomeId)) return false;
+  return baseProbability > 0;
+}
+
 /// 1サイクルの結果。
 class TurnResult {
   final Set<String> residents;
@@ -340,9 +362,14 @@ TurnResult runTurn({
     // 餌台の加点。**到来にだけ効く**(上の退去判定は加点前の p を使う)。
     // 置いていなければ 0 なので、今までの庭は1ビットも変わらない。
     if (arrivalScaleFn != null) p *= arrivalScaleFn(bid);
-    p = min(1.0, p + feederArrivalBonus(placedFeatures, birdsData[bid]));
-    if (arrivalBonusFn != null) {
-      p = min(1.0, p + arrivalBonusFn(bid));
+    // 加点(餌台・今日の道具)は、**その土地の鳥で、加点前の確率が 0 より
+    // 大きいときだけ**([arrivalBonusApplies]。2026-12-03)。ほかの土地の鳥や
+    // いまは来られない鳥を、加点だけで呼び込まない。
+    if (arrivalBonusApplies(birdsData[bid], biomeId, p)) {
+      p = min(1.0, p + feederArrivalBonus(placedFeatures, birdsData[bid]));
+      if (arrivalBonusFn != null) {
+        p = min(1.0, p + arrivalBonusFn(bid));
+      }
     }
     if (p > 0) candidates.add(MapEntry(bid, p));
   }

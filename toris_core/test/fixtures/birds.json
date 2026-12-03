@@ -770,6 +770,7 @@
   ],
   "english": "Ruby-throated Hummingbird",
   "name": "ルビーノドハチドリ",
+  "nectar_only": true,
   "rarity": 0.7,
   "scientific": "Archilochus colubris",
   "temp_fit": [

@@ -27,6 +27,7 @@ import '../ui/lang_button.dart';
 import 'daily_bird_card.dart';
 import 'garden_scene.dart';
 import 'garden_state.dart';
+import 'listening.dart';
 import 'new_bird_notifier.dart';
 import '../alarm/alarm.dart' show Alarm;
 import 'popups.dart';
@@ -74,6 +75,11 @@ class _GardenPageState extends State<GardenPage>
   /// この回の儀式が「出会い」として記録されるか。始めた時点で決める。
   bool _ritualCounts = true;
 
+  /// 耳を澄ましている間(最長120秒)だけ、画面を点けたままにする口(2026-12-03)。
+  /// 始まりで [ScreenAwake.hold]、**どの終わり方でも** [_stopListening] の先頭と
+  /// [dispose] で [ScreenAwake.release]。
+  final ScreenAwake _awake = ScreenAwake();
+
   // チュートリアルで**明るく残すもの**の目印。
   final GlobalKey _landKey = GlobalKey();
   final GlobalKey _plantKey = GlobalKey();
@@ -108,7 +114,9 @@ class _GardenPageState extends State<GardenPage>
     // ⚠️ **ラジオはここで止めない。** 画面が暗くなっても鳴り続けるのが
     // 寝落ちの機能そのもの(`sleep_mode.dart`)。止めたら商品が壊れる。
     if (state != AppLifecycleState.resumed) {
-      if (_ritual != null) _stopListening();
+      // 誰にも会えないままここで止まった回は、その顔ぶれを「もう耳を澄ませた」に
+      // しない(戻ってやり直せば記録される。`marksRitualDone`、2026-12-03)。
+      if (_ritual != null) _stopListening(RitualStop.leftApp);
       // 閉じたら、新しい鳥の知らせを予約する(機能の戦略 F4)。
       if (state == AppLifecycleState.paused) _planNotice();
       return;
@@ -336,6 +344,7 @@ class _GardenPageState extends State<GardenPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _awake.release();
     _ritual?.stop();
     super.dispose();
   }
@@ -442,6 +451,8 @@ class _GardenPageState extends State<GardenPage>
     // この回が記録される儀式かどうかを、始めた時点で決める。
     _ritualCounts = g.ritualCounts;
     setState(() => _ritual = r);
+    // 耳を澄ましている間は画面を消さない(最長120秒。終わりで必ず外す)。
+    _awake.hold();
     await r.start(() {
       if (!mounted) return;
       setState(() {});
@@ -452,7 +463,7 @@ class _GardenPageState extends State<GardenPage>
       // 終わりが無いままだった(2026-08-20 実機で発覚)。
       // 数えるかどうかと、終わるかどうかは別の話。
       if (r.timedOut && _ritual != null) {
-        _stopListening();
+        _stopListening(RitualStop.timedOut);
         return;
       }
 
@@ -497,7 +508,16 @@ class _GardenPageState extends State<GardenPage>
     }
   }
 
-  Future<void> _stopListening() async {
+  /// 耳を澄ますのを止める。**止まり方は [how] で受け取る**(2026-12-03)。
+  ///
+  /// 呼ぶのは3か所だけ: 120秒(`timedOut`)・「もういい」(`userStopped`)・
+  /// アプリが前面から外れた(`leftApp`)。会えても儀式は止まらない(ほかの鳥が来る)。
+  Future<void> _stopListening([RitualStop how = RitualStop.userStopped]) async {
+    // ⚠️ **画面を点けたままにする口は、どの終わり方でも最初に外す。**
+    // 下で板(出会いのポップアップ)を待つことがあるので、待つ前に外す。
+    _awake.release();
+    // 会えた鳥がいたか(ritualDoneFor を置くかの判断に使う。下で消す前に見る)。
+    final metAny = _ritual?.met.isNotEmpty ?? false;
     final flewOff = _ritual?.flewOff ?? const <String>{};
     // ⚠️ **板が出ている最中は、ここで新しく開かない。**
     // 90秒で畳むときに、まだ閉じられていない板の上へもう1枚重ねてしまい、
@@ -509,9 +529,10 @@ class _GardenPageState extends State<GardenPage>
     final g = _g;
     if (g != null) {
       g.metThisRitual.clear();
-      if (_ritualCounts) {
+      if (marksRitualDone(counts: _ritualCounts, how: how, metAny: metAny)) {
         // **この顔ぶれには、もう耳を澄ませた。** 同じ相手に繰り返して
         // 観察回数を水増しできないようにする(現行 ritual_done_for_residents)。
+        // ⚠️ 誰にも会えないままアプリが前面から外れた回は置かない(やり直せば記録される)。
         g.ritualDoneFor = g.visiting.toSet();
       }
       await _save();
@@ -666,7 +687,9 @@ class _GardenPageState extends State<GardenPage>
               // 押し続けさせない。待っていれば、鳥のほうから近づいてくる。
               if (g.visiting.isNotEmpty) ...[
                 FilledButton.icon(
-                  onPressed: _ritual == null ? _listen : _stopListening,
+                  onPressed: _ritual == null
+                      ? _listen
+                      : () => _stopListening(RitualStop.userStopped),
                   icon: Icon(
                     _ritual == null ? Icons.hearing : Icons.stop_rounded,
                     size: 26,

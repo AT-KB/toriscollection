@@ -33,9 +33,11 @@ FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..",
 # でっち上げて訳す必要がない(原則4「生態に誠実」)。
 # 日本語の**名前**(`name`)も運ぶ(CEO 2026-11-03「全部実装するまで変更申請はしない」)。
 # 和名は data.py に全種そろっているので、こちらで訳を起こさない。
+# `nectar_only`(2026-12-03): 植物の組がみな蜜の鳥(いまはルビーノドハチドリだけ)。
+# 種の餌台の加点から外すために運ぶ。持っている鳥だけに入る(無い鳥はキーごと無い)。
 FIELDS = ("name", "scientific", "english", "description_en", "description", "color",
           "eats_plants", "eats_insects", "temp_fit", "biome_pref",
-          "rarity", "wariness")
+          "rarity", "wariness", "nectar_only")
 
 
 def _write_both(name: str, obj) -> None:

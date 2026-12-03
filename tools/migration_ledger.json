@@ -239,6 +239,11 @@
    "status": "done",
    "why": ""
   },
+  "engine.arrival_bonus_applies": {
+   "dart": "arrivalBonusApplies",
+   "status": "done",
+   "why": "到来の加点(餌台・今日の道具)を足してよい鳥か。その土地の鳥で、加点前の確率が 0 より大きいときだけ。2026-12-03 に追加 — 加点が足し算なので、シャーロットの開放型の餌台で京都の鳥が来ていた。全種+汚れた鳥4 × 2つの土地 × 確率5通り(470通り)を fixtures で突き合わせ済み"
+  },
   "engine.build_network": {
    "dart": "buildFoodWeb",
    "status": "done",

@@ -160,7 +160,9 @@ def target_bird_ids(item_id: str, biome_id: str, birds_data: dict) -> set:
         if biome_id not in (b.get("biome_pref") or []):
             continue
         if item_id == "feeder":
-            if b.get("eats_plants"):
+            # シードの継ぎ足し。種・実を食べる鳥だけ。**蜜だけの鳥(ハチドリ)は外す**
+            # (feeder_chain.feeder_arrival_bonus と同じ決まり。2026-12-03)。
+            if b.get("eats_plants") and b.get("nectar_only") is not True:
                 out.add(bid)
         elif item_id == "suet_feeder":
             if "woodpecker" in (b.get("english") or "").lower():

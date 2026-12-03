@@ -16,6 +16,7 @@
   5. 外した組(`removed`)がデータに戻っていない
   6. 植物は同じ土地のもの
   7. 同じ記録の使い回し(同じ鳥で GloBI の根拠がそっくり同じ組)の数が、基準より増えていない
+  8. data.py の `nectar_only`(種の餌台の加点から外す印)が、「植物の組がみな蜜」の鳥と一致する
 
     py -3 tools/bird_plant_links.py --check     # 問題があれば exit 1
 
@@ -144,6 +145,22 @@ def check(birds: dict, plants: dict, doc: dict) -> list:
             problems.append(f"{b}: plant_eaters にあるが data.py に無い鳥")
         elif not have.get(b) or not (birds[b].get("eats_plants") or []):
             problems.append(f"{b}: 植物を食べる鳥なのに、裏の取れた植物が1つも無い(来られなくなる)")
+
+    # ── 蜜だけの印(nectar_only)が出典と合っているか(2026-12-03) ──
+    # アプリは出典ファイルを読まない。種の餌台の加点から外すのは data.py の印で決める。
+    # 印は「植物の組がみな蜜(relation が nectar)」の鳥にだけ付いていること。
+    rel_by_bird = {}
+    for ln in links:
+        rel_by_bird.setdefault(ln.get("bird"), []).append(ln.get("relation"))
+    for b, bd in birds.items():
+        rels = rel_by_bird.get(b) or []
+        should = bool(rels) and all(r == "nectar" for r in rels)
+        has = bd.get("nectar_only") is True
+        if should and not has:
+            problems.append(f"{b}: 植物の組がみな蜜なのに nectar_only が付いていない"
+                            "(種の餌台の加点を受けてしまう)")
+        elif has and not should:
+            problems.append(f"{b}: nectar_only が付いているが、蜜でない組がある(または組が無い)")
 
     # ── 同じ記録の使い回し(ラチェット) ──
     base = doc.get("reuse_baseline")

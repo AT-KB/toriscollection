@@ -74,13 +74,21 @@ const double kLeanFloor = 0.2;
 ///
 /// 種・実を食べる鳥(`eats_plants` が空でない)にだけ効く。虫だけを食べる鳥に
 /// 種を撒いても意味が無いので加点しない(原則4)。
+/// **蜜だけの鳥(`nectar_only` が true。ルビーノドハチドリ)にも効かない** —
+/// 植物の組がみな蜜で、種の餌台には用が無い(2026-12-03)。
 /// 置いていなければ 0.0 — **今までと1ビットも変わらない。**
+///
+/// ⚠️ ここが返すのは「足すならいくつか」だけ。**足してよい鳥か**(その土地の鳥で、
+/// 加点前の到来確率が 0 より大きいか)は [arrivalBonusApplies] が決める。
+/// [runTurn] は、それが真のときだけこれを足す。
 ///
 /// ⚠️ **到来にだけ効く。退去には効かない**(garden_items の加点と同じ扱い)。
 double feederArrivalBonus(List<String> placedFeatures, Object? bird) {
   if (placedFeatures.isEmpty) return 0.0;
   final m = (bird as Map?) ?? const {};
   if (((m['eats_plants'] as List?) ?? const []).isEmpty) return 0.0;
+  // `== true` で見る(Python の `is True` とそろえる)。
+  if (m['nectar_only'] == true) return 0.0;
   var w = (m['wariness'] as num?)?.toDouble() ?? 0.5;
   w = w.clamp(0.0, 1.0);
   var best = 0.0;

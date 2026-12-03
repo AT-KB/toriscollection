@@ -395,6 +395,10 @@ BIRDS = {
         "color": "#3a8a3a",
         "eats_plants": ["redbud", "tulip_tree", "buttonbush"],
         "eats_insects": [],
+        # 植物は3つとも**蜜**(出典ファイルの relation が nectar)。種・実は食べないので、
+        # 種の餌台・シードの継ぎ足しの加点は受けない(2026-12-03。feeder_chain / garden_items)。
+        # 出典ファイルとこの印が合っているかは tools/bird_plant_links.py が見る。
+        "nectar_only": True,
         "temp_fit": (12, 28), "biome_pref": ["charlotte"],
         "rarity": 0.7,
         "description": "翼を毎秒50回以上はばたかせる小さなハチドリ。夏に北米東部で繁殖する。",

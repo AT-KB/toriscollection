@@ -168,6 +168,17 @@ def test_reuse_ratchet_is_caught():
     assert _has(_problems(doc=doc), "同じ GloBI の記録を根拠にした組")
 
 
+def test_nectar_only_flag_must_match_links():
+    # 印を外す → 「みな蜜なのに付いていない」で落ちる
+    birds = copy.deepcopy(BIRDS)
+    birds["ruby_throated_hummingbird"].pop("nectar_only", None)
+    assert _has(_problems(birds=birds), "ruby_throated_hummingbird: 植物の組がみな蜜なのに")
+    # 蜜でない組がある鳥に印を付ける → 落ちる
+    birds = copy.deepcopy(BIRDS)
+    birds["mejiro"]["nectar_only"] = True
+    assert _has(_problems(birds=birds), "mejiro: nectar_only が付いているが")
+
+
 # ── 3. 決めたとおりに直っている ──
 
 def test_removed_pairs_are_gone_and_replacements_are_in():

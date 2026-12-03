@@ -248,21 +248,45 @@ void main() {
       // `?? 0.5`(null のときだけ)の食い違いを捕まえた(2026-08-20)。
       (c['bonus'] as Map<String, dynamic>).forEach((key, v) {
         final parts = key.split('|');
+        // 3つ目は蜜だけの印(2026-12-03): "-" = 無し / "0" = false / "1" = true。
         final bird = {
           'wariness': double.parse(parts[0]),
           'eats_plants': parts[1] == '1' ? ['x'] : <String>[],
+          if (parts[2] != '-') 'nectar_only': parts[2] == '1',
         };
         expect(feederArrivalBonus(feats, bird), closeTo(v as num, 1e-9),
             reason: '$label 警戒心${parts[0]} '
-                '${parts[1] == '1' ? '種食' : '虫のみ'} の加点が違う');
+                '${parts[1] == '1' ? '種食' : '虫のみ'} 蜜だけ=${parts[2]} の加点が違う');
         checked++;
       });
     }
-    // 288 = 6通りの餌台 × 8通りの庭 × 6通りの警戒心(抑制)。
-    // これに餌台の加点(警戒心6 × 種食/虫食2 = 12)が乗って 864。
-    // 2026-08-21: リス返しの有無(baffled 2通り)を掛けて 1728 になった。
+    // 72状況(餌台6 × 庭6 × リス返し2)× 警戒心8 = 576(抑制)。
+    // 加点は 警戒心8 × 種食/虫食2 × 蜜だけの印3 = 48 ずつで 3456。合わせて 4032。
+    // 2026-12-03: 蜜だけの印を足して 1728 → 4032。
     // **数が減ったら、突き合わせている範囲が狭まったということ。**
-    expect(checked, 1728, reason: '1728通りを見ているはず(減ったら手当てが要る)');
+    expect(checked, 4032, reason: '4032通りを見ているはず(減ったら手当てが要る)');
+  });
+
+  test('加点を足してよい鳥か: その土地の鳥で、加点前の確率が 0 より大きいときだけ'
+      '(Python 版と一致)', () {
+    // engine.arrival_bonus_applies(2026-12-03)。全種 × 2つの土地 × 確率の境目。
+    final g = fx['bonus_gate'] as Map<String, dynamic>;
+    final birds = g['birds'] as Map<String, dynamic>;
+    var n = 0;
+    for (final c in g['cases'] as List) {
+      final bid = c['bird'] as String;
+      expect(
+          arrivalBonusApplies(birds[bid], c['biome'] as String,
+              (c['p'] as num).toDouble()),
+          c['want'],
+          reason: '$bid ${c['biome']} p=${c['p']}');
+      n++;
+    }
+    // 47羽(43種 + 汚れた鳥4)× 2つの土地 × 確率5通り。
+    expect(n, 470, reason: '470通りを見ているはず(減ったら手当てが要る)');
+    // 鳥でないもの(null・数)を渡しても落ちない。
+    expect(arrivalBonusApplies(null, 'kyoto', 1.0), isFalse);
+    expect(arrivalBonusApplies(3, 'kyoto', 1.0), isFalse);
   });
 
   test('餌台: かご型ならリスは来ず、臆病な鳥も抑えられない', () {
