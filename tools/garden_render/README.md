@@ -5,7 +5,7 @@ Pre-rendered garden backgrounds for Toris: scanned CC0 assets (Poly Haven), HDRI
 Decisions: `toris_collection/docs/team/proposals/2026-12-02_庭の見た目_決定と作り方.md`. How the app uses the pictures: `toris_collection/docs/team/proposals/2026-12-02_庭の絵をアプリに入れる_設計.md`.
 
 ```
-py -3 tools/garden_render/fetch_assets.py      # once: the CC0 assets into tools/garden_render/assets/ (git-ignored, ~220 MB)
+py -3 tools/garden_render/fetch_assets.py      # once: the CC0 assets into tools/garden_render/assets/ (git-ignored, ~270 MB)
 
 # the app pictures (1080x1350). --to-app writes toris_app/assets/garden/<name>.jpg and <name>.json
 py -3 tools/garden_render/render.py tools/garden_render/out satoyama "mode=app&w=1080&h=1350&ss=2&fov=46&cam=[0.2,1.45,9.5]&look=[-0.4,1.6,0]&fog=0.011&focus=8&frange=9&bokeh=2.5" --page=satoyama.html --to-app
