@@ -1871,7 +1871,7 @@
    "b": "american_robin",
    "co": 0.45,
    "clim": 1.0,
-   "diet": 0.4
+   "diet": 0.0
   },
   {
    "a": "american_goldfinch",
@@ -1892,7 +1892,7 @@
    "b": "blue_jay",
    "co": 0.45,
    "clim": 1.0,
-   "diet": 0.0
+   "diet": 0.25
   },
   {
    "a": "american_goldfinch",
@@ -1906,7 +1906,7 @@
    "b": "carolina_chickadee",
    "co": 0.390789473684,
    "clim": 0.868421052632,
-   "diet": 0.0
+   "diet": 0.25
   },
   {
    "a": "american_goldfinch",
@@ -1920,7 +1920,7 @@
    "b": "cedar_waxwing",
    "co": 0.916666666667,
    "clim": 0.916666666667,
-   "diet": 0.2
+   "diet": 0.0
   },
   {
    "a": "american_goldfinch",
@@ -1934,7 +1934,7 @@
    "b": "eastern_bluebird",
    "co": 0.381818181818,
    "clim": 0.848484848485,
-   "diet": 0.5
+   "diet": 0.0
   },
   {
    "a": "american_goldfinch",
@@ -1976,7 +1976,7 @@
    "b": "house_finch",
    "co": 0.820512820513,
    "clim": 0.820512820513,
-   "diet": 0.0
+   "diet": 0.25
   },
   {
    "a": "american_goldfinch",
@@ -2067,7 +2067,7 @@
    "b": "northern_cardinal",
    "co": 0.424285714286,
    "clim": 0.942857142857,
-   "diet": 0.5
+   "diet": 0.2
   },
   {
    "a": "american_goldfinch",
@@ -2081,7 +2081,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.390789473684,
    "clim": 0.868421052632,
-   "diet": 0.0
+   "diet": 0.166666666667
   },
   {
    "a": "american_goldfinch",
@@ -2116,7 +2116,7 @@
    "b": "song_sparrow",
    "co": 0.390789473684,
    "clim": 0.868421052632,
-   "diet": 0.0
+   "diet": 0.333333333333
   },
   {
    "a": "american_goldfinch",
@@ -2137,7 +2137,7 @@
    "b": "tufted_titmouse",
    "co": 0.45,
    "clim": 1.0,
-   "diet": 0.0
+   "diet": 0.2
   },
   {
    "a": "american_goldfinch",
@@ -2179,7 +2179,7 @@
    "b": "blue_jay",
    "co": 1.0,
    "clim": 1.0,
-   "diet": 0.428571428571
+   "diet": 0.333333333333
   },
   {
    "a": "american_robin",
@@ -2207,7 +2207,7 @@
    "b": "cedar_waxwing",
    "co": 0.4125,
    "clim": 0.916666666667,
-   "diet": 0.125
+   "diet": 0.285714285714
   },
   {
    "a": "american_robin",
@@ -2219,9 +2219,9 @@
   {
    "a": "american_robin",
    "b": "eastern_bluebird",
-   "co": 0.650505050505,
+   "co": 0.848484848485,
    "clim": 0.848484848485,
-   "diet": 0.8
+   "diet": 0.5
   },
   {
    "a": "american_robin",
@@ -2354,7 +2354,7 @@
    "b": "northern_cardinal",
    "co": 0.942857142857,
    "clim": 0.942857142857,
-   "diet": 0.5
+   "diet": 0.285714285714
   },
   {
    "a": "american_robin",
@@ -2375,7 +2375,7 @@
    "b": "ruby_throated_hummingbird",
    "co": 0.218181818182,
    "clim": 0.484848484848,
-   "diet": 0.333333333333
+   "diet": 0.0
   },
   {
    "a": "american_robin",
@@ -2522,7 +2522,7 @@
    "b": "hashibuto",
    "co": 0.296052631579,
    "clim": 0.657894736842,
-   "diet": 0.0
+   "diet": 0.142857142857
   },
   {
    "a": "aoji",
@@ -2536,7 +2536,7 @@
    "b": "hiyodori",
    "co": 0.555555555556,
    "clim": 0.555555555556,
-   "diet": 0.0
+   "diet": 0.142857142857
   },
   {
    "a": "aoji",
@@ -2557,21 +2557,21 @@
    "b": "isohiyodori",
    "co": 0.260526315789,
    "clim": 0.578947368421,
-   "diet": 0.142857142857
+   "diet": 0.0
   },
   {
    "a": "aoji",
    "b": "jou_bitaki",
    "co": 0.417857142857,
    "clim": 0.928571428571,
-   "diet": 0.166666666667
+   "diet": 0.0
   },
   {
    "a": "aoji",
    "b": "kakesu",
    "co": 0.3515625,
    "clim": 0.78125,
-   "diet": 0.0
+   "diet": 0.166666666667
   },
   {
    "a": "aoji",
@@ -2613,7 +2613,7 @@
    "b": "mejiro",
    "co": 0.416666666667,
    "clim": 0.416666666667,
-   "diet": 0.0
+   "diet": 0.142857142857
   },
   {
    "a": "aoji",
@@ -2669,14 +2669,14 @@
    "b": "shime",
    "co": 0.385714285714,
    "clim": 0.857142857143,
-   "diet": 0.142857142857
+   "diet": 0.0
   },
   {
    "a": "aoji",
    "b": "shirohara",
    "co": 0.417857142857,
    "clim": 0.928571428571,
-   "diet": 0.0
+   "diet": 0.142857142857
   },
   {
    "a": "aoji",
@@ -2718,7 +2718,7 @@
    "b": "uso",
    "co": 0.785714285714,
    "clim": 0.785714285714,
-   "diet": 0.142857142857
+   "diet": 0.0
   },
   {
    "a": "aoji",
@@ -3005,21 +3005,21 @@
    "b": "brown_thrasher",
    "co": 0.842105263158,
    "clim": 0.842105263158,
-   "diet": 0.111111111111
+   "diet": 0.142857142857
   },
   {
    "a": "blue_jay",
    "b": "carolina_chickadee",
-   "co": 0.868421052632,
+   "co": 0.260526315789,
    "clim": 0.868421052632,
-   "diet": 0.333333333333
+   "diet": 1.0
   },
   {
    "a": "blue_jay",
    "b": "carolina_wren",
    "co": 0.36,
    "clim": 0.8,
-   "diet": 0.142857142857
+   "diet": 0.2
   },
   {
    "a": "blue_jay",
@@ -3033,14 +3033,14 @@
    "b": "downy_woodpecker",
    "co": 0.4125,
    "clim": 0.916666666667,
-   "diet": 0.333333333333
+   "diet": 0.5
   },
   {
    "a": "blue_jay",
    "b": "eastern_bluebird",
    "co": 0.848484848485,
    "clim": 0.848484848485,
-   "diet": 0.285714285714
+   "diet": 0.4
   },
   {
    "a": "blue_jay",
@@ -3082,7 +3082,7 @@
    "b": "house_finch",
    "co": 0.369230769231,
    "clim": 0.820512820513,
-   "diet": 0.0
+   "diet": 0.2
   },
   {
    "a": "blue_jay",
@@ -3159,7 +3159,7 @@
    "b": "mourning_dove",
    "co": 0.385714285714,
    "clim": 0.857142857143,
-   "diet": 0.4
+   "diet": 0.0
   },
   {
    "a": "blue_jay",
@@ -3173,28 +3173,28 @@
    "b": "northern_cardinal",
    "co": 0.942857142857,
    "clim": 0.942857142857,
-   "diet": 0.125
+   "diet": 0.166666666667
   },
   {
    "a": "blue_jay",
    "b": "pileated_woodpecker",
    "co": 0.422727272727,
    "clim": 0.939393939394,
-   "diet": 0.166666666667
+   "diet": 0.25
   },
   {
    "a": "blue_jay",
    "b": "red_bellied_woodpecker",
    "co": 0.868421052632,
    "clim": 0.868421052632,
-   "diet": 0.111111111111
+   "diet": 0.333333333333
   },
   {
    "a": "blue_jay",
    "b": "ruby_throated_hummingbird",
    "co": 0.218181818182,
    "clim": 0.484848484848,
-   "diet": 0.142857142857
+   "diet": 0.0
   },
   {
    "a": "blue_jay",
@@ -3222,7 +3222,7 @@
    "b": "song_sparrow",
    "co": 0.868421052632,
    "clim": 0.868421052632,
-   "diet": 0.0
+   "diet": 0.25
   },
   {
    "a": "blue_jay",
@@ -3241,9 +3241,9 @@
   {
    "a": "blue_jay",
    "b": "tufted_titmouse",
-   "co": 1.0,
+   "co": 0.883333333333,
    "clim": 1.0,
-   "diet": 0.5
+   "diet": 0.75
   },
   {
    "a": "blue_jay",
@@ -3299,7 +3299,7 @@
    "b": "eastern_bluebird",
    "co": 0.756756756757,
    "clim": 0.756756756757,
-   "diet": 0.125
+   "diet": 0.285714285714
   },
   {
    "a": "brown_thrasher",
@@ -3418,7 +3418,7 @@
    "b": "mourning_dove",
    "co": 0.389189189189,
    "clim": 0.864864864865,
-   "diet": 0.0
+   "diet": 0.166666666667
   },
   {
    "a": "brown_thrasher",
@@ -3481,7 +3481,7 @@
    "b": "song_sparrow",
    "co": 0.829268292683,
    "clim": 0.829268292683,
-   "diet": 0.142857142857
+   "diet": 0.0
   },
   {
    "a": "brown_thrasher",
@@ -3733,7 +3733,7 @@
    "b": "song_sparrow",
    "co": 1.0,
    "clim": 1.0,
-   "diet": 0.2
+   "diet": 0.25
   },
   {
    "a": "carolina_chickadee",
@@ -3752,9 +3752,9 @@
   {
    "a": "carolina_chickadee",
    "b": "tufted_titmouse",
-   "co": 0.868421052632,
+   "co": 0.767105263158,
    "clim": 0.868421052632,
-   "diet": 0.4
+   "diet": 0.75
   },
   {
    "a": "carolina_chickadee",
@@ -4608,7 +4608,7 @@
    "b": "mourning_dove",
    "co": 0.39375,
    "clim": 0.875,
-   "diet": 0.0
+   "diet": 0.2
   },
   {
    "a": "eastern_bluebird",
@@ -4622,7 +4622,7 @@
    "b": "northern_cardinal",
    "co": 0.8,
    "clim": 0.8,
-   "diet": 0.6
+   "diet": 0.333333333333
   },
   {
    "a": "eastern_bluebird",
@@ -4643,7 +4643,7 @@
    "b": "ruby_throated_hummingbird",
    "co": 0.257142857143,
    "clim": 0.571428571429,
-   "diet": 0.166666666667
+   "diet": 0.0
   },
   {
    "a": "eastern_bluebird",
@@ -5294,7 +5294,7 @@
    "b": "shirohara",
    "co": 0.605263157895,
    "clim": 0.605263157895,
-   "diet": 0.25
+   "diet": 0.111111111111
   },
   {
    "a": "hashibuto",
@@ -5614,9 +5614,9 @@
   {
    "a": "hiyodori",
    "b": "mejiro",
-   "co": 0.246428571429,
+   "co": 0.821428571429,
    "clim": 0.821428571429,
-   "diet": 1.0
+   "diet": 0.666666666667
   },
   {
    "a": "hiyodori",
@@ -5868,7 +5868,7 @@
    "b": "song_sparrow",
    "co": 0.364285714286,
    "clim": 0.809523809524,
-   "diet": 0.2
+   "diet": 0.25
   },
   {
    "a": "house_finch",
@@ -5889,7 +5889,7 @@
    "b": "tufted_titmouse",
    "co": 0.369230769231,
    "clim": 0.820512820513,
-   "diet": 0.0
+   "diet": 0.166666666667
   },
   {
    "a": "house_finch",
@@ -5917,14 +5917,14 @@
    "b": "isohiyodori",
    "co": 0.3375,
    "clim": 0.75,
-   "diet": 0.0
+   "diet": 0.142857142857
   },
   {
    "a": "ikaru",
    "b": "jou_bitaki",
    "co": 0.3,
    "clim": 0.666666666667,
-   "diet": 0.166666666667
+   "diet": 0.0
   },
   {
    "a": "ikaru",
@@ -6204,7 +6204,7 @@
    "b": "shirohara",
    "co": 0.526315789474,
    "clim": 0.526315789474,
-   "diet": 0.0
+   "diet": 0.25
   },
   {
    "a": "isohiyodori",
@@ -7296,7 +7296,7 @@
    "b": "shirohara",
    "co": 0.1625,
    "clim": 0.361111111111,
-   "diet": 0.25
+   "diet": 0.428571428571
   },
   {
    "a": "mejiro",
@@ -7429,7 +7429,7 @@
    "b": "tufted_titmouse",
    "co": 0.385714285714,
    "clim": 0.857142857143,
-   "diet": 0.2
+   "diet": 0.0
   },
   {
    "a": "mourning_dove",
@@ -7758,7 +7758,7 @@
    "b": "song_sparrow",
    "co": 0.9,
    "clim": 0.9,
-   "diet": 0.142857142857
+   "diet": 0.166666666667
   },
   {
    "a": "red_bellied_woodpecker",
@@ -7779,7 +7779,7 @@
    "b": "tufted_titmouse",
    "co": 0.868421052632,
    "clim": 0.868421052632,
-   "diet": 0.125
+   "diet": 0.285714285714
   },
   {
    "a": "red_bellied_woodpecker",
@@ -7940,7 +7940,7 @@
    "b": "shirohara",
    "co": 0.923076923077,
    "clim": 0.923076923077,
-   "diet": 0.111111111111
+   "diet": 0.25
   },
   {
    "a": "shime",
@@ -8031,7 +8031,7 @@
    "b": "uso",
    "co": 0.380769230769,
    "clim": 0.846153846154,
-   "diet": 0.0
+   "diet": 0.111111111111
   },
   {
    "a": "shirohara",
@@ -8059,7 +8059,7 @@
    "b": "tufted_titmouse",
    "co": 0.868421052632,
    "clim": 0.868421052632,
-   "diet": 0.0
+   "diet": 0.2
   },
   {
    "a": "song_sparrow",
@@ -39665,7 +39665,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -39691,7 +39691,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -39722,22 +39722,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -39878,7 +39868,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -40000,7 +39990,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -40099,7 +40089,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -40130,11 +40120,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -40156,7 +40141,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -40169,6 +40154,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -40206,7 +40196,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -40232,7 +40222,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -40263,22 +40253,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -40419,7 +40399,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -40541,7 +40521,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -40640,7 +40620,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -40671,11 +40651,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -40697,7 +40672,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -40710,6 +40685,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -40747,7 +40727,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -40773,7 +40753,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -40804,22 +40784,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -40960,7 +40930,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -41082,7 +41052,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -41181,7 +41151,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -41212,11 +41182,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -41238,7 +41203,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -41251,6 +41216,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -41288,7 +41258,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -41314,7 +41284,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -41345,22 +41315,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -41501,7 +41461,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -41623,7 +41583,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -41722,7 +41682,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -41753,11 +41713,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -41779,7 +41734,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -41792,6 +41747,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -41835,7 +41795,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -41861,7 +41821,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -41892,22 +41852,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -42048,7 +41998,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -42170,7 +42120,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -42269,7 +42219,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -42300,11 +42250,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -42326,7 +42271,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -42339,6 +42284,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -42382,7 +42332,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -42408,7 +42358,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -42439,22 +42389,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -42595,7 +42535,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -42717,7 +42657,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -42816,7 +42756,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -42847,11 +42787,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -42873,7 +42808,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -42886,6 +42821,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -42929,7 +42869,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -42955,7 +42895,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -42986,22 +42926,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -43142,7 +43072,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -43264,7 +43194,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -43363,7 +43293,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -43394,11 +43324,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -43420,7 +43345,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -43433,6 +43358,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -43476,7 +43406,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -43502,7 +43432,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -43533,22 +43463,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -43689,7 +43609,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -43811,7 +43731,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -43910,7 +43830,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -43941,11 +43861,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -43967,7 +43882,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -43980,6 +43895,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -44024,7 +43944,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -44050,7 +43970,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -44081,22 +44001,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -44237,7 +44147,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -44359,7 +44269,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -44458,7 +44368,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -44489,11 +44399,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -44515,7 +44420,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -44528,6 +44433,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -44572,7 +44482,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -44598,7 +44508,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -44629,22 +44539,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -44785,7 +44685,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -44907,7 +44807,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -45006,7 +44906,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -45037,11 +44937,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -45063,7 +44958,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -45076,6 +44971,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -45120,7 +45020,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -45146,7 +45046,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -45177,22 +45077,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -45333,7 +45223,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -45455,7 +45345,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -45554,7 +45444,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -45585,11 +45475,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -45611,7 +45496,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -45624,6 +45509,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -45668,7 +45558,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -45694,7 +45584,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -45725,22 +45615,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -45881,7 +45761,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -46003,7 +45883,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -46102,7 +45982,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -46133,11 +46013,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -46159,7 +46034,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -46172,6 +46047,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -46218,7 +46098,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -46244,7 +46124,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -46275,22 +46155,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -46431,7 +46301,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -46553,7 +46423,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -46652,7 +46522,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -46683,11 +46553,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -46709,7 +46574,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -46722,6 +46587,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -46768,7 +46638,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -46794,7 +46664,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -46825,22 +46695,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -46981,7 +46841,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -47103,7 +46963,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -47202,7 +47062,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -47233,11 +47093,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -47259,7 +47114,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -47272,6 +47127,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -47318,7 +47178,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -47344,7 +47204,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -47375,22 +47235,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -47531,7 +47381,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -47653,7 +47503,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -47752,7 +47602,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -47783,11 +47633,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -47809,7 +47654,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -47822,6 +47667,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -47868,7 +47718,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -47894,7 +47744,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -47925,22 +47775,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -48081,7 +47921,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -48203,7 +48043,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -48302,7 +48142,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -48333,11 +48173,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -48359,7 +48194,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -48372,6 +48207,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -48416,7 +48256,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -48442,7 +48282,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -48473,22 +48313,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -48629,7 +48459,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -48751,7 +48581,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -48850,7 +48680,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -48881,11 +48711,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -48907,7 +48732,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -48920,6 +48745,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -48964,7 +48794,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -48990,7 +48820,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -49021,22 +48851,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -49177,7 +48997,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -49299,7 +49119,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -49398,7 +49218,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -49429,11 +49249,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -49455,7 +49270,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -49468,6 +49283,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -49512,7 +49332,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -49538,7 +49358,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -49569,22 +49389,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -49725,7 +49535,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -49847,7 +49657,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -49946,7 +49756,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -49977,11 +49787,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -50003,7 +49808,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -50016,6 +49821,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -50060,7 +49870,7 @@
      "has_food_path": false,
      "items": [
       [
-       "dogwood",
+       "sunflower",
        "direct",
        null
       ],
@@ -50086,7 +49896,7 @@
        null
       ],
       [
-       "redbud",
+       "red_cedar",
        "direct",
        null
       ],
@@ -50117,22 +49927,12 @@
      "has_food_path": false,
      "items": [
       [
-       "loblolly",
+       "sunflower",
        "direct",
        null
       ],
       [
        "red_maple",
-       "direct",
-       null
-      ],
-      [
-       "magnolia",
-       "direct",
-       null
-      ],
-      [
-       "tulip_tree",
        "indirect",
        "june_beetle"
       ],
@@ -50273,7 +50073,7 @@
        null
       ],
       [
-       "redbud",
+       "pokeweed",
        "direct",
        null
       ],
@@ -50395,7 +50195,7 @@
        null
       ],
       [
-       "red_maple",
+       "pokeweed",
        "direct",
        null
       ]
@@ -50494,7 +50294,7 @@
        null
       ],
       [
-       "magnolia",
+       "buttonbush",
        "direct",
        null
       ]
@@ -50525,11 +50325,6 @@
        null
       ],
       [
-       "pokeweed",
-       "direct",
-       null
-      ],
-      [
        "sourwood",
        "indirect",
        "hoverfly_us"
@@ -50551,7 +50346,7 @@
      "has_food_path": false,
      "items": [
       [
-       "red_maple",
+       "sunflower",
        "direct",
        null
       ],
@@ -50564,6 +50359,11 @@
        "dogwood",
        "indirect",
        "tent_caterpillar"
+      ],
+      [
+       "red_maple",
+       "indirect",
+       "june_beetle"
       ]
      ]
     },
@@ -50621,7 +50421,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -50808,7 +50608,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -51007,7 +50807,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -51121,7 +50921,7 @@
      "has_food_path": false,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -51131,7 +50931,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -51306,7 +51106,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -51493,7 +51293,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -51692,7 +51492,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -51806,7 +51606,7 @@
      "has_food_path": false,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -51816,7 +51616,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -51991,7 +51791,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -52178,7 +51978,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -52377,7 +52177,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -52491,7 +52291,7 @@
      "has_food_path": false,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -52501,7 +52301,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -52676,7 +52476,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -52863,7 +52663,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -53062,7 +52862,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -53176,7 +52976,7 @@
      "has_food_path": false,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -53186,7 +52986,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -53367,7 +53167,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -53518,7 +53318,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -53676,7 +53476,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -53765,7 +53565,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -53775,7 +53575,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -53910,7 +53710,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -54061,7 +53861,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -54219,7 +54019,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -54308,7 +54108,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -54318,7 +54118,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -54453,7 +54253,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -54604,7 +54404,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -54762,7 +54562,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -54851,7 +54651,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -54861,7 +54661,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -54996,7 +54796,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -55147,7 +54947,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -55305,7 +55105,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -55394,7 +55194,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -55404,7 +55204,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -55540,7 +55340,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -55681,7 +55481,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -55823,7 +55623,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -55901,7 +55701,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -55911,7 +55711,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -56042,7 +55842,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -56183,7 +55983,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -56325,7 +56125,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -56403,7 +56203,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -56413,7 +56213,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -56544,7 +56344,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -56685,7 +56485,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -56827,7 +56627,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -56905,7 +56705,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -56915,7 +56715,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -57046,7 +56846,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -57187,7 +56987,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -57329,7 +57129,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -57407,7 +57207,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -57417,7 +57217,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -57545,7 +57345,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -57681,7 +57481,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -57818,7 +57618,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -57896,7 +57696,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -57906,7 +57706,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -58034,7 +57834,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -58170,7 +57970,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -58307,7 +58107,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -58385,7 +58185,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -58395,7 +58195,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -58523,7 +58323,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -58659,7 +58459,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -58796,7 +58596,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -58874,7 +58674,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -58884,7 +58684,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -59012,7 +58812,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -59148,7 +58948,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -59285,7 +59085,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -59363,7 +59163,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -59373,7 +59173,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -59504,7 +59304,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -59655,7 +59455,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -59813,7 +59613,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -59902,7 +59702,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -59912,7 +59712,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -60048,7 +59848,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -60199,7 +59999,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -60357,7 +60157,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -60446,7 +60246,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -60456,7 +60256,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -60592,7 +60392,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -60743,7 +60543,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -60901,7 +60701,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -60990,7 +60790,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -61000,7 +60800,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -61136,7 +60936,7 @@
        null
       ],
       [
-       "noibara",
+       "kaki",
        "direct",
        null
       ]
@@ -61287,7 +61087,7 @@
        null
       ],
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -61445,7 +61245,7 @@
        null
       ],
       [
-       "nanten",
+       "murasaki_shikibu",
        "direct",
        null
       ],
@@ -61534,7 +61334,7 @@
      "has_food_path": true,
      "items": [
       [
-       "nanten",
+       "enoki",
        "direct",
        null
       ],
@@ -61544,7 +61344,7 @@
        null
       ],
       [
-       "kuwa",
+       "noibara",
        "direct",
        null
       ],
@@ -61786,7 +61586,7 @@
    "biome": "charlotte",
    "candidate": "dogwood",
    "bird": "american_goldfinch",
-   "prob": 0.063507661114
+   "prob": 0.0
   },
   {
    "biome": "charlotte",
@@ -62074,7 +61874,7 @@
    "biome": "kyoto",
    "candidate": "dogwood",
    "bird": "american_goldfinch",
-   "prob": 0.011294525099
+   "prob": 0.0
   },
   {
    "biome": "kyoto",
@@ -62221,7 +62021,7 @@
    "likes": [
     [
      "plant",
-     "dogwood"
+     "sunflower"
     ],
     [
      "plant",
@@ -62249,7 +62049,7 @@
     ],
     [
      "plant",
-     "redbud"
+     "red_cedar"
     ],
     [
      "insect",
@@ -62289,7 +62089,7 @@
     ],
     [
      "plant",
-     "noibara"
+     "kaki"
     ]
    ],
    "home": [
@@ -62329,15 +62129,7 @@
    "likes": [
     [
      "plant",
-     "loblolly"
-    ],
-    [
-     "plant",
-     "red_maple"
-    ],
-    [
-     "plant",
-     "magnolia"
+     "sunflower"
     ],
     [
      "insect",
@@ -62525,7 +62317,7 @@
     ],
     [
      "plant",
-     "redbud"
+     "pokeweed"
     ],
     [
      "insect",
@@ -62733,7 +62525,7 @@
     ],
     [
      "plant",
-     "nanten"
+     "enoki"
     ],
     [
      "plant",
@@ -63011,7 +62803,7 @@
     ],
     [
      "plant",
-     "nanten"
+     "murasaki_shikibu"
     ],
     [
      "plant",
@@ -63035,7 +62827,7 @@
     ],
     [
      "plant",
-     "red_maple"
+     "pokeweed"
     ]
    ],
    "home": [
@@ -63189,7 +62981,7 @@
     ],
     [
      "plant",
-     "magnolia"
+     "buttonbush"
     ]
    ],
    "home": [
@@ -63273,7 +63065,7 @@
    "likes": [
     [
      "plant",
-     "nanten"
+     "enoki"
     ],
     [
      "plant",
@@ -63281,7 +63073,7 @@
     ],
     [
      "plant",
-     "kuwa"
+     "noibara"
     ],
     [
      "plant",
@@ -63306,10 +63098,6 @@
     [
      "plant",
      "sunflower"
-    ],
-    [
-     "plant",
-     "pokeweed"
     ],
     [
      "insect",
@@ -63397,7 +63185,7 @@
    "likes": [
     [
      "plant",
-     "red_maple"
+     "sunflower"
     ],
     [
      "plant",

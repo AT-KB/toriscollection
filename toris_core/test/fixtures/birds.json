@@ -4,11 +4,11 @@
    "charlotte"
   ],
   "color": "#f0d040",
-  "description": "夏は鮮やかな黄色。種子食で、果実樹の周辺で群れる。",
-  "description_en": "Brilliant yellow in summer. A seed-eater that gathers around fruiting trees.",
+  "description": "夏は鮮やかな黄色。種子を食べる鳥で、ヒマワリなどキク科の種を好む。",
+  "description_en": "Brilliant yellow in summer. A seed-eater, fond of the seeds of sunflowers and their relatives.",
   "eats_insects": [],
   "eats_plants": [
-   "dogwood",
+   "sunflower",
    "redbud"
   ],
   "english": "American Goldfinch",
@@ -35,7 +35,7 @@
   "eats_plants": [
    "dogwood",
    "magnolia",
-   "redbud"
+   "red_cedar"
   ],
   "english": "American Robin",
   "name": "コマツグミ",
@@ -58,7 +58,7 @@
   "eats_plants": [
    "susuki",
    "rice",
-   "noibara"
+   "kaki"
   ],
   "english": "Black-faced Bunting",
   "name": "アオジ",
@@ -103,9 +103,7 @@
    "tent_caterpillar"
   ],
   "eats_plants": [
-   "loblolly",
-   "red_maple",
-   "magnolia"
+   "sunflower"
   ],
   "english": "Blue Jay",
   "name": "アオカケス",
@@ -249,7 +247,7 @@
   ],
   "eats_plants": [
    "dogwood",
-   "redbud"
+   "pokeweed"
   ],
   "english": "Eastern Bluebird",
   "name": "ルリツグミ",
@@ -413,7 +411,7 @@
   "eats_insects": [],
   "eats_plants": [
    "kunugi",
-   "nanten",
+   "enoki",
    "pine"
   ],
   "english": "Japanese Grosbeak",
@@ -627,7 +625,7 @@
    "sakura",
    "camellia",
    "enoki",
-   "nanten",
+   "murasaki_shikibu",
    "kaki"
   ],
   "english": "Japanese White-eye",
@@ -650,7 +648,7 @@
   "eats_insects": [],
   "eats_plants": [
    "loblolly",
-   "red_maple"
+   "pokeweed"
   ],
   "english": "Mourning Dove",
   "name": "ナゲキバト",
@@ -768,7 +766,7 @@
   "eats_plants": [
    "redbud",
    "tulip_tree",
-   "magnolia"
+   "buttonbush"
   ],
   "english": "Ruby-throated Hummingbird",
   "name": "ルビーノドハチドリ",
@@ -842,9 +840,9 @@
    "ao_imo_mushi"
   ],
   "eats_plants": [
-   "nanten",
+   "enoki",
    "murasaki_shikibu",
-   "kuwa",
+   "noibara",
    "kaki"
   ],
   "english": "Pale Thrush",
@@ -868,8 +866,7 @@
    "hoverfly_us"
   ],
   "eats_plants": [
-   "sunflower",
-   "pokeweed"
+   "sunflower"
   ],
   "english": "Song Sparrow",
   "name": "ウタスズメ",
@@ -939,7 +936,7 @@
    "june_beetle"
   ],
   "eats_plants": [
-   "red_maple",
+   "sunflower",
    "tulip_tree"
   ],
   "english": "Tufted Titmouse",
@@ -979,8 +976,8 @@
    "kyoto"
   ],
   "color": "#d08080",
-  "description": "冬に山から下りてくる。口笛のような声で鳴き、サクラやウメのつぼみを食べる。",
-  "description_en": "It comes down from the mountains in winter. It whistles softly and eats the buds of cherry and plum.",
+  "description": "冬に山から下りてくる。口笛のような声で鳴き、サクラのつぼみなどを食べる。",
+  "description_en": "It comes down from the mountains in winter. It whistles softly and feeds on cherry buds, among other things.",
   "eats_insects": [],
   "eats_plants": [
    "sakura",

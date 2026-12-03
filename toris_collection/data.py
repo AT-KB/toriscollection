@@ -204,6 +204,11 @@ INSECTS = {
 # ==========================================
 # 鳥
 # ==========================================
+# 鳥と植物のつながり(eats_plants)は、1組ずつ出典を
+# `data_sources/bird_plant_links.json` に持つ(1対1。2026-12-03)。
+# 組を足す・外すときは、出典も同じ変更で足す・外す(監査 `tools/bird_plant_links.py` が見る)。
+# 文献でも見つからない組(段階 C)は入れない。決まり:
+# docs/team/proposals/2026-12-02_鳥と植物のつながり_直し方.md
 BIRDS = {
     # ----- 京都 -----
     "shijukara": {
@@ -224,7 +229,7 @@ BIRDS = {
     },
     "mejiro": {
         "name": "メジロ", "scientific": "Zosterops japonicus", "english": "Japanese White-eye", "color": "#9ab846",
-        "eats_plants": ["sakura", "camellia", "enoki", "nanten", "kaki"],
+        "eats_plants": ["sakura", "camellia", "enoki", "murasaki_shikibu", "kaki"],
         "eats_insects": [],
         "temp_fit": (5, 28), "biome_pref": ["kyoto"],
         "rarity": 0.35,
@@ -291,7 +296,7 @@ BIRDS = {
     },
     "ikaru": {
         "name": "イカル", "scientific": "Eophona personata", "english": "Japanese Grosbeak", "color": "#c0a040",
-        "eats_plants": ["kunugi", "nanten", "pine"],
+        "eats_plants": ["kunugi", "enoki", "pine"],
         "eats_insects": [],
         "temp_fit": (-2, 22), "biome_pref": ["kyoto"],
         "rarity": 0.65,
@@ -340,7 +345,7 @@ BIRDS = {
     "blue_jay": {
         "name": "アオカケス", "scientific": "Cyanocitta cristata", "english": "Blue Jay",
         "color": "#3a78c8",
-        "eats_plants": ["loblolly", "red_maple", "magnolia"],
+        "eats_plants": ["sunflower"],
         "eats_insects": ["june_beetle", "tent_caterpillar"],
         "temp_fit": (-5, 28), "biome_pref": ["charlotte"],
         "rarity": 0.35,
@@ -350,7 +355,7 @@ BIRDS = {
     "eastern_bluebird": {
         "name": "ルリツグミ", "scientific": "Sialia sialis", "english": "Eastern Bluebird",
         "color": "#3858b8",
-        "eats_plants": ["dogwood", "redbud"],
+        "eats_plants": ["dogwood", "pokeweed"],
         "eats_insects": ["tent_caterpillar", "june_beetle"],
         "temp_fit": (0, 28), "biome_pref": ["charlotte"],
         "rarity": 0.5,
@@ -360,7 +365,7 @@ BIRDS = {
     "american_robin": {
         "name": "コマツグミ", "scientific": "Turdus migratorius", "english": "American Robin",
         "color": "#a06030",
-        "eats_plants": ["dogwood", "magnolia", "redbud"],
+        "eats_plants": ["dogwood", "magnolia", "red_cedar"],
         "eats_insects": ["june_beetle", "tent_caterpillar"],
         "temp_fit": (-5, 28), "biome_pref": ["charlotte"],
         "rarity": 0.3,
@@ -388,7 +393,7 @@ BIRDS = {
     "ruby_throated_hummingbird": {
         "name": "ルビーノドハチドリ", "scientific": "Archilochus colubris", "english": "Ruby-throated Hummingbird",
         "color": "#3a8a3a",
-        "eats_plants": ["redbud", "tulip_tree", "magnolia"],
+        "eats_plants": ["redbud", "tulip_tree", "buttonbush"],
         "eats_insects": [],
         "temp_fit": (12, 28), "biome_pref": ["charlotte"],
         "rarity": 0.7,
@@ -398,7 +403,7 @@ BIRDS = {
     "mourning_dove": {
         "name": "ナゲキバト", "scientific": "Zenaida macroura", "english": "Mourning Dove",
         "color": "#a89878",
-        "eats_plants": ["loblolly", "red_maple"],
+        "eats_plants": ["loblolly", "pokeweed"],
         "eats_insects": [],
         "temp_fit": (-2, 30), "biome_pref": ["charlotte"],
         "rarity": 0.35,
@@ -408,7 +413,7 @@ BIRDS = {
     "tufted_titmouse": {
         "name": "エボシガラ", "scientific": "Baeolophus bicolor", "english": "Tufted Titmouse",
         "color": "#9aa8b8",
-        "eats_plants": ["red_maple", "tulip_tree"],
+        "eats_plants": ["sunflower", "tulip_tree"],
         "eats_insects": ["tent_caterpillar", "june_beetle"],
         "temp_fit": (-5, 28), "biome_pref": ["charlotte"],
         "rarity": 0.4,
@@ -418,12 +423,14 @@ BIRDS = {
     "american_goldfinch": {
         "name": "オウゴンヒワ", "scientific": "Spinus tristis", "english": "American Goldfinch",
         "color": "#f0d040",
-        "eats_plants": ["dogwood", "redbud"],
+        "eats_plants": ["sunflower", "redbud"],
         "eats_insects": [],
         "temp_fit": (-5, 28), "biome_pref": ["charlotte"],
         "rarity": 0.5,
-        "description": "夏は鮮やかな黄色。種子食で、果実樹の周辺で群れる。",
-        "description_en": "Brilliant yellow in summer. A seed-eater that gathers around fruiting trees.",
+        # 説明文(2026-12-03): 前の「果実樹の周辺で群れる」は、外したハナミズキ(文献でも見つからない)と
+        # 合わせた言い方だった。食べ物の中心はキク科の種子(All About Birds)なので、それに合わせた。
+        "description": "夏は鮮やかな黄色。種子を食べる鳥で、ヒマワリなどキク科の種を好む。",
+        "description_en": "Brilliant yellow in summer. A seed-eater, fond of the seeds of sunflowers and their relatives.",
     },
     "downy_woodpecker": {
         "name": "セジロコゲラ", "scientific": "Dryobates pubescens", "english": "Downy Woodpecker",
@@ -480,7 +487,7 @@ BIRDS = {
     "song_sparrow": {
         "name": "ウタスズメ", "scientific": "Melospiza melodia", "english": "Song Sparrow",
         "color": "#8a6a4a",
-        "eats_plants": ["sunflower", "pokeweed"],
+        "eats_plants": ["sunflower"],
         "eats_insects": ["hoverfly_us"],
         "temp_fit": (-8, 30), "biome_pref": ["charlotte"],
         "rarity": 0.35,
@@ -547,7 +554,7 @@ BIRDS = {
     "shirohara": {
         "name": "シロハラ", "scientific": "Turdus pallidus", "english": "Pale Thrush",
         "color": "#6a5a4a",
-        "eats_plants": ["nanten", "murasaki_shikibu", "kuwa", "kaki"],
+        "eats_plants": ["enoki", "murasaki_shikibu", "noibara", "kaki"],
         "eats_insects": ["ao_imo_mushi"],
         "temp_fit": (-8, 18), "biome_pref": ["kyoto"],
         "rarity": 0.5,
@@ -558,7 +565,7 @@ BIRDS = {
     "aoji": {
         "name": "アオジ", "scientific": "Emberiza spodocephala", "english": "Black-faced Bunting",
         "color": "#8a9a5a",
-        "eats_plants": ["susuki", "rice", "noibara"],
+        "eats_plants": ["susuki", "rice", "kaki"],
         "eats_insects": [],
         "temp_fit": (-8, 20), "biome_pref": ["kyoto"],
         "rarity": 0.5,
@@ -611,8 +618,11 @@ BIRDS = {
         "eats_insects": [],
         "temp_fit": (-8, 14), "biome_pref": ["kyoto"],
         "rarity": 0.6,
-        "description": "冬に山から下りてくる。口笛のような声で鳴き、サクラやウメのつぼみを食べる。",
-        "description_en": "It comes down from the mountains in winter. It whistles softly and eats the buds of cherry and plum.",
+        # 説明文(2026-12-03): 記録の部位に合わせた。日本野鳥の会の採食植物相関表で、ウソは
+        # サクラ類が □(花・つぼみ・葉等)、ウメは ○(実)。GloBI のサクラ属も実か不明。
+        # 「ウメのつぼみ」は記録に無いので外した。
+        "description": "冬に山から下りてくる。口笛のような声で鳴き、サクラのつぼみなどを食べる。",
+        "description_en": "It comes down from the mountains in winter. It whistles softly and feeds on cherry buds, among other things.",
         "wariness": 0.35,
     },
     "aosagi": {

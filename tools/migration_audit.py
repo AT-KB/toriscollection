@@ -19,6 +19,9 @@
   7. **主張台帳と素材台帳を検める**(下の `claim_ledger_audit` /
      `material_ledger_audit`)。公に言ったことの「検査」欄が実在するか、
      外に出した画と動画が台帳に載っているかを見る。2026-10-15 追加。
+  8. **鳥と植物のつながりを検める**(下の `bird_plant_links_audit`)。`data.py` の
+     `eats_plants` と出典ファイル(`data_sources/bird_plant_links.json`)が1対1か、
+     段階 C(文献でも見つからない)が0か、植物を食べる鳥がみな1組以上か。2026-12-03 追加。
 
 **作業を1つ終えるたびに必ず走らせること。**
 
@@ -945,6 +948,26 @@ def material_ledger_audit() -> list:
 # 遅いのが嫌なときだけ --no-test。ふだんは付けないこと。
 # ─────────────────────────────────────────────────────────────
 
+def bird_plant_links_audit():
+    """鳥と植物のつながり(`eats_plants`)と出典ファイルの見張り(2026-12-03)。
+
+    中身は `tools/bird_plant_links.py`(試験 `toris_collection/tests/test_bird_plant_links.py`)。
+    data.py と出典が1対1・段階 C が0・植物を食べる鳥はみな1組以上、などを見る。
+    テストではなくデータの検めなので、`--skip-tests` でも飛ばさない。
+    戻り値: (問題の一覧, 要約の1行)。
+    """
+    import importlib.util
+    path = os.path.join(ROOT, "tools", "bird_plant_links.py")
+    try:
+        spec = importlib.util.spec_from_file_location("bird_plant_links", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        birds, plants, doc = mod.load(os.path.abspath(ROOT))
+    except Exception as e:  # 読めないこと自体を問題として数える(黙って飛ばさない)
+        return [f"鳥と植物のつながりを検められない({e})"], ""
+    return mod.check(birds, plants, doc), mod.summary(doc)
+
+
 def find_tool(name: str):
     """`flutter` / `dart` の実行ファイルを探す。見つからなければ None。
 
@@ -1129,6 +1152,18 @@ def main() -> None:
         _c, _m = _claim_doc_tables()
         print(f"  問題なし(主張 {len(_c or []) - 1} 件 / 素材 {len(_m or []) - 1} 件)")
 
+    # ── 鳥と植物のつながり ──
+    # data.py の eats_plants と出典ファイルが1対1か・段階 C が0か・
+    # 植物を食べる鳥がみな1組以上か(2026-12-03)。
+    print("\n── 鳥と植物のつながり ──")
+    link_problems, link_summary = bird_plant_links_audit()
+    if link_problems:
+        print(f"  !! {len(link_problems)} 件")
+        for p in link_problems:
+            print(f"     {p}")
+    else:
+        print(f"  問題なし({link_summary})")
+
     # ── テスト ──
     # わざと飛ばすのは --skip-tests(前の名前 --no-test も受ける)を付けたときだけ。
     # 走らせられなかったテストは run_tests が「落ちた」と数えるので exit 1 になる。
@@ -1142,7 +1177,8 @@ def main() -> None:
         for f in test_failures:
             print(f"  !! {f}" if not f.startswith("  ") else f)
 
-    if broken or unknown or screen_problems or claim_problems or test_failures:
+    if (broken or unknown or screen_problems or claim_problems or link_problems
+            or test_failures):
         raise SystemExit(1)
 
 
