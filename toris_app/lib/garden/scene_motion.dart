@@ -105,6 +105,14 @@ class _Move {
   const _Move(this.from, this.to, this.t0, this.arc);
 }
 
+/// 短い飾り(試作の「光る」「羽」)。動きと同じ刻みで進む。
+class _Effect {
+  /// 見せ始める時刻(動きの時計。待ってから始めるものは先の時刻)。
+  final double t0;
+  final double dur;
+  const _Effect(this.t0, this.dur);
+}
+
 /// いまの2Dの庭の、物(鳥・リス・タカ)の移動。
 ///
 /// 前は `AnimatedPositioned` で動かしていた。それは画面の速さ(毎秒60回)で描き直すうえ、
@@ -124,10 +132,18 @@ class SceneMotion extends ChangeNotifier {
   /// 試験用: 描き直しを頼んだ回数(全部の庭の合計)。
   static int debugRedraws = 0;
 
+  /// 試験用: 刻みが回った回数(全部の庭の合計)。描き直さない刻みも数える
+  /// (待っている間に時計が回っていないことを見る。案 2026-12-03 §9 の K8)。
+  static int debugTicks = 0;
+
   final Map<String, Offset> _shown = {};
   final Map<String, Offset> _target = {};
   final Map<String, double> _snap = {};
   final Map<String, _Move> _moves = {};
+
+  /// 短い飾り(試作の「光る」「羽」。案 2026-12-03 §4)。**足さなければ空のまま**で、
+  /// 刻み方は前と1つも変わらない。
+  final Map<String, _Effect> _effects = {};
   Timer? _timer;
   double _t = 0;
   bool _disposed = false;
@@ -143,8 +159,10 @@ class SceneMotion extends ChangeNotifier {
   bool updateGate(MotionGate g) {
     if (g == _gate) return false;
     _gate = g;
-    if (!g.animate && _moves.isNotEmpty) {
+    if (!g.animate && (_moves.isNotEmpty || _effects.isNotEmpty)) {
       _finishAll();
+      // 飾りは途中で凍らせず、消す(見えていない・「動きを減らす」の間は何も動かない)。
+      _effects.clear();
       if (!g.visible) _stale = true;
     }
     _reschedule();
@@ -196,6 +214,35 @@ class SceneMotion extends ChangeNotifier {
   /// いまの位置(まだ置いていない物は null)。
   Offset? shown(String key) => _shown[key];
 
+  /// 短い飾り [key] を [duration] だけ見せる([delay] のあいだは待つ。跳び終わってから光る、など)。
+  /// **動いてよい間だけ**(見えていない・「動きを減らす」なら何もせず false)。
+  /// 動きと同じ刻み(毎秒30回まで)で進み、終われば刻みも止まる。
+  bool addEffect(String key, Duration duration,
+      {Duration delay = Duration.zero}) {
+    if (_disposed || !_gate.animate) return false;
+    _effects[key] = _Effect(_t + delay.inMicroseconds / 1e6,
+        duration.inMicroseconds / 1e6);
+    _reschedule();
+    return true;
+  }
+
+  /// 飾り [key] がどこまで進んだか(0〜1)。無い・まだ始まっていないなら null。
+  double? effectProgress(String key) {
+    final e = _effects[key];
+    if (e == null || _t < e.t0) return null;
+    return e.dur <= 0 ? 1 : ((_t - e.t0) / e.dur).clamp(0.0, 1.0);
+  }
+
+  /// 飾り [key] が残っているか(待っている間も含む)。
+  bool hasEffect(String key) => _effects.containsKey(key);
+
+  /// 飾りを全部消す(元に戻したとき)。**描き直しは頼まない**(呼ぶ側が作り直している)。
+  void clearEffects() {
+    if (_effects.isEmpty) return;
+    _effects.clear();
+    _reschedule();
+  }
+
   /// [keys] に無い物を忘れる(庭から帰った鳥)。
   void forgetExcept(Set<String> keys) {
     for (final k in [..._shown.keys]) {
@@ -217,7 +264,9 @@ class SceneMotion extends ChangeNotifier {
   }
 
   void _reschedule() {
-    final want = !_disposed && _gate.animate && _moves.isNotEmpty;
+    final want = !_disposed &&
+        _gate.animate &&
+        (_moves.isNotEmpty || _effects.isNotEmpty);
     if (want && _timer == null) {
       _timer = Timer.periodic(tick, (_) => _onTick());
     } else if (!want && _timer != null) {
@@ -233,6 +282,7 @@ class SceneMotion extends ChangeNotifier {
 
   void _onTick() {
     if (_disposed) return;
+    debugTicks++;
     _t += tick.inMicroseconds / 1e6;
     final dur = duration.inMicroseconds / 1e6;
     var changed = false;
@@ -251,6 +301,13 @@ class SceneMotion extends ChangeNotifier {
         changed = true;
       }
       if (p >= 1) _moves.remove(key);
+    }
+    // 飾り(試作の「光る」「羽」)。見せている間は毎刻み描き直す。終わったら消す。
+    for (final key in [..._effects.keys]) {
+      final e = _effects[key]!;
+      if (_t < e.t0) continue;
+      changed = true;
+      if (_t - e.t0 >= e.dur) _effects.remove(key);
     }
     _reschedule();
     if (changed) {

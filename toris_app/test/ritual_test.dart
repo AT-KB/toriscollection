@@ -20,9 +20,11 @@ import 'package:toris_core/toris_core.dart' as core;
 
 /// 時間を進めずに歩かせる(`Timer` を使わず、判定だけを回す)。
 /// `_hop` は private なので、同じ歩き方をここで再現して確率を確かめる。
-int _stepsToMeet(int seed) {
+/// [start] は始まりの枝(0=奥 b3・1=中 b2・2=手前 b1)。今の儀式は 0(全員奥から)。
+/// 試作(案B)の「いまの段から」は 1・2 からも始まる(2026-12-03)。
+int _stepsToMeet(int seed, {int start = 0}) {
   final r = Random(seed);
-  var branch = 0, dwell = 0, steps = 0;
+  var branch = start, dwell = 0, steps = 0;
   while (steps < 4000) {
     steps++;
     final forward = r.nextDouble() < (branch == 2 ? 0.45 : 0.55);
@@ -63,19 +65,113 @@ void main() {
     // 遅いスタイルを作ると歩数が減り、そのぶん成立率が落ちる(企画 A-3 の表)。
     // いちばん遅い calm が現行と同じ 36.0歩・97.75% なので、**最悪ケースが
     // 現状と同じ**になっている。ここが崩れたら「待てば会える」が痩せている。
+    //
+    // ⚠️ 2026-12-03: 試作(案B)で「いまの段から」始める回ができたので、
+    // **どの始まりの段(奥・中・手前)でも**ここを通す(案 §9 の K12)。
+    const totalTicks = Ritual.maxSteps * Ritual.ticksPerStep;
+    for (final start in [0, 1, 2]) {
+      for (final st in HopStyle.all) {
+        var ok = 0;
+        for (var s = 0; s < 20000; s++) {
+          final hops = _hopTicks(Random(s), totalTicks, st).length;
+          if (_stepsToMeet(s, start: start) <= hops) ok++;
+        }
+        final rate = ok / 20000;
+        expect(rate, greaterThan(0.97),
+            reason: '${st.name}・始まり ${Ritual.depthName(start)} で 120秒に会える割合が 97% を切った '
+                '(実測 quick 99.6 / steady 98.9 / calm 98.0%)。'
+                'テンポを遅くすると歩数が減ってここが落ちる');
+      }
+    }
+  });
+
+  test('K12: いまの段から始めても、120秒で会える割合は、奥から始める今の値を下回らない(2万回)', () {
+    // 歩き方は同じで、ゴールに近いところから始まるだけ(企画部の見込み: calm で 98.0 → 約98.4・98.5%)。
     const totalTicks = Ritual.maxSteps * Ritual.ticksPerStep;
     for (final st in HopStyle.all) {
-      var ok = 0;
-      for (var s = 0; s < 20000; s++) {
-        final hops = _hopTicks(Random(s), totalTicks, st).length;
-        if (_stepsToMeet(s) <= hops) ok++;
+      final rate = <int, double>{};
+      for (final start in [0, 1, 2]) {
+        var ok = 0;
+        for (var s = 0; s < 20000; s++) {
+          final hops = _hopTicks(Random(s), totalTicks, st).length;
+          if (_stepsToMeet(s, start: start) <= hops) ok++;
+        }
+        rate[start] = ok / 20000;
       }
-      final rate = ok / 20000;
-      expect(rate, greaterThan(0.97),
-          reason: '${st.name} で 120秒に会える割合が 97% を切った '
-              '(実測 quick 99.6 / steady 98.9 / calm 98.0%)。'
-              'テンポを遅くすると歩数が減ってここが落ちる');
+      for (final start in [1, 2]) {
+        expect(rate[start]!, greaterThanOrEqualTo(rate[0]!),
+            reason: '${st.name}: ${Ritual.depthName(start)} から始めると、奥から(今)より会えない '
+                '(${rate[start]} < ${rate[0]})');
+      }
     }
+    // 出会いまでの歩数の期待値(企画部の計算: 奥11.4・中9.6・手前9.1歩)。
+    double mean(int start) {
+      var sum = 0;
+      for (var s = 0; s < 20000; s++) {
+        sum += _stepsToMeet(s, start: start);
+      }
+      return sum / 20000;
+    }
+    expect(mean(0), closeTo(11.4, 0.3));
+    expect(mean(1), closeTo(9.6, 0.3));
+    expect(mean(2), closeTo(9.1, 0.3));
+  });
+
+  test('始まりの枝を渡さなければ、今どおり全員奥から。渡せばその枝から。歩き方の配り方(乱数の引き方)は同じ', () {
+    for (var s = 0; s < 200; s++) {
+      final plain = Ritual(['a', 'b', 'c'], Random(s));
+      final fromNow =
+          Ritual(['a', 'b', 'c'], Random(s), start: {'a': 2, 'b': 1, 'c': 0});
+      expect(plain.branch, {'a': 0, 'b': 0, 'c': 0});
+      expect(fromNow.branch, {'a': 2, 'b': 1, 'c': 0});
+      expect({for (final b in plain.birdIds) b: plain.style[b]!.name},
+          {for (final b in fromNow.birdIds) b: fromNow.style[b]!.name},
+          reason: '始まりの枝で、歩き方の配り方が変わった(乱数の引き方が変わっている)');
+    }
+    // 呼び名と枝の番号は往復する。分からない名前・範囲の外は奥・端に寄せる。
+    for (final d in ['b1', 'b2', 'b3']) {
+      expect(Ritual.depthName(Ritual.branchOfDepth(d)), d);
+    }
+    expect(Ritual.branchOfDepth('??'), 0);
+    expect(Ritual(['a'], Random(1), start: {'a': 9}).branch['a'], 2);
+  });
+
+  testWidgets('K12(本物の儀式で): いまの段から始めると、出会いは早まりこそすれ減らない', (tester) async {
+    // 上の2万回は歩き方を写した計算。ここは**本物の Ritual**(250ms の刻み・3羽が1つの乱数を分ける)を
+    // 偽の時計で 120秒まわして、同じ向きになることを見る(声は試験では鳴らない。鳴らせなくても落ちない)。
+    Future<({double met, double meanSeconds})> run(int start) async {
+      var met = 0, total = 0;
+      var seconds = 0.0;
+      for (var s = 0; s < 600; s++) {
+        final ids = ['a', 'b', 'c'];
+        final r = Ritual(ids, Random(s), start: {for (final b in ids) b: start});
+        final t0 = tester.binding.clock.now();
+        final at = <String, double>{};
+        await r.start(() {
+          for (final b in r.met) {
+            at.putIfAbsent(b,
+                () => tester.binding.clock.now().difference(t0).inMilliseconds / 1000);
+          }
+        }, assetOf: (b) => 'assets/birds/$b.mp3');
+        await tester.pump(const Duration(seconds: 121));
+        expect(r.running, isFalse, reason: '120秒で終わっていない');
+        total += ids.length;
+        met += r.met.length;
+        seconds += at.values.fold(0.0, (a, b) => a + b);
+      }
+      return (met: met / total, meanSeconds: seconds / met);
+    }
+
+    final back = await run(0);
+    final mid = await run(1);
+    final front = await run(2);
+    for (final (name, x) in [('奥', back), ('中', mid), ('手前', front)]) {
+      expect(x.met, greaterThan(0.97), reason: '$name から始めて、120秒で会える割合が 97% を切った(${x.met})');
+    }
+    expect(mid.meanSeconds, lessThan(back.meanSeconds), reason: '中から始めたのに、出会いが遅い');
+    expect(front.meanSeconds, lessThan(back.meanSeconds), reason: '手前から始めたのに、出会いが遅い');
+    expect(front.met, greaterThanOrEqualTo(back.met - 0.005));
+    expect(mid.met, greaterThanOrEqualTo(back.met - 0.005));
   });
 
   test('餌台が無ければ、驚きは一度も起きない', () {

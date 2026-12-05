@@ -372,6 +372,16 @@ class L10n {
     'Language': '言語',
     'English': 'English',
     '日本語': '日本語',
+
+    // ── 試作の切り替え(approach_proto.dart。**デバッグの版だけ**に出る。2026-12-03 案B)──
+    'Prototype switches': '試作の切り替え',
+    'Prototype (debug build only)': '試作(デバッグの版だけ)',
+    'A bird that comes closer calls once, softly': '寄ってきた鳥が、小さく一声鳴く',
+    'Feathers now and then': '羽をときどき出す',
+    'Listening starts from where each bird is now': '耳を澄ますを、いまの段から始める',
+    'Off: everyone starts from the back, as before': 'オフ: 今どおり、全員奥から',
+    'Not saved. Back to the defaults when the app closes.':
+        '保存しません。アプリを閉じると元に戻ります。',
   };
 }
 

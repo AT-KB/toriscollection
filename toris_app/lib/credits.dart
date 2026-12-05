@@ -86,18 +86,19 @@ const Map<String, String> kSignatureBird = {
 SoundHandle? _previewHandle;
 AudioSource? _previewSrc;
 
-/// 録音を [seconds] 秒だけ鳴らして、静かに止める。
+/// 録音を [seconds] 秒だけ鳴らして、静かに止める。[volume] は始まりの大きさ(既定 0.9 = 今まで)。
 ///
 /// 試聴は**ラジオでも儀式でもない**。図鑑にも慣れにも数えない。
 /// 「会えた鳥だけがラジオで歌う」の約束は、ここでは触らない(試聴は庭の外の音)。
 /// 音が出せない状態(目覚ましが鳴っている等)なら、黙って何もしない。
-Future<void> playPreview(String birdId, {double seconds = 3}) async {
+Future<void> playPreview(String birdId,
+    {double seconds = 3, double volume = 0.9}) async {
   try {
     if (!SoLoud.instance.isInitialized) await SoLoud.instance.init();
     await stopPreview();
     final src = await SoLoud.instance.loadAsset('assets/birds/$birdId.mp3');
     _previewSrc = src;
-    final h = SoLoud.instance.play(src, volume: 0.9);
+    final h = SoLoud.instance.play(src, volume: volume);
     _previewHandle = h;
     final total = Duration(milliseconds: (seconds * 1000).round());
     SoLoud.instance

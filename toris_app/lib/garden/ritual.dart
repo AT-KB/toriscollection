@@ -49,14 +49,17 @@ class Ritual {
   final Map<String, SoundHandle> _voices = {};
   bool running = false;
 
+  /// [start] は始まりの枝(鳥ID → 0=奥 b3 / 1=b2 / 2=手前 b1)。**渡さなければ、みんな奥から**(今のまま)。
+  /// 渡すのは試作(案B「耳を澄ますを、いまの段から始める」。デバッグの版だけ)のときだけ。
+  /// 確率・拍・120秒・出会いの決まり(手前に2歩)は、どこから始めても同じ。乱数の引き方も変わらない。
   Ritual(this.birdIds, this._rng,
-      {this.chain = core.FeederChain.empty}) {
+      {this.chain = core.FeederChain.empty, Map<String, int>? start}) {
     // 3つのスタイルを毎回シャッフルして先頭から配る。
     // **3羽以下なら必ず全員ちがうスタイル**になる(4羽以上は i mod 3)。
     final deck = [...HopStyle.all]..shuffle(_rng);
     for (var i = 0; i < birdIds.length; i++) {
       final b = birdIds[i];
-      branch[b] = 0; // みんな奥から始まる
+      branch[b] = (start?[b] ?? 0).clamp(0, 2); // 既定は、みんな奥から始まる
       _dwell[b] = 0;
       style[b] = deck[i % deck.length];
     }
@@ -271,6 +274,10 @@ class Ritual {
 
   /// 枝の番号を、絵の側の呼び名に直す。
   static String depthName(int b) => b >= 2 ? 'b1' : (b == 1 ? 'b2' : 'b3');
+
+  /// 絵の側の呼び名を、枝の番号に直す([depthName] の逆。分からない名前は奥)。
+  static int branchOfDepth(String depth) =>
+      depth == 'b1' ? 2 : (depth == 'b2' ? 1 : 0);
 }
 
 /// 鳥1羽ぶんの**歩き方**。「いつ跳ぶか」だけを決める。

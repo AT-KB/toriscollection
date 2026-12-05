@@ -30,6 +30,8 @@ import 'garden_state.dart';
 import 'listening.dart';
 import 'new_bird_notifier.dart';
 import '../alarm/alarm.dart' show Alarm;
+import 'approach.dart' show effectiveWariness;
+import 'approach_proto.dart';
 import 'popups.dart';
 import 'ritual.dart';
 import 'transfer_sheet.dart';
@@ -44,8 +46,21 @@ class GardenPage extends StatefulWidget {
 
   /// 夜の一言から、ラジオへ(毎日続く仕組み D1)。
   final VoidCallback? onOpenRadio;
+
+  /// 案B の試作(近づくと逃げる・寄ってくる)を使うか。決めるのは [kApproachProto]
+  /// (デバッグの版だけ true。本番の版は const false = 今と同じで、ここで true を渡しても動かない)。
+  /// 試験から false を渡して「無効のときは今と同じ」を見るための口。
+  final bool? approachProto;
+
+  /// 試験用: 試作の時計と乱数を持たせたもの。渡さなければ、試作を使うときに作る。
+  final ApproachController? approach;
   const GardenPage(
-      {super.key, this.onChanged, this.onOpenAlarm, this.onOpenRadio});
+      {super.key,
+      this.onChanged,
+      this.onOpenAlarm,
+      this.onOpenRadio,
+      this.approachProto,
+      this.approach});
 
   @override
   State<GardenPage> createState() => _GardenPageState();
@@ -80,6 +95,12 @@ class _GardenPageState extends State<GardenPage>
   /// [dispose] で [ScreenAwake.release]。
   final ScreenAwake _awake = ScreenAwake();
 
+  /// 案B の試作(デバッグの版だけ。`approach_proto.dart`)。**本番の版では null — 今と同じ動き。**
+  ApproachController? _approach;
+
+  /// [_approach] をこの画面が作ったか(作ったものだけ片づける)。
+  bool _ownsApproach = false;
+
   // チュートリアルで**明るく残すもの**の目印。
   final GlobalKey _landKey = GlobalKey();
   final GlobalKey _plantKey = GlobalKey();
@@ -92,7 +113,25 @@ class _GardenPageState extends State<GardenPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // 試作を使うかは [kApproachProto] の1か所で決まる(本番の版では const false なので、
+    // ここから先は丸ごと使われない)。試験だけ approachProto: false で「今と同じ」を見る。
+    if (kApproachProto && (widget.approachProto ?? true)) {
+      _approach = widget.approach ?? ApproachController();
+      _ownsApproach = widget.approach == null;
+      _approach!.onArrive = _approachArrived;
+    }
     _boot();
+  }
+
+  /// 試作: 鳥が寄ってきた。切り替えで「鳴く」を選んでいるときだけ、着いたころに小さく一声。
+  /// ラジオが鳴っている間・耳を澄ましている間は鳴らさない。図鑑にも慣れにも数えない。
+  void _approachArrived(String birdId) {
+    final ap = _approach;
+    if (ap == null || !ap.settings.voice) return;
+    Future<void>.delayed(const Duration(milliseconds: 700), () {
+      if (!mounted || radioIsPlaying.value || _ritual != null) return;
+      playPreview(birdId, seconds: 2, volume: 0.35);
+    });
   }
 
   /// 前面に戻ってきたら、留守のぶんを進める。
@@ -346,6 +385,7 @@ class _GardenPageState extends State<GardenPage>
     WidgetsBinding.instance.removeObserver(this);
     _awake.release();
     _ritual?.stop();
+    if (_ownsApproach) _approach?.dispose();
     super.dispose();
   }
 
@@ -447,7 +487,19 @@ class _GardenPageState extends State<GardenPage>
     if (g == null || g.visiting.isEmpty) return;
     // 餌台の連鎖(リス・鷹)を渡す。**開放型を選んでいる庭だけ**驚きが起きる。
     // かご型ならリスが来ないので、儀式も静かなまま(選択がそのまま効く)。
-    final r = Ritual(List<String>.from(g.visiting), _rng, chain: g.chain);
+    // 試作(案B)で「いまの段から」を選んでいるときだけ、いまの段から始める
+    // (押した瞬間に、手前のなじみの鳥が奥へ飛ばない)。それ以外は今どおり全員奥から。
+    final ap = _approach;
+    final start = (ap != null && ap.settings.listenFromCurrent)
+        ? {
+            for (final b in g.visiting)
+              b: Ritual.branchOfDepth(ap.tierOf(b) ?? g.depthOf(b))
+          }
+        : null;
+    final r = Ritual(List<String>.from(g.visiting), _rng,
+        chain: g.chain, start: start);
+    // 耳を澄ましている間は、試作の決まりを止める(触っても何も変わらない)。
+    ap?.setListening(true);
     // この回が記録される儀式かどうかを、始めた時点で決める。
     _ritualCounts = g.ritualCounts;
     setState(() => _ritual = r);
@@ -537,6 +589,8 @@ class _GardenPageState extends State<GardenPage>
       }
       await _save();
     }
+    // 試作: 耳を澄ますのが終わったら、全員ふだんの段へ(跳ばずにその場で)。数えていたものは0。
+    _approach?.setListening(false);
     if (mounted) setState(() => _ritual = null);
     if (g != null && met.isNotEmpty && mounted) {
       // 会えた瞬間に出し切れなかったぶん(板を出している最中に終わった等)。
@@ -580,6 +634,26 @@ class _GardenPageState extends State<GardenPage>
       }
     }
 
+    // ── 試作(案B。デバッグの版だけ)──
+    // 案内の間は止める。耳を澄ましていない間は、来ている鳥・ふだんの段・臆病さ w' を合わせる
+    // (顔ぶれ・土地・段が変わっていたら、全員ふだんの段へ戻して数え直す)。記録には触らない。
+    final ap = _approach;
+    if (ap != null) {
+      ap.setTutorial(g.tutorialRunning);
+      if (_ritual == null) {
+        ap.sync(
+          land: g.biomeId,
+          usual: {for (final b in g.visiting) b: g.depthOf(b)},
+          wPrime: {
+            for (final b in g.visiting)
+              b: effectiveWariness(
+                  (g.data.birds[b] as Map?)?['wariness'] as num?,
+                  g.observed[b] ?? 0),
+          },
+        );
+      }
+    }
+
     return Scaffold(
       appBar: AppBar(
         // **開発版だけ**:見出しを長押しすると、留守を18時間ぶん進める。
@@ -614,6 +688,15 @@ class _GardenPageState extends State<GardenPage>
               },
             ),
           ),
+          // **デバッグの版だけ**: 試作(案B)の切り替え(声・羽・耳を澄ますの始まり)。保存しない。
+          // 見出しの長押し(留守を18時間進める)とは別の場所に置く。
+          if (ap != null)
+            IconButton(
+              key: const ValueKey('approach_proto_open'),
+              tooltip: t('Prototype switches'),
+              icon: const Icon(Icons.tune_rounded),
+              onPressed: () => showApproachProtoSheet(context, ap.settings),
+            ),
         ],
       ),
       body: Stack(
@@ -629,6 +712,8 @@ class _GardenPageState extends State<GardenPage>
               TreeScene(
                 scene: GardenSceneData.cached(g.sceneName ?? ''),
                 scare: _ritual?.scare,
+                // 試作(案B)。本番の版では null(今と同じ: つつくと横に跳ぶだけ)。
+                approach: ap,
                 // リスとタカは `feeder_chain` が「いる」と言うときだけ(`Garden.sceneAnimals`)。
                 hasSquirrel: g.sceneAnimals.squirrel,
                 hasRaptor: g.sceneAnimals.hawk,

@@ -17,10 +17,12 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/credits.dart';
+import 'package:toris_app/garden/approach.dart';
 import 'package:toris_app/garden/garden_page.dart' show GardenInsects, insectIconsFor;
 import 'package:toris_app/garden/garden_state.dart' show Garden;
 import 'package:toris_app/garden/guide_page.dart';
@@ -133,6 +135,20 @@ void main() {
       await tester.pumpWidget(
           const MaterialApp(home: Scaffold(body: GardenInsects(0))));
       expect(find.byType(Text), findsNothing);
+    });
+
+    // 2026-12-03 試作(案B「近づくと逃げる・寄ってくる」)で羽を足したので1行足す(案 §9 の K11)。
+    // 羽は「つつきすぎて下がった」ときだけ出る。絵に触れていない人(ずっと眺めているだけの人)には出ない。
+    // ⚠️ 見ているのは**情景が羽を出す条件そのもの**(下がった出来事の feathers。`tree_scene.dart` の
+    // `_takeApproachEvents` は、これが0なら羽を作らない)。
+    test('庭(試作): 絵に触れていない人には、羽は出ない(1日ぶん眺めても0枚)', () {
+      final m = ApproachModel(Random(0))
+        ..sync({'a': 'b1', 'b': 'b2', 'c': 'b3', 'd': 'b1'},
+            {'a': 1.0, 'b': 1.0, 'c': 1.0, 'd': 0.2});
+      final ev = m.advanceTo(24 * 3600);
+      expect(ev, isNotEmpty, reason: '何も起きていない(試験が空回り)');
+      expect(ev.where((e) => e.kind == ApproachKind.retreat), isEmpty);
+      expect(ev.fold<int>(0, (s, e) => s + e.feathers), 0);
     });
   });
 }
