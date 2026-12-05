@@ -7,6 +7,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/tutorial_overlay.dart';
+import 'package:toris_app/i18n.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
 void main() {
@@ -16,10 +17,34 @@ void main() {
       expect(core.resolveTutorialStep(1, hasPlanted: false), 1,
           reason: 'まだ植えていないので、その場に留まる');
       expect(core.resolveTutorialStep(1, hasPlanted: true), 2,
-          reason: '1つ植えたら繰り上がる');
+          reason: '植え終えたら繰り上がる');
       // 他の段は繰り上げない
       expect(core.resolveTutorialStep(0, hasPlanted: true), 0);
       expect(core.resolveTutorialStep(2, hasPlanted: true), 2);
+    });
+
+    // CEO 2026-11-18(機能の戦略 F1): 植える段は**2つ**。1本だと初日の約6割が空の庭。
+    test('植える段は2つ植えるまで進まない(画面は planted.length >= kTutorialPlants を渡す)', () {
+      expect(core.kTutorialPlants, 2);
+      for (final n in [0, 1, 2, 3]) {
+        expect(
+            core.resolveTutorialStep(1,
+                hasPlanted: n >= core.kTutorialPlants),
+            n >= 2 ? 2 : 1,
+            reason: '$n 本植えた');
+      }
+      expect(core.tutorialStepContent(1).title, 'Plant two things');
+    });
+
+    // 2.0.8〜2.0.9 で植える段の本文が日本語にならなかった(2026-11-19 実機で発覚)。
+    test('案内の見出しと本文は、全部日本語の辞書にある', () {
+      for (var step = 0; step < core.kTutorialSteps; step++) {
+        for (final ins in [true, false]) {
+          final c = core.tutorialStepContent(step, hasInsects: ins);
+          expect(L10n.dictionary.containsKey(c.title), isTrue, reason: c.title);
+          expect(L10n.dictionary.containsKey(c.body), isTrue, reason: c.body);
+        }
+      }
     });
 
     test('4段を踏み切ると終わる。それ以上は増えない', () {

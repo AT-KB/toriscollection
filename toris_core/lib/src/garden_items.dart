@@ -100,7 +100,12 @@ Set<String> targetBirdIds(
     final m = (b as Map?) ?? const {};
     switch (itemId) {
       case 'feeder':
-        if ((m['eats_plants'] as List?)?.isNotEmpty ?? false) out.add(bid);
+        // シードの継ぎ足し。種・実を食べる鳥だけ。**蜜だけの鳥(ハチドリ)は外す**
+        // ([feederArrivalBonus] と同じ決まり。2026-12-03)。
+        if (((m['eats_plants'] as List?)?.isNotEmpty ?? false) &&
+            m['nectar_only'] != true) {
+          out.add(bid);
+        }
         break;
       case 'suet_feeder':
         if ('${m['english'] ?? ''}'.toLowerCase().contains('woodpecker')) {

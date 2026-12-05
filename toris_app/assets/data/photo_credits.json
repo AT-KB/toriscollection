@@ -1,0 +1,346 @@
+{
+ "american_goldfinch": {
+  "author": "Rodney Campbell",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Carduelis_tristis_-Michigan,_USA_-male-8.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "resized": true,
+  "video_ok": true
+ },
+ "american_robin": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:American_robin_(71307).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "aoji": {
+  "author": "Alpsdake",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Emberiza_spodocephala_personata_(male_s15).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "aosagi": {
+  "author": "Giacomo Cimino ( foto.giacomocimino.workers.dev · @giacomociminoph )",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Il_pescatore_solitario.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "blue_jay": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Blue_jay_in_PP_(30960).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "brown_thrasher": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Brown_thrasher_in_CP_(02147).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "carolina_chickadee": {
+  "author": "Dan Pancamo",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Carolina_Chickadee1_by_Dan_Pancamo.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "carolina_wren": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Carolina_wren_(14391).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "cedar_waxwing": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Cedar_waxwing_in_pokeweed_(10132).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "downy_woodpecker": {
+  "author": "Cephas",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Dryobates_pubescens_UL_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "eastern_bluebird": {
+  "author": "Sandysphotos2009",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Sialia_sialis_-Michigan,_USA_-pair-8c.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "resized": true,
+  "video_ok": true
+ },
+ "enaga": {
+  "author": "Laitche",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Long-tailed_tit_at_Tenn%C5%8Dji_Park_in_Osaka,_March_2016.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "hakusekirei": {
+  "author": "Alpsdake",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Motacilla_alba_lugens.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "hashibuto": {
+  "author": "Amaurea",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Large-billed_crow_Tokyo.jpg",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "resized": true,
+  "video_ok": true
+ },
+ "hibari": {
+  "author": "Diliff",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Skylark_2,_Lake_District,_England_-_June_2009.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "hiyodori": {
+  "author": "Laitche",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:The_brown-eared_bulbul_after_playing_with_water.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "house_finch": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:House_finch_(33688)2.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "ikaru": {
+  "author": "Francesco Veronesi from Italy",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Japanese_Grosbeak_-_Honshu_-_Japan_S4E2393_(22418840923).jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "isohiyodori": {
+  "author": "coniferconifer from japan",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Blue_Rock_Thrush_-_Flickr_-_coniferconifer.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "resized": true,
+  "video_ok": true
+ },
+ "jou_bitaki": {
+  "author": "Laitche",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Daurian_redstart_at_Daisen_Park_in_Osaka,_January_2016.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "kakesu": {
+  "author": "AlexL401",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E9%B4%89,_%E6%94%9D%E6%96%BC%E6%97%A5%E6%9C%AC%E9%95%B7%E9%87%8E%E6%88%B7%E9%9A%B1%E7%A5%9E%E7%A4%BE.jpg",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "resized": true,
+  "video_ok": true
+ },
+ "kawarahiwa": {
+  "author": "Francesco Veronesi from Italy",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Oriental_Greenfinch_-_Honshu_-_Japan_S4E2635_(23026479292).jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "kawasemi": {
+  "author": "Tony Wood",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-England-8_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "resized": true,
+  "video_ok": true
+ },
+ "kibitaki": {
+  "author": "Kuribo",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Narcissus_Flycatcher-cropped.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "kijibato": {
+  "author": "J. Patrick Fischer",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:2026-08-27_Streptopelia_orientalis_in_Chitose.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "kogera": {
+  "author": "Laitche",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Japanese_pygmy_woodpecker_in_Sakai,_Osaka,_February_2016.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "mejiro": {
+  "author": "Laitche",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Japanese_white-eye_at_Tenn%C5%8Dji_Park_in_Osaka,_January_2016_III.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "mourning_dove": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Mourning_dove_perched_(61179).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "mozu": {
+  "author": "Alpsdake",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Lanius_bucephalus.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "northern_cardinal": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Male_northern_cardinal_in_Central_Park_(52612).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "pileated_woodpecker": {
+  "author": "Joshlaymon",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:PileatedWoodpeckerFeedingonTree,_crop.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "red_bellied_woodpecker": {
+  "author": "Ken Thomas",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Red-bellied_Woodpecker-27527.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "resized": true,
+  "video_ok": true
+ },
+ "ruby_throated_hummingbird": {
+  "author": "jeffreyw",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Archilochus_colubris_-flying_-male-8.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "resized": true,
+  "video_ok": true
+ },
+ "shijukara": {
+  "author": "Alpsdake",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Parus_minor_(side_s2).JPG",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "shime": {
+  "author": "Charles J. Sharp",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Hawfinch_(Coccothraustes_coccothraustes)_male_Drenthe.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "shirohara": {
+  "author": "Francesco Veronesi from Italy",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Pale_Thrush_-_Taiwan_S4E8071_(17027483687).jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "song_sparrow": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Song_sparrow_in_Prospect_Park_(93031).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "suzume": {
+  "author": "Laitche",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "resized": true,
+  "video_ok": true
+ },
+ "tsubame": {
+  "author": "Andreas Trepte",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Rauchschwalbe_Hirundo_rustica.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "resized": true,
+  "video_ok": false
+ },
+ "tufted_titmouse": {
+  "author": "Rhododendrites",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Tufted_titmouse_(84917).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "uguisu": {
+  "author": "Alpsdake",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Cettia_diphone_(crying).JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "uso": {
+  "author": "Alpsdake",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_griseiventris_a2.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "resized": true,
+  "video_ok": false
+ },
+ "yamagara": {
+  "author": "Laitche",
+  "file_page_url": "https://commons.wikimedia.org/wiki/File:Varied_tit_at_Tenn%C5%8Dji_Park_in_Osaka,_January_2016.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "resized": true,
+  "video_ok": false
+ }
+}

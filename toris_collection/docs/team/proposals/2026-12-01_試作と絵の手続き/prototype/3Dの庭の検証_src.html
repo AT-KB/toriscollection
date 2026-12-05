@@ -1,0 +1,228 @@
+<title>3Dの庭の検証</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: the 3D garden fills the top of the screen with a small readout of the frame rate; notes follow. */
+:root { --bg: #101612; --card: #18211b; --fg: #EEF3EA; --sub: #A9B6A3; --line: #2C3A31; --accent: #9CCB94; --warm: #F0A46A; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif; font-size: 15px; line-height: 1.7; }
+.stage { position: relative; }
+#c { display: block; width: 100%; height: 64vh; min-height: 320px; touch-action: none; background: #9fc4dd; }
+.hud { position: absolute; left: max(10px, env(safe-area-inset-left, 0px)); top: 10px; font: 600 12px/1.45 ui-monospace, Menlo, Consolas, monospace; background: rgba(0,0,0,.5); color: #fff; padding: 6px 9px; border-radius: 8px; white-space: pre; }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 40px; display: flex; flex-direction: column; gap: 14px; }
+h1 { font-size: 22px; margin: 0; line-height: 1.35; }
+h2 { font-size: 17px; margin: 0; }
+p { margin: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row label.l { font-size: 12px; color: var(--sub); width: 3.5em; }
+.row input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.row a { color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 13px; text-decoration: none; }
+.row a.on { border-color: var(--accent); color: var(--accent); }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.note { font-size: 13px; color: var(--sub); }
+</style>
+
+<div class="stage">
+  <canvas id="c" aria-label="three.js で作った京都の庭。木と枝、家の角、ベンチ、植物、芝生、空。枝にちびドットの鳥。"></canvas>
+  <div class="hud" id="hud">読み込み中…</div>
+</div>
+<div class="wrap">
+  <h1>3Dの庭の検証</h1>
+  <p class="note">参考の「浮かぶ家」と同じ作り方(ブラウザの3D・three.js)で、Toris の京都の庭を本物寄りに作った。鳥はちびドットのまま3Dの中に置いている。ドラッグで回り込める。左上は1秒あたりの描画回数(fps)。</p>
+  <div class="row"><label class="l" for="clock">時刻</label><input type="range" id="clock" min="300" max="1140" step="5" value="470"><span id="tlabel" class="note"></span></div>
+  <div class="row" id="opts"></div>
+  <h2>この画面で使っているもの</h2>
+  <ul class="note">
+    <li>空: 大気の散乱の計算(three.js の Sky)。太陽の高さは京都の11/29の計算。</li>
+    <li>光: 太陽の平行光+やわらかい影、空と地面の照り返し、映画風の色の圧縮。</li>
+    <li>芝: 草の葉を約9000本、風で揺らす。木: 幹・3段の枝・葉の塊46個。</li>
+    <li>素材: 樹皮・芝・壁の模様はすべてその場で描いた手続きの模様(画像ファイルなし)。</li>
+  </ul>
+</div>
+
+<script type="importmap">__IMPORTMAP__</script>
+<script type="module">
+import * as THREE from "three";
+import { Sky } from "three/addons/objects/Sky.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+const CHIBI = __CHIBI__;
+const qs = new URLSearchParams(location.search);
+const SHADOWS = qs.get("shadows") !== "0", PR = qs.get("pr") ? +qs.get("pr") : Math.min(devicePixelRatio, 2), N = qs.get("grass") != null ? +qs.get("grass") : 9000;
+
+// quality links (reload with other settings)
+const opts = document.getElementById("opts");
+for (const [label, key, val] of [["影あり", "shadows", "1"], ["影なし", "shadows", "0"], ["画質 高(2倍)", "pr", "2"], ["画質 低(1倍)", "pr", "1"], ["草 9000", "grass", "9000"], ["草 なし", "grass", "0"]]) {
+  const p = new URLSearchParams(location.search); p.set(key, val);
+  const a = document.createElement("a"); a.href = "?" + p.toString(); a.textContent = label;
+  const cur = key === "shadows" ? (SHADOWS ? "1" : "0") : key === "pr" ? String(PR) : String(N);
+  if (cur === val) a.className = "on"; opts.appendChild(a);
+}
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(PR);
+renderer.shadowMap.enabled = SHADOWS; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.5;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 500);
+camera.position.set(0.4, 3.0, 14.5);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0.6, 2.9, 0); controls.enableDamping = true; controls.enablePan = false;
+controls.minPolarAngle = 0.95; controls.maxPolarAngle = 1.56; controls.minDistance = 7; controls.maxDistance = 22;
+controls.minAzimuthAngle = -0.9; controls.maxAzimuthAngle = 0.9; controls.update();
+
+const sky = new Sky(); sky.scale.setScalar(450); scene.add(sky);
+const su = sky.material.uniforms; su.turbidity.value = 5; su.rayleigh.value = 1.4; su.mieCoefficient.value = 0.004; su.mieDirectionalG.value = 0.85;
+const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x55663a, 0.6); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.castShadow = SHADOWS;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 12, bottom: -5, near: 1, far: 90 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target); sun.target.position.set(0.6, 1.5, 0);
+scene.fog = new THREE.Fog(0xdce7ea, 30, 160);
+
+function tex(w, h, draw, rep) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (rep) t.repeat.set(rep[0], rep[1]); t.anisotropy = 4; return t;
+}
+const R = Math.random;
+const std = (color, rough = 0.85, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, ...extra });
+function add(m, cast = true, recv = true) { m.castShadow = cast; m.receiveShadow = recv; scene.add(m); return m; }
+function box(w, h, d, mat, x, y, z) { const m = add(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat)); m.position.set(x, y, z); return m; }
+
+// ground and grass
+const grassTex = tex(256, 256, (g, w, h) => { g.fillStyle = "#5c873c"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6000; i++) { const v = R(); g.fillStyle = `rgba(${60 + v * 60 | 0},${98 + v * 70 | 0},${30 + v * 30 | 0},0.5)`; g.fillRect(R() * w, R() * h, 1 + R() * 2, 2 + R() * 4); } }, [14, 14]);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.96 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const timeU = { value: 0 };
+if (N > 0) {
+  const bg = new THREE.BufferGeometry();
+  bg.setAttribute("position", new THREE.Float32BufferAttribute([-0.03, 0, 0, 0.03, 0, 0, 0, 0.34, 0], 3));
+  bg.setAttribute("color", new THREE.Float32BufferAttribute([0.2, 0.34, 0.1, 0.2, 0.34, 0.1, 0.62, 0.78, 0.34], 3));
+  bg.computeVertexNormals();
+  const bm = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.9 });
+  bm.onBeforeCompile = sh => { sh.uniforms.uTime = timeU;
+    sh.vertexShader = "uniform float uTime;\n" + sh.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+      vec4 wp = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+      float sway = sin(uTime * 1.6 + wp.x * 0.9 + wp.z * 0.7) * 0.08 * position.y / 0.34;
+      transformed.x += sway; transformed.z += sway * 0.4;`); };
+  const blades = new THREE.InstancedMesh(bg, bm, N); blades.receiveShadow = true;
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3(), p3 = new THREE.Vector3(), e = new THREE.Euler();
+  for (let i = 0; i < N; i++) {
+    p3.set((R() - 0.5) * 30, 0, (R() - 0.5) * 16 + 1.5); e.set((R() - 0.5) * 0.35, R() * Math.PI, (R() - 0.5) * 0.35); q.setFromEuler(e);
+    const k = 0.6 + R() * 0.9; s3.set(k, k * (0.7 + R() * 0.8), k); m4.compose(p3, q, s3); blades.setMatrixAt(i, m4);
+  }
+  scene.add(blades);
+}
+
+// tree: trunk, three tiers of branches (same idea as the app: far/high, middle, near/low), leafy crown
+const bark = tex(64, 256, (g, w, h) => { g.fillStyle = "#6b5641"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(${40 + R() * 30 | 0},${30 + R() * 25 | 0},${20 + R() * 15 | 0},0.5)`; g.fillRect(R() * w, R() * h, 1 + R() * 2, 6 + R() * 22); } }, [1, 2]);
+const trunkMat = std(0xffffff, 0.95, { map: bark }), TX = 0.9;
+add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.36, 5.4, 14), trunkMat)).position.set(TX, 2.7, 0);
+const tiers = [{ y: 4.7, len: 2.5, r: 0.07 }, { y: 3.7, len: 2.9, r: 0.09 }, { y: 2.7, len: 3.3, r: 0.11 }];
+for (const t of tiers) for (const side of [-1, 1]) {
+  const br = add(new THREE.Mesh(new THREE.CylinderGeometry(t.r * 0.55, t.r, t.len, 8), trunkMat));
+  br.rotation.z = side * Math.PI / 2 * 0.93; br.position.set(TX + side * t.len / 2, t.y, 0.05);
+}
+// leafy lumps: an indexed sphere pushed in and out a little, so the normals stay smooth (no facets)
+const ico = new THREE.SphereGeometry(1, 18, 14);
+{ const pos = ico.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); const n = 1 + 0.09 * Math.sin(v.x * 5.1 + v.y * 3.7) * Math.sin(v.z * 4.3 + v.y * 2.9); v.multiplyScalar(n); pos.setXYZ(i, v.x, v.y, v.z); } ico.computeVertexNormals(); }
+const leafMats = [0x5e8e44, 0x6c9c4b, 0x4e7e3b, 0x79a856].map(c => std(c, 0.8));
+const crown = new THREE.Group(); scene.add(crown);
+for (let i = 0; i < 46; i++) {
+  const a = R() * Math.PI * 2, r = Math.sqrt(R()) * 2.1, m = new THREE.Mesh(ico, leafMats[i % 4]);
+  m.scale.setScalar(0.55 + R() * 0.5); m.position.set(TX + Math.cos(a) * r * 1.15, 5.6 + (R() - 0.35) * 1.7, Math.sin(a) * r * 0.7 - 0.7);
+  m.castShadow = true; m.receiveShadow = true; crown.add(m);
+}
+
+// the corner of the house, a bench, four Kyoto plants in late November
+const siding = tex(256, 256, (g, w, h) => { g.fillStyle = "#ebe3d4"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) { g.fillStyle = "rgba(120,100,80,0.22)"; g.fillRect(0, y, w, 2); } }, [2, 3]);
+box(5, 5.4, 6, std(0xffffff, 0.9, { map: siding }), -9.2, 2.7, -1.6);
+box(5.6, 0.35, 6.6, std(0x8e7461, 0.8), -9.2, 5.5, -1.6);
+const winMat = std(0xbcd2d8, 0.25, { emissive: 0xffc070, emissiveIntensity: 0 });
+add(new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.5), winMat), false, false).position.set(-8.4, 3.3, 1.41);
+const wood = std(0xa07a55, 0.8), dark = std(0x6d5137, 0.85), BX = -3.4, BZ = 2.4;
+box(1.9, 0.08, 0.5, wood, BX, 0.52, BZ); box(1.9, 0.32, 0.06, wood, BX, 0.88, BZ - 0.24);
+for (const dx of [-0.82, 0.82]) for (const dz of [-0.2, 0.2]) box(0.07, 0.52, 0.07, dark, BX + dx, 0.26, BZ + dz);
+function shrub(x, z, leaf, flower, n, h) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.06, h, 6), std(0x5a4632)); st.position.y = h / 2; st.castShadow = true; g.add(st);
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(ico, std(leaf, 0.8)); m.scale.setScalar(0.2 + R() * 0.16); m.position.set((R() - 0.5) * 0.6, h + (R() - 0.2) * 0.5, (R() - 0.5) * 0.5); m.castShadow = true; m.receiveShadow = true; g.add(m); }
+  if (flower) for (let i = 0; i < n; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), std(flower, 0.55)); f.position.set((R() - 0.5) * 0.7, h + (R() - 0.1) * 0.5, (R() - 0.5) * 0.5 + 0.15); g.add(f); }
+  return g;
+}
+const plants = [shrub(3.4, 2.8, 0xd9a14a, null, 7, 1.3), shrub(5.2, 3.8, 0xc8432e, null, 8, 1.1), shrub(7.0, 2.4, 0xb9893a, null, 7, 1.6), shrub(8.8, 3.6, 0x2f5a2c, 0xd2263a, 8, 0.8)];
+for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.ConeGeometry(16 + R() * 12, 7 + R() * 7, 7), std(0x5c7c62, 1, { flatShading: true })); m.position.set(-90 + i * 26 + R() * 8, 2.5, -95 - R() * 25); scene.add(m); }
+
+// clouds: soft billboards far away
+const cloudTex = tex(128, 128, (g) => { for (let i = 0; i < 16; i++) { const x = 18 + R() * 92, y = 46 + R() * 44, r = 16 + R() * 22, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(255,255,255,0.85)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } });
+const clouds = [];
+for (let i = 0; i < 9; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, fog: false, depthWrite: false, transparent: true })); sp.scale.set(26 + R() * 20, 13 + R() * 9, 1); sp.position.set(-110 + i * 26 + R() * 10, 30 + R() * 16, -140 - R() * 30); scene.add(sp); clouds.push(sp); }
+
+// birds: the chibi pixel sprites, as camera-facing cards that are lit a little and cast cut-out shadows
+const birds = [];
+const perch = [["mejiro", 2, -1.9], ["hiyodori", 1, 1.8], ["enaga", 0, -1.3], ["shijukara", 2, 2.3]];
+for (const [id, ti, dx] of perch) {
+  const img = new Image(); img.src = CHIBI[id];
+  img.onload = () => {
+    const t = new THREE.Texture(img); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;
+    const w = 0.04 * img.width, h = 0.04 * img.height;
+    const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
+    const mat = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.5, roughness: 1, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.4, side: THREE.DoubleSide });
+    const m = new THREE.Mesh(geo, mat); m.castShadow = true;
+    m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5 });
+    m.position.set(TX + dx, tiers[ti].y + tiers[ti].r * 0.8, 0.12); scene.add(m); birds.push({ m, base: m.position.y, ph: R() * 6 });
+  };
+}
+
+// sun from the Kyoto calculation (11/29). Screen left is east.
+function sunAt(clockMin) {
+  const N0 = 333, r = Math.PI / 180, decl = -23.44 * Math.cos(2 * Math.PI / 365 * (N0 + 10)), B = 2 * Math.PI * (N0 - 81) / 364;
+  const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B), tc = 4 * (135.8 - 135) + eot, hra = 15 * (clockMin / 60 + tc / 60 - 12);
+  const phi = 35.0 * r, d = decl * r, el = Math.asin(Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(hra * r)) / r;
+  const h0 = Math.acos((Math.sin(-0.833 * r) - Math.sin(phi) * Math.sin(d)) / (Math.cos(phi) * Math.cos(d))) / r;
+  return { el, hra, h0 };
+}
+const clockEl = document.getElementById("clock"), tlabel = document.getElementById("tlabel");
+const sunDir = new THREE.Vector3();
+function applySun() {
+  const m = +clockEl.value, s = sunAt(m), th = Math.max(-1.2, Math.min(1.2, s.hra / s.h0)) * Math.PI / 2, er = s.el * Math.PI / 180;
+  sunDir.set(Math.sin(th) * Math.cos(er), Math.sin(er), Math.cos(th) * Math.cos(er) * 0.6 + 0.25).normalize();
+  su.sunPosition.value.copy(sunDir);
+  sun.position.copy(sunDir).multiplyScalar(45).add(sun.target.position);
+  const day = Math.max(0, Math.min(1, s.el / 10)), dusk = Math.max(0, Math.min(1, (s.el + 6) / 12));
+  sun.intensity = 2.6 * day; sun.color.setHSL(0.09, 0.6 * (1 - day) + 0.1, 0.62 + 0.3 * day);
+  hemi.intensity = 0.2 + 0.7 * dusk; renderer.toneMappingExposure = 0.32 + 0.33 * dusk;
+  winMat.emissiveIntensity = s.el < -2 ? 1.4 : 0;
+  scene.fog.color.setHSL(0.56, 0.3, 0.25 + 0.6 * dusk);
+  tlabel.textContent = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}  太陽 ${Math.round(s.el)}°`;
+}
+clockEl.addEventListener("input", applySun); applySun();
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  // portrait phones: pull back and widen so the house corner, bench and plants stay in view
+  camera.fov = w / h < 1 ? 50 : 38; const dist = w / h < 1 ? 21 : 14.5;
+  const dir = camera.position.clone().sub(controls.target).normalize(); camera.position.copy(controls.target).add(dir.multiplyScalar(dist));
+  controls.maxDistance = Math.max(22, dist + 4); camera.updateProjectionMatrix(); controls.update();
+}
+addEventListener("resize", resize); resize();
+
+const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
+const gpu = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "unknown";
+const hud = document.getElementById("hud");
+let frames = 0, acc = 0, last = performance.now(), worst = 0, fps = 0, ms = 0;
+function loop(now) {
+  const dt = now - last; last = now; frames++; acc += dt; worst = Math.max(worst, dt);
+  if (acc >= 1000) { fps = frames * 1000 / acc; ms = acc / frames;
+    hud.textContent = `fps ${fps.toFixed(0)}   平均 ${ms.toFixed(1)}ms   最悪 ${worst.toFixed(0)}ms\n${canvas.width}×${canvas.height}px  倍率${PR}  影${SHADOWS ? "あり" : "なし"}  草${N}\n${gpu}`;
+    frames = 0; acc = 0; worst = 0; }
+  const t = now / 1000; timeU.value = t;
+  crown.rotation.z = Math.sin(t * 0.6) * 0.008; crown.position.x = Math.sin(t * 0.5) * 0.02;
+  for (const c of clouds) { c.position.x += 0.02; if (c.position.x > 130) c.position.x = -130; }
+  for (const b of birds) { b.m.quaternion.copy(camera.quaternion); b.m.position.y = b.base + (Math.sin(t * 2.6 + b.ph) > 0.97 ? 0.03 : 0); }
+  controls.update(); renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>

@@ -66,16 +66,33 @@ def test_nyjer_feeder_targets_true_goldfinches_only():
     assert "house_finch" not in charlotte_targets
 
 
-def test_squirrel_baffle_targets_wary_birds_excluding_water_specialists():
-    kyoto_targets = gi.target_bird_ids("squirrel_baffle", "kyoto", BIRDS)
-    charlotte_targets = gi.target_bird_ids("squirrel_baffle", "charlotte", BIRDS)
-    # カワセミ(水系専門種)はwariness0.7で閾値を超えるが明示的に除外される
-    assert "kawasemi" not in kyoto_targets
-    for bid in kyoto_targets | charlotte_targets:
-        assert (BIRDS[bid].get("wariness") or 0) >= 0.55
-    # 代表種が含まれていること
-    assert "uguisu" in kyoto_targets
-    assert "pileated_woodpecker" in charlotte_targets
+def test_squirrel_baffle_has_no_target_list_and_works_through_feeder_chain():
+    """リス返しは**対象種リストを持たない**。効き目は feeder_chain の鎖を断つこと。
+
+    2026-08-21(コミット 10630f0、CEO承認)に garden_items.py の設計が
+    「警戒心 0.55 以上の鳥を対象にする(カワセミを除く)」から変わった。この試験は
+    古い設計(ウグイス・エボシクマゲラが対象)を期待したまま落ちていたので、
+    2026-12-02 に今の設計どおりに書き直した(garden_items.py の中身は変えていない)。
+    """
+    # 1. 対象種リストは空(誰に効くかは鎖の側が決める)。直接の加点も持たない。
+    for biome in ("kyoto", "charlotte"):
+        assert gi.target_bird_ids("squirrel_baffle", biome, BIRDS) == set(), biome
+    item = gi.ITEMS["squirrel_baffle"]
+    assert item["effect_kind"] == gi.EFFECT_SQUIRREL_BAFFLE
+    assert item["value"] == 0.0
+    # 2. 選べるかは**開放型の餌台の有無**だけで決まる(守る相手が要る)。
+    for biome in ("kyoto", "charlotte"):
+        assert gi.is_available("squirrel_baffle", biome, BIRDS,
+                               placed_feeders=["feeder_open"]) is True, biome
+        assert gi.is_available("squirrel_baffle", biome, BIRDS,
+                               placed_feeders=[]) is False, biome
+        # かご型には元からリスが届かないので、付けても何も起きない。
+        assert gi.is_available("squirrel_baffle", biome, BIRDS,
+                               placed_feeders=["feeder_cage"]) is False, biome
+    # 3. 効き目は鎖のほう: リス返しが効いている間、開放型の餌台にリスは来ない(鷹も来ない)。
+    import feeder_chain as fc
+    assert fc.animals_present(["feeder_open"], []) == ["gray_squirrel"]
+    assert fc.animals_present(["feeder_open"], [], baffled=True) == []
 
 
 def test_feeder_is_broad_seed_eaters():
@@ -191,7 +208,7 @@ if __name__ == "__main__":
     test_hummingbird_feeder_is_charlotte_only()
     test_suet_feeder_targets_woodpeckers_only()
     test_nyjer_feeder_targets_true_goldfinches_only()
-    test_squirrel_baffle_targets_wary_birds_excluding_water_specialists()
+    test_squirrel_baffle_has_no_target_list_and_works_through_feeder_chain()
     test_feeder_is_broad_seed_eaters()
     test_bird_bath_has_no_species_target_but_is_available()
     test_unavailable_reason_is_factual_not_punitive()

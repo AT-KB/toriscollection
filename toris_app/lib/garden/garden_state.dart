@@ -16,6 +16,11 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
+import '../credits.dart' show photoIds, recordingIds;
+import '../i18n.dart';
+import 'chibi.dart';
+import 'garden_scene.dart' show kSceneOfBiome, landBound;
+
 class GardenData {
   final Map<String, dynamic> birds;
   final Map<String, dynamic> plants;
@@ -47,7 +52,15 @@ class Garden {
 
   /// 置いた餌台。開放型はリスが届き、リスがタカを呼ぶ(`feeder_chain`)。
   /// かご型ならリスは届かない — これが唯一の駆け引き。
+  ///
+  /// **シャーロットの裏庭には、最初から開放型が置いてある**(CEO 2026-12-01)。
+  /// 京都には置かない。土地ごとの決まりは [feedersForLand]、当てはめるのは
+  /// [settleFeeders](起動・引っ越しのあと)と [setBiome]。
   final List<String> feeders = [];
+
+  /// 土地ごとに置いていた餌台(切り替えて戻ったときに戻すため。端末ローカル)。
+  /// かご型を置いている庭が、京都を見て戻ってきたら開放型に変わっていた、を防ぐ。
+  final Map<String, List<String>> feedersByLand = {};
 
   /// **今日の道具**(広告リワード。6時間だけ効く)。`garden_items`。
   ///
@@ -73,6 +86,38 @@ class Garden {
   /// (現行の _mark_met_today は鳥ごとに last を持つ。アプリ全体で1回にすると、
   ///  同じ日に後から来た鳥が数えられない)。
   final Map<String, String> lastMetDay = {};
+
+  /// **アプリを開いた日数の合計**(庭のなじみ。`core.pacing`)。
+  /// 連続ではなく合計 — 休んでも減らない(原則2「罰しない」)。
+  int openDays = 0;
+
+  /// 最後に数えた日(yyyy-MM-dd)。1日1カウントのため。
+  String? lastOpenDay;
+
+  /// **鳥につけた名前**。種ごとに最大3羽(`core.nicknameSlots`)。
+  ///
+  /// CEO 2026-11-08「1羽あたり3名まで。名前がある鳥と無い鳥で表示を変える。
+  /// 『ルリツグミが来ました』と『ルリツグミのピョンタが来ました』」。
+  ///
+  /// セーブコードには入れない — Python 側の SAVE_KEYS を変えずに済ませるため。
+  /// そのぶん、**引っ越しコードでは名前は移らない**(端末ローカル)。
+  final Map<String, List<String>> nicknames = {};
+
+  /// **一度きりの一言**を出したかどうか(説明戦略 2026-11-08)。出したら二度と出さない。
+  final Set<String> shownHints = {};
+
+  /// 鳥が来たのに**新しい種がいない**回が何回続いたか。5回で「植えるものを変えると…」。
+  int staleVisits = 0;
+
+  /// 一言をまだ出していなければ、出したことにして true を返す。
+  bool takeHint(String key) => shownHints.add(key);
+
+  /// いま庭に来ているのが**どの子か**(種 → 名前)。名前のない子なら入らない。
+  /// 来たときに決め、帰るまで変えない。
+  final Map<String, String> visitingName = {};
+
+  /// 直前の留守のあいだに帰った子の名前(「旅立っていきました」に出すため)。
+  final Map<String, String> lastDepartedName = {};
 
   /// いま庭に来ている鳥。
   final List<String> visiting = [];
@@ -116,19 +161,12 @@ class Garden {
   /// 観察回数ではなく discovered で見る(現行と同じ判定軸)。
   final Set<String> lastFirstTimers = {};
 
-  /// **「なぜ来たか」の記録。** あなたが組んだ関係が鳥を呼んだ証拠。
-  /// 撹乱で植物が失われても消さない(原則2「罰しない」)。
-  List<core.EcoEntry> ecoLog = [];
-
   /// 留守のあいだに来た鳥・去った鳥(画面に出すため)。
   List<String> lastArrivals = [];
 
   /// 直近の `catchUp` で**何コマ進んだか**。0 なら何も起きていない。
   int lastTicks = 0;
   List<String> lastDepartures = [];
-
-  /// 留守のあいだの到来と、その理由(庭の画面にそのまま出す)。
-  List<core.ArrivalEvent> lastReasons = [];
 
   /// 留守のあいだに撹乱で倒れた植物と、その出来事。
   /// 倒れたぶんは**純減**で、自動では植え直さない(現行と同じ)。
@@ -176,17 +214,62 @@ class Garden {
     return out;
   }
 
-  /// 土地を変える。植えたものはその土地に合わないので一度手放す
-  /// (現行も土地ごとに植えられる植物が違う)。
+  /// 土地を変える。**植えたものは土地ごとに覚えておく**(2026-11-08)。
+  ///
+  /// 前は合わない植物を捨てていたので、京都に切り替えてシャーロットに戻ると
+  /// 植えたものが全部消えていた(HANDOFF_00 §7-7)。土地を見比べただけで
+  /// 庭が消えるのは、原則2「罰しない」に反する。
+  /// 戻ってきたら、前にその土地に植えていたものがそのまま戻る。
   void setBiome(String id) {
     if (biomeId == id) return;
+    plantedByLand[biomeId] = List<String>.from(planted);
+    feedersByLand[biomeId] = List<String>.from(feeders);
     biomeId = id;
-    planted.removeWhere((p) {
-      final b = ((data.plants[p]?['biome'] as List?) ?? const [])
-          .map((e) => '$e');
-      return !b.contains(id);
-    });
+    final back = plantedByLand[id] ?? const <String>[];
+    planted
+      ..clear()
+      ..addAll(back.where((p) {
+        final b = ((data.plants[p]?['biome'] as List?) ?? const [])
+            .map((e) => '$e');
+        return b.contains(id);
+      }));
+    // 餌台もその土地の決まりに(シャーロットは前に置いていたもの、無ければ開放型)。
+    feeders
+      ..clear()
+      ..addAll(feedersForLand(id, feedersByLand[id] ?? const []));
   }
+
+  /// その土地に置く餌台(CEO 2026-12-01「シャーロットに最初から開放型の餌台」)。
+  ///
+  ///  - **シャーロット**: 置いていなければ**開放型**(`feeder_open`)。かご型を置いている庭は
+  ///    そのまま。餌台は1つだけ(開放型とかご型は同時に置けない — [setFeeder] と同じ約束)。
+  ///  - **それ以外(京都)**: 置かない。餌台・リス・タカはアメリカの裏庭のもの。
+  ///
+  /// 計算は今までの `feeder_chain` のまま(種や実を食べる鳥が来やすくなる/リスが来る/
+  /// リスがいるとタカが来る)。ここが決めるのは「何が置いてあるか」だけ。
+  static List<String> feedersForLand(String biomeId, List<String> current) {
+    if (biomeId != 'charlotte') return const [];
+    for (final f in current) {
+      if (core.kFeeders.containsKey(f)) return [f];
+    }
+    return const ['feeder_open'];
+  }
+
+  /// いまの土地の決まりを、置いてある餌台に当てはめる(起動・引っ越しコードで戻したあと)。
+  /// 前の版は起動時に餌台を全部片づけていた(2026-11-17〜)。シャーロットで空なら開放型が戻る。
+  void settleFeeders() {
+    final next = feedersForLand(biomeId, feeders);
+    feeders
+      ..clear()
+      ..addAll(next);
+  }
+
+  /// 庭の絵にリス・タカを描くか。**`feeder_chain` が「いる」と言うときだけ**(作らない)。
+  ({bool squirrel, bool hawk}) get sceneAnimals =>
+      (squirrel: chain.animals.isNotEmpty, hawk: chain.raptors.isNotEmpty);
+
+  /// 土地ごとに植えていたもの(切り替えて戻ったときに戻すため)。端末ローカル。
+  final Map<String, List<String>> plantedByLand = {};
 
   /// 会った回数からの「近さ」。`radio.py` の _obs_to_depth と同じ区切り。
   String depthOf(String birdId) {
@@ -196,9 +279,23 @@ class Garden {
     return 'b3';
   }
 
-  /// ドット絵。無い種は null(丸で代用する)。
+  /// ドット絵(64px。図鑑の一覧・チップ)。無い種は null(丸で代用する)。
   String? spriteFor(String birdId) =>
       spriteIds.contains(birdId) ? 'assets/sprites/$birdId.png' : null;
+
+  /// ちびドット(庭の枝の鳥・きょうの一羽の答え合わせ)。無い種は null。
+  String? chibiFor(String birdId) =>
+      chibiDots.containsKey(birdId) ? 'assets/sprites/chibi/$birdId.png' : null;
+
+  /// ちびドットの大きさ(ドット)。無い種は null。
+  ChibiSize? chibiSizeOf(String birdId) => chibiDots[birdId];
+
+  /// この土地でいちばん大きい鳥の枠(庭の絵の上の置き場所の先読みに使う。`landBound`)。
+  ChibiSize get landBirdBound =>
+      landBound(core.landBirds(biomeId, data.birds), chibiDots);
+
+  /// この土地の庭の絵の名前(京都 = 里山、シャーロット = 裏庭。`kSceneOfBiome`)。
+  String? get sceneName => kSceneOfBiome[biomeId];
 
   /// 図鑑用の大きい絵。無ければ null。
   String? detailSpriteFor(String birdId) => detailIds.contains(birdId)
@@ -211,22 +308,45 @@ class Garden {
   /// 同梱しているドット絵の種ID。起動時に一度だけ読む。
   static Set<String> spriteIds = {};
 
+  /// 同梱しているちびドットの種ID → 大きさ(ドット)。起動時に一度だけ読む。
+  /// 庭の席は鳥ごとの絵の幅で割るので、絵を描く前に大きさが要る。
+  static Map<String, ChibiSize> chibiDots = {};
+
   /// アプリに入っているドット絵を数える(AssetManifest から)。
   static Future<void> loadSpriteIds() async {
     try {
       final m = await AssetManifest.loadFromAssetBundle(rootBundle);
-      final all = m.listAssets().where(
-          (k) => k.startsWith('assets/sprites/') && k.endsWith('.png'));
+      const dir = 'assets/sprites/';
+      // ⚠️ **直下のファイルだけ**。下の階層(chibi/)まで数えると、
+      // 「chibi/mejiro」という種があることになってしまう。
+      final all = m.listAssets().where((k) =>
+          k.startsWith(dir) &&
+          k.endsWith('.png') &&
+          !k.substring(dir.length).contains('/'));
       spriteIds = {
         for (final k in all)
           if (!k.endsWith('_detail.png'))
-            k.substring('assets/sprites/'.length, k.length - 4)
+            k.substring(dir.length, k.length - 4)
       };
       detailIds = {
         for (final k in all)
           if (k.endsWith('_detail.png'))
-            k.substring('assets/sprites/'.length, k.length - '_detail.png'.length)
+            k.substring(dir.length, k.length - '_detail.png'.length)
       };
+      const chibiDir = '${dir}chibi/';
+      final chibi = <String, ChibiSize>{};
+      for (final k in m.listAssets()) {
+        if (!k.startsWith(chibiDir) || !k.endsWith('.png')) continue;
+        final id = k.substring(chibiDir.length, k.length - 4);
+        if (id.contains('/')) continue;
+        try {
+          final size = pngSize((await rootBundle.load(k)).buffer.asUint8List());
+          if (size != null) chibi[id] = size;
+        } catch (_) {
+          // 1枚読めなくても、その鳥が代役で出るだけ。
+        }
+      }
+      chibiDots = chibi;
     } catch (_) {}
   }
 
@@ -255,15 +375,107 @@ class Garden {
   ///
   /// 現行の `absence_loop.evolve_state` に当たる。押して進める仕掛けは置かない
   /// (交渉不能の原則1「受動的である」)。5分未満の再訪では何も起きない。
-  void catchUp(Random rng) {
-    final now = DateTime.now();
+  void catchUp(Random rng, {DateTime? at}) {
+    final now = at ?? DateTime.now();
     final last = lastSeenAt;
+    // ── 予約した通知どおりに進めるか(機能の戦略 F4)──
+    // 閉じるときに「新しい鳥が来る」と計算して通知を予約していたら、
+    // **その通知の時刻を過ぎて開いたときだけ**、予約と同じ種・同じ条件で進める。
+    // 通知に書いた鳥は必ず来ている(原則4: 嘘を知らせない)。
+    // 予約が無い・通知より前に開いた・庭が変わっていたら、今までどおり。
+    final plan = notice;
+    notice = null;
+    final usePlan = plan != null &&
+        last != null &&
+        last == plan.base &&
+        plan.planted == planted.join(',') &&
+        !now.isBefore(plan.notifyAt);
+    // 庭のなじみ。**この回の到来にも効く**ように、進める前に数える。
+    final todayKey = '${now.year}-${now.month.toString().padLeft(2, '0')}-'
+        '${now.day.toString().padLeft(2, '0')}';
+    if (lastOpenDay != todayKey) {
+      lastOpenDay = todayKey;
+      openDays += 1;
+    }
     lastTicks = 0;
     lastArrivals = [];
     lastDepartures = [];
-    lastReasons = [];
     if (last != null && planted.isNotEmpty) {
-      final r = core.evolveWhileAway(
+      final r = _evolve(
+        last: last,
+        now: now,
+        rng: usePlan ? Random(plan.seed) : rng,
+        month: usePlan ? plan.month : now.month,
+        scaleOpenDays: usePlan ? plan.openDays : openDays,
+        itemsAt: usePlan ? plan.evalAt : null,
+      );
+      lastTicks = r.ticks;
+      // 帰った子の名前を控えてから外す。来た鳥は、どの子が来たかを決める。
+      lastDepartedName.clear();
+      for (final b in r.departures) {
+        final n = visitingName.remove(b);
+        if (n != null) lastDepartedName[b] = n;
+      }
+      for (final b in r.arrivals) {
+        visitingName.remove(b);
+        final n = pickVisitor(b, rng);
+        if (n != null) visitingName[b] = n;
+      }
+      visiting
+        ..clear()
+        ..addAll(r.residents);
+      visitingName.removeWhere((b, _) => !visiting.contains(b));
+      lastArrivals = r.arrivals;
+      lastDepartures = r.departures;
+      // 撹乱で倒れた植物を反映する。庭は痩せるが、記録は減らさない。
+      lastLostPlants = r.lostPlants;
+      lastDisturbances = r.disturbances;
+      planted
+        ..clear()
+        ..addAll(r.plantedFinal);
+      // 来た鳥は図鑑に載る(名前まで)。**近くで会うのは儀式を経てから。**
+      // 「はじめまして」は**図鑑への新規登録かどうか**で見る(現行と同じ)。
+      lastFirstTimers
+        ..clear()
+        ..addAll(r.arrivals.where((b) => !discovered.contains(b)));
+      if (r.arrivals.isNotEmpty) {
+        staleVisits = lastFirstTimers.isEmpty ? staleVisits + 1 : 0;
+      }
+      discovered.addAll(r.arrivals);
+      keepOneBird();
+    }
+    // 会った日数は**鳥ごとに**1日1カウント。いま庭にいる鳥ぶんだけ増える。
+    final today = '${now.year}-${now.month.toString().padLeft(2, '0')}-'
+        '${now.day.toString().padLeft(2, '0')}';
+    for (final b in visiting) {
+      if (lastMetDay[b] != today) {
+        lastMetDay[b] = today;
+        birdDays[b] = (birdDays[b] ?? 0) + 1;
+      }
+    }
+    // **進んだときだけ時計を進める。**
+    // 無条件に now を書くと、5分未満で開き直すたびに経過時間が消え、
+    // 数分おきに開く人の庭には鳥が永遠に来なくなる(2026-08-18 に発覚)。
+    // 初回(last == null)は基準が要るので必ず置く。
+    // 3時間で1コマなので、**端数を持ち越す**(`core.pacedLastSeen`)。
+    if (last == null) {
+      lastSeenAt = now;
+    } else if (lastTicks > 0) {
+      lastSeenAt = core.pacedLastSeen(last, now, lastTicks);
+    }
+  }
+
+  /// 留守のぶんを進める計算。`catchUp` と通知の予約(`planNewBirdNotice`)が
+  /// **同じものを使う**ために切り出した。中身は今までの `catchUp` と同じ。
+  core.AbsenceResult _evolve({
+    required DateTime last,
+    required DateTime now,
+    required Random rng,
+    required int month,
+    required int scaleOpenDays,
+    DateTime? itemsAt,
+  }) =>
+      core.evolveWhileAway(
         plantedPlants: planted,
         biomeId: biomeId,
         month: month,
@@ -280,46 +492,214 @@ class Garden {
         // 今日の道具。置いていなければ全部「効かない」値になるので、
         // 何も置いていない庭の確率は今までと1ビットも変わらない。
         arrivalBonusFn: core.makeArrivalBonusFn(
-            itemPlacement, biomeId, data.birds),
-        departureBonus: core.itemDepartureBonus(itemPlacement),
-        baffled: core.isBaffleActive(itemPlacement),
+            itemPlacement, biomeId, data.birds, at: itemsAt),
+        departureBonus: core.itemDepartureBonus(itemPlacement, at: itemsAt),
+        baffled: core.isBaffleActive(itemPlacement, at: itemsAt),
+        // ── ペース(CEO 2026-11-07。`core.pacing`)──
+        // 3時間で1コマ・実時間に比例。全体と珍しさ・庭のなじみ・鳥の慣れ。
+        tickCountFn: core.pacedTickCount,
+        arrivalScaleFn: core.makeArrivalScaleFn(data.birds,
+            openDays: scaleOpenDays, meets: observed),
       );
-      lastTicks = r.ticks;
-      visiting
-        ..clear()
-        ..addAll(r.residents);
-      lastArrivals = r.arrivals;
-      lastDepartures = r.departures;
-      // 撹乱で倒れた植物を反映する。庭は痩せるが、記録は減らさない。
-      lastLostPlants = r.lostPlants;
-      lastDisturbances = r.disturbances;
-      planted
-        ..clear()
-        ..addAll(r.plantedFinal);
-      // 来た鳥は図鑑に載る(名前まで)。**近くで会うのは儀式を経てから。**
-      // 「はじめまして」は**図鑑への新規登録かどうか**で見る(現行と同じ)。
-      lastFirstTimers
-        ..clear()
-        ..addAll(r.arrivals.where((b) => !discovered.contains(b)));
-      discovered.addAll(r.arrivals);
-      // 「なぜ来たか」を溜める。同じ鳥の同じ理由は1件だけ。
-      ecoLog = core.appendEvents(ecoLog, r.reasons);
-      lastReasons = r.reasons;
+
+  /// **新しい鳥が来たら知らせる**ための予約(機能の戦略 F4、CEO 2026-11-18)。
+  /// 開いているあいだは null。アプリを閉じるときに作り、開いたら消す。
+  NewBirdNotice? notice;
+
+  /// 新しい鳥の知らせを受け取るか。null = まだ聞いていない。
+  /// **聞いて「お知らせする」を選んだ人にだけ**送る(原則1: 受動的である)。
+  bool? noticeOptIn;
+
+  /// 閉じる今、この先「図鑑に新しく載る鳥」が来るかを**本物の計算で**先に引く。
+  ///
+  /// 鳥が来るかは、開いたときに `catchUp` が決める(閉じているあいだは何も
+  /// 動いていない)。そこで、くじの種をここで決めておき、同じ種で
+  /// 1コマ後・2コマ後…と進めてみて、最初に新しい鳥が来るコマを探す。
+  /// 開いたときに同じ種・同じ条件で進めれば、前半のコマは必ず同じになる
+  /// (`evolveWhileAway` はコマを順に引くので、引く順が変わらない)。
+  ///
+  /// 決まりごと:
+  ///  - 知らせるのは**最後に開いた日の翌日以降**だけ。1日に1回まで。
+  ///  - 夜(21時〜8時)には鳴らさない。朝8時にずらす。来ていたことは変わらない。
+  ///  - 庭に何も植えていなければ予約しない。
+  NewBirdNotice? planNewBirdNotice({DateTime? now, Random? seeds}) {
+    final last = lastSeenAt;
+    if (last == null || planted.isEmpty) return null;
+    final n = now ?? DateTime.now();
+    final seed = (seeds ?? Random()).nextInt(1 << 31);
+    final od = openDays + 1; // 翌日以降に開くので、なじみは1日ぶん進んでいる
+    for (var k = 1; k <= core.kMaxTicksPerVisit; k++) {
+      final tk = last.add(
+          Duration(seconds: (k * core.kHoursPerTick * 3600).round()));
+      if (!tk.isAfter(n)) continue;
+      if (_dayKey(tk) == lastOpenDay) continue;
+      final r = _evolve(
+        last: last,
+        now: tk,
+        rng: Random(seed),
+        month: tk.month,
+        scaleOpenDays: od,
+        itemsAt: tk,
+      );
+      final firsts = [
+        for (final b in r.arrivals)
+          if (!discovered.contains(b)) b
+      ];
+      if (firsts.isEmpty) continue;
+      return NewBirdNotice(
+        seed: seed,
+        base: last,
+        planted: planted.join(','),
+        notifyAt: _daytime(tk),
+        month: tk.month,
+        openDays: od,
+        evalAt: tk,
+        birdId: firsts.first,
+      );
     }
-    // 会った日数は**鳥ごとに**1日1カウント。いま庭にいる鳥ぶんだけ増える。
-    final today = '${now.year}-${now.month.toString().padLeft(2, '0')}-'
-        '${now.day.toString().padLeft(2, '0')}';
-    for (final b in visiting) {
-      if (lastMetDay[b] != today) {
-        lastMetDay[b] = today;
-        birdDays[b] = (birdDays[b] ?? 0) + 1;
+    return null;
+  }
+
+  static String _dayKey(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
+
+  /// 夜は鳴らさない。21時〜翌8時なら、翌朝8時(0時〜8時なら同じ日の8時)。
+  static DateTime _daytime(DateTime t) {
+    if (t.hour < 8) return DateTime(t.year, t.month, t.day, 8);
+    if (t.hour >= 21) return DateTime(t.year, t.month, t.day + 1, 8);
+    return t;
+  }
+
+  /// まだ来ていない鳥を呼ぶヒント(機能の戦略 F2)。図鑑ときょうの一羽で共通。
+  ///
+  /// 計算は `core.suggestForBird`(Python の `suggest_for_bird` と突き合わせ済み)を
+  /// そのまま使う。**新しい判定は作らない**(原則4: 食物網どおりのことしか言わない)。
+  /// 今の土地に来ない鳥・今は来られない鳥には何も言わない。
+  ({String line, String? plantShort})? plantHintFor(String id) {
+    final pref = ((data.birds[id] as Map?)?['biome_pref'] as List?) ?? const [];
+    if (!pref.map((e) => '$e').contains(biomeId)) return null;
+    final s = core.suggestForBird(
+      targetBirdId: id,
+      plantedPlants: planted,
+      biomeId: biomeId,
+      month: month,
+      plantsData: data.plants,
+      insectsData: data.insects,
+      birdsData: data.birds,
+      biomes: data.biomes,
+      seasonOffset: data.seasonOffset,
+    );
+    if (s == null) return null;
+    if (s.suggestions.isNotEmpty) {
+      final p = s.suggestions.first;
+      final plant = nameOf(data.plants[p.plantId], p.plantId);
+      final icon = '${data.plants[p.plantId]?['icon'] ?? '🌱'}';
+      final insect = p.insectId == null
+          ? null
+          : nameOf(data.insects[p.insectId!], p.insectId!);
+      return (
+        line: plantHintLine(plant, insect: insect),
+        plantShort: '$icon $plant'
+      );
+    }
+    if (s.currentProbability > 0) {
+      return (line: plantHintWait(), plantShort: null);
+    }
+    return null;
+  }
+
+  // ── きょうの一羽(戦略 統合版 P1、CEO 2026-11-19)──
+  // 答えても、鳥の来やすさ・会った回数・図鑑は**何も変えない**(水増ししない)。
+  // 連続正解は数えない(途切れた人が離れる)。当てた日の合計だけ。
+
+  /// 答えた日(`土地|日の番号`)。同じ日に二度は答えない。
+  String? quizDay;
+
+  /// その日に選んだ鳥。
+  String? quizPick;
+
+  /// 当てた日の合計。**減らない**。
+  int quizCorrect = 0;
+
+  /// きょうの一羽。**ちびドット・写真・録音の3つがそろう鳥**から選ぶ
+  /// (2026-11-29「庭の見た目」§9。答え合わせは「ちびドット+本物の写真」、問いは本物の録音)。
+  /// 材料は毎朝の動画(Python `tools/daily_bird.py`)と同じ3つ。大きい絵は見ない(Q1)。
+  core.DailyBirdQuiz? dailyQuiz({DateTime? now}) => core.dailyBirdQuiz(
+        day: now ?? DateTime.now(),
+        biomeId: biomeId,
+        birds: data.birds,
+        biomes: data.biomes,
+        seasonOffset: data.seasonOffset,
+        eligible: dailyEligibleIds,
+      );
+
+  /// きょうの一羽の答えになれる鳥(土地と季節は問わない)。
+  static Set<String> get dailyEligibleIds => core.dailyEligible(
+      chibi: chibiDots.keys, photos: photoIds, recordings: recordingIds);
+
+  static String _quizKey(core.DailyBirdQuiz q) => '${q.biomeId}|${q.dayIndex}';
+
+  bool answeredToday(core.DailyBirdQuiz q) => quizDay == _quizKey(q);
+
+  /// 答える。当たれば true。**同じ日に二度目は何もしない**。
+  bool answerDaily(core.DailyBirdQuiz q, String pick) {
+    if (answeredToday(q)) return quizPick == q.answer;
+    quizDay = _quizKey(q);
+    quizPick = pick;
+    final ok = pick == q.answer;
+    if (ok) quizCorrect += 1;
+    return ok;
+  }
+
+  /// **戻ってきた庭を、空っぽにしない**(CEO 2026-11-17)。
+  ///
+  /// 6日ぶりに開いたら「スズメ、エナガは旅立っていきました」→「まだ誰も
+  /// 来ていません」だった。戻ってきた人が最初に見るのが空の庭では、軸
+  /// 「ドット絵の鳥が、本物の声で鳴く庭」が伝わらず、原則2「罰しない」にも近い。
+  ///
+  /// そこで、留守のあとに誰もいなければ、**植えたものと一番縁の深い鳥を1羽**
+  /// 庭に置く。選ぶのは今の食物網での到来確率(`core.arrivalProbability`)が
+  /// 一番高い鳥で、0 の鳥は選ばない(原則4: 食べるものが無い鳥は来ない)。
+  /// **置くのは、会ったことのある鳥だけ**(「また来てくれた」)。CEO 2026-11-18 決定(案A)。
+  /// 会ったことのない鳥を置くと、くじを経ずに図鑑が1種増える(35日かけて集める
+  /// 設計を早める水増しになる)。会ったことのある鳥に、植えたものを食べる鳥が
+  /// いなければ、庭は空のまま。
+  ///
+  /// 何も植えていない庭は空のまま —「植えると来る」が伝わるように。
+  /// core(Python と突き合わせている計算)には手を入れない。
+  void keepOneBird() {
+    if (visiting.isNotEmpty || planted.isEmpty) return;
+    final w = web;
+    final raptors = chain.raptors;
+    String? best;
+    var bestKey = 0.0;
+    for (final id in data.birds.keys) {
+      final p = core
+          .arrivalProbability(
+              birdId: id,
+              web: w,
+              biomeId: biomeId,
+              birdsData: data.birds,
+              raptors: raptors)
+          .probability;
+      if (p <= 0 || !discovered.contains(id)) continue;
+      if (p > bestKey) {
+        bestKey = p;
+        best = id;
       }
     }
-    // **進んだときだけ時計を進める。**
-    // 無条件に now を書くと、5分未満で開き直すたびに経過時間が消え、
-    // 数分おきに開く人の庭には鳥が永遠に来なくなる(2026-08-18 に発覚)。
-    // 初回(last == null)は基準が要るので必ず置く。
-    if (last == null || lastTicks > 0) lastSeenAt = now;
+    if (best == null) return;
+    visiting.add(best);
+    if (lastDepartures.contains(best)) {
+      // 帰ったはずの子が残った。「旅立っていきました」から外す。
+      lastDepartures = [for (final b in lastDepartures) if (b != best) b];
+      final n = lastDepartedName.remove(best);
+      if (n != null) visitingName[best] = n;
+    } else {
+      // 図鑑には既に載っている。「はじめまして」にはしない。
+      lastArrivals = [...lastArrivals, best];
+    }
   }
 
   // ── 保存 ──
@@ -341,8 +721,6 @@ class Garden {
           for (final e in birdDays.entries)
             e.key: {'days': e.value, 'last': lastMetDay[e.key] ?? ''}
         },
-        // 「なぜ来たか」。Python 側も SAVE_KEYS に持っている。
-        'eco_log': [for (final e in ecoLog) e.toJson()],
         'saved_at': core.isoSeconds(lastSeenAt ?? DateTime.now()),
       };
 
@@ -363,10 +741,10 @@ class Garden {
     discovered
       ..clear()
       ..addAll(((s['discovered'] as Iterable?) ?? const []).map((e) => '$e'));
-    ecoLog = [
-      for (final e in ((s['eco_log'] as List?) ?? const []))
-        if (core.EcoEntry.fromJson(e) != null) core.EcoEntry.fromJson(e)!
-    ];
+    // ⚠️ **`eco_log` は読まない**(2026-09-22 に「なぜ来たか」を製品から
+    // 外した)。古いセーブコードには `eco_log` が入っているが、
+    // `save_code.dart` の `saveKeys` には残してあるので**読めて落ちない**。
+    // 単に使わないだけ。SAVE_KEYS を触ると Python 版との互換が崩れる。
     birdDays.clear();
     lastMetDay.clear();
     final days = s['bird_days'];
@@ -400,6 +778,68 @@ class Garden {
   static const _tutorialKey = 'toris_tutorial_step';
   static const _itemKey = 'toris_garden_item';
   static const _claimKey = 'toris_item_claim_day';
+  static const _openDaysKey = 'toris_open_days';
+  static const _openDayKey = 'toris_last_open_day';
+  static const _nicknamesKey = 'toris_nicknames';
+  static const _visitingNameKey = 'toris_visiting_name';
+  static const _hintsKey = 'toris_hints';
+  static const _plantedByLandKey = 'toris_planted_by_land';
+  static const _feedersByLandKey = 'toris_feeders_by_land';
+  static const _staleKey = 'toris_stale_visits';
+  static const _noticeKey = 'toris_new_bird_notice';
+  static const _noticeOptKey = 'toris_new_bird_notice_on';
+  static const _quizDayKey = 'toris_quiz_day';
+  static const _quizPickKey = 'toris_quiz_pick';
+  static const _quizCorrectKey = 'toris_quiz_correct';
+
+  /// その種に、あといくつ名前をつけられるか。
+  int freeNameSlots(String birdId) =>
+      core.nicknameSlots(observed[birdId] ?? 0) -
+      (nicknames[birdId]?.length ?? 0);
+
+  /// 名前をつけられるか(枠が1つ以上空いている)。
+  bool canNickname(String birdId) => freeNameSlots(birdId) > 0;
+
+  /// 来た子を決める。名前のある子それぞれと「名前のない子」を同じ重みで引く
+  /// (名前が2つなら 1/3 ずつ)。名前のない子なら null。
+  String? pickVisitor(String birdId, Random rng) {
+    final names = nicknames[birdId] ?? const <String>[];
+    if (names.isEmpty) return null;
+    final i = rng.nextInt(names.length + 1);
+    return i < names.length ? names[i] : null;
+  }
+
+  /// 画面に出す名前。名前のある子なら「ルリツグミのピョンタ」、なければ種名。
+  String labelFor(String birdId) {
+    final species = nameOf(data.birds[birdId], birdId);
+    final n = visitingName[birdId] ?? lastDepartedName[birdId];
+    return n == null ? species : individualLabel(species, n);
+  }
+
+  /// 名前を足す。枠が無ければ何もしない。12文字まで。
+  void addNickname(String birdId, String name) {
+    final n = name.trim();
+    if (n.isEmpty || !canNickname(birdId)) return;
+    (nicknames[birdId] ??= []).add(n.length > 12 ? n.substring(0, 12) : n);
+  }
+
+  /// 名前を変える / 外す(空なら外す)。
+  void renameNickname(String birdId, String oldName, String name) {
+    final list = nicknames[birdId];
+    if (list == null) return;
+    final i = list.indexOf(oldName);
+    if (i < 0) return;
+    final n = name.trim();
+    if (n.isEmpty) {
+      list.removeAt(i);
+      if (list.isEmpty) nicknames.remove(birdId);
+      if (visitingName[birdId] == oldName) visitingName.remove(birdId);
+    } else {
+      final v = n.length > 12 ? n.substring(0, 12) : n;
+      list[i] = v;
+      if (visitingName[birdId] == oldName) visitingName[birdId] = v;
+    }
+  }
 
   Future<void> save() async {
     final p = await SharedPreferences.getInstance();
@@ -418,12 +858,96 @@ class Garden {
     } else {
       await p.setString(_claimKey, d);
     }
+    await p.setInt(_openDaysKey, openDays);
+    final od = lastOpenDay;
+    if (od != null) await p.setString(_openDayKey, od);
+    await p.setString(_nicknamesKey, jsonEncode(nicknames));
+    await p.setString(_visitingNameKey, jsonEncode(visitingName));
+    await p.setStringList(_hintsKey, shownHints.toList());
+    await p.setInt(_staleKey, staleVisits);
+    await p.setString(_plantedByLandKey, jsonEncode(plantedByLand));
+    await p.setString(_feedersByLandKey, jsonEncode(feedersByLand));
+    final nb = notice;
+    if (nb == null) {
+      await p.remove(_noticeKey);
+    } else {
+      await p.setString(_noticeKey, jsonEncode(nb.toJson()));
+    }
+    final qd = quizDay;
+    if (qd != null) await p.setString(_quizDayKey, qd);
+    final qp = quizPick;
+    if (qp != null) await p.setString(_quizPickKey, qp);
+    await p.setInt(_quizCorrectKey, quizCorrect);
+    final on = noticeOptIn;
+    if (on == null) {
+      await p.remove(_noticeOptKey);
+    } else {
+      await p.setBool(_noticeOptKey, on);
+    }
   }
 
   Future<void> restore() async {
     final p = await SharedPreferences.getInstance();
     tutorialStep = p.getInt(_tutorialKey) ?? 0;
     lastItemClaimDay = p.getString(_claimKey);
+    openDays = p.getInt(_openDaysKey) ?? 0;
+    shownHints
+      ..clear()
+      ..addAll(p.getStringList(_hintsKey) ?? const []);
+    staleVisits = p.getInt(_staleKey) ?? 0;
+    noticeOptIn = p.getBool(_noticeOptKey);
+    quizDay = p.getString(_quizDayKey);
+    quizPick = p.getString(_quizPickKey);
+    quizCorrect = p.getInt(_quizCorrectKey) ?? 0;
+    try {
+      final raw = p.getString(_noticeKey);
+      notice = raw == null
+          ? null
+          : NewBirdNotice.fromJson(
+              (jsonDecode(raw) as Map).cast<String, dynamic>());
+    } catch (_) {
+      notice = null; // 読めなければ予約なし(今までどおり進むだけ)
+    }
+    try {
+      final raw = p.getString(_plantedByLandKey);
+      if (raw != null) {
+        plantedByLand.clear();
+        (jsonDecode(raw) as Map).forEach((k, v) {
+          if (v is List) plantedByLand['$k'] = [for (final x in v) '$x'];
+        });
+      }
+    } catch (_) {}
+    try {
+      final raw = p.getString(_feedersByLandKey);
+      if (raw != null) {
+        feedersByLand.clear();
+        (jsonDecode(raw) as Map).forEach((k, v) {
+          if (v is List) feedersByLand['$k'] = [for (final x in v) '$x'];
+        });
+      }
+    } catch (_) {
+      // 読めなければ覚えていないだけ(シャーロットは開放型から)。
+    }
+    lastOpenDay = p.getString(_openDayKey);
+    try {
+      final raw = p.getString(_nicknamesKey);
+      if (raw != null) {
+        nicknames.clear();
+        (jsonDecode(raw) as Map).forEach((k, v) {
+          // 2.0.7 の開発中は1種1つ(文字列)だった。どちらの形も読む。
+          final list = v is List ? [for (final x in v) '$x'] : ['$v'];
+          if (list.isNotEmpty) nicknames['$k'] = list.take(core.kMaxNicknames).toList();
+        });
+      }
+      final vn = p.getString(_visitingNameKey);
+      if (vn != null) {
+        visitingName
+          ..clear()
+          ..addAll((jsonDecode(vn) as Map).map((k, v) => MapEntry('$k', '$v')));
+      }
+    } catch (_) {
+      // 読めなければ名前なしで続ける(落ちない)。
+    }
     final raw = p.getString(_itemKey);
     if (raw != null) {
       final i = raw.indexOf('|');
@@ -435,13 +959,82 @@ class Garden {
       }
     }
     final code = p.getString(_key);
-    if (code == null) return;
+    if (code == null) {
+      settleFeeders();
+      return;
+    }
     final s = core.decodeSave(code);
     if (s != null) applyState(s);
+    // 餌台を土地の決まりに(シャーロットで空なら開放型。かご型はそのまま。京都は置かない)。
+    // ⚠️ `applyState` の中ではやらない — 状態の往復(書いたものがそのまま読み戻せる)を崩さないため。
+    settleFeeders();
+    // **前の版から使っている人の通った日数を埋める。** 数え始めたのは 2.0.7 からなので、
+    // そのままだと何週間も使ってきた人が「1日目」から始まる。会った日数(鳥ごと)の
+    // 最大は、少なくともその日数は開いていた証拠になる。増やすだけで減らさない。
+    if (birdDays.isNotEmpty) {
+      final most = birdDays.values.reduce((a, b) => a > b ? a : b);
+      if (most > openDays) openDays = most;
+    }
     // **既に庭がある人には案内しない。** セーブコードで移してきた人や、
     // 前の版から使っている人に、いまさら「土地を選びましょう」は失礼。
     if (planted.isNotEmpty || discovered.isNotEmpty) {
       tutorialStep = core.kTutorialSteps;
     }
   }
+}
+
+/// 新しい鳥の知らせの予約(機能の戦略 F4)。`Garden.planNewBirdNotice` が作る。
+class NewBirdNotice {
+  /// くじの種。開いたときに同じ種で進める。
+  final int seed;
+
+  /// 予約したときの「前回見た時刻」。これがずれていたら使わない。
+  final DateTime base;
+
+  /// 予約したときに植えていたもの。変わっていたら使わない。
+  final String planted;
+
+  /// 知らせる時刻。これより前に開いたら、予約は使わない。
+  final DateTime notifyAt;
+
+  /// 予約の計算に使った月・開いた日数・道具を見る時刻。開いたときも同じ値で進める。
+  final int month;
+  final int openDays;
+  final DateTime evalAt;
+
+  /// 知らせる鳥(図鑑に新しく載る鳥)。
+  final String birdId;
+
+  const NewBirdNotice({
+    required this.seed,
+    required this.base,
+    required this.planted,
+    required this.notifyAt,
+    required this.month,
+    required this.openDays,
+    required this.evalAt,
+    required this.birdId,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'seed': seed,
+        'base': base.toIso8601String(),
+        'planted': planted,
+        'notifyAt': notifyAt.toIso8601String(),
+        'month': month,
+        'openDays': openDays,
+        'evalAt': evalAt.toIso8601String(),
+        'birdId': birdId,
+      };
+
+  factory NewBirdNotice.fromJson(Map<String, dynamic> j) => NewBirdNotice(
+        seed: (j['seed'] as num).toInt(),
+        base: DateTime.parse('${j['base']}'),
+        planted: '${j['planted']}',
+        notifyAt: DateTime.parse('${j['notifyAt']}'),
+        month: (j['month'] as num).toInt(),
+        openDays: (j['openDays'] as num).toInt(),
+        evalAt: DateTime.parse('${j['evalAt']}'),
+        birdId: '${j['birdId']}',
+      );
 }

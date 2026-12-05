@@ -10,16 +10,26 @@
 /// 前回からの経過ぶんだけ庭が動いている。押して進める仕掛けは置かない。
 library;
 
+import '../i18n.dart';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
 import '../ads/ads.dart' as ads;
+import '../credits.dart';
+import '../review.dart';
 import '../radio/radio_engine.dart' show radioIsPlaying;
 import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
+import '../ui/lang_button.dart';
+import 'daily_bird_card.dart';
+import 'garden_scene.dart';
 import 'garden_state.dart';
+import 'listening.dart';
+import 'new_bird_notifier.dart';
+import '../alarm/alarm.dart' show Alarm;
 import 'popups.dart';
 import 'ritual.dart';
 import 'transfer_sheet.dart';
@@ -28,7 +38,14 @@ import 'tutorial_overlay.dart';
 
 class GardenPage extends StatefulWidget {
   final void Function(Garden garden)? onChanged;
-  const GardenPage({super.key, this.onChanged});
+
+  /// 目覚ましのタブへ移る(チュートリアルの最後の段から)。
+  final VoidCallback? onOpenAlarm;
+
+  /// 夜の一言から、ラジオへ(毎日続く仕組み D1)。
+  final VoidCallback? onOpenRadio;
+  const GardenPage(
+      {super.key, this.onChanged, this.onOpenAlarm, this.onOpenRadio});
 
   @override
   State<GardenPage> createState() => _GardenPageState();
@@ -58,6 +75,11 @@ class _GardenPageState extends State<GardenPage>
   /// この回の儀式が「出会い」として記録されるか。始めた時点で決める。
   bool _ritualCounts = true;
 
+  /// 耳を澄ましている間(最長120秒)だけ、画面を点けたままにする口(2026-12-03)。
+  /// 始まりで [ScreenAwake.hold]、**どの終わり方でも** [_stopListening] の先頭と
+  /// [dispose] で [ScreenAwake.release]。
+  final ScreenAwake _awake = ScreenAwake();
+
   // チュートリアルで**明るく残すもの**の目印。
   final GlobalKey _landKey = GlobalKey();
   final GlobalKey _plantKey = GlobalKey();
@@ -78,16 +100,86 @@ class _GardenPageState extends State<GardenPage>
   /// 儀式の最中は触らない(鳥が近づいている途中で庭を作り直さない)。
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // ⚠️ **前面から外れたら、儀式を止める。**
+    //
+    // CEO 2026-08-28「アプリ切ってもずっと流れてる音が。それやめてほしい」。
+    // 儀式は鳥の声を looping で鳴らしっぱなしにするが、止めていたのは
+    // 「Enough」を押したときと `dispose` のときだけ。
+    // `wantKeepAlive` があるのでタブを移っても `dispose` は来ないし、
+    // ホームに戻しても来ない。**アプリを離れたあとも90秒鳴り続けていた。**
+    //
+    // 儀式は「見ている前で近づいてくる」ものなので、
+    // 見ていないあいだに進む意味がない(原則1「受動的」— 裏で走らせない)。
+    //
+    // ⚠️ **ラジオはここで止めない。** 画面が暗くなっても鳴り続けるのが
+    // 寝落ちの機能そのもの(`sleep_mode.dart`)。止めたら商品が壊れる。
+    if (state != AppLifecycleState.resumed) {
+      // 誰にも会えないままここで止まった回は、その顔ぶれを「もう耳を澄ませた」に
+      // しない(戻ってやり直せば記録される。`marksRitualDone`、2026-12-03)。
+      if (_ritual != null) _stopListening(RitualStop.leftApp);
+      // 閉じたら、新しい鳥の知らせを予約する(機能の戦略 F4)。
+      if (state == AppLifecycleState.paused) _planNotice();
+      return;
+    }
+
     final g = _g;
-    if (state != AppLifecycleState.resumed || g == null) return;
+    if (g == null) return;
     if (_ritual != null) return;
     _advance(g);
   }
 
+  /// 閉じるときに、この先「図鑑に新しく載る鳥」が来るかを本物の計算で先に引き、
+  /// 来るならその時刻に知らせる。**「お知らせする」を選んだ人だけ**(原則1)。
+  Future<void> _planNotice() async {
+    final g = _g;
+    if (g == null || g.noticeOptIn != true) return;
+    final plan = g.planNewBirdNotice();
+    g.notice = plan;
+    await g.save();
+    if (plan == null) {
+      await NewBirdNotifier.cancel();
+    } else {
+      await NewBirdNotifier.schedule(g, plan);
+    }
+  }
+
+  /// 新しい鳥が来ていたおかえりのあとに、**一度だけ**聞く。
+  Future<void> _offerNotice(Garden g) async {
+    if (!mounted) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('Want a note when a new bird comes?')),
+        content: Text(t('Once a day at most, in the daytime. '
+            'You can turn it off any time in your phone settings.')),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(t('No thanks'))),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(t('Let me know'))),
+        ],
+      ),
+    );
+    g.noticeOptIn = yes ?? false;
+    await _save();
+    if (g.noticeOptIn == true && !await Alarm.hasNotificationPermission()) {
+      await Alarm.requestNotificationPermission();
+    }
+  }
+
   Future<void> _boot() async {
     await Garden.loadSpriteIds();
+    // 庭の絵の場所の一覧(土地ごと)。読めない絵は null のまま(庭は平均色の箱。落ちない)。
+    for (final name in kSceneOfBiome.values) {
+      await GardenSceneData.load(name);
+    }
     final d = await GardenData.load();
     final g = Garden(d);
+    // 餌台は `restore` の中で土地の決まりに当てはめる(`Garden.settleFeeders`)。
+    // シャーロットの裏庭には最初から開放型の餌台がある(CEO 2026-12-01)。京都には置かない。
+    // ⚠️ 2026-11-17〜12-01 はここで餌台を全部片づけていた(選ぶ画面を外したため)。
     await g.restore();
     await _advance(g);
   }
@@ -116,6 +208,8 @@ class _GardenPageState extends State<GardenPage>
   }
 
   Future<void> _advanceInner(Garden g) async {
+    // 開いたら、予約していた知らせは取り消す(もう見ているので要らない)。
+    await NewBirdNotifier.cancel();
     final before = g.lastSeenAt;
     // 開いた時点で、留守のあいだのぶんを進める。押させない。
     g.catchUp(_rng);
@@ -135,29 +229,122 @@ class _GardenPageState extends State<GardenPage>
           MetBird(b, g.lastFirstTimers.contains(b)),
       ],
       departures: <String>{
-        for (final b in g.lastDepartures) _name(g.data.birds, b),
+        for (final b in g.lastDepartures) g.labelFor(b),
       }.toList(),
       lostPlants: [for (final p in g.lastLostPlants) _name(g.data.plants, p)],
       // 撹乱は種類ごとに一文で語る。倒れた植物はその文の中に入る。
       disturbanceStories: [
         for (final d in g.lastDisturbances)
-          core.disturbanceStory(d.type, d.icon, [
+          // core は英語で組む可変文。日本語は同じ材料から i18n.dart で組み直す。
+          (L10n.lang.value == Lang.ja ? disturbanceStoryJa : core.disturbanceStory)(
+              d.type, d.icon, [
             for (final p in g.lastLostPlants) _name(g.data.plants, p),
           ]),
       ],
-      summary: core.summarizeEvents(
-        g.lastArrivals,
-        (b) => _name(g.data.birds, b),
-      ),
+      // ⚠️ 要約は **core が英語で組み立てる可変文**(`summarizeEvents`)。
+      // 辞書では引けないので、日本語のときだけ**同じ材料から**組み直す。
+      // core は触らない(Python との突き合わせを壊さないため)。
+      summary: L10n.lang.value == Lang.ja
+          ? summaryJa(g.lastArrivals, (b) => g.labelFor(b))
+          : core.summarizeEvents(
+              g.lastArrivals,
+              (b) => g.labelFor(b),
+            ),
     );
+    final hint = _welcomeHint(g, report);
     if (report.worthShowing && mounted) {
-      await showWelcomeBackPopup(context, g, report);
+      await showWelcomeBackPopup(context, g, report, hint: hint);
+    } else if (hint != null && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(hint)));
+    }
+    // 新しい鳥が来ていた日に、知らせを受け取るか**一度だけ**聞く(F4)。
+    // ほかの一言を出した日は聞かない(1回に1つ)。
+    if (hint == null &&
+        report.worthShowing &&
+        g.noticeOptIn == null &&
+        g.lastFirstTimers.isNotEmpty) {
+      await _offerNotice(g);
+      return;
+    }
+    // ── 夜の錨(毎日続く仕組み D1、CEO 2026-11-19)──
+    // 夜に開いた人に、寝落ちラジオを**一度だけ**勧める。会えた鳥がいないと
+    // ラジオは鳴らないので、会えた鳥がいる人だけ。ほかの一言を出した日は出さない。
+    final hour = DateTime.now().hour;
+    if (hint == null &&
+        (hour >= 21 || hour < 3) &&
+        g.observed.isNotEmpty &&
+        !g.tutorialRunning &&
+        widget.onOpenRadio != null &&
+        g.takeHint('night_radio')) {
+      await _save();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          duration: const Duration(seconds: 10),
+          content: Text(t('🌙 Before bed, you can play the birds you have met, '
+              'with rain or a campfire. There is a sleep timer.')),
+          action: SnackBarAction(
+              label: t('Play the radio'), onPressed: widget.onOpenRadio!),
+        ));
+      }
+      return;
+    }
+    if (hint == null && report.worthShowing) {
+      // 一言を出した日はお願いしない(1回に1つ)。
+      if (takeReviewChance(g, justNamed: false)) {
+        await _save();
+        await requestStoreReview();
+      }
+      return;
+    }
+    if (hint != null) await _save();
+  }
+
+  // ── 説明戦略(2026-11-08)──────────────────────────────────────────
+  // 最初に全部は説明しない。**その機能が意味を持つ瞬間に、1つだけ、一度だけ**。
+  // 文書: docs/team/proposals/2026-11-08_説明戦略_最初の4分と最初の30日.md
+
+  /// おかえりのときの一言。優先順に1つだけ。
+  String? _welcomeHint(Garden g, AwayReport r) => welcomeHintFor(g, r);
+
+  /// 近くで会えたときの一言。優先順に1つだけ。
+  String? _metHint(Garden g, List<MetBird> met) {
+    if (g.takeHint('first_meet')) {
+      // 最初の段で目覚ましを断った人にだけ、**もう1回だけ**添える。
+      final nudge = g.shownHints.contains('alarm_declined') &&
+          g.takeHint('alarm_nudge');
+      return nudge
+          ? t('🎙 Birds you meet up close sing on your radio. '
+              'You can also wake up to them.')
+          : t('🎙 Birds you meet up close sing on your radio.');
+    }
+    if (met.any((m) => (g.observed[m.id] ?? 0) >= 2) &&
+        g.takeHint('second_meet')) {
+      return t('🪶 The more you meet, the more they get used to you. '
+          'Once they trust you, you can name them.');
+    }
+    return null;
+  }
+
+  /// 名前の枠がちょうど開いた鳥(3・12・18回目)には、**その場で**聞く。
+  Future<void> _offerNames(Garden g, List<MetBird> met) async {
+    for (final m in met) {
+      final n = g.observed[m.id] ?? 0;
+      if (core.opensNicknameSlot(n) && g.canNickname(m.id) &&
+          mounted) {
+        if (await showNameDialog(context, g, m.id)) {
+          await maybeAskReview(g, justNamed: true);
+          await _save();
+        }
+        if (mounted) setState(() {});
+      }
     }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _awake.release();
     _ritual?.stop();
     super.dispose();
   }
@@ -169,8 +356,20 @@ class _GardenPageState extends State<GardenPage>
     widget.onChanged?.call(g);
   }
 
-  String _name(Map<String, dynamic> m, String id) =>
-      (m[id]?['english'] as String?) ?? id;
+  String _name(Map<String, dynamic> m, String id) => nameOf(m[id], id);
+
+  /// 一声(2秒)+ 録音者を一言。ラジオが鳴っている間は邪魔しない。
+  Future<void> _chirp(String birdId) async {
+    if (radioIsPlaying.value) return;
+    await playPreview(birdId, seconds: 2);
+    final line = creditLine(birdId);
+    if (line != null && mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+            content: Text(line), duration: const Duration(seconds: 2)));
+    }
+  }
 
   /// チップに載せる鳥の絵。ドット絵が無い種は、その鳥の色の小鳥で代える
   /// (虫の 🐛 と同じ役回り。ここでも枠組みの既定は使わない)。
@@ -201,7 +400,7 @@ class _GardenPageState extends State<GardenPage>
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             children: [
               Text(
-                'Plant  ${g.planted.length}/${g.maxPlants}',
+                '${t('Planted')}  ${g.planted.length}/${g.maxPlants}',
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -252,6 +451,8 @@ class _GardenPageState extends State<GardenPage>
     // この回が記録される儀式かどうかを、始めた時点で決める。
     _ritualCounts = g.ritualCounts;
     setState(() => _ritual = r);
+    // 耳を澄ましている間は画面を消さない(最長120秒。終わりで必ず外す)。
+    _awake.hold();
     await r.start(() {
       if (!mounted) return;
       setState(() {});
@@ -262,7 +463,7 @@ class _GardenPageState extends State<GardenPage>
       // 終わりが無いままだった(2026-08-20 実機で発覚)。
       // 数えるかどうかと、終わるかどうかは別の話。
       if (r.timedOut && _ritual != null) {
-        _stopListening();
+        _stopListening(RitualStop.timedOut);
         return;
       }
 
@@ -298,14 +499,25 @@ class _GardenPageState extends State<GardenPage>
       while (_metThisRitual.isNotEmpty && mounted) {
         final batch = List<MetBird>.from(_metThisRitual);
         _metThisRitual.clear();
-        await showMetBirdPopup(context, g, batch);
+        if (!mounted) break;
+        await showMetBirdPopup(context, g, batch, hint: _metHint(g, batch));
+        await _offerNames(g, batch);
       }
     } finally {
       _showingMet = false;
     }
   }
 
-  Future<void> _stopListening() async {
+  /// 耳を澄ますのを止める。**止まり方は [how] で受け取る**(2026-12-03)。
+  ///
+  /// 呼ぶのは3か所だけ: 120秒(`timedOut`)・「もういい」(`userStopped`)・
+  /// アプリが前面から外れた(`leftApp`)。会えても儀式は止まらない(ほかの鳥が来る)。
+  Future<void> _stopListening([RitualStop how = RitualStop.userStopped]) async {
+    // ⚠️ **画面を点けたままにする口は、どの終わり方でも最初に外す。**
+    // 下で板(出会いのポップアップ)を待つことがあるので、待つ前に外す。
+    _awake.release();
+    // 会えた鳥がいたか(ritualDoneFor を置くかの判断に使う。下で消す前に見る)。
+    final metAny = _ritual?.met.isNotEmpty ?? false;
     final flewOff = _ritual?.flewOff ?? const <String>{};
     // ⚠️ **板が出ている最中は、ここで新しく開かない。**
     // 90秒で畳むときに、まだ閉じられていない板の上へもう1枚重ねてしまい、
@@ -317,9 +529,10 @@ class _GardenPageState extends State<GardenPage>
     final g = _g;
     if (g != null) {
       g.metThisRitual.clear();
-      if (_ritualCounts) {
+      if (marksRitualDone(counts: _ritualCounts, how: how, metAny: metAny)) {
         // **この顔ぶれには、もう耳を澄ませた。** 同じ相手に繰り返して
         // 観察回数を水増しできないようにする(現行 ritual_done_for_residents)。
+        // ⚠️ 誰にも会えないままアプリが前面から外れた回は置かない(やり直せば記録される)。
         g.ritualDoneFor = g.visiting.toSet();
       }
       await _save();
@@ -327,14 +540,16 @@ class _GardenPageState extends State<GardenPage>
     if (mounted) setState(() => _ritual = null);
     if (g != null && met.isNotEmpty && mounted) {
       // 会えた瞬間に出し切れなかったぶん(板を出している最中に終わった等)。
-      await showMetBirdPopup(context, g, met);
+      await showMetBirdPopup(context, g, met, hint: _metHint(g, met));
+      await _offerNames(g, met);
+      await _save();
     } else if (flewOff.isNotEmpty && mounted) {
       // 会えないまま終わった回。**責めない言い方にする**(原則2)。
       // 失ったものは無く、もう一度押せばやり直せる。
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(flewOff.length == 1
-            ? 'It kept its distance today.'
-            : 'They kept their distance today.'),
+            ? t('It kept its distance today.')
+            : t('They kept their distance today.')),
       ));
     }
   }
@@ -345,7 +560,7 @@ class _GardenPageState extends State<GardenPage>
     final g = _g;
     if (g == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Garden')),
+        appBar: AppBar(title: Text(t('Garden'))),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -356,7 +571,8 @@ class _GardenPageState extends State<GardenPage>
     if (g.tutorialRunning) {
       final resolved = core.resolveTutorialStep(
         g.tutorialStep,
-        hasPlanted: g.planted.isNotEmpty,
+        // 2つ植えたら進む(機能の戦略 F1)。
+        hasPlanted: g.planted.length >= core.kTutorialPlants,
       );
       if (resolved != g.tutorialStep) {
         g.tutorialStep = resolved;
@@ -366,11 +582,28 @@ class _GardenPageState extends State<GardenPage>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Garden'),
+        // **開発版だけ**:見出しを長押しすると、留守を18時間ぶん進める。
+        // 宣伝素材を撮るとき、鳥が来るのを実時間で待たずに済ませるため
+        // (2026-11-17)。進め方そのものは本物の `catchUp` で、結果は作らない。
+        title: GestureDetector(
+          onLongPress: kDebugMode
+              ? () {
+                  g.lastSeenAt = (g.lastSeenAt ?? DateTime.now())
+                      .subtract(const Duration(hours: 18));
+                  _advance(g);
+                }
+              : null,
+          child: Text(t('Garden')),
+        ),
         actions: [
+          const LangButton(),
           // 端末を替えるときの控え。ふだんは押さないので、隅に小さく。
+          // **チュートリアル中は出さない**(2026-11-03)。Play の審査担当者が
+          // 案内の途中でここを開き、コード欄をログイン画面と判定して却下した。
+          // チュートリアルは「やることを1つに保つ」ので、ここも隠すのが筋。
+          if (!g.tutorialRunning)
           IconButton(
-            tooltip: 'Move your garden',
+            tooltip: t('Move your garden'),
             icon: const Icon(Icons.ios_share_rounded),
             onPressed: () => showTransferSheet(
               context,
@@ -386,40 +619,46 @@ class _GardenPageState extends State<GardenPage>
       body: Stack(
         children: [
           ListView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            // 情景は画面の幅いっぱい(左右の余白なし。設計 2026-12-02 §3)。
+            // 下の一覧は今までどおり左右 20px の余白(下の `_pad`)。
+            padding: const EdgeInsets.fromLTRB(0, 12, 0, 32),
             children: [
-              // ── ① 裏庭の情景。ここが庭の顔。 ──
-              // 餌台・リス・タカ・植生は、**選択とそのまま連動する**。
+              // ── ① 庭の情景。ここが庭の顔。 ──
+              // 先に描いた1枚の絵(土地ごと)と、その上のちびドットの鳥。
+              // 植えたものは情景に置かない(下の「植えたもの」の一覧に出る)。
               TreeScene(
+                scene: GardenSceneData.cached(g.sceneName ?? ''),
                 scare: _ritual?.scare,
-                plants: [
-                  for (final p in g.planted)
-                    (g.data.plants[p]?['icon'] as String?) ?? '🌱',
-                ],
-                feeder: g.feeders.isEmpty ? null : g.feeders.first,
-                hasSquirrel: g.chain.animals.isNotEmpty,
-                hasRaptor: g.chain.raptors.isNotEmpty,
+                // リスとタカは `feeder_chain` が「いる」と言うときだけ(`Garden.sceneAnimals`)。
+                hasSquirrel: g.sceneAnimals.squirrel,
+                hasRaptor: g.sceneAnimals.hawk,
+                // 土地のいちばん大きい鳥の枠(4羽まで重ならずに置ける場所を残すため)。
+                bound: g.landBirdBound,
                 birds: [
                   for (final b in g.visiting)
                     PerchedBird(
                       id: b,
-                      english: _name(g.data.birds, b),
+                      english: g.labelFor(b),
                       // 儀式のあいだは、いま止まっている枝をそのまま出す
                       depth: _ritual != null
                           ? Ritual.depthName(_ritual!.branch[b] ?? 0)
                           : g.depthOf(b),
-                      sprite: g.spriteFor(b),
+                      // 庭の鳥はちびドット(2026-11-29 ドット絵の戦略 C)。
+                      // 下のチップは今までどおり64pxの絵。
+                      chibi: g.chibiFor(b),
+                      dots: g.chibiSizeOf(b),
                       data: g.data.birds[b] as Map<String, dynamic>?,
                     ),
                 ],
               ),
+              ...<Widget>[
               const SizedBox(height: 12),
               // いま来ている鳥。**虫と同じ形**(絵 + 名前のチップ)で下に出す
               // (CEO 2026-08-16「land の鳥も insects みたいに名前とアイコンを
               // 下に出して」)。木の上の鳥は小さいので、ここで誰か分かる。
               if (g.visiting.isEmpty)
-                const Text(
-                  'No one yet.',
+                Text(
+                  t('No one yet.'),
                   style: TextStyle(color: kSub, fontSize: 15),
                 )
               else
@@ -428,9 +667,12 @@ class _GardenPageState extends State<GardenPage>
                   runSpacing: 8,
                   children: [
                     for (final b in g.visiting)
-                      Chip(
+                      // 押すと一声鳴く(軸 2026-11-13)。庭にいる鳥の声が庭から
+                      // 聞こえるのは自然。図鑑にも慣れにも**数えない**。
+                      ActionChip(
                         avatar: _birdAvatar(g, b),
-                        label: Text(_name(g.data.birds, b)),
+                        label: Text(g.labelFor(b)),
+                        onPressed: () => _chirp(b),
                       ),
                   ],
                 ),
@@ -445,25 +687,37 @@ class _GardenPageState extends State<GardenPage>
               // 押し続けさせない。待っていれば、鳥のほうから近づいてくる。
               if (g.visiting.isNotEmpty) ...[
                 FilledButton.icon(
-                  onPressed: _ritual == null ? _listen : _stopListening,
+                  onPressed: _ritual == null
+                      ? _listen
+                      : () => _stopListening(RitualStop.userStopped),
                   icon: Icon(
                     _ritual == null ? Icons.hearing : Icons.stop_rounded,
                     size: 26,
                   ),
-                  label: Text(_ritual == null ? 'Listen closely' : 'Enough'),
+                  label: Text(_ritual == null ? t('Listen closely') : t('Enough')),
                 ),
                 // 眺めるのはいつでもできる。**記録にならない**時だけ、静かに断る。
                 if (!g.ritualCounts)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 8),
                     child: Text(
-                      "🌙 You've listened closely enough for today. "
-                      'When a new bird comes, you can go and meet it again.',
+                      t("🌙 You've listened closely enough for today. "
+                      'When a new bird comes, you can go and meet it again.'),
                       style: TextStyle(fontSize: 12, height: 1.4, color: kSub),
                     ),
                   ),
               ],
               const SizedBox(height: 20),
+
+              // ── きょうの一羽(戦略 統合版 P1)──
+              // 1日1問の鳴き声の当てっこ。案内の途中は出さない。
+              if (!g.tutorialRunning) ...[
+                DailyBirdCard(g, onChanged: () async {
+                  await _save();
+                  if (mounted) setState(() {});
+                }),
+                const SizedBox(height: 20),
+              ],
 
               // ── ② 留守のあいだの出来事 ──
               // **ここには出さない。ポップアップにだけ出す**(CEO 2026-08-16
@@ -471,7 +725,7 @@ class _GardenPageState extends State<GardenPage>
               // 庭に常設すると、痩せたことをずっと突きつけることになる。
 
               // ── ③ 土地 ──
-              const _Label('Your land'),
+              _Label(t('Your land')),
               Wrap(
                 key: _landKey,
                 spacing: 10,
@@ -479,10 +733,11 @@ class _GardenPageState extends State<GardenPage>
                   for (final id in g.data.biomes.keys)
                     ChoiceChip(
                       label: Text(
-                        (g.data.biomes[id]?['name_en'] as String?) ?? id,
+                        nameOf(g.data.biomes[id], id, enKey: 'name_en'),
                       ),
                       selected: g.biomeId == id,
                       onSelected: (_) async {
+                        final firstPick = g.tutorialStep == 0;
                         setState(() {
                           g.setBiome(id);
                           // 案内中は、土地を選んだ時点で次へ(「次へ」は出さない)。
@@ -491,6 +746,13 @@ class _GardenPageState extends State<GardenPage>
                           }
                         });
                         await _save();
+                        // **最初の60秒で軸を聴かせる**(2026-11-13)。土地を選んだ
+                        // 直後に、その土地の代表の鳥が3秒鳴く。試聴なので
+                        // 図鑑にも慣れにも数えない。
+                        if (firstPick) {
+                          final sig = kSignatureBird[id];
+                          if (sig != null) playPreview(sig, seconds: 3);
+                        }
                       },
                     ),
                 ],
@@ -503,20 +765,20 @@ class _GardenPageState extends State<GardenPage>
               Row(
                 children: [
                   Expanded(
-                    child: _Label('Plant  ${g.planted.length}/${g.maxPlants}'),
+                    child: _Label('${t('Planted')}  ${g.planted.length}/${g.maxPlants}'),
                   ),
                   if (g.planted.length < g.maxPlants)
                     TextButton.icon(
                       key: _plantKey,
                       onPressed: () => _openPlantPicker(g),
                       icon: const Icon(Icons.add, size: 20),
-                      label: const Text('Add'),
+                      label: Text(t('Add')),
                     ),
                 ],
               ),
               if (g.planted.isEmpty)
                 Text(
-                  'Nothing planted yet.',
+                  t('Nothing planted yet.'),
                   style: TextStyle(color: kSub, fontSize: 14),
                 )
               else
@@ -538,75 +800,23 @@ class _GardenPageState extends State<GardenPage>
                   ],
                 ),
 
-              // ── 餌台 ──
-              // 開放型を置くとリスが届き、リスがタカを呼び、臆病な鳥が来にくくなる。
-              // かご型ならリスは届かない。**これが唯一の駆け引き**で、罰ではなく選択。
-              const SizedBox(height: 20),
-              const _Label('Feeder'),
-              Wrap(
-                spacing: 10,
-                children: [
-                  for (final f in ['feeder_open', 'feeder_cage'])
-                    ChoiceChip(
-                      label: Text(core.kFeeders[f]!['english'] as String),
-                      selected: g.feeders.contains(f),
-                      onSelected: (on) async {
-                        setState(() => g.setFeeder(on ? f : null));
-                        await _save();
-                      },
-                    ),
-                ],
-              ),
-              // ⚠️ **説明文は置かない**(CEO 2026-08-20「説明良くわからん、
-              // 文字多いし消していい」)。何が起きているかは庭の絵に出る —
-              // 開放型を選べばリスと鷹が現れ、かご型なら現れない。
-              // 効きの中身は feeder_chain の doc にある。
-              // **短く。種名は絵文字で代用**(CEO 2026-08-16)。
-              // 何が起きているかは庭の絵に出ているので、文はひとことでいい。
-              if (g.chain.raptors.isNotEmpty)
-                const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: Text(
-                    'The squirrel drew a hawk. '
-                    'Shy birds keep their distance.',
-                    style: TextStyle(fontSize: 13, height: 1.4, color: kSub),
-                  ),
-                )
-              else if (g.chain.animals.isNotEmpty)
-                const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: Text(
-                    'A squirrel is taking the seed.',
-                    style: TextStyle(fontSize: 13, color: kSub),
-                  ),
-                ),
-
+              // ── 餌台は画面から外した(2026-11-17 シンプル化)──
+              // 開放型/かご型の駆け引き(リス → タカ → 臆病な鳥が来にくい)は
+              // 正しく作られているが、「植える → 鳥が来る → 本物の声」の一本を
+              // 見えにくくしていた。仕組み(`feeder_chain`)は core に残してある。
               // 湧いている虫。鳥が来る理由そのものなので、庭にも出す。
+              // **種名は出さず、アイコン数個で「虫がいる」だけ**(CEO 2026-11-29
+              // 「虫は区別いらない、出すとしても数種類のアイコン程度」)。
+              // 食物網の計算(`engine.dart`)と食物網の画面はそのまま。
               if (web.insects.isNotEmpty) ...[
                 const SizedBox(height: 20),
-                const _Label('Insects'),
-                Wrap(
-                  key: _insectKey,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final i in web.insects.keys)
-                      Chip(
-                        avatar: const Text('🐛'),
-                        label: Text(_name(g.data.insects, i)),
-                      ),
-                  ],
-                ),
+                _Label(t('Insects')),
+                GardenInsects(web.insects.length, key: _insectKey),
               ],
 
-              // ── 今日の道具(広告リワード) ──
-              // 見なくても通常の到来確率は変わらない。6時間で消える(原則1)。
-              // チュートリアル中は出さない — やることを1つに保つ。
-              if (ads.kAdsEnabled && !g.tutorialRunning) ...[
-                const SizedBox(height: 20),
-                _todayTool(g),
-              ],
-
+              // ── 今日の道具(広告リワード)も、いまは出さない(2026-11-17)──
+              // 選択肢を減らして軸を見せるため。`_todayTool` は残してあり、
+              // 戻すときはここで呼べばよい。
               // ホーム下部の静かなバナー1枚。ラジオが鳴っている間は出ない(原則3)。
               const SizedBox(height: 16),
               Center(
@@ -616,6 +826,7 @@ class _GardenPageState extends State<GardenPage>
                       ads.QuietBanner(radioPlaying: playing),
                 ),
               ),
+              ].map(_pad),
             ],
           ),
 
@@ -626,24 +837,40 @@ class _GardenPageState extends State<GardenPage>
     );
   }
 
+  /// 情景の下の一覧は、今までどおり左右 20px の余白(情景だけ幅いっぱい)。
+  static Widget _pad(Widget w) =>
+      Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: w);
+
   /// 今日の道具。**押さなくても何も損しない**ことが見て分かる置き方にする。
   ///
   ///  - 効いている間 → 何が効いていて、あと何時間かだけ出す(ボタンは出さない)
   ///  - 今日もう受け取った → 静かに「また明日」
   ///  - 候補が無い(餌台が無い等) → `itemUnavailableReason` の事実だけ出す
+  // ignore: unused_element
   Widget _todayTool(Garden g) {
+    final ja = L10n.lang.value == Lang.ja;
+    const sub = TextStyle(fontSize: 13, height: 1.4, color: kSub);
     final active = core.itemIsActive(g.itemPlacement);
     if (active) {
       final id = g.itemPlacement!.itemId;
       final hours = core.itemHoursRemaining(g.itemPlacement).ceil();
+      final name = t(core.kItemNames[id]!);
       return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(core.kGardenItems[id]!.emoji, style: const TextStyle(fontSize: 20)),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              '${core.kItemNames[id]} — ${hours}h left',
-              style: const TextStyle(fontSize: 13, color: kSub),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(ja ? itemLeftJa(name, hours) : '$name — ${hours}h left',
+                    style: sub),
+                // 何が効いているのかを、効いているあいだ見えるようにする。
+                if (ads.kItemEffects[id] != null)
+                  Text(t(ads.kItemEffects[id]!),
+                      style: sub.copyWith(fontSize: 12)),
+              ],
             ),
           ),
         ],
@@ -651,26 +878,54 @@ class _GardenPageState extends State<GardenPage>
     }
 
     if (ads.hasClaimedToday(g.lastItemClaimDay)) {
-      return const Text("Today's tool is used up. Another one tomorrow.",
-          style: TextStyle(fontSize: 13, color: kSub));
+      return Text(t("Today's tool is used up. Another one tomorrow."),
+          style: sub);
     }
 
     final pool = ads.offeredItems(g.biomeId, g.data.birds, g.feeders);
     if (pool.isEmpty) {
       // 何が足りないかを事実として言う。責める言い方にしない(原則2)。
+      final it = core.kGardenItems['feeder']!;
       return Text(
-        core.itemUnavailableReason('feeder', g.biomeId, g.data.birds),
-        style: const TextStyle(fontSize: 13, color: kSub),
+        ja
+            ? itemUnavailableJa('feeder', it.emoji, t(core.kItemNames['feeder']!))
+            : core.itemUnavailableReason('feeder', g.biomeId, g.data.birds),
+        style: sub,
       );
     }
 
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: OutlinedButton.icon(
-        icon: const Text('🎁'),
-        label: const Text('A tool for today'),
-        onPressed: _busy ? null : () => _claimTool(g),
-      ),
+    // 押す前に「何が起きるか」と「押さなくても損しない」を言っておく(原則1)。
+    // 候補は**いまこの庭で選べるものだけ**見せる — 届かないものを並べない。
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        OutlinedButton.icon(
+          icon: const Text('🎁'),
+          label: Text(t('A tool for today')),
+          onPressed: _busy ? null : () => _claimTool(g),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          t('Watch a short ad and one tool is set out in your garden for 6 hours. '
+              'Once a day. Skipping it changes nothing — '
+              'the voices, the radio and your guide stay just the same.'),
+          style: sub.copyWith(fontSize: 12),
+        ),
+        if (pool.length > 1) ...[
+          const SizedBox(height: 6),
+          Text(t('One of these, picked at random:'),
+              style: sub.copyWith(fontSize: 12)),
+        ],
+        for (final id in pool)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              '${core.kGardenItems[id]!.emoji} ${t(core.kItemNames[id]!)} — '
+              '${t(ads.kItemEffects[id] ?? '')}',
+              style: sub.copyWith(fontSize: 12),
+            ),
+          ),
+      ],
     );
   }
 
@@ -683,8 +938,8 @@ class _GardenPageState extends State<GardenPage>
     if (!mounted) return;
     setState(() => _busy = false);
     if (r != ads.AdResult.success) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('No tool this time. It will be here tomorrow too.'),
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(t('No tool this time. It will be here tomorrow too.')),
       ));
       return;
     }
@@ -697,9 +952,12 @@ class _GardenPageState extends State<GardenPage>
     });
     await _save();
     if (!mounted) return;
+    final emoji = core.kGardenItems[id]!.emoji;
+    final name = t(core.kItemNames[id]!);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('${core.kGardenItems[id]!.emoji} '
-          '${core.kItemNames[id]} — for the next 6 hours.'),
+      content: Text(L10n.lang.value == Lang.ja
+          ? itemPlacedJa(emoji, name)
+          : '$emoji $name — for the next 6 hours.'),
     ));
   }
 
@@ -720,17 +978,87 @@ class _GardenPageState extends State<GardenPage>
       _ => null,
     };
 
+    Future<void> advance() async {
+      setState(() => g.tutorialStep = core.advanceTutorialStep(step));
+      await _save();
+    }
+
+    // ── 最後の段は差し替える(説明戦略 2026-11-08)──
+    // 前は「Now close the app」で終わっていた。体験が尻切れになるうえ、
+    // **次に戻ってくる理由を何も渡していなかった**。目覚ましを1回だけ勧める。
+    // 断っても何も失わない(原則1・2)。
+    if (step == core.kTutorialSteps - 1) {
+      return TutorialOverlay(
+        title: 'Birds come slowly',
+        body: 'Every few hours, someone stops by. '
+            'Want to wake up to birdsong tomorrow morning?',
+        nextLabel: 'Set a birdsong alarm',
+        onNext: () async {
+          g.takeHint('alarm_accepted');
+          await advance();
+          widget.onOpenAlarm?.call();
+        },
+        secondaryLabel: 'Later',
+        onSecondary: () async {
+          g.takeHint('alarm_declined');
+          await advance();
+        },
+      );
+    }
+
+    // 「何か植える」の段だけ、いま鳴っている試聴が誰の録音かを添える。
+    // ⚠️ **先に訳してから**つなげる。つないだ文は辞書に無いので、後で訳すと
+    // 英語のまま出ていた(2.0.8〜2.0.9 で、日本語の人に植える段の本文が英語だった。
+    // 2026-11-19 実機で発覚)。
+    var body = t(content.body);
+    if (step == 1) {
+      final sig = kSignatureBird[g.biomeId];
+      final line = sig == null ? null : creditLine(sig);
+      if (line != null) {
+        body = '$body\n\n${t("A bird of this land, singing.")} $line';
+      }
+    }
     return TutorialOverlay(
       targetKey: target,
       title: content.title,
-      body: content.body,
+      body: body,
       nextLabel: content.nextLabel,
-      onNext: content.nextLabel == null
-          ? null
-          : () async {
-              setState(() => g.tutorialStep = core.advanceTutorialStep(step));
-              await _save();
-            },
+      onNext: content.nextLabel == null ? null : advance,
+    );
+  }
+}
+
+/// 庭の虫のアイコン。**種を表さない**「虫」の印(チョウ・ハチ・甲虫)。
+const List<String> kInsectIcons = ['🦋', '🐝', '🐞'];
+
+/// 食物網の虫の数 → 庭に出すアイコン(最大3つ)。0匹なら空(何も出さない)。
+/// 画面の外に出してあるのは、試験(ゼロ状態)から呼ぶため。
+List<String> insectIconsFor(int insectCount) =>
+    kInsectIcons.take(insectCount.clamp(0, kInsectIcons.length)).toList();
+
+/// 庭の「虫がいる」。種名は出さない(押しても何も起きない。数えない)。
+class GardenInsects extends StatelessWidget {
+  /// 食物網にいる虫の数(`FoodWeb.insects.length`)。
+  final int count;
+  const GardenInsects(this.count, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final icons = insectIconsFor(count);
+    if (icons.isEmpty) return const SizedBox.shrink();
+    return Semantics(
+      label: t('Insects have come to your garden.'),
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final i in icons)
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: Text(i, style: const TextStyle(fontSize: 22)),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -751,4 +1079,33 @@ class _Label extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// おかえりのときの一言。優先順に1つだけ(説明戦略 2026-11-08 / 毎日続く仕組み D4)。
+/// 画面の外に出してあるのは、試験から呼ぶため。
+String? welcomeHintFor(Garden g, AwayReport r) {
+  if (r.arrivals.isNotEmpty && g.takeHint('first_arrival')) {
+    return t('👂 Listen closely, and they may come right up to you.');
+  }
+  if (core.gardenFamiliarityLevel(g.openDays) >= 1 &&
+      g.takeHint('familiar_lv1')) {
+    return t('🌿 Your garden is settling in. Rare birds come a little more often now.');
+  }
+  // ── 積み上がりを見せる(毎日続く仕組み D4、CEO 2026-11-19)──
+  // 段が上がった瞬間・節目に届いた瞬間に、一度だけ。**合計なので休んでも減らない。**
+  final lv = core.gardenFamiliarityLevel(g.openDays);
+  if (lv >= 2 && g.takeHint('familiar_lv$lv')) {
+    return familiarLevelLine(lv);
+  }
+  for (final b in g.visiting) {
+    final tier = core.badgeForDays(g.birdDays[b]);
+    if (tier != null && g.takeHint('badge_${b}_${tier.threshold}')) {
+      return badgeMomentLine(g.labelFor(b), tier.threshold, tier.icon);
+    }
+  }
+  if (g.staleVisits >= 5 && g.takeHint('plant_variety')) {
+    return t('🌱 Plant something different, and different birds will come. '
+        'See "Who eats what" in the Guide.');
+  }
+  return null;
 }

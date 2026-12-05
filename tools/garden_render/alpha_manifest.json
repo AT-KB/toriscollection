@@ -1,0 +1,13 @@
+{
+ "island_tree_01_leaves": "island_tree_01/textures/island_tree_01_leaves_alpha_1k.jpg",
+ "grass_medium_01": "grass_medium_01/textures/grass_medium_01_alpha_1k.jpg",
+ "moss_01": "moss_01/textures/moss_01_alpha_1k.jpg",
+ "fern_02": "fern_02/textures/fern_02_alpha_1k.jpg",
+ "shrub_03": "shrub_03/textures/shrub_03_alpha_1k.jpg",
+ "island_tree_02_leaves": "island_tree_02/textures/island_tree_02_leaves_alpha_1k.jpg",
+ "shrub_01": "shrub_01/textures/shrub_01_alpha_1k.jpg",
+ "shrub_02": "shrub_02/textures/shrub_02_alpha_1k.jpg",
+ "shrub_04": "shrub_04/textures/shrub_04_alpha_1k.jpg",
+ "grass_bermuda_01": "grass_bermuda_01/textures/grass_bermuda_01_alpha_1k.jpg",
+ "fir_sapling_twigs": "fir_sapling/textures/fir_sapling_twigs_alpha_1k.jpg"
+}
