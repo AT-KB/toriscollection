@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head><body>
+<canvas id="c"></canvas>
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/",
+"three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/",
+"postprocessing":"https://cdn.jsdelivr.net/npm/postprocessing@6.36.4/build/index.js",
+"n8ao":"https://cdn.jsdelivr.net/npm/n8ao@1.9.4/dist/N8AO.js",
+"three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js"}}</script>
+<script type="module">
+// Offline still of the Charlotte backyard for the app: scanned CC0 assets (Poly Haven), HDRI sky light, soft sun shadows, AO, depth of field.
+// Pixel birds are NOT drawn here; only their shadows are (invisible shadow-caster cards). The crisp sprites are pasted afterwards.
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { Water } from "three/addons/objects/Water.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect, HueSaturationEffect, BrightnessContrastEffect } from "postprocessing";
+import { N8AOPostPass } from "n8ao";
+import { computeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
+
+const Q = new URLSearchParams(location.search);
+const OUT_W = +(Q.get("w") || 1080), OUT_H = +(Q.get("h") || 1920), SS = +(Q.get("ss") || 2), W = OUT_W * SS, H = OUT_H * SS;
+// mode=app: background only (no bird shadows) plus every place a bird can stand, for the app to place its own birds
+const APP = true;   // this page only makes the app picture
+const FOV = +(Q.get("fov") || 55), CAM = JSON.parse(Q.get("cam") || "[0.3,1.8,9.5]"), LOOK = JSON.parse(Q.get("look") || "[0.3,2.2,0]");
+const FOCUS = +(Q.get("focus") || 9), FRANGE = +(Q.get("frange") || 6), BOKEH = +(Q.get("bokeh") || 3.0);
+const SUN = JSON.parse(Q.get("sun") || "[0.9,0.42]"), HDRI = Q.get("hdri") || "kloofendal_48d_partly_cloudy_puresky", SUNC = Q.get("sunc") || "fff1dc";          // wanted sun direction seen from the camera frame (x right, z toward the camera)
+const ENV = +(Q.get("env") || 1.0), SUNI = +(Q.get("suni") || 9), EXPO = +(Q.get("expo") || 0), BG = +(Q.get("bg") || 1.0), TINT = Q.get("tint") || "6f9e55";
+const LOG = []; const log = (...a) => { LOG.push(a.join(" ")); console.log(...a); };
+let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+window.onerror = (m) => { window.__result = { error: String(m), log: LOG }; };
+try {
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, stencil: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = !Q.get("noshadow"); renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+{ const gl = renderer.getContext(), d = gl.getExtension("WEBGL_debug_renderer_info"); log("gpu", d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : "?"); }
+
+const scene = new THREE.Scene(), world = new THREE.Group(); scene.add(world);
+const camera = new THREE.PerspectiveCamera(FOV, OUT_W / OUT_H, 0.1, 500); world.add(camera);
+camera.position.set(...CAM); camera.lookAt(...LOOK);
+
+// ---------- sky: HDRI light and background; find its sun and turn the garden so the sun comes from the wanted side ----------
+const hdr = await new RGBELoader().setDataType(THREE.FloatType).loadAsync(`assets/${HDRI}_2k.hdr`);
+hdr.mapping = THREE.EquirectangularReflectionMapping;
+let sunTex; { const { data, width: w, height: h } = hdr.image; let best = -1, bi = 0;
+  for (let i = 0; i < w * h; i++) { const l = data[i * 4] * 0.2126 + data[i * 4 + 1] * 0.7152 + data[i * 4 + 2] * 0.0722; if (l > best) { best = l; bi = i; } }
+  const x = bi % w, y = (bi / w) | 0, u = (x + 0.5) / w, v = 1 - (y + 0.5) / h, th = (u - 0.5) * 2 * Math.PI, lat = (v - 0.5) * Math.PI;
+  sunTex = new THREE.Vector3(Math.cos(th) * Math.cos(lat), Math.sin(lat), Math.sin(th) * Math.cos(lat)); log("hdri sun", sunTex.toArray().map(n => n.toFixed(2)).join(","), "elev", (lat * 180 / Math.PI).toFixed(1), "peak", best.toFixed(0)); }
+scene.environment = hdr; scene.background = hdr; scene.environmentIntensity = ENV; scene.backgroundIntensity = BG;
+const phi = v => Math.atan2(v.x, v.z), alpha = phi(sunTex) - Math.atan2(SUN[0], SUN[1]);
+world.rotation.y = alpha; world.updateMatrixWorld(true);
+const sun = new THREE.DirectionalLight(new THREE.Color("#" + SUNC), SUNI); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 140 });
+sun.shadow.bias = -0.00015; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
+scene.add(sun, sun.target);
+scene.fog = new THREE.FogExp2(0xc4d2dc, +(Q.get("fog") || 0.0125));
+
+// ---------- loaders and helpers ----------
+const gltf = new GLTFLoader(), TL = new THREE.TextureLoader();
+const ALPHA = await (await fetch("alpha_manifest.json")).json(), alphaTex = {};
+for (const [mat, rel] of Object.entries(ALPHA)) { const t = await TL.loadAsync("assets/" + rel); t.flipY = false; t.anisotropy = 8; alphaTex[mat] = t; }
+async function model(id) { const g = await gltf.loadAsync(`assets/${id}/${id}_1k.gltf`); g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; fixMat(o.material); } }); return g.scene; }
+function fixMat(m) { if (alphaTex[m.name]) { m.alphaMap = alphaTex[m.name]; m.needsUpdate = true; } noMipMat(m); if (m.transparent || m.alphaTest > 0 || alphaTex[m.name]) { m.transparent = false; m.alphaTest = 0.5; m.depthWrite = true; m.side = THREE.DoubleSide; } }
+async function texSet(name, rep, color) {
+  const [map, nor, rough] = await Promise.all(["diff", "nor", "rough"].map(k => TL.loadAsync(`assets/tex/${name}_${k}_2k.jpg`)));
+  for (const t of [map, nor, rough]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 16; }
+  map.colorSpace = THREE.SRGBColorSpace; [map, nor, rough].forEach(noMip);
+  return new THREE.MeshStandardMaterial({ map, normalMap: nor, roughnessMap: rough, color, roughness: 1 });
+}
+const NOMIP = Q.get("mip") !== "1", TEXKEYS = ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "alphaMap", "emissiveMap", "specularColorMap", "specularIntensityMap"];
+const mipDone = new WeakSet();
+function noMip(t, keepCoverage) {
+  if (!t || mipDone.has(t) || !t.image || !t.image.width) return t; mipDone.add(t);
+  let w = t.image.width, h = t.image.height; const c0 = document.createElement("canvas"); c0.width = w; c0.height = h; c0.getContext("2d").drawImage(t.image, 0, 0);
+  const levels = [c0]; const cov = c => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 1; i < d.length; i += 4) if (d[i] >= 128) n++; return n / (d.length / 4); };
+  const target = keepCoverage ? cov(c0) : 0;
+  while (w > 1 || h > 1) {
+    const nw = Math.max(1, w >> 1), nh = Math.max(1, h >> 1), c = document.createElement("canvas"); c.width = nw; c.height = nh;
+    const g = c.getContext("2d"); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(levels[levels.length - 1], 0, 0, nw, nh);
+    if (keepCoverage && nw >= 4) {   // scale this level's values so the share of texels passing alphaTest stays as at full size
+      const id = g.getImageData(0, 0, nw, nh), d = id.data; let lo = 1, hi = 8;
+      for (let it = 0; it < 12; it++) { const m = (lo + hi) / 2; let n = 0; for (let i = 1; i < d.length; i += 4) if (d[i] * m >= 128) n++; if (n / (d.length / 4) < target) lo = m; else hi = m; }
+      const sc = (lo + hi) / 2; for (let i = 0; i < d.length; i += 4) { d[i] = Math.min(255, d[i] * sc); d[i + 1] = Math.min(255, d[i + 1] * sc); d[i + 2] = Math.min(255, d[i + 2] * sc); }
+      g.putImageData(id, 0, 0);
+    }
+    levels.push(c); w = nw; h = nh;
+  }
+  t.mipmaps = levels; t.generateMipmaps = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.needsUpdate = true; return t;
+}
+function noMipMat(m) { for (const k of TEXKEYS) noMip(m[k], k === "alphaMap"); }
+function meshesOf(root, re) { const out = []; root.traverse(o => { if (o.isMesh && (!re || re.test(o.name))) out.push(o); }); return out; }
+function scatter(geoms, mat, n, place) {   // instanced copies of a few variant geometries
+  const per = Math.ceil(n / geoms.length), m4 = new THREE.Matrix4(), out = [];
+  for (const g of geoms) { const im = new THREE.InstancedMesh(g, mat, per); im.castShadow = im.receiveShadow = true; let k = 0;
+    while (k < per) { const t = place(); if (!t) continue; m4.compose(t.p, t.q, t.s); im.setMatrixAt(k++, m4); } world.add(im); out.push(im); }
+  return out;
+}
+const Y = new THREE.Vector3(0, 1, 0);
+const qy = a => new THREE.Quaternion().setFromAxisAngle(Y, a);
+
+// ---------- Charlotte backyard (North Carolina): a lawn, an open platform feeder on a post, a picnic table, a planted border of
+// clipped shrubs, a shade tree; woods behind. No fence (CEO 2026-08-16 "フェンス要らない"), no house, no person.
+// One picture: no time of day, no seasons (CEO 2026-12-02).
+const lawn = await texSet("leafy_grass", 46, new THREE.Color("#" + TINT));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), lawn); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
+for (const [z, base, amp, col] of [[-95, 8, 4, 0x46613f], [-150, 15, 6, 0x5d7a70]]) {
+  const sh = new THREE.Shape(), ph = R() * 10; sh.moveTo(-600, -5);
+  for (let x = -600; x <= 600; x += 4) sh.lineTo(x, base + amp * (0.55 * Math.sin(x * 0.012 + ph) + 0.3 * Math.sin(x * 0.031 + ph * 2) + 0.15 * Math.sin(x * 0.083 + ph * 3)) + Math.abs(Math.sin(x * 0.6 + ph)) * 0.9);
+  sh.lineTo(600, -5); sh.closePath();
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshStandardMaterial({ color: col, roughness: 1 })); m.position.z = z; world.add(m);
+}
+const hOf = o => new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).y;
+// wood with the same texel size on every face, so a small board shows planks of the right size
+function woodBox(w, h, d, mat, tile = 1.0) {
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) { const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile); }
+  const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
+}
+
+// ---------- the shade tree (right), the woods behind (two tree shapes, species not told apart) ----------
+const tree = await model("island_tree_02"); tree.scale.setScalar(+(Q.get("treeh") || 8.5) / hOf(tree)); tree.position.set(...JSON.parse(Q.get("treep") || "[2.05,-0.1,-3.9]")); tree.rotation.y = 1.1; world.add(tree);
+const treeB = await model("island_tree_01"), HB = hOf(treeB), HA = hOf(tree) / tree.scale.x;
+const woods = [];
+for (let row = 0; row < 3; row++) for (let i = 0; i < 10; i++) {
+  const a = (i + row) % 3 !== 0, t = (a ? tree : treeB).clone(), h = 8 + R() * 6 + row * 2.5, k = h / (a ? HA : HB), st = 0.85 + R() * 0.3;
+  t.scale.set(k * st, k, k * st); t.position.set(-40 + i * 8.2 + row * 3.5 + (R() - 0.5) * 3, -0.15, -44 - row * 8 - R() * 5); t.rotation.y = R() * 6.28; if (Q.get("oldwoods")) { world.add(t); woods.push(t); } }   // the woods are drawn as crowns below; the random numbers are still drawn so nothing else moves
+// a second tree on the left, behind the border: an open crown with branches a bird can be seen on (CEO 12/06「木の中にとまるポイントが少なすぎ」)
+const tree2 = treeB.clone(); tree2.scale.setScalar(+(Q.get("tree2h") || 6.5) / HB); tree2.position.set(...JSON.parse(Q.get("tree2p") || "[-3.3,-0.1,-4.4]")); tree2.rotation.y = 2.2; world.add(tree2);
+const shrubTall = await model("shrub_02"), shrubLow = await model("shrub_04"), flowers = await model("shrub_01");
+for (let i = 0; i < 40; i++) { const s = (i % 2 ? shrubTall : shrubLow).clone(), k = i % 2 ? 1.2 + R() * 0.8 : 4 + R() * 3; s.scale.setScalar(k); s.position.set(-40 + i * 2.1 + (R() - 0.5) * 1.5, 0, -39 - R() * 3); s.rotation.y = R() * 6.28; if (Q.get("oldwoods")) world.add(s); }
+
+// ---------- the planted border along the back: mulch, clipped round shrubs (moss sprigs on a dome), flowers, tall grasses ----------
+const bedZ = x => -5.4 + 0.45 * Math.sin(x * 0.42 + 1.0);
+{ const pm = await texSet("forest_ground_04", 1, 0x8a7058); for (const k of ["map", "normalMap", "roughnessMap"]) pm[k].repeat.set(9, 1.3);
+  const c = document.createElement("canvas"); c.width = 16; c.height = 64; const g = c.getContext("2d");
+  for (let y = 0; y < 64; y++) { const a = Math.max(0, Math.min(1, (0.5 - Math.abs(y / 63 - 0.5)) / 0.18)); for (let x = 0; x < 16; x++) { const v = Math.max(0, Math.min(1, a + (R() - 0.5) * 0.3)) * 255 | 0; g.fillStyle = "rgb(" + v + "," + v + "," + v + ")"; g.fillRect(x, y, 1, 1); } }
+  const am = new THREE.CanvasTexture(c); noMip(am);
+  Object.assign(pm, { alphaMap: am, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  const geo = new THREE.PlaneGeometry(20, 2.8, 80, 1); geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i); pos.setZ(i, pos.getZ(i) + bedZ(x)); pos.setY(i, 0.008); }
+  geo.computeVertexNormals(); const bed = new THREE.Mesh(geo, pm); bed.receiveShadow = true; world.add(bed); }
+const mossM = await model("moss_01"), sprigs = meshesOf(mossM).map(m => m.geometry), sprigMat = meshesOf(mossM)[0].material;
+const DOMES = [];
+for (let i = 0; i < 8; i++) { const x = -7.5 + i * 2.05 + (R() - 0.5) * 0.5; DOMES.push({ x, z: bedZ(x) - 0.2 + (R() - 0.5) * 0.3, r: 0.42 + R() * 0.22 }); }
+DOMES.push({ x: -1.6, z: 5.0, r: 0.42 });
+DOMES.push({ x: 1.35, z: -2.85, r: 0.55 });   // a clipped shrub at the foot of the shade tree: lawn → shrub → low branch, in small hops (CEO 12/06)   // one clipped shrub near you, on the feeder side of the lawn
+// tall shrubs behind the border (2-3 m, like hollies and camellias): they hide the trunks of the woods, so it does not read as an orchard
+const TALL = [];
+for (let i = 0, x = -10.5; i < 12; i++) { x += 1.5 + R() * 1.4; if (i === 4 || i === 8) { x += 1.6; continue; } TALL.push({ x, z: bedZ(x) - 1.4 - R() * 1.1, r: 0.7 + R() * 0.7, h: 1.5 + R() * 1.7 }); }
+for (const md of DOMES) scatter(sprigs, sprigMat, Math.round(5200 * md.r * md.r), () => {
+  const u = R() * Math.PI * 2, v = Math.acos(1 - 1.15 * R()), n = new THREE.Vector3(Math.sin(v) * Math.cos(u), Math.cos(v), Math.sin(v) * Math.sin(u));
+  const p = new THREE.Vector3(md.x + n.x * md.r, Math.max(0, n.y * md.r * 0.85) + 0.02, md.z + n.z * md.r);
+  const q = new THREE.Quaternion().setFromUnitVectors(Y, n).multiply(qy(R() * 6.28)), k = 4.5 + R() * 2.5; return { p, q, s: new THREE.Vector3(k, k, k) }; });
+for (const md of TALL) scatter(sprigs, sprigMat, Math.round(3000 * md.r * md.h), () => {
+  const u = R() * Math.PI * 2, v = Math.acos(1 - 1.1 * R()), n = new THREE.Vector3(Math.sin(v) * Math.cos(u), Math.cos(v), Math.sin(v) * Math.sin(u));
+  const p = new THREE.Vector3(md.x + n.x * md.r, Math.max(0, n.y * md.h) + 0.02, md.z + n.z * md.r);
+  const q = new THREE.Quaternion().setFromUnitVectors(Y, n).multiply(qy(R() * 6.28)), k = 5 + R() * 3; return { p, q, s: new THREE.Vector3(k, k, k) }; });
+for (let i = 0; i < 9; i++) { const x = -6.6 + i * 1.6 + (R() - 0.5) * 0.4, f = flowers.clone(), k = 1.2 + R() * 0.5; f.scale.setScalar(k); f.position.set(x, 0, bedZ(x) + 0.75 + (R() - 0.5) * 0.2); f.rotation.y = (R() - 0.5) * 0.6; world.add(f); }
+for (let i = 0; i < 6; i++) { const x = -7 + i * 2.9 + (R() - 0.5), s = shrubTall.clone(), k = 0.55 + R() * 0.25; s.scale.setScalar(k); s.position.set(x, 0, bedZ(x) - 0.8); s.rotation.y = R() * 6.28; world.add(s); }
+
+// ---------- the feeder: an open tray of seed on a wooden post (squirrels reach it; that is the point of feeder_chain) ----------
+const FEED = JSON.parse(Q.get("feed") || "[-0.75,3.7]"), TOP = +(Q.get("feedh") || 1.0);
+const plank = await texSet("brown_planks_04", 1, 0xc8b090), postWood = await texSet("old_planks_02", 1, 0xa89078);
+const feeder = new THREE.Group(); feeder.position.set(FEED[0], 0, FEED[1]); feeder.rotation.y = 0.3; world.add(feeder);
+{ const post = woodBox(0.09, TOP, 0.09, postWood, 0.7); post.position.y = TOP / 2; feeder.add(post);
+  const tray = woodBox(0.64, 0.028, 0.46, plank, 0.9); tray.position.y = TOP + 0.014; feeder.add(tray);
+  for (const [w, d, x, z] of [[0.66, 0.02, 0, 0.23], [0.66, 0.02, 0, -0.23], [0.02, 0.44, 0.32, 0], [0.02, 0.44, -0.32, 0]]) { const r = woodBox(w, 0.05, d, plank, 0.9); r.position.set(x, TOP + 0.028 + 0.025, z); feeder.add(r); }
+  const brace = woodBox(0.05, 0.05, 0.34, postWood, 0.7); brace.position.y = TOP - 0.035; feeder.add(brace);
+  const brace2 = woodBox(0.34, 0.05, 0.05, postWood, 0.7); brace2.position.y = TOP - 0.035; feeder.add(brace2); }
+const seedMat = await texSet("gravel", 1, 0x6e6152); for (const k of ["map", "normalMap", "roughnessMap"]) seedMat[k].repeat.set(1.3, 0.9);
+{ const seed = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.014, 0.42), seedMat); seed.position.y = TOP + 0.034; seed.castShadow = seed.receiveShadow = true; feeder.add(seed); }
+{ const sm = await texSet("gravel", 1, 0x6e6152); for (const k of ["map", "normalMap", "roughnessMap"]) sm[k].repeat.set(2.4, 2.4);
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), grd = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+  grd.addColorStop(0, "#bbb"); grd.addColorStop(0.5, "#555"); grd.addColorStop(1, "#000"); g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 1400; i++) { g.fillStyle = "rgba(0,0,0,0.55)"; g.fillRect(R() * 128, R() * 128, 2, 2); }
+  const am = new THREE.CanvasTexture(c); noMip(am); Object.assign(sm, { alphaMap: am, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  const spill = new THREE.Mesh(new THREE.CircleGeometry(0.6, 32), sm); spill.rotation.x = -Math.PI / 2; spill.position.set(FEED[0] + 0.12, 0.007, FEED[1] + 0.12); spill.receiveShadow = true; world.add(spill); }
+
+// ---------- a picnic table and a bench (places to land), a stump near you ----------
+const table = await model("wooden_picnic_table"); table.position.set(...JSON.parse(Q.get("tablep") || "[2.05,0,1.6]")); table.rotation.y = 0.5; world.add(table);
+const stump = await model("tree_stump_02"); stump.scale.setScalar(0.85); stump.position.set(...JSON.parse(Q.get("stumpp") || "[0.4,0.04,5.65]")); stump.rotation.y = 2.2; world.add(stump);
+
+// ---------- lawn grass: short clumps over the lawn texture ----------
+const grassM = await model("grass_bermuda_01"), grasses = meshesOf(grassM).map(m => m.geometry), grassMat = meshesOf(grassM)[0].material;
+const nearThing = (x, z) => Math.hypot(x - FEED[0], z - FEED[1]) < 0.25 || DOMES.some(m => Math.hypot(x - m.x, z - m.z) < m.r + 0.05);
+scatter(grasses, grassMat, 7000, () => { const z = -3 + R() * 11.5, x = -5 + R() * 10; if (nearThing(x, z) || z < bedZ(x) + 1.1) return null;
+  const k = 0.9 + R() * 0.4; return { p: new THREE.Vector3(x, 0, z), q: qy(R() * 6.28), s: new THREE.Vector3(k, k * (0.7 + R() * 0.3), k) }; });
+const fernM = await model("fern_02"), ferns = meshesOf(fernM).map(m => m.geometry), fernMat = meshesOf(fernM)[0].material;
+scatter(ferns, fernMat, 10, () => { const x = -7 + R() * 14, z = bedZ(x) - 1.2 - R() * 0.6, k = 0.7 + R() * 0.5; return { p: new THREE.Vector3(x, 0, z), q: qy(R() * 6.28), s: new THREE.Vector3(k, k, k) }; });
+
+// ---------- the woods behind the yard, seen from afar: rounded crowns crowding together, evergreens rising above them ----------
+// (own random numbers, so every place a bird can stand stays the same)
+let seed2 = 7; const R2 = () => (seed2 = (seed2 * 16807) % 2147483647) / 2147483647;
+if (!Q.get("oldwoods")) {
+  const crowns = [];
+  for (let i = 0; i < 34; i++) crowns.push({ x: -60 + i * 3.7 + (R2() - 0.5) * 3, z: -46 - R2() * 16, r: 4 + R2() * 3.6, h: 8 + R2() * 7 });
+  for (const md of crowns) scatter(sprigs, sprigMat, Math.round(26 * md.r * md.h), () => {
+    const u = R2() * Math.PI * 2, v = Math.acos(1 - 1.1 * R2()), n = new THREE.Vector3(Math.sin(v) * Math.cos(u), Math.cos(v), Math.sin(v) * Math.sin(u));
+    const p = new THREE.Vector3(md.x + n.x * md.r, Math.max(0, n.y * md.h), md.z + n.z * md.r);
+    const q = new THREE.Quaternion().setFromUnitVectors(Y, n).multiply(qy(R2() * 6.28)), k = 36 + R2() * 22; return { p, q, s: new THREE.Vector3(k, k, k) }; });
+  const firM = await model("fir_sapling"), vars = ["fir_sapling_a", "fir_sapling_b", "fir_sapling_c"].map(n => firM.getObjectByName(n)).filter(Boolean);
+  for (const [cx, cz, n] of [[-30, -66, 10], [-8, -72, 9], [16, -68, 9]]) for (let i = 0; i < n; i++) {
+    const t = vars[(i + n) % vars.length].clone(); t.position.set(0, 0, 0); t.rotation.set(0, R2() * 6.28, 0); t.updateMatrixWorld(true);
+    const h = 18 + R2() * 8, k = h / new THREE.Box3().setFromObject(t).getSize(new THREE.Vector3()).y;
+    t.scale.set(k * (0.8 + R2() * 0.3), k, k * (0.8 + R2() * 0.3)); t.position.set(cx + (R2() - 0.5) * 16, -0.2, cz + (R2() - 0.5) * 9); world.add(t); woods.push(t); }
+}
+
+// ---------- sun aimed at the garden ----------
+world.updateMatrixWorld(true);
+const tw = tree.getWorldPosition(new THREE.Vector3()); sun.target.position.copy(tw); sun.position.copy(tw).addScaledVector(sunTex, 70);
+
+// ---------- every place a bird can stand (found by rays), and the squirrel's and the hawk's places ----------
+const rc = new THREE.Raycaster(), camW = camera.getWorldPosition(new THREE.Vector3());
+const treeMeshes = [...meshesOf(tree), ...meshesOf(tree2)], isWood = o => !/leaves/.test(o.material.name);
+const feederMeshes = meshesOf(feeder), tableM = meshesOf(table), stumpM = meshesOf(stump);
+for (const m of [...treeMeshes, ...feederMeshes, ...tableM, ...stumpM]) m.geometry.boundsTree || m.geometry.computeBoundsTree();
+const blockers = [...treeMeshes, ...feederMeshes, ...tableM, ...stumpM];
+const visibleFromCamera = p => { rc.set(camW, p.clone().sub(camW).normalize()); const h = rc.intersectObjects(treeMeshes, false)[0]; return !h || h.distance > camW.distanceTo(p) - 0.05; };
+const seen = p => { const top = p.clone().add(new THREE.Vector3(0, 0.12, 0)); rc.set(camW, top.clone().sub(camW).normalize()); const h = rc.intersectObjects(blockers, false)[0]; return !h || h.distance > camW.distanceTo(top) - 0.06; };
+const topsOn = (obj, minY, gap, step = 0.1) => { const bb = new THREE.Box3().setFromObject(obj), ms = meshesOf(obj), got = [];
+  for (let x = bb.min.x; x <= bb.max.x; x += step) for (let z = bb.min.z; z <= bb.max.z; z += step) {
+    rc.set(new THREE.Vector3(x, bb.max.y + 1, z), new THREE.Vector3(0, -1, 0)); const h = rc.intersectObjects(ms, false)[0];
+    if (h && h.point.y > minY && got.every(q => q.distanceTo(h.point) > gap)) got.push(h.point.clone()); }
+  return got; };
+const L = v => world.localToWorld(v.clone());
+const cands = [];
+// many places in the tree (CEO 12/06「木の中にとまるポイントが少なすぎ」): wide box incl. outer and lower branches, kept 0.2 m apart
+for (let i = 0; i < 24000 && cands.length < 260; i++) {
+  const T = R() < 0.55 ? tree : tree2, lp = new THREE.Vector3(-2.6 + R() * 5.2, 0.7 + R() * 3.4, -2.6 + R() * 5.2), wp = T.localToWorld(lp.clone());
+  rc.set(camW, wp.clone().sub(camW).normalize()); const h = rc.intersectObjects(treeMeshes, false)[0];
+  if (!h || !isWood(h.object)) continue;
+  const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); if (n.y < 0.35) continue;
+  if (!visibleFromCamera(h.point.clone().add(new THREE.Vector3(0, 0.3, 0)))) continue;
+  if (cands.some(c => c.p.distanceTo(h.point) < 0.2)) continue;
+  cands.push({ p: h.point.clone(), kind: "branch" });
+}
+// the tray: left, middle and right along its front edge, and two at the back
+for (const [lx, lz] of [[-0.2, 0.12], [0.0, 0.14], [0.2, 0.12], [-0.1, -0.1], [0.12, -0.1]]) cands.push({ p: feeder.localToWorld(new THREE.Vector3(lx, TOP + 0.042, lz)), kind: "feeder" });
+for (const p of topsOn(table, 0.3, 0.32).sort((a, b) => b.y - a.y).slice(0, 8)) cands.push({ p, kind: "table" });
+for (const p of topsOn(stump, 0.12, 0.2).sort((a, b) => b.y - a.y).slice(0, 3)) cands.push({ p, kind: "stump" });
+for (const md of DOMES) { cands.push({ p: L(new THREE.Vector3(md.x, md.r * 0.85 + 0.05, md.z)), kind: "shrub" }); cands.push({ p: L(new THREE.Vector3(md.x - md.r * 0.45, md.r * 0.7 + 0.04, md.z + md.r * 0.3)), kind: "shrub" }); }
+for (let i = 0; i < 700 && cands.filter(c => c.kind === "lawn").length < 44; i++) { const x = -4.5 + R() * 9, z = -3.5 + R() * 10.5;
+  if (nearThing(x, z) || z < bedZ(x) + 0.9 || Math.hypot(x - 2.05, z + 3.9) < 0.9) continue; cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "lawn" }); }
+// the middle of the lawn on a coarser grid too, so a bird can cross the yard in small hops (CEO 12/06「隣の点とかだけ」)
+for (let z = -3.4; z < 3.2; z += 0.85) for (let x = -4.2; x < 4.3; x += 0.85) { const jx = x + (R() - 0.5) * 0.2, jz = z + (R() - 0.5) * 0.2;
+  if (nearThing(jx, jz) || jz < bedZ(jx) + 0.9 || Math.hypot(jx - 2.05, jz + 3.9) < 0.9 || Math.hypot(jx + 3.3, jz + 4.4) < 0.9) continue; cands.push({ p: L(new THREE.Vector3(jx, 0.0, jz)), kind: "lawn" }); }
+// the lawn near you, on a loose grid (random picks leave the near band thin, and that is where birds come closest)
+for (let z = 3.2; z < 6.9; z += 0.42) for (let x = -1.9; x < 2.1; x += 0.46) { const jx = x + (R() - 0.5) * 0.12; if (nearThing(jx, z) || Math.hypot(jx - 0.4, z - 5.65) < 0.75) continue; cands.push({ p: L(new THREE.Vector3(jx, 0.0, z)), kind: "lawn" }); }
+
+const sunW = sunTex.clone().normalize(), elev = Math.asin(Math.max(0.05, sunW.y)), away = new THREE.Vector3(-sunW.x, 0, -sunW.z).normalize();
+const px = v => { const s = v.clone().project(camera); return [(s.x + 1) / 2 * OUT_W, (1 - s.y) / 2 * OUT_H]; };
+const perchesOut = [];
+for (const c of cands) {
+  const [x, y] = px(c.p); if (x < 70 || x > OUT_W - 70 || y < OUT_H * 0.1 || y > OUT_H - 24) continue;
+  if (c.kind !== "branch" && !seen(c.p)) continue;
+  const d = camW.distanceTo(c.p), [sx, sy] = px(c.p.clone().addScaledVector(away, 0.1 / Math.tan(elev)));
+  const gl = world.worldToLocal(c.p.clone());   // where it is in the garden, metres (x right, y up, z toward the camera)
+    perchesOut.push({ x: +x.toFixed(1), y: +y.toFixed(1), d: +d.toFixed(2), kind: c.kind, surface: c.kind !== "branch", shadow: [+(sx - x).toFixed(1), +(sy - y).toFixed(1)], g: [+gl.x.toFixed(2), +gl.y.toFixed(2), +gl.z.toFixed(2)] });
+}
+// the squirrel: on the lawn under the feeder; when it scares the birds it runs to the foot of their tree.
+// the hawk: on top of a far tree on the left; when it scares the birds it comes to a high branch of their tree.
+// dot 0 = "by distance, like a bird" (render.py fills it in); 3 = smaller than any bird tier, for the far tree top.
+const anchor = (p, dot) => { const [x, y] = px(p), gl = world.worldToLocal(p.clone()); return { x: +x.toFixed(1), y: +y.toFixed(1), d: +camW.distanceTo(p).toFixed(2), dot, g: [+gl.x.toFixed(2), +gl.y.toFixed(2), +gl.z.toFixed(2)] }; };
+const anchors = {};
+anchors.squirrel = anchor(L(new THREE.Vector3(FEED[0] + 0.42, 0, FEED[1] + 0.3)), 0);
+{ const tw2 = tree.getWorldPosition(new THREE.Vector3()), toCam = camW.clone().sub(tw2).setY(0).normalize(), left = new THREE.Vector3(-toCam.z, 0, toCam.x);
+  anchors.squirrel_near = anchor(tw2.clone().addScaledVector(toCam, 0.7).addScaledVector(left, 0.9).setY(0), 0); }
+{ let best = null; for (const t of woods) { const bb = new THREE.Box3().setFromObject(t), top = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y - 0.25, (bb.min.z + bb.max.z) / 2), [x, y] = px(top);
+    if (x > 160 && x < 520 && y > OUT_H * 0.12 && (!best || y < best.y)) best = { p: top, y }; }
+  if (best) anchors.hawk = anchor(best.p, 3); }
+{ const hi = cands.filter(c => c.kind === "branch").map(c => ({ c, s: px(c.p) })).filter(o => o.s[0] > 560 && o.s[0] < OUT_W - 120 && o.s[1] > OUT_H * 0.14).sort((a, b) => a.s[1] - b.s[1])[0];
+  if (hi) anchors.hawk_near = anchor(hi.c.p, 0); }
+const appOut = { w: OUT_W, h: OUT_H, air: "#c4d2dc", perches: perchesOut, anchors };
+log("app perches", perchesOut.length, JSON.stringify(Object.fromEntries(["branch", "feeder", "table", "stump", "shrub", "lawn"].map(k => [k, perchesOut.filter(p => p.kind === k).length]))), "anchors", JSON.stringify(anchors));
+const out = [];
+
+// ---------- post: AO, depth of field (focus on the birds' middle distance), gentle bloom, AgX, grade, vignette ----------
+if (Q.get("nopost")) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.render(scene, camera); await new Promise(r => setTimeout(r, 50)); renderer.render(scene, camera);
+  window.__result = { jpg: canvas.toDataURL("image/jpeg", 0.95), perches: out, app: appOut, w: OUT_W, h: OUT_H, log: LOG }; throw "done"; }
+const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType });
+composer.addPass(new RenderPass(scene, camera));
+const ao = new N8AOPostPass(scene, camera, W, H); Object.assign(ao.configuration, { aoRadius: 1.6, distanceFalloff: 1.0, intensity: 2.6, aoSamples: 16, denoiseSamples: 8, denoiseRadius: 12 }); ao.setQualityMode("High"); if (!Q.get("noao")) composer.addPass(ao);
+const focusD = out.length ? out.filter(o => o.id === "hiyodori" || o.id === "shijukara").reduce((a, o) => a + o.d, 0) / 2 || 9 : 9;
+composer.addPass(new EffectPass(camera, new DepthOfFieldEffect(camera, { worldFocusDistance: FOCUS, worldFocusRange: FRANGE, bokehScale: BOKEH * SS, resolutionScale: 0.5 })));
+composer.addPass(new EffectPass(camera, new BloomEffect({ intensity: 0.32, luminanceThreshold: 0.82, luminanceSmoothing: 0.2, mipmapBlur: true }),
+  new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }), new HueSaturationEffect({ saturation: 0.1 }), new BrightnessContrastEffect({ brightness: EXPO, contrast: 0.1 }), new VignetteEffect({ darkness: 0.42, offset: 0.32 })));
+composer.setSize(W, H, false);
+composer.render(); await new Promise(r => setTimeout(r, 50)); composer.render();
+window.__result = { jpg: canvas.toDataURL("image/jpeg", 0.95), perches: out, app: appOut, w: OUT_W, h: OUT_H, log: LOG, focusD };
+} catch (e) { if (e !== "done") window.__result = { error: String(e && e.stack || e), log: LOG }; }
+</script></body></html>

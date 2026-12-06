@@ -167,14 +167,44 @@ def main() -> None:
                     for w in wariness_values},
                 # 餌台の到来加点。**気質(wariness)と食性で効きが変わる**ので、
                 # 種食/虫食 × 警戒心の組み合わせで総当たりする(2026-08-20)。
+                # 2026-12-03: **蜜だけの鳥(nectar_only)**を足した。印は 無し/False/True の3通り
+                # (キーの3つ目: "-" / "0" / "1")。True のときだけ加点が 0 になること。
                 "bonus": {
-                    f"{w}|{int(seedy)}": round(fc.feeder_arrival_bonus(
+                    f"{w}|{int(seedy)}|{nec}": round(fc.feeder_arrival_bonus(
                         feats,
                         {"wariness": w,
-                         "eats_plants": ["x"] if seedy else []}), 12)
+                         "eats_plants": ["x"] if seedy else [],
+                         **({} if nec == "-" else {"nectar_only": nec == "1"})}), 12)
                     for w in wariness_values for seedy in (True, False)
+                    for nec in ("-", "0", "1")
                 },
             })
+
+    # 加点(餌台・今日の道具)を足してよい鳥か(engine.arrival_bonus_applies。2026-12-03)。
+    # **その土地の鳥で、加点前の確率が 0 より大きいときだけ**。全種 × 2つの土地 ×
+    # 確率の境目(0 ちょうど・ごく小さい正・負・ふつう)に、データの汚れた鳥を足して総当たり。
+    gate_birds = {bid: b for bid, b in seed.BIRDS.items()}
+    gate_birds.update({
+        "_no_pref": {"eats_plants": ["x"]},
+        "_pref_none": {"biome_pref": None},
+        "_pref_both": {"biome_pref": ["kyoto", "charlotte"]},
+        "_pref_str": {"biome_pref": ["sydney"]},
+    })
+    gate_cases = []
+    for bid in sorted(gate_birds):
+        for biome_id in ("kyoto", "charlotte"):
+            for p in (0.0, 1e-12, 0.3, 1.0, -0.1):
+                gate_cases.append({
+                    "bird": bid, "biome": biome_id, "p": p,
+                    "want": engine.arrival_bonus_applies(gate_birds[bid], biome_id, p),
+                })
+    # 鳥のデータそのものも載せる(Dart は birds.json に無い汚れた鳥を知らないので)。
+    gate_bundle = {
+        "birds": {k: {kk: (list(vv) if isinstance(vv, tuple) else vv)
+                      for kk, vv in v.items() if kk in ("biome_pref", "eats_plants")}
+                  for k, v in gate_birds.items()},
+        "cases": gate_cases,
+    }
 
     # 画面に出る「一文」。ラジオの顔ぶれ・撹乱・留守の要約。
     #
@@ -538,6 +568,7 @@ def main() -> None:
                                        for k in sorted(fc.FEEDERS)},
                    },
                    "feeder_chain": feeder_cases,
+                   "bonus_gate": gate_bundle,
                    "centrality": cent_cases, "garden_items": item_bundle,
                    "helpers": helper_cases, "simulate": sim_cases,
                    "profiles": profile_cases,

@@ -76,7 +76,7 @@ void main() {
     }
   });
 
-  test('生態(共起ネットワーク): 37種の全ペアで Python 版と一致する', () {
+  test('生態(共起ネットワーク): 全種の全ペアで Python 版と一致する', () {
     // 顔ぶれの選び方の根っこ。1組でもズレると、出てくる鳥が変わる。
     final birds = jsonDecode(File('test/fixtures/birds.json').readAsStringSync())
         as Map<String, dynamic>;
@@ -96,7 +96,7 @@ void main() {
           reason: '$a×$b の共起しやすさが違う');
       n++;
     }
-    expect(n, 666, reason: '37種の全ペア(666組)を見ているはず');
+    expect(n, 903, reason: '43種の全ペア(903組)を見ているはず(2026-11-19 に37→43種)');
   });
 
   test('顔ぶれの抽選: 重みが効き、同じ鳥を二度選ばない', () {
@@ -121,7 +121,7 @@ void main() {
     expect(b.first, only, reason: '基礎重みが効いていない');
   });
 
-  test('到来の仕組み: 実データ4440通りで Python 版と一致する', () {
+  test('到来の仕組み: 実データ全通り(5160)で Python 版と一致する', () {
     // 「植える→虫→鳥」はこの商品の背骨。ここがズレると別物になる。
     Map<String, dynamic> load(String n) =>
         (jsonDecode(File('test/fixtures/$n.json').readAsStringSync()) as Map)
@@ -162,7 +162,7 @@ void main() {
         checked++;
       });
     }
-    expect(checked, 4440, reason: '4440通りを見ているはず');
+    expect(checked, 5160, reason: '5160通りを見ているはず(2026-11-19 に37→43種で4440→5160)');
   });
 
   // ラジオは**会った鳥だけ**で鳴る。`radio.py` 冒頭の背骨で、
@@ -248,21 +248,45 @@ void main() {
       // `?? 0.5`(null のときだけ)の食い違いを捕まえた(2026-08-20)。
       (c['bonus'] as Map<String, dynamic>).forEach((key, v) {
         final parts = key.split('|');
+        // 3つ目は蜜だけの印(2026-12-03): "-" = 無し / "0" = false / "1" = true。
         final bird = {
           'wariness': double.parse(parts[0]),
           'eats_plants': parts[1] == '1' ? ['x'] : <String>[],
+          if (parts[2] != '-') 'nectar_only': parts[2] == '1',
         };
         expect(feederArrivalBonus(feats, bird), closeTo(v as num, 1e-9),
             reason: '$label 警戒心${parts[0]} '
-                '${parts[1] == '1' ? '種食' : '虫のみ'} の加点が違う');
+                '${parts[1] == '1' ? '種食' : '虫のみ'} 蜜だけ=${parts[2]} の加点が違う');
         checked++;
       });
     }
-    // 288 = 6通りの餌台 × 8通りの庭 × 6通りの警戒心(抑制)。
-    // これに餌台の加点(警戒心6 × 種食/虫食2 = 12)が乗って 864。
-    // 2026-08-21: リス返しの有無(baffled 2通り)を掛けて 1728 になった。
+    // 72状況(餌台6 × 庭6 × リス返し2)× 警戒心8 = 576(抑制)。
+    // 加点は 警戒心8 × 種食/虫食2 × 蜜だけの印3 = 48 ずつで 3456。合わせて 4032。
+    // 2026-12-03: 蜜だけの印を足して 1728 → 4032。
     // **数が減ったら、突き合わせている範囲が狭まったということ。**
-    expect(checked, 1728, reason: '1728通りを見ているはず(減ったら手当てが要る)');
+    expect(checked, 4032, reason: '4032通りを見ているはず(減ったら手当てが要る)');
+  });
+
+  test('加点を足してよい鳥か: その土地の鳥で、加点前の確率が 0 より大きいときだけ'
+      '(Python 版と一致)', () {
+    // engine.arrival_bonus_applies(2026-12-03)。全種 × 2つの土地 × 確率の境目。
+    final g = fx['bonus_gate'] as Map<String, dynamic>;
+    final birds = g['birds'] as Map<String, dynamic>;
+    var n = 0;
+    for (final c in g['cases'] as List) {
+      final bid = c['bird'] as String;
+      expect(
+          arrivalBonusApplies(birds[bid], c['biome'] as String,
+              (c['p'] as num).toDouble()),
+          c['want'],
+          reason: '$bid ${c['biome']} p=${c['p']}');
+      n++;
+    }
+    // 47羽(43種 + 汚れた鳥4)× 2つの土地 × 確率5通り。
+    expect(n, 470, reason: '470通りを見ているはず(減ったら手当てが要る)');
+    // 鳥でないもの(null・数)を渡しても落ちない。
+    expect(arrivalBonusApplies(null, 'kyoto', 1.0), isFalse);
+    expect(arrivalBonusApplies(3, 'kyoto', 1.0), isFalse);
   });
 
   test('餌台: かご型ならリスは来ず、臆病な鳥も抑えられない', () {
@@ -385,7 +409,7 @@ void main() {
     expect(kSeeWhatHappened, fx['see_what']);
   });
 
-  test('図鑑プロフィール: 37種すべてで Python 版と一致する', () {
+  test('図鑑プロフィール: 全種で Python 版と一致する', () {
     // ⚠️ ここは Dart 側に分類の表を**手で書いて間違えた**ところ。
     // 実データが使う crow/falcon/fox/rodent/weasel が表に無く、逆に
     // mammal/corvid/other という存在しない分類を書いていた。表ごと比べる。
@@ -449,7 +473,7 @@ void main() {
     expect(predatorCategories('no_such_bird', dirty), u['missing_bird']);
   });
 
-  test('食物網の統計と「足りないもの」の提案が Python 版と一致する(40状況 × 37種)', () {
+  test('食物網の統計と「足りないもの」の提案が Python 版と一致する(40状況 × 全種)', () {
     // 「どうすればあの鳥が来るか」。順序も含めて比べる — 提案の順序は
     //   ① 直接食べる植物 → ② 目当ての虫を成り立たせる植物
     // で、そこがズレると案内が変わる。
@@ -568,7 +592,7 @@ void main() {
         isNull);
   });
 
-  test('中心性: レア度係数の上書きが Python 版と一致する(19状況 × 37種)', () {
+  test('中心性: レア度係数の上書きが Python 版と一致する(19状況 × 全種)', () {
     // ⚠️ 元データはリポジトリに無く、ふだんは発動しない道。だから
     // fixtures 側で値を注入して**実際に発動させた**答えと突き合わせる。
     // 「動作が同じだから」と式を省くと、データが来た日にズレる。
@@ -784,96 +808,17 @@ void main() {
         reason: '0.019 < 下限 0.02 なので、それでも去る');
   });
 
-  test('なぜ来たか: 実データ1480通りで Python 版と同じ一文になる', () {
-    // 「あなたが組んだ関係が鳥を呼んだ」証拠。一番重みの大きい経路を1つだけ
-    // 採る、という判断がズレると文が変わる。捏造しないことがここの肝。
-    Map<String, dynamic> load(String n) =>
-        (jsonDecode(File('test/fixtures/$n.json').readAsStringSync()) as Map)
-            .cast<String, dynamic>();
-    final birds = load('birds');
-    final plants = load('plants');
-    final insects = load('insects');
-    final biomes = load('biomes');
-    final season = load('season_offset');
-
-    FoodWeb? web;
-    String? key;
-    var checked = 0;
-    for (final c in fx['reasons'] as List) {
-      final k = '${c['biome']}|${c['planted']}|${c['month']}';
-      if (k != key) {
-        key = k;
-        web = buildFoodWeb(
-          plantedPlants: (c['planted'] as List).map((e) => '$e').toList(),
-          biomeId: c['biome'] as String,
-          month: c['month'] as int,
-          plantsData: plants,
-          insectsData: insects,
-          birdsData: birds,
-          biomes: biomes,
-          seasonOffset: season,
-        );
-      }
-      final ev = buildReason(
-        birdId: c['bird'] as String,
-        web: web!,
-        arrivedAt: '2026-08-15T09:00:00',
-        birdsData: birds,
-        plantsData: plants,
-        insectsData: insects,
-      );
-      expect(ev.reasonText, c['text'], reason: '$k ${c['bird']} の一文が違う');
-      expect(ev.relatedPlant, c['plant'], reason: '$k ${c['bird']} の植物が違う');
-      expect(ev.relatedInsect, c['insect'], reason: '$k ${c['bird']} の虫が違う');
-      checked++;
-    }
-    expect(checked, 1480);
-  });
-
-  test('なぜ来たかの記録: 重複を除いて溜まる(Python 版と一致)', () {
-    // 同じ鳥の同じ理由は1件だけ。そうでないと「関係の証拠」ではなく履歴になる。
-    final evs = [
-      const ArrivalEvent('a', 'X', '2026-08-01T10:00:00'),
-      const ArrivalEvent('a', 'X', '2026-08-02T10:00:00'),
-      const ArrivalEvent('a', 'Y', '2026-08-03T10:00:00'),
-      const ArrivalEvent('b', 'X', '2026-07-01T10:00:00'),
-      const ArrivalEvent('', 'Z', '2026-08-04T10:00:00'),
-      const ArrivalEvent('c', '', '2026-08-05T10:00:00'),
-      const ArrivalEvent('d', 'W', ''),
-    ];
-    for (final c in fx['eco_log'] as List) {
-      final n = c['n'] as int;
-      final log = appendEvents(null, evs.sublist(0, n));
-      expect(log.map((e) => e.toJson()).toList(), c['log'],
-          reason: '$n 件流し込んだ結果が違う');
-      // 二度流し込んでも増えない
-      expect(appendEvents(log, evs.sublist(0, n)).length, c['twice_len'],
-          reason: '$n 件を二度流したら増えてしまった');
-      expect(entriesForBird(log, 'a').map((e) => e.toJson()).toList(),
-          c['for_a']);
-      expect(entriesForBird(log, 'zzz'), isEmpty);
-    }
-
-    final full = appendEvents(null, evs);
-    final ents = entriesForBird(full, 'a');
-    for (final c in fx['founding'] as List) {
-      final first = c['observed_first'] as String?;
-      expect([for (final e in ents) isFoundingRecord(e, ents, first)],
-          c['flags'], reason: 'observed_first=$first の判定が違う');
-      expect(isFoundingRecord(ents.first, const [], first), c['empty']);
-    }
-  });
-
-  test('なぜ来たかは消えない: 消す関数を持たない', () {
-    // 交渉不能の原則2「罰しない」。撹乱で植物が失われても記録は残る。
-    var log = appendEvents(null, [
-      const ArrivalEvent('a', 'drawn to Sakura', '2026-08-01T10:00:00'),
-    ]);
-    // 植物が全部消えた状態で、もう一度進んでも記録は減らない
-    log = appendEvents(log, const []);
-    expect(log.length, 1);
-    expect(log.first.text, 'drawn to Sakura');
-  });
+  // ⚠️ **「なぜ来たか」の3件をここから消した(2026-09-22、CEO 判断)。**
+  //   ・なぜ来たか: 実データ1480通りで Python 版と同じ一文になる
+  //   ・なぜ来たかの記録: 重複を除いて溜まる(Python 版と一致)
+  //   ・なぜ来たかは消えない: 消す関数を持たない
+  //
+  // `eco_log.dart` を製品から削除したので、突き合わせる相手がいなくなった。
+  // **原則2「罰しない」を機械で守っていた歯止めが1つ減っている。**
+  // Python 側(`toris_collection/eco_log.py`)は論理の正として残っている
+  // (`migration_audit.py` / `logic_fixtures.py` が読む)ので、
+  // fixtures の `reasons` / `eco_log` / `founding` はそのまま生きている。
+  // 戻すことになったら、この3件を git 履歴(commit 前の版)から戻せる。
 
   test('留守のあいだの進み方: 区切りが Python 版と同じ', () {
     // 急かさない設計の根っこ。**時間は勝手に進む**(原則1「受動的である」)。

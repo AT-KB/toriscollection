@@ -141,7 +141,13 @@ def feeder_arrival_bonus(placed_features: list[str], bird: dict) -> float:
 
     種・実を食べる鳥(`eats_plants` が空でない)にだけ効く。虫だけを食べる鳥に
     種を撒いても意味が無いので加点しない(原則4)。
+    **蜜だけの鳥(`nectar_only` が True。ルビーノドハチドリ)にも効かない** —
+    植物の組がみな蜜で、種の餌台には用が無い(2026-12-03)。
     置いていなければ 0.0 — **今までと1ビットも変わらない。**
+
+    ⚠️ ここが返すのは「足すならいくつか」だけ。**足してよい鳥か**(その土地の鳥で、
+    加点前の到来確率が 0 より大きいか)は `engine.arrival_bonus_applies` が決める。
+    到来の候補のループ(Dart の `runTurn`)は、それが真のときだけこれを足す。
 
     効き方は餌台の draws と鳥の wariness で決まる:
       開放型(bold) — 警戒心が**低い**ほど大きい
@@ -152,6 +158,9 @@ def feeder_arrival_bonus(placed_features: list[str], bird: dict) -> float:
     if not placed_features:
         return 0.0
     if not (bird.get("eats_plants") or []):
+        return 0.0
+    # `is True` で見る(Dart の `== true` とそろえる。"true" などの文字列は印とみなさない)。
+    if bird.get("nectar_only") is True:
         return 0.0
     # ⚠️ `or 0.5` と書いてはいけない。**警戒心 0.0 が偽と見なされて 0.5 に
     # 化ける**。Dart の `?? 0.5` は null のときだけなので、そこで食い違う
