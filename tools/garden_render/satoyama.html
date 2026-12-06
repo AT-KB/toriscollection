@@ -200,6 +200,7 @@ if (APP && !Q.get("nofir")) {   // conifers on the far slope, like the cedar pla
 if (APP && !Q.get("oldwoods")) {   // the woods across the meadow, seen from afar: rounded crowns crowding together (moss sprigs on big domes), no trunks in rows
   const crowns = [];
   for (let i = 0; i < 30; i++) crowns.push({ x: -50 + i * 3.6 + (R2() - 0.5) * 3, z: -36 - R2() * 16, r: 3.8 + R2() * 3.4, h: 7 + R2() * 7 });
+  window.__crowns = crowns;
   for (const md of crowns) scatter(sprigs, sprigMat, Math.round(26 * md.r * md.h), () => {
     const u = R2() * Math.PI * 2, v = Math.acos(1 - 1.1 * R2()), n = new THREE.Vector3(Math.sin(v) * Math.cos(u), Math.cos(v), Math.sin(v) * Math.sin(u));
     const p = new THREE.Vector3(md.x + n.x * md.r, Math.max(0, n.y * md.h), md.z + n.z * md.r);
@@ -319,7 +320,52 @@ log("perches", JSON.stringify(out));
 
 // ---------- style=toon (a trial, 12/06 CEO「ピクセルに合うような3D…ちょっとアニメ調でもいいのかも」): the same scene, lit in 2-3 flat bands,
 // rendered small (one art pixel per screen block) so the background sits on the same pixel grid as the birds. render.py snaps it to a palette.
-if (Q.get("style") === "toon") {
+if (Q.get("style") === "toon" || Q.get("style") === "pix") {
+  if (Q.get("style") === "pix") {   // pixelcore's laws in our 3D: foliage as lit MASSES (not leaf cards), calm ground, haze per depth
+    const leafGreen = new THREE.Color(Q.get("leaf") ? "#" + Q.get("leaf") : "#5f8a3a"), farGreen = new THREE.Color("#4f7a44");
+    const blobGeo = new THREE.IcosahedronGeometry(1, 2);
+    const blobs = (points, cell, rmin, rmax, color) => {   // voxel-cluster the leaf points; one lumpy ball per occupied cell
+      const cells = new Map();
+      for (const p of points) { const k = [Math.floor(p.x / cell), Math.floor(p.y / cell), Math.floor(p.z / cell)].join(",");
+        const c = cells.get(k) || { x: 0, y: 0, z: 0, n: 0 }; c.x += p.x; c.y += p.y; c.z += p.z; c.n++; cells.set(k, c); }
+      const list = [...cells.values()].filter(c => c.n >= 3);
+      const im = new THREE.InstancedMesh(blobGeo, new THREE.MeshStandardMaterial({ color, roughness: 1 }), list.length); im.castShadow = im.receiveShadow = true;
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+      list.forEach((c, i) => { const r = rmin + R2() * (rmax - rmin); m4.compose(new THREE.Vector3(c.x / c.n, c.y / c.n, c.z / c.n), q, new THREE.Vector3(r, r * 0.85, r)); im.setMatrixAt(i, m4); });
+      scene.add(im); return list.length; };
+    // the hero tree: leaves -> masses; the wood stays
+    const leafPts = []; const v = new THREE.Vector3();
+    tree.updateMatrixWorld(true);
+    tree.traverse(o => { if (o.isMesh && /leaves/.test(o.material.name)) { const pos = o.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += 7) leafPts.push(v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).clone()); o.visible = false; } });
+    log("hero leaf points", leafPts.length, "masses", blobs(leafPts, +(Q.get("cell") || 0.55), 0.3, 0.52, leafGreen));
+    // leafy edge: small tufts on the outside of the crown, so the silhouette reads as leaves, not balls
+    { const c = leafPts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / leafPts.length), tufts = [];
+      for (const p of leafPts) if (p.distanceTo(c) > 2.1 && R2() < 0.012) tufts.push(p);
+      const im = new THREE.InstancedMesh(blobGeo, new THREE.MeshStandardMaterial({ color: leafGreen.clone().offsetHSL(0.02, 0.05, 0.06), roughness: 1 }), tufts.length);
+      im.castShadow = im.receiveShadow = true; const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+      tufts.forEach((p, i) => { const r = 0.14 + R2() * 0.14; m4.compose(p, q, new THREE.Vector3(r, r * 0.8, r)); im.setMatrixAt(i, m4); }); scene.add(im); log("tufts", tufts.length); }
+    // conifers do not survive at this pixel size (they turn to speckle): leave them out in this style
+    scene.traverse(o => { if (o.isMesh && /fir_sapling/.test(o.material.name)) o.visible = false; });
+    // far crowns: plain ellipsoids instead of moss sprigs
+    scene.traverse(o => { if (o.isInstancedMesh && o.material === sprigMat) o.visible = false; });
+    { const bump = new THREE.IcosahedronGeometry(1, 3), pos = bump.attributes.position, v3 = new THREE.Vector3();   // lumpy, not smooth
+      for (let i = 0; i < pos.count; i++) { v3.fromBufferAttribute(pos, i); const n = 1 + 0.08 * Math.sin(v3.x * 9 + v3.y * 5) + 0.06 * Math.sin(v3.z * 11 - v3.y * 7); pos.setXYZ(i, v3.x * n, v3.y * n, v3.z * n); }
+      bump.computeVertexNormals();
+      // far planes are flat silhouettes in a few tones (no modelling light): a scalloped forest edge in two rows, nearer = darker
+      for (const [z0, n, col, h0, h1] of [[-31, 70, "#4a7257", 4.5, 8.5], [-47, 60, "#7c998d", 6, 11]]) {
+        const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(col), fog: true });
+        for (let k = 0; k < n; k++) { const e = new THREE.Mesh(bump, mat), w = 2.2 + R2() * 2.6, h = h0 + R2() * (h1 - h0);
+          e.scale.set(w, h, w); e.position.copy(world.localToWorld(new THREE.Vector3(-45 + k * (90 / n) + (R2() - 0.5) * 1.5, -h * 0.25, z0 - R2() * 4))); scene.add(e); } } }
+    // calm ground: no grass cards, no ferns; a flat lawn colour with the path and the pond kept
+    scene.traverse(o => { if (o.isInstancedMesh && (o.material === grassMat || o.material === fernMat)) o.visible = false; });
+    { const S = 64, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d");   // gentle patches, low frequency
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const n = 0.5 + 0.25 * Math.sin(x * 0.31 + Math.sin(y * 0.17) * 2) + 0.25 * Math.sin(y * 0.23 - x * 0.11);
+        const k = n > 0.72 ? 1.08 : n < 0.3 ? 0.9 : 1.0; g.fillStyle = `rgb(${Math.round(107 * k)},${Math.round(154 * k)},${Math.round(76 * k)})`; g.fillRect(x, y, 1, 1); }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 9); t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; noMip(t);
+      ground.material = new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }
+  }
+
   const bands = +(Q.get("bands") || 3), data = new Uint8Array(bands * 4);
   for (let i = 0; i < bands; i++) { const v = Math.round(255 * (0.42 + 0.58 * i / Math.max(1, bands - 1))); data.set([v, v, v, 255], i * 4); }
   const grad = new THREE.DataTexture(data, bands, 1, THREE.RGBAFormat); grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
