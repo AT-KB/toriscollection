@@ -124,6 +124,12 @@ class SceneMotion extends ChangeNotifier {
   /// 試験用: 描き直しを頼んだ回数(全部の庭の合計)。
   static int debugRedraws = 0;
 
+  /// 移り終えた物の名前を知らせる(刻みの中から呼ぶ)。庭の鳥は、ここで次の隣へ跳ぶ
+  /// (設計 §4「隣の場所へだけ移る」。段が変わると隣から隣へ何回か跳ぶ)。
+  /// ここで [place] を呼べば、同じ刻みから次の移動が始まる。
+  /// 「動いてよい」でなくなって、その場で行き先に置いたときは呼ばない(呼ぶ側が片づける)。
+  void Function(String key)? onArrive;
+
   final Map<String, Offset> _shown = {};
   final Map<String, Offset> _target = {};
   final Map<String, double> _snap = {};
@@ -236,6 +242,7 @@ class SceneMotion extends ChangeNotifier {
     _t += tick.inMicroseconds / 1e6;
     final dur = duration.inMicroseconds / 1e6;
     var changed = false;
+    final arrived = <String>[];
     for (final key in [..._moves.keys]) {
       final m = _moves[key]!;
       final p = dur <= 0 ? 1.0 : ((_t - m.t0) / dur).clamp(0.0, 1.0);
@@ -250,7 +257,15 @@ class SceneMotion extends ChangeNotifier {
         _shown[key] = next;
         changed = true;
       }
-      if (p >= 1) _moves.remove(key);
+      if (p >= 1) {
+        _moves.remove(key);
+        arrived.add(key);
+        // 降りた画は1回描く(足元の影・行き先のドットの大きさ。位置が前の刻みと同じでも)。
+        changed = true;
+      }
+    }
+    for (final key in arrived) {
+      onArrive?.call(key);
     }
     _reschedule();
     if (changed) {

@@ -57,6 +57,19 @@ Future<void> _run(WidgetTester tester, double seconds) async {
   }
 }
 
+/// 段が変わった鳥は、隣から隣へ何回か跳んで追いつく(1回 700ms。設計 §4)。着くまで1秒ずつ進め、
+/// **どの1秒も描き直しは30回以下**を確かめる。着いたら(描き直しの無い1秒が来たら)、かかった秒数を返す。
+Future<int> _runUntilStill(WidgetTester tester) async {
+  for (var sec = 1; sec <= 20; sec++) {
+    SceneMotion.debugRedraws = 0;
+    await _run(tester, 1);
+    expect(SceneMotion.debugRedraws, lessThanOrEqualTo(30),
+        reason: '$sec 秒目に ${SceneMotion.debugRedraws} 回');
+    if (SceneMotion.debugRedraws == 0) return sec;
+  }
+  fail('20秒たっても止まらない');
+}
+
 void main() {
   setUp(() => SceneMotion.debugRedraws = 0);
 
@@ -142,8 +155,13 @@ void main() {
     expect(SceneMotion.debugRedraws, inInclusiveRange(1, 30), reason: '1秒で ${SceneMotion.debugRedraws} 回');
     expect(_at(tester), isNot(from), reason: '移っていない');
     expect(ys.length, greaterThan(2), reason: '途中を通って移る(飛ばない)');
-    await _run(tester, 0.5);
-    expect(SceneMotion.debugRedraws, lessThanOrEqualTo(30), reason: '止まったら描き直さない');
+    // 奥から手前へは、隣から隣へ何回か跳ぶ。着くまでのどの1秒も30回以下。
+    final secs = await _runUntilStill(tester);
+    expect(secs, greaterThan(1), reason: '奥の枝から手前までは1回では跳べない');
+    final there = _at(tester);
+    await _run(tester, 1);
+    expect(_at(tester), there, reason: '着いたら動かない');
+    expect(SceneMotion.debugRedraws, 0, reason: '止まったら描き直さない');
     expect(tester.binding.hasScheduledFrame, isFalse, reason: '止まったあとに次の画が予約されている');
   });
 
@@ -228,9 +246,11 @@ void main() {
     }
     await _run(tester, 1);
     expect(SceneMotion.debugRedraws, inInclusiveRange(1, 30));
+    // 隣から隣へ跳んで行き先へ。着くまでのどの1秒も30回以下で、着いたら止まる。
+    await _runUntilStill(tester);
     final there = _at(tester);
     await _run(tester, 0.5);
-    expect(_at(tester), there, reason: '戻って1秒で行き先に着いている');
+    expect(_at(tester), there, reason: '行き先に着いたら動かない');
   });
 
   testWidgets('D7: スクロールで庭の絵が画面から外れているあいだ、描き直しは0回', (tester) async {

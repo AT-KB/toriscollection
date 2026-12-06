@@ -13,8 +13,11 @@
 /// - 影: 平らな面(`surface`)の上の鳥だけ、足元にぼかした暗い楕円。枝の上は描かない。
 /// - 描く順は遠い鳥(`d` が大きい)から。
 ///
-/// **鳥は場所を移って近づいてくる。** つつくと同じ段の別の空いた場所へ跳ぶ
+/// **鳥は場所を移って近づいてくる。** つつくと同じ段の**隣の**空いた場所へ跳ぶ
 /// (CEO「ぴょんぴょん飛ぶのはいい感じ」)。**1羽が動いても、ほかは動かない。**
+/// **見える形で移るときは、1回の跳びは必ず隣の場所へ**(庭の中で2.2m 以内。CEO 12/06「大きな移動は
+/// 極力控えたい、リアリティ観点で。隣の点とかだけにするといいね」)。段が変わると、記録上の段はすぐ変わり、
+/// 絵の上の鳥が隣から隣へ何回か跳んで追いつく([PerchHops])。新しく来る鳥・帰る鳥はその場に現れる・消える。
 ///
 /// **リスとタカは `feeder_chain` が「いる」と言うときだけ**、絵の `anchors` の場所に出す
 /// (シャーロット。鳥と同じちびドット `assets/sprites/animals/`)。驚かせている間は鳥のいる木に寄る。
@@ -97,6 +100,15 @@ class TreeScene extends StatefulWidget {
     this.bound = kChibiFallback,
   });
 
+  /// 試験用: 画面が始めた跳び(鳥ID・前の場所・後の場所)を書き足す先。null なら書かない。
+  /// 「見える跳びはどれも隣へ」を、画面の上で確かめるため(設計 §4)。
+  @visibleForTesting
+  static List<({String id, int from, int to})>? debugHops;
+
+  /// 試験用: 場所を選ぶゆらぎの乱数(null なら毎回ちがう)。見本の絵を同じに描き直すため。
+  @visibleForTesting
+  static Random? debugRandom;
+
   @override
   State<TreeScene> createState() => _TreeSceneState();
 }
@@ -105,14 +117,12 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   /// 鳥ごとの、場所を選ぶゆらぎ(0〜1)。つつくと引き直す。
   final Map<String, double> _pos = {};
 
-  /// いま置いている場所(鳥ID → 一覧の番号)。**動いた鳥だけ選び直す**ために覚えておく。
-  Map<String, int> _placed = {};
+  /// 鳥の行き先と、絵の上でいま居る場所(跳んでいる間は前と後)。**動いた鳥だけ選び直す**。
+  /// 土地(絵)が変わったら作り直す。
+  PerchHops? _hops;
 
-  /// つつかれて、別の場所を選び直す鳥。
+  /// つつかれて、隣の場所へ跳ぶ鳥。
   final Set<String> _reroll = {};
-
-  /// 跳んでいる鳥の、跳ぶ前の場所(半分までは前のドットの大きさで描く)。
-  final Map<String, int> _hopFrom = {};
 
   /// リス・タカがいまいる anchor の名前と、移る前の anchor。
   final Map<String, String> _animalAt = {};
@@ -120,7 +130,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
   /// 「動きを減らす」のときに、つついて向きを変えた鳥(左右を反転して描く)。
   final Map<String, bool> _flip = {};
-  final Random _rng = Random();
+  final Random _rng = TreeScene.debugRandom ?? Random();
 
   /// 鳥・リス・タカの移動(毎秒30回まで。見えていない間は動かさない)。
   final SceneMotion _motion = SceneMotion();
@@ -135,6 +145,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // 跳び終えたら、行き先に着くまで次の隣へ(同じ刻みから)。
+    _motion.onArrive = _arrived;
     _motion.updateGate(_motion.gate.copyWith(
         foreground: isForeground(WidgetsBinding.instance.lifecycleState)));
   }
@@ -172,9 +184,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   void didUpdateWidget(TreeScene old) {
     super.didUpdateWidget(old);
     if (old.scene?.name != widget.scene?.name) {
-      // 土地が変わった。前の絵の場所は使わない。
-      _placed = {};
-      _hopFrom.clear();
+      // 土地が変わった。前の絵の場所は使わない(鳥は新しい絵にその場で現れる)。
+      _hops = null;
       _animalAt.clear();
       _animalFrom.clear();
       _precache();
@@ -189,8 +200,62 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   }
 
   void _setGate(MotionGate g) {
-    if (_motion.updateGate(g) && mounted) setState(() {});
+    final redraw = _motion.updateGate(g);
+    // 動けなくなった(裏・画面の外): 跳んでいる途中の鳥も、その場で行き先に置く(D7)。
+    if (!_motion.gate.animate) _settleHops();
+    if (redraw && mounted) setState(() {});
   }
+
+  /// 跳んでいる途中・待っている鳥を、跳ばずにその場で行き先に置く(描き直しは頼まない)。
+  void _settleHops() {
+    final hops = _hops, scale = _lastScale;
+    if (hops == null || scale == null) return;
+    hops.settleAll();
+    for (final id in hops.at.keys) {
+      _placeBird(hops, id, scale, instant: true);
+    }
+  }
+
+  /// 鳥の足の点を、絵の上でいま居る場所([PerchHops.at])へ。変われば [SceneMotion] で跳ぶ
+  /// (700ms、少し弧を描く。跳ぶ距離の15%だけ上へふくらむ)。
+  void _placeBird(PerchHops hops, String id, double scale, {bool instant = false}) {
+    final at = hops.at[id];
+    if (at == null) return;
+    final p = hops.scene.perches[at];
+    final f = footPhysical(p.x, p.y, scale);
+    final to = Offset(f.x.toDouble(), f.y.toDouble());
+    final key = 'bird:$id';
+    final now = _motion.shown(key);
+    final dist = now == null ? 0.0 : (to - now).distance;
+    _motion.place(key, to, arc: dist * 0.15, instant: instant);
+  }
+
+  /// 止まっていて行き先に着いていない鳥を、隣へ1回ずつ跳ばせる(塞がれていれば待つ)。
+  void _hopOn(PerchHops hops, double scale) {
+    for (final h in hops.hopAll()) {
+      TreeScene.debugHops?.add(h);
+      _placeBird(hops, h.id, scale);
+    }
+  }
+
+  /// [SceneMotion] で移り終えた。鳥なら降りた印をつけ、まだ行き先でなければ次の隣へ。
+  /// リス・タカなら移る前の居場所が空いたので、待っていた鳥がいれば跳ばせる。
+  void _arrived(String key) {
+    final hops = _hops, scale = _lastScale;
+    if (hops == null || scale == null || !mounted) return;
+    if (key.startsWith('bird:')) hops.land(key.substring(5));
+    hops.animalsAt = _animalPlaces();
+    if (_motion.gate.animate) _hopOn(hops, scale);
+  }
+
+  /// いまリス・タカがいる居場所(移っている間は前と後)。鳥は途中でもここに降りない。
+  Set<String> _animalPlaces() => {
+        for (final e in _animalAt.entries) ...[
+          e.value,
+          if (_motion.isMoving(e.key) && _animalFrom[e.key] != null)
+            _animalFrom[e.key]!,
+        ],
+      };
 
   void _checkOnScreen() {
     if (!mounted) return;
@@ -275,46 +340,11 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     final rescaled = _lastScale != null && _lastScale != scale;
     _lastScale = scale;
     final perches = scene.perches;
-
-    // ── 置き場所(純粋な関数。動いた鳥だけ選び直す)──
-    final before = _placed;
-    _placed = placeBirds(
-      scene: scene,
-      scale: scale,
-      birds: [
-        for (final b in widget.birds)
-          SceneBird(b.id, b.depth, b.dots ?? kChibiFallback,
-              _pos.putIfAbsent(b.id, () => _rng.nextDouble())),
-      ],
-      previous: before,
-      reroll: _reroll,
-      bound: widget.bound,
-    );
-    _reroll.clear();
-
     final keep = <String>{};
-    final birdFoot = <String, String>{};
-    for (final b in widget.birds) {
-      final at = _placed[b.id];
-      if (at == null) continue;
-      final key = 'bird:${b.id}';
-      keep.add(key);
-      birdFoot[b.id] = key;
-      final prev = before[b.id];
-      if (prev != null && prev != at && !rescaled) _hopFrom[b.id] = prev;
-      final f = footPhysical(perches[at].x, perches[at].y, scale);
-      final from = _motion.shown(key);
-      final dist = from == null
-          ? 0.0
-          : (Offset(f.x.toDouble(), f.y.toDouble()) - from).distance;
-      // 少し弧を描いて跳ぶ(跳ぶ距離の15%だけ上へふくらむ)。
-      _motion.place(key, Offset(f.x.toDouble(), f.y.toDouble()),
-          arc: dist * 0.15, instant: rescaled);
-    }
-    _hopFrom.removeWhere((id, _) => !_placed.containsKey(id));
 
     // ── リスとタカ(feeder_chain が「いる」と言うときだけ。絵の anchors の場所)──
     // ふだんは squirrel / hawk、驚かせているときは squirrel_near / hawk_near へ移る(設計 §5)。
+    // 鳥より先に置く(鳥は、いまリス・タカがいる所には途中でも降りない)。
     final animals = <({String key, String anchor})>[];
     void animal(String name, bool present, bool near) {
       if (!present) return;
@@ -336,6 +366,39 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     animal('hawk', widget.hasRaptor, widget.scare == 'hawk');
     _animalAt.removeWhere((k, _) => !keep.contains(k));
     _animalFrom.removeWhere((k, _) => !keep.contains(k));
+
+    // ── 鳥: 行き先を決め(純粋な関数。動いた鳥だけ選び直す)、絵の上の鳥は隣から隣へ跳んで追いつく ──
+    final hops = _hops ??= PerchHops(scene);
+    // 動けない間(見えていない・動きを減らす・幅が変わった)は、跳ばずにその場で行き先に置く(D6・D7)。
+    final animate = _motion.gate.animate && !rescaled;
+    final tapped = {..._reroll};
+    _reroll.clear();
+    final appeared = hops.update(
+      scale: scale,
+      birds: [
+        for (final b in widget.birds)
+          SceneBird(b.id, b.depth, b.dots ?? kChibiFallback,
+              _pos.putIfAbsent(b.id, () => _rng.nextDouble())),
+      ],
+      reroll: tapped,
+      animalsAt: _animalPlaces(),
+      bound: widget.bound,
+      settle: !animate,
+    );
+    // つついても、同じ段の隣が空いていなければ跳ばずに向きだけ変える(設計 §4)。
+    for (final id in tapped) {
+      if (hops.settled(id)) _flip[id] = !(_flip[id] ?? false);
+    }
+    final birdKey = <String, String>{};
+    for (final b in widget.birds) {
+      if (hops.at[b.id] == null) continue;
+      final key = 'bird:${b.id}';
+      keep.add(key);
+      birdKey[b.id] = key;
+      // 新しく来た鳥は、その場に現れる(跳んでこない)。
+      _placeBird(hops, b.id, scale, instant: !animate || appeared.contains(b.id));
+    }
+    if (animate) _hopOn(hops, scale);
     _motion.forgetExcept(keep);
 
     // 鳥・リス・タカは、移る間だけ毎秒30回まで描き直す(絵は描き直さない)。
@@ -372,14 +435,17 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           ));
         }
         for (final b in widget.birds) {
-          final at = _placed[b.id];
-          if (at == null) continue;
-          final key = birdFoot[b.id]!;
-          final foot = _motion.shown(key)!;
+          // 絵の上でいま居る場所(跳んでいる間は降りる先)。記録上の段の場所とは限らない(追いつく途中)。
+          final at = hops.at[b.id];
+          final key = birdKey[b.id];
+          if (at == null || key == null) continue;
+          final foot = _motion.shown(key);
+          if (foot == null) continue;
           final p = _motion.progress(key);
           final moving = _motion.isMoving(key);
           // 半分を過ぎたら行き先のドットの大きさ。
-          final shownAt = (p < 0.5 && moving) ? (_hopFrom[b.id] ?? at) : at;
+          final hopFrom = hops.from[b.id];
+          final shownAt = (p < 0.5 && moving && hopFrom != null) ? hopFrom : at;
           final perch = perches[shownAt];
           final size = b.dots ?? kChibiFallback;
           final dotPx = perchDotPhysical(perch.dot, scale);
@@ -402,7 +468,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
                   child: CustomPaint(painter: _ShadowPainter())),
             ));
           }
-          ws.add(_bird(b, bx, dpr, scene));
+          // 空気の色は、絵の上でいま居る場所の段で(追いつく途中も、見えている場所どおり)。
+          ws.add(_bird(b, bx, dpr, scene, perch.tier));
           layers.add((d: perch.d, ws: ws));
         }
         // 遠い鳥から描く(手前の鳥が上に来る)。
@@ -415,12 +482,12 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     );
   }
 
-  /// 鳥1羽。
-  Widget _bird(PerchedBird b, BirdBox bx, double dpr, GardenSceneData scene) {
+  /// 鳥1羽。[tier] は絵の上でいま居る場所の段(空気の色に使う)。
+  Widget _bird(PerchedBird b, BirdBox bx, double dpr, GardenSceneData scene, String tier) {
     final dot = bx.dot / dpr;
     final size = b.dots ?? kChibiFallback;
     // 奥行きは空気の色で(半透明にしない。B10)。
-    final air = airTintStrength(b.depth);
+    final air = airTintStrength(tier);
     final tint = air > 0 ? scene.air.withValues(alpha: air) : null;
     final art = b.chibi != null
         ? ChibiImage(b.chibi!,
@@ -445,12 +512,14 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       child: GestureDetector(
         // 試験から1羽ずつ拾えるようにする(重なっていないことを見るため)
         key: ValueKey('perch_${b.id}'),
-        // つつくと、同じ段の別の空いた場所へ跳ぶ。急かす仕掛けではなく、ただの反応。
+        // つつくと、同じ段の**隣の**空いた場所へ跳ぶ。急かす仕掛けではなく、ただの反応。
+        // 隣が空いていなければ、跳ばずに向きだけ変える(設計 §4)。
         // 「動きを減らす」のときは跳ねずに、その場で向きだけ変える(D5)。
+        // 跳んで追いついている途中は、そのまま(もう動いている)。
         onTap: () => setState(() {
           if (_motion.gate.reduceMotion) {
             _flip[b.id] = !(_flip[b.id] ?? false);
-          } else {
+          } else if (_hops?.settled(b.id) ?? false) {
             _pos[b.id] = _rng.nextDouble();
             _reroll.add(b.id);
           }

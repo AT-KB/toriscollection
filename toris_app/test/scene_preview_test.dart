@@ -15,7 +15,9 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -166,5 +168,158 @@ void main() {
     for (final n in shots.keys) {
       expect(File('$_outDir/$n.png').existsSync(), isTrue, reason: '$n が描けていない');
     }
+  });
+
+  // 設計 §4「隣の場所へだけ移る」(CEO 12/06)の見本。耳を澄ますで、奥の木の鳥(カワラヒワ)が
+  // 中の段 → 手前の段へ、隣から隣へ跳んで切り株まで来る。倒木には先に2羽(動かない)。
+  // 跳ぶ途中(半分)と降りたところを1コマずつ `hop_kyoto_NN.png` に、鳥の四角を `hop_kyoto.json` に書く
+  // (並べた1枚は人が作る。絵の良し悪しは人が見る)。
+  testWidgets('耳を澄ますで、奥の木の鳥が手前の切り株まで隣から隣へ跳んでくる(跳ぶ途中を数コマ)',
+      (tester) async {
+    tester.view.devicePixelRatio = _dpr;
+    tester.view.physicalSize = const Size(1080, 1800);
+    addTearDown(tester.view.reset);
+    final kyoto = sceneOf('kyoto');
+    final kb = landBound(landIds('kyoto'), sizes);
+    const traveler = 'kawarahiwa';
+    const resting = ['mejiro', 'shijukara'];
+    await _preload(tester, [
+      kyoto.imageAsset,
+      for (final id in [traveler, ...resting]) 'assets/sprites/chibi/$id.png',
+    ]);
+    final log = <({String id, int from, int to})>[];
+    TreeScene.debugHops = log;
+    addTearDown(() {
+      TreeScene.debugHops = null;
+      TreeScene.debugRandom = null;
+    });
+    final key = GlobalKey();
+    Widget app(int seed, String depth) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.topLeft,
+              child: RepaintBoundary(
+                key: key,
+                child: SizedBox(
+                  width: _width,
+                  child: TreeScene(
+                    key: ValueKey('hop_$seed'),
+                    scene: kyoto,
+                    bound: kb,
+                    birds: [
+                      perch(traveler, depth),
+                      for (final r in resting) perch(r, 'b1'),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+    // 儀式の1歩(2.75秒)ごとに 奥 → 中 → 手前。そのあと着くまで。
+    Future<void> walk(int seed, Future<void> Function(double t) onFrame) async {
+      TreeScene.debugRandom = Random(seed);
+      log.clear();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(app(seed, 'b3'));
+      await tester.pump();
+      await onFrame(0);
+      var t = 0.0;
+      for (final (at, depth) in [(0.5, 'b2'), (3.25, 'b1')]) {
+        while (t < at) {
+          await tester.pump(const Duration(microseconds: 33334));
+          t += 1 / 30;
+          await onFrame(t);
+        }
+        await tester.pumpWidget(app(seed, depth));
+      }
+      for (var i = 0; i < 30 * 12; i++) {
+        await tester.pump(const Duration(microseconds: 33334));
+        t += 1 / 30;
+        await onFrame(t);
+      }
+    }
+
+    // 奥の木の枝から始まり、切り株で終わる乱数の種を探す(倒木の2羽は動かない)。
+    // 絵を描き直して切り株で終わる種が無くなっても、奥の枝から手前の段まで来る種で描く。
+    int? chosen, fallback;
+    for (var seed = 1; seed <= 60 && chosen == null; seed++) {
+      await walk(seed, (_) async {});
+      if (log.isEmpty) continue;
+      final first = kyoto.perches[log.first.from], last = kyoto.perches[log.last.to];
+      final others = log.every((h) => h.id == traveler);
+      if (first.tier != 'b3' || first.kind != 'branch' || last.tier != 'b1' || !others) continue;
+      fallback ??= seed;
+      if (last.what == 'stump' && log.length >= 4) chosen = seed;
+    }
+    chosen ??= fallback;
+    expect(chosen, isNotNull, reason: '奥の木から手前まで来る見本が作れない');
+
+    // 選んだ種で、跳ぶ途中(半分)と降りたところを撮る。
+    final frames = <Map<String, Object>>[];
+    var shot = 0;
+    var started = false;
+    var hopIndex = 0;
+    double? hopStart;
+    var midShot = false, landShot = false;
+    Future<void> capture(String label) async {
+      final r = tester.getRect(find.byKey(const ValueKey('perch_img_$traveler')));
+      final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final name = 'hop_kyoto_${(shot++).toString().padLeft(2, '0')}';
+      await tester.runAsync(() async {
+        final image = await boundary.toImage(pixelRatio: _dpr);
+        final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+        final dir = Directory(_outDir)..createSync(recursive: true);
+        File('${dir.path}/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+      });
+      frames.add({
+        'file': '$name.png',
+        'label': label,
+        'rect': [r.left * _dpr, r.top * _dpr, r.right * _dpr, r.bottom * _dpr],
+      });
+    }
+
+    await walk(chosen!, (t) async {
+      if (!started) {
+        started = true;
+        await capture('start');
+        return;
+      }
+      if (log.length > hopIndex) {
+        // 次の跳びが始まった = 1つ前の跳びが、この刻みで降りた(まだ降りた所にいる)。
+        if (hopIndex > 0 && !landShot) await capture('land $hopIndex');
+        hopIndex = log.length;
+        hopStart = t;
+        midShot = false;
+        landShot = false;
+        return;
+      }
+      if (hopStart == null) return;
+      if (!midShot && t - hopStart! >= 0.33) {
+        midShot = true;
+        await capture('hop $hopIndex mid-air');
+      } else if (!landShot && t - hopStart! >= 0.72) {
+        landShot = true;
+        await capture('land $hopIndex');
+      }
+    });
+    final hops = [
+      for (final h in log)
+        {
+          'from': h.from,
+          'to': h.to,
+          'from_tier': kyoto.perches[h.from].tier,
+          'to_tier': kyoto.perches[h.to].tier,
+          'what': kyoto.perches[h.to].what,
+          'gap_m': perchGap(kyoto.perches[h.from], kyoto.perches[h.to]),
+        }
+    ];
+    File('$_outDir/hop_kyoto.json').writeAsStringSync(
+        const JsonEncoder.withIndent('  ').convert({'seed': chosen, 'frames': frames, 'hops': hops}));
+    for (final h in hops) {
+      expect(h['gap_m']! as double, lessThanOrEqualTo(kNeighborRadius));
+    }
+    expect(frames.length, greaterThan(4));
   });
 }

@@ -247,7 +247,7 @@ void main() {
       final pool = [...biggestFour(land, sizes), ...biggestFour(land, sizes), ...ids];
       final bound = landBound(ids, sizes);
       final rng = Random(1202);
-      var steps = 0;
+      var steps = 0, taps = 0, stayed = 0;
       for (final width in _widths) {
         for (final dpr in _dprs) {
           final scale = sceneScale(scene, width, dpr);
@@ -303,15 +303,26 @@ void main() {
                   expect(placed[id], before[id], reason: '$why: $id が動いた');
                 }
               }
-              // つつかれた鳥は、同じ段の別の場所へ。
+              // つつかれた鳥は、同じ段の**隣の**場所へ(庭の中で 2.2m 以内。設計 §4)。
+              // 空いた隣が無ければ動かない(絵は向きだけ変える)。
               if (reroll.isNotEmpty && before.containsKey(moved)) {
-                expect(placed[moved], isNot(before[moved]), reason: '$why: つついても同じ場所');
+                taps++;
+                final a = before[moved]!, b = placed[moved]!;
+                if (a == b) {
+                  stayed++;
+                } else {
+                  expect(scene.neighbors[a], contains(b), reason: '$why: つついて隣でない場所へ');
+                  expect(perchGap(scene.perches[a], scene.perches[b]),
+                      lessThanOrEqualTo(kNeighborRadius));
+                }
               }
             }
           }
         }
       }
       expect(steps, 4 * 2 * 6 * 30);
+      expect(taps, greaterThan(0));
+      expect(stayed / taps, lessThan(0.25), reason: 'つついても動かないことが多すぎる($stayed / $taps)');
     });
   }
 
@@ -538,15 +549,28 @@ void main() {
       _real('enaga', 'b3', sizes),
       _real('suzume', 'b2', sizes),
     ]);
+    // 段が変わると、隣から隣へ何回か跳んで追いつく(設計 §4)。着くまで十分に待つ。
+    Future<Map<String, Offset>> placeAndWait(List<PerchedBird> birds) async {
+      final m = await place(birds);
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      return {
+        for (final b in birds) b.id: tester.getTopLeft(find.byKey(ValueKey('perch_${b.id}')))
+      }..addAll({for (final e in m.entries) '${e.key}@1s': e.value});
+    }
     // メジロだけが奥から手前へ。
-    final after = await place([
+    final after = await placeAndWait([
       _real('mejiro', 'b1', sizes),
       _real('enaga', 'b3', sizes),
       _real('suzume', 'b2', sizes),
     ]);
-    expect(after['enaga'], before['enaga'], reason: '元の段に残った鳥がずれた');
-    expect(after['suzume'], before['suzume'], reason: 'ほかの段の鳥がずれた');
+    for (final when in ['@1s', '']) {
+      expect(after['enaga$when'], before['enaga'], reason: '元の段に残った鳥がずれた($when)');
+      expect(after['suzume$when'], before['suzume'], reason: 'ほかの段の鳥がずれた($when)');
+    }
     expect(after['mejiro'], isNot(before['mejiro']), reason: '移った鳥が動いていない');
+    expect(tester.binding.hasScheduledFrame, isFalse, reason: '着いたあとも描き直している');
   });
 
   // ── リスとタカ(シャーロット)──

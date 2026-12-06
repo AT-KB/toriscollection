@@ -65,6 +65,10 @@ class ScenePerch {
   /// カメラからの距離。大きいほど遠い(遠い鳥から描く)。
   final double d;
 
+  /// 庭の中の位置(メートル。x 右・y 上・z カメラのほう)。鳥を**隣の場所へだけ**移すのに使う
+  /// (設計 §4。2026-12-06 から json の `g`)。無い一覧(古い形)では null で、どこの隣にもならない。
+  final ({double x, double y, double z})? g;
+
   const ScenePerch({
     required this.x,
     required this.y,
@@ -76,11 +80,20 @@ class ScenePerch {
     this.shadowX = 0,
     this.shadowY = 0,
     this.d = 0,
+    this.g,
   });
 
   factory ScenePerch.fromJson(Map<String, dynamic> j) {
     final sh = (j['shadow'] as List?) ?? const [0, 0];
+    final gj = j['g'];
     return ScenePerch(
+      g: (gj is List && gj.length >= 3 && gj.every((v) => v is num))
+          ? (
+              x: (gj[0] as num).toDouble(),
+              y: (gj[1] as num).toDouble(),
+              z: (gj[2] as num).toDouble()
+            )
+          : null,
       x: (j['x'] as num).toDouble(),
       y: (j['y'] as num).toDouble(),
       tier: '${j['tier']}',
@@ -132,6 +145,12 @@ class GardenSceneData {
     this.anchors = const {},
   });
 
+  /// 場所ごとの**隣**(`neighbors[i]` = 場所 i から庭の中で [kNeighborRadius] 以内の場所の番号、昇順)。設計 §4。
+  /// json を読んだときに [perchNeighbors] で作る(ほかの作り方なら、最初に聞かれたときに作る)。
+  List<List<int>> get neighbors => _neighbors[this] ??= perchNeighbors(perches);
+
+  static final Expando<List<List<int>>> _neighbors = Expando();
+
   String get imageAsset => 'assets/garden/$image';
 
   factory GardenSceneData.fromJson(String name, Map<String, dynamic> j) {
@@ -148,19 +167,23 @@ class GardenSceneData {
         }
       });
     }
-    return GardenSceneData(
+    final perches = [
+      for (final p in (j['perches'] as List? ?? const []))
+        ScenePerch.fromJson((p as Map).cast<String, dynamic>()),
+    ];
+    final data = GardenSceneData(
       name: name,
       image: '${j['image']}',
       w: (j['w'] as num).toInt(),
       h: (j['h'] as num).toInt(),
       air: _hex('${j['air'] ?? '#c4d2dc'}'),
       bg: j['bg'] is String ? _hex('${j['bg']}') : _hex('${j['air'] ?? '#c4d2dc'}'),
-      perches: [
-        for (final p in (j['perches'] as List? ?? const []))
-          ScenePerch.fromJson((p as Map).cast<String, dynamic>()),
-      ],
+      perches: perches,
       anchors: anchors,
     );
+    // 隣の一覧は、読んだときに1回だけ作る(純粋な関数)。
+    _neighbors[data] = perchNeighbors(perches);
+    return data;
   }
 
   static Color _hex(String s) {
@@ -237,6 +260,129 @@ List<String> perchPrefsOf(String birdId) => kPerchPrefs[birdId] ?? const [];
 bool canPerch(String birdId, ScenePerch p) =>
     p.kind != 'water' || perchPrefsOf(birdId).contains('water');
 
+// ── 隣の場所(設計 §4「隣の場所へだけ移る」)──────────────────────────
+// CEO 2026-12-06「大きな移動は極力控えたいな、リアリティ観点で。隣の点とかだけにするといいね」。
+// 鳥が**見える形で**移るときは、1回の跳びは必ず隣の場所へ。段が変わるときは隣から隣へ何回か跳ぶ。
+
+/// 「隣」とみなす庭の中の距離(メートル)。2つの場所の `g` がこれ以内なら隣。
+/// 絵の道具の計算では、どの場所からどの場所へも約2m 以内の移動を重ねて行ける
+/// (京都 1.98m・シャーロット 1.94m。`render.py` が出す)。少しだけ広くとる。
+const double kNeighborRadius = 2.2;
+
+/// 2つの場所の、庭の中の距離(メートル)。どちらかに `g` が無ければ無限大(隣にならない)。
+double perchGap(ScenePerch a, ScenePerch b) {
+  final p = a.g, q = b.g;
+  if (p == null || q == null) return double.infinity;
+  final dx = p.x - q.x, dy = p.y - q.y, dz = p.z - q.z;
+  return sqrt(dx * dx + dy * dy + dz * dz);
+}
+
+/// 場所ごとの隣の一覧(**純粋な関数**)。`out[i]` = 場所 i から [radius] 以内の場所の番号(昇順、i 自身は含まない)。
+List<List<int>> perchNeighbors(List<ScenePerch> perches,
+    {double radius = kNeighborRadius}) {
+  final out = [for (var i = 0; i < perches.length; i++) <int>[]];
+  for (var i = 0; i < perches.length; i++) {
+    for (var j = i + 1; j < perches.length; j++) {
+      if (perchGap(perches[i], perches[j]) <= radius) {
+        out[i].add(j);
+        out[j].add(i);
+      }
+    }
+  }
+  for (final l in out) {
+    l.sort();
+  }
+  return out;
+}
+
+/// [hopTree] の結果。ある場所から、隣から隣へ跳んで行ける場所と、その道。
+class HopTree {
+  HopTree._(this.start, this._pen, this._hops, this._dist, this._prev);
+
+  /// 出発の場所。
+  final int start;
+  final List<int> _pen;
+  final List<int> _hops;
+  final List<double> _dist;
+  final List<int> _prev;
+
+  /// [i] へ行けるか。
+  bool reaches(int i) => i >= 0 && i < _hops.length && _hops[i] >= 0;
+
+  /// [i] まで何回跳ぶか(行けなければ -1)。
+  int hopsTo(int i) => _hops[i];
+
+  /// [i] までの庭の中の道のり(メートル)。
+  double distanceTo(int i) => _dist[i];
+
+  /// どちらが近いか(負なら [a])。避けたい場所を通る回数 → 跳ぶ回数 → 道のり の順。
+  int compare(int a, int b) {
+    if (_pen[a] != _pen[b]) return _pen[a] - _pen[b];
+    if (_hops[a] != _hops[b]) return _hops[a] - _hops[b];
+    return _dist[a].compareTo(_dist[b]);
+  }
+
+  /// [goal] までの道([start] を含まず [goal] を含む)。行けなければ null。[goal] が [start] なら空。
+  List<int>? pathTo(int goal) {
+    if (!reaches(goal)) return null;
+    final out = <int>[];
+    for (var i = goal; i != start; i = _prev[i]) {
+      out.add(i);
+    }
+    return out.reversed.toList();
+  }
+}
+
+/// [start] から隣から隣へ跳んで行ける場所と、いちばん近い道(**純粋な関数**)。
+///
+/// 近さは「[avoid] の場所に降りる回数 → 跳ぶ回数 → 庭の中の道のり」の順に比べる
+/// (跳ぶ回数を先に見る。道のりだけで比べると、0.2m 刻みの細かい跳びを何十回も重ねてしまう)。
+/// [ok] が false の場所には降りない([start] は問わない)。
+HopTree hopTree(GardenSceneData scene, int start,
+    {required bool Function(int i) ok, bool Function(int i)? avoid}) {
+  final n = scene.perches.length;
+  final nb = scene.neighbors;
+  final pen = List<int>.filled(n, 0);
+  final hops = List<int>.filled(n, -1);
+  final dist = List<double>.filled(n, double.infinity);
+  final prev = List<int>.filled(n, -1);
+  final done = List<bool>.filled(n, false);
+  // 降りてよいか / 避けたいか は場所ごとに1回だけ聞く(0 = まだ、1 = はい、2 = いいえ)。
+  final okMemo = List<int>.filled(n, 0);
+  final avoidMemo = List<int>.filled(n, 0);
+  bool okAt(int i) => (okMemo[i] == 0 ? (okMemo[i] = ok(i) ? 1 : 2) : okMemo[i]) == 1;
+  bool avoidAt(int i) => avoid != null &&
+      (avoidMemo[i] == 0 ? (avoidMemo[i] = avoid(i) ? 1 : 2) : avoidMemo[i]) == 1;
+  bool better(int pa, int ha, double da, int pb, int hb, double db) =>
+      pa != pb ? pa < pb : (ha != hb ? ha < hb : da < db - 1e-9);
+  if (start >= 0 && start < n) {
+    hops[start] = 0;
+    dist[start] = 0;
+    while (true) {
+      var u = -1;
+      for (var i = 0; i < n; i++) {
+        if (done[i] || hops[i] < 0) continue;
+        if (u < 0 || better(pen[i], hops[i], dist[i], pen[u], hops[u], dist[u])) u = i;
+      }
+      if (u < 0) break;
+      done[u] = true;
+      for (final v in nb[u]) {
+        if (done[v] || !okAt(v)) continue;
+        final pv = pen[u] + (avoidAt(v) ? 1 : 0);
+        final hv = hops[u] + 1;
+        final dv = dist[u] + perchGap(scene.perches[u], scene.perches[v]);
+        if (hops[v] < 0 || better(pv, hv, dv, pen[v], hops[v], dist[v])) {
+          pen[v] = pv;
+          hops[v] = hv;
+          dist[v] = dv;
+          prev[v] = u;
+        }
+      }
+    }
+  }
+  return HopTree._(start, pen, hops, dist, prev);
+}
+
 // ── 大きさと位置(物理px)────────────────────────────────────
 
 /// 絵の1画素 → 情景の物理px([sceneWidth] 論理px × 倍率 / 絵の幅)。
@@ -294,15 +440,19 @@ BirdBox birdBox(ScenePerch p, ChibiSize size, double scale) {
 /// リス・タカの居場所(anchors **4か所すべて**)の四角。鳥はここを**いつも**避ける
 /// (CEO 確認 2026-12-02。リス・タカが今いるかに関係なく外す — 後から現れて重なるのを防ぐ)。
 /// `squirrel*` はリスの絵、`hawk*` はタカの絵の大きさで、その anchor の dot で。
-List<BirdBox> anchorBoxes(GardenSceneData scene, double scale) => [
+List<BirdBox> anchorBoxes(GardenSceneData scene, double scale) =>
+    anchorBoxesByName(scene, scale).values.toList();
+
+/// [anchorBoxes] を居場所の名前つきで(`squirrel` / `squirrel_near` / `hawk` / `hawk_near`)。
+Map<String, BirdBox> anchorBoxesByName(GardenSceneData scene, double scale) => {
       for (final e in scene.anchors.entries)
-        boxAt(
+        e.key: boxAt(
           footPhysical(e.value.x, e.value.y, scale).x,
           footPhysical(e.value.x, e.value.y, scale).y,
           kAnimalDots[e.key.startsWith('squirrel') ? 'squirrel' : 'hawk']!,
           perchDotPhysical(e.value.dot, scale),
         ),
-    ];
+    };
 
 // ── 置き方(設計 §4)─────────────────────────────────────────
 
@@ -380,20 +530,28 @@ bool _room(List<BirdBox> boxes, List<BirdBox> fixed, int need) {
   return dfs(0, need);
 }
 
-/// 鳥の置き場所を決める(**純粋な関数**)。戻り値は 鳥ID → `scene.perches` の番号。
+/// 鳥の置き場所(**行き先**)を決める(**純粋な関数**)。戻り値は 鳥ID → `scene.perches` の番号。
 ///
 /// 1. [previous] で置いていた場所は、**段が同じで [reroll] に入っていなければそのまま**
 ///    (1羽が動いても、ほかは1pxも動かない)。
-/// 2. 残り(新しく来た・段が変わった・つつかれた鳥)を ID 順に1羽ずつ選ぶ。
-///    - その鳥の段(tier)の場所から。池の浅瀬はアオサギだけ。つつかれた鳥は、いまの場所を除く。
-///    - **ほかの鳥の絵と重なる場所(1ドットのすき間込み)は選ばない**(段をまたいでも)。
+/// 2. 残り(新しく来た・段が変わった・つつかれた鳥)を ID 順に1羽ずつ選ぶ。どの鳥も:
+///    - その鳥の段(tier)の場所から。池の浅瀬はアオサギだけ。
+///    - **ほかの鳥の絵と重なる場所(1ドットのすき間込み)は選ばない**(段をまたいでも)。ほかの鳥の行き先とも、
+///      **いま絵の上でいる場所**([at]・[busy]。跳んでいる間は前と後の2か所)とも重ならない場所。
 ///      **リス・タカの居場所(anchors 4か所)にかかる場所も選ばない**([anchorBoxes])。
 ///    - **先読み**: 置いたあとも、どの段にも「あと (最大羽数 − その段の羽数) 羽」の
-///      いちばん大きい鳥([bound])が入る余地が残る場所だけを選ぶ。これが無いと、
+///      いちばん大きい鳥([bound])が入る余地が残る場所を先に選ぶ。これが無いと、
 ///      大きい鳥が先に散らばったとき、あとから来た鳥の置き場所が無くなる
 ///      (2026-12-02 に試すと 28,800 回中 37 回。先読みありは 0 回)。
-///    - 好み([kPerchPrefs])の大分けを順に見て、その中から [SceneBird.jitter] で1つ。
-///      好みの場所が空いていなければ、その段のどこでも。
+///    - 好み([kPerchPrefs])の大分けを先に。好みの場所が空いていなければ、その段のどこでも。
+///
+///    選び方は鳥によって違う(設計 §4「隣の場所へだけ移る」。2026-12-06 CEO):
+///    - **つつかれた鳥**: いまいる場所の**隣**([GardenSceneData.neighbors])の、同じ段の空いた場所から
+///      [SceneBird.jitter] で1つ。**隣が空いていなければ動かない**(前の場所のまま。絵は向きだけ変える)。
+///    - **段が変わった鳥**(と、前の場所が使えなくなった鳥): いま絵の上でいる場所([at]。無ければ前の場所)から
+///      隣から隣へ跳んで**いちばん近い**場所([hopTree])。いま行ける場所 → 好み → 近さ の順。
+///      [animalsAt] は、いまリス・タカがいる居場所(そこには途中でも降りない)。
+///    - **新しく来た鳥**: その段の場所から [SceneBird.jitter] で1つ(その場に現れる)。
 /// 3. どこも空いていないとき(起きない約束。`tree_scene_test.dart` が見る)は、前の場所か、
 ///    その段の最初の場所に置く。
 Map<String, int> placeBirds({
@@ -402,15 +560,42 @@ Map<String, int> placeBirds({
   required List<SceneBird> birds,
   Map<String, int> previous = const {},
   Set<String> reroll = const {},
+  Map<String, int> at = const {},
+  Map<String, Set<int>> busy = const {},
+  Set<String> animalsAt = const {},
   ChibiSize bound = kChibiFallback,
   int maxBirds = 4,
 }) {
   final sorted = [...birds]..sort((a, b) => a.id.compareTo(b.id));
   final perches = scene.perches;
+  bool valid(int? i) => i != null && i >= 0 && i < perches.length;
   final out = <String, int>{};
   final boxes = <String, BirdBox>{};
   // リス・タカの居場所(4か所)は、いつも避ける。
-  final obstacles = anchorBoxes(scene, scale);
+  final named = anchorBoxesByName(scene, scale);
+  final obstacles = named.values.toList();
+  // いま絵の上で鳥がいる場所(跳んでいる間は前と後)。言われていなければ、前の行き先にいる。
+  final drawn = <String, List<BirdBox>>{};
+  for (final b in sorted) {
+    final where = busy[b.id] ??
+        <int>{
+          if (valid(at[b.id]))
+            at[b.id]!
+          else if (valid(previous[b.id]))
+            previous[b.id]!
+        };
+    drawn[b.id] = [
+      for (final i in where)
+        if (valid(i)) birdBox(perches[i], b.size, scale)
+    ];
+  }
+
+  // 鳥ごとの、場所ごとの四角(この呼び出しの中だけの作り置き)。
+  final boxFns = <String, BirdBox Function(int)>{};
+  BirdBox Function(int) boxesOf(SceneBird o) => boxFns[o.id] ??= () {
+        final cache = List<BirdBox?>.filled(perches.length, null);
+        return (int i) => cache[i] ??= birdBox(perches[i], o.size, scale);
+      }();
 
   bool freeOf(BirdBox b, [String? except]) {
     for (final o in obstacles) {
@@ -445,17 +630,22 @@ Map<String, int> placeBirds({
   // 2. 選び直す鳥。
   final generic = _generic(scene, scale, bound, obstacles);
   for (final b in todo) {
-    final exclude = reroll.contains(b.id) ? previous[b.id] : null;
-    final cands = <int>[];
-    for (var i = 0; i < perches.length; i++) {
-      final p = perches[i];
-      if (p.tier != b.tier || i == exclude || !canPerch(b.id, p)) continue;
-      cands.add(i);
+    final prev = valid(previous[b.id]) ? previous[b.id] : null;
+    final from = valid(at[b.id]) ? at[b.id] : prev;
+    final boxOf = boxesOf(b);
+    // ほかの鳥の行き先・いま絵の上でいる場所・リス・タカの居場所のどれにも重ならない。
+    bool clear(int i) {
+      final box = boxOf(i);
+      if (!freeOf(box, b.id)) return false;
+      for (final e in drawn.entries) {
+        if (e.key == b.id) continue;
+        for (final o in e.value) {
+          if (box.hits(o)) return false;
+        }
+      }
+      return true;
     }
-    final free = [
-      for (final i in cands)
-        if (freeOf(birdBox(perches[i], b.size, scale))) i
-    ];
+
     // 先読み: 置いたあとも、どの段にも余地が残るか。
     final counts = <String, int>{};
     for (final id in out.keys) {
@@ -464,44 +654,561 @@ Map<String, int> placeBirds({
     }
     counts[b.tier] = (counts[b.tier] ?? 0) + 1;
     final fixedNow = [...obstacles, ...boxes.values];
-    final keep = <int>[];
-    for (final i in free) {
-      final f2 = [...fixedNow, birdBox(perches[i], b.size, scale)];
-      var ok = true;
+    bool roomy(int i) {
+      final f2 = [...fixedNow, boxOf(i)];
       for (final e in generic.byTier.entries) {
-        if (!_room(e.value, f2, maxBirds - (counts[e.key] ?? 0))) {
-          ok = false;
+        if (!_room(e.value, f2, maxBirds - (counts[e.key] ?? 0))) return false;
+      }
+      return true;
+    }
+
+    // つながり: ここに止まっても、ほかの鳥(とこの鳥自身)を閉じ込めない。鳥は隣へだけ移るので、
+    // 止まった鳥の絵が通り道を塞ぐと、その向こうの鳥が段を移れなくなる(2026-12-06 の試験で、
+    // アオサギの縦長の絵が京都の左奥の石を塞ぎ、イソヒヨドリが出られなくなった)。
+    // 止まっている鳥の絵(行き先)と、いまリス・タカがいる所を壁にして、行ける段が減らないか見る。
+    // 鳥がまだいない所も見る: 幹の根元に大きい鳥が止まると、木の中が丸ごと手前とつながらなくなり、
+    // あとから木に来た鳥が閉じ込められる(同じ日の試験)。その土地のいちばん大きい鳥([bound])で、
+    // どこかの段へ行けない場所の数([_strandedCount])が増えない場所を先に選ぶ。
+    final hard = [
+      for (final e in named.entries)
+        if (animalsAt.contains(e.key)) e.value
+    ];
+    final checks = <({SceneBird bird, int start, List<BirdBox> walls, Set<String> before})>[];
+    var checksReady = false;
+    void prepareChecks() {
+      if (checksReady) return;
+      checksReady = true;
+      for (final o in sorted) {
+        if (o.id == b.id) continue;
+        final starts = <int>{
+          if (valid(at[o.id]))
+            at[o.id]!
+          else if (valid(previous[o.id]))
+            previous[o.id]!,
+          if (out[o.id] != null) out[o.id]!,
+        };
+        final walls = [
+          ...hard,
+          for (final e in boxes.entries)
+            if (e.key != o.id) e.value
+        ];
+        for (final st in starts) {
+          checks.add((
+            bird: o,
+            start: st,
+            walls: walls,
+            before: _tiersFrom(scene, o.id, st, boxesOf(o), walls),
+          ));
+        }
+      }
+    }
+
+    final allTiers = {for (final p in perches) p.tier};
+    final parked = [...hard, ...boxes.values];
+    final roomBox = boxesOf(SceneBird('', '', bound, 0));
+    int? strandedBefore;
+    // どれだけ閉じ込めるか(0 なら閉じ込めない)。この鳥自身が行けない段がある → 1000、
+    // ほかの鳥の行ける段が減る → 1羽・1か所ごとに 100、どこかの段へ行けない場所が増える → その数(99 まで)。
+    // 閉じ込めない場所が無いとき(手前の段が混んでいるとき)は、いちばん小さい所を選ぶ。
+    final trapMemo = <int, int>{};
+    int trap(int i) => trapMemo[i] ??= () {
+          var score = 0;
+          if (_tiersFrom(scene, b.id, i, boxOf, parked).length < allTiers.length) {
+            score += 1000;
+          }
+          prepareChecks();
+          final mine = boxOf(i);
+          for (final c in checks) {
+            final after = _tiersFrom(
+                scene, c.bird.id, c.start, boxesOf(c.bird), [...c.walls, mine]);
+            if (!after.containsAll(c.before)) score += 100;
+          }
+          strandedBefore ??= _strandedCount(scene, roomBox, parked);
+          final more = _strandedCount(scene, roomBox, [...parked, mine]) - strandedBefore!;
+          return score + more.clamp(0, 99);
+        }();
+    bool connected(int i) => trap(i) == 0;
+
+    final tapped = reroll.contains(b.id) &&
+        prev != null &&
+        from != null &&
+        perches[prev].tier == b.tier;
+    int? pick;
+    if (tapped) {
+      // つつかれた: 同じ段の、空いている隣の場所へ。無ければ動かない(絵は向きだけ変える)。
+      final near = [
+        for (final j in scene.neighbors[from])
+          if (j != from &&
+              perches[j].tier == b.tier &&
+              canPerch(b.id, perches[j]) &&
+              clear(j) &&
+              connected(j))
+            j
+      ];
+      pick = near.isEmpty ? prev : _jitterPick(perches, near, b, roomy, (_) => 0);
+    } else {
+      var cands = [
+        for (var i = 0; i < perches.length; i++)
+          if (perches[i].tier == b.tier && canPerch(b.id, perches[i]) && clear(i)) i
+      ];
+      if (cands.isEmpty) {
+        // どこも、いま跳んでいる途中の鳥にかかっている。その鳥はどくので、止まっている鳥の絵
+        // (行き先)とリス・タカの居場所にかからない場所から選ぶ(着く前の最後の1跳びは、空くまで待つ)。
+        cands = [
+          for (var i = 0; i < perches.length; i++)
+            if (perches[i].tier == b.tier &&
+                canPerch(b.id, perches[i]) &&
+                freeOf(boxOf(i), b.id))
+              i
+        ];
+      }
+      if (cands.isNotEmpty) {
+        if (from != null) {
+          // 段が変わった: いまいる場所から、隣から隣へ跳んでいちばん近い場所。
+          final walls = <BirdBox>[
+            ...boxes.values,
+            for (final e in drawn.entries)
+              if (e.key != b.id) ...e.value,
+            for (final e in named.entries)
+              if (animalsAt.contains(e.key)) e.value,
+          ];
+          final staticWalls = <BirdBox>[
+            ...boxes.values,
+            for (final e in named.entries)
+              if (animalsAt.contains(e.key)) e.value,
+          ];
+          final soft = <BirdBox>[
+            for (final e in named.entries)
+              if (!animalsAt.contains(e.key)) e.value,
+          ];
+          pick = _nearestPick(scene, b, from, cands, roomy, trap, boxOf,
+              walls: walls, staticWalls: staticWalls, soft: soft);
+        } else {
+          // 新しく来た: その段の場所からゆらぎで1つ(その場に現れる)。
+          pick = _jitterPick(perches, cands, b, roomy, trap);
+        }
+      }
+    }
+    if (pick == null) {
+      // 起きない約束(一覧の側で場所を用意している)。落ちずに、前の場所かその段の最初へ。
+      int? first;
+      for (var i = 0; i < perches.length; i++) {
+        if (perches[i].tier == b.tier && canPerch(b.id, perches[i])) {
+          first = i;
           break;
         }
       }
-      if (ok) keep.add(i);
+      pick = prev ?? first;
+      if (pick == null) continue;
     }
-    var pool = keep.isNotEmpty ? keep : free;
-    if (pool.isEmpty) {
-      // 起きない約束(一覧の側で場所を用意している)。落ちずに、前の場所かその段の最初へ。
-      final fallback = (exclude ?? previous[b.id]) ??
-          (cands.isNotEmpty ? cands.first : null);
-      if (fallback == null) continue;
-      out[b.id] = fallback;
-      boxes[b.id] = birdBox(perches[fallback], b.size, scale);
-      continue;
+    out[b.id] = pick;
+    boxes[b.id] = boxOf(pick);
+  }
+  return out;
+}
+
+/// [id] の鳥が [start] から、[walls] に重ならない場所だけを隣から隣へ通って行ける段。
+Set<String> _tiersFrom(GardenSceneData scene, String id, int start,
+    BirdBox Function(int) boxOf, List<BirdBox> walls) {
+  final perches = scene.perches;
+  final want = {for (final p in perches) p.tier}.length;
+  final got = <String>{perches[start].tier};
+  final seen = List<bool>.filled(perches.length, false)..[start] = true;
+  final stack = [start];
+  while (stack.isNotEmpty && got.length < want) {
+    final u = stack.removeLast();
+    for (final v in scene.neighbors[u]) {
+      if (seen[v]) continue;
+      seen[v] = true;
+      if (!canPerch(id, perches[v])) continue;
+      final bx = boxOf(v);
+      if (walls.any(bx.hits)) continue;
+      got.add(perches[v].tier);
+      stack.add(v);
     }
-    for (final kind in perchPrefsOf(b.id)) {
-      final sub = [for (final i in pool) if (perches[i].kind == kind) i];
-      if (sub.isNotEmpty) {
-        pool = sub;
-        break;
+  }
+  return got;
+}
+
+/// 閉じ込めるかどうか([trap])を確かめる場所の数の上限(1羽を選ぶごと)。並びは良い順なので、
+/// 先頭のほうで見つからなければ、確かめた中でいちばん良い場所にする。確かめるのは1か所につき
+/// 隣の一覧を何回かたどる重い計算で、全部(奥の段は約100か所)を見ると 1回で 30ms を超えることがある
+/// (2026-12-06、試験の環境で。上限ありは数ms)。
+const int _kTrapChecks = 24;
+
+/// [walls] を壁にしたとき、[boxOf] の大きさの鳥が降りられる場所(池の浅瀬を除く)のうち、
+/// 隣から隣へたどっても行けない段がある場所の数。止まった鳥の絵が通り道を切ると増える。
+int _strandedCount(
+    GardenSceneData scene, BirdBox Function(int) boxOf, List<BirdBox> walls) {
+  final perches = scene.perches;
+  final n = perches.length;
+  final want = {for (final p in perches) p.tier}.length;
+  final free = [
+    for (var i = 0; i < n; i++)
+      perches[i].kind != 'water' && !walls.any(boxOf(i).hits)
+  ];
+  final seen = List<bool>.filled(n, false);
+  var stranded = 0;
+  for (var s = 0; s < n; s++) {
+    if (!free[s] || seen[s]) continue;
+    seen[s] = true;
+    final stack = [s];
+    final tiers = <String>{};
+    var size = 0;
+    while (stack.isNotEmpty) {
+      final u = stack.removeLast();
+      size++;
+      tiers.add(perches[u].tier);
+      for (final v in scene.neighbors[u]) {
+        if (free[v] && !seen[v]) {
+          seen[v] = true;
+          stack.add(v);
+        }
       }
     }
-    pool.sort((x, y) {
+    if (tiers.length < want) stranded += size;
+  }
+  return stranded;
+}
+
+/// 好みの大分けを先に、[SceneBird.jitter] で1つ(新しく来た鳥・つつかれた鳥)。
+/// 先読みで余地が残る場所([roomy])を先に。無ければ [free] のどれでも。
+/// ゆらぎで決まった場所がほかの鳥(かこの鳥自身)を閉じ込めるなら([trap] が 0 でない)、
+/// 並びの次へ。好みの大分けに閉じ込めない場所が無ければ次の大分け → どの大分けでも → 余地を問わず、
+/// の順に探す。どこも閉じ込めるなら、閉じ込めがいちばん小さい場所(余地が残る場所を先に)。
+int _jitterPick(List<ScenePerch> perches, List<int> free, SceneBird b,
+    bool Function(int) roomy, int Function(int) trap) {
+  final keep = [for (final i in free) if (roomy(i)) i];
+  int at(List<int> pool) =>
+      min(pool.length - 1, (b.jitter.clamp(0.0, 1.0) * pool.length).floor());
+  List<int> byX(Iterable<int> l) => [...l]..sort((x, y) {
       final px = perches[x], py = perches[y];
       return px.x != py.x ? px.x.compareTo(py.x) : px.y.compareTo(py.y);
     });
-    final pick = pool[min(pool.length - 1, (b.jitter.clamp(0.0, 1.0) * pool.length).floor())];
-    out[b.id] = pick;
-    boxes[b.id] = birdBox(perches[pick], b.size, scale);
+  final tried = <int>[];
+  outer:
+  for (final base in [keep, free]) {
+    if (base.isEmpty) continue;
+    for (final kind in [...perchPrefsOf(b.id), null]) {
+      final pool = byX(kind == null ? base : base.where((i) => perches[i].kind == kind));
+      if (pool.isEmpty) continue;
+      final k = at(pool);
+      for (var n = 0; n < pool.length; n++) {
+        final i = pool[(k + n) % pool.length];
+        if (tried.contains(i)) continue;
+        if (tried.length >= _kTrapChecks) break outer;
+        tried.add(i);
+        if (trap(i) == 0) return i;
+      }
+    }
   }
-  return out;
+  // どこも閉じ込める: 確かめた中で、閉じ込めがいちばん小さい場所(余地が残る場所を先に)。
+  final keepSet = keep.toSet();
+  int? best;
+  for (final i in tried) {
+    if (best == null ||
+        trap(i) < trap(best) ||
+        (trap(i) == trap(best) && keepSet.contains(i) && !keepSet.contains(best))) {
+      best = i;
+    }
+  }
+  if (best != null) return best;
+  final pool = byX(keep.isNotEmpty ? keep : free);
+  return pool[at(pool)];
+}
+
+/// [from] から隣から隣へ跳んで、いちばん近い行き先(段が変わった鳥)。
+///
+/// 並べ方: ① いま行ける(途中も [walls] に重ならない)→ ② ほかの鳥がどけば行ける([staticWalls] だけ)→ ③ 行けない、
+/// の順に、その中で好みの大分け → 近さ([HopTree.compare]。③は庭の中のまっすぐの距離)。
+/// ①②(行ける場所)から選ぶ。③は①②が1つも無いときだけ。
+/// 先読みで余地が残り、ほかの鳥を閉じ込めない([trap] が 0)最初の場所。無ければ閉じ込めないだけ。
+/// どこも閉じ込めるなら、閉じ込めがいちばん小さい場所(余地が残る場所を先に、次に並び順)。
+/// (閉じ込めると、その鳥はほかの鳥が動くまで段を移れない。)
+/// [soft] はリス・タカの居場所でいま誰もいない所(通れるが、できるだけ避ける)。
+int _nearestPick(GardenSceneData scene, SceneBird b, int from, List<int> cands,
+    bool Function(int) roomy, int Function(int) trap, BirdBox Function(int) boxOf,
+    {required List<BirdBox> walls,
+    required List<BirdBox> staticWalls,
+    required List<BirdBox> soft}) {
+  final perches = scene.perches;
+  HopTree tree(List<BirdBox> w) => hopTree(scene, from,
+      ok: (i) => canPerch(b.id, perches[i]) && !w.any(boxOf(i).hits),
+      avoid: soft.isEmpty ? null : (i) => soft.any(boxOf(i).hits));
+  final now = tree(walls);
+  HopTree? later;
+  int cls(int i) {
+    if (now.reaches(i)) return 0;
+    later ??= tree(staticWalls);
+    return later!.reaches(i) ? 1 : 2;
+  }
+
+  final prefs = perchPrefsOf(b.id);
+  int rank(int i) {
+    final r = prefs.indexOf(perches[i].kind);
+    return r < 0 ? prefs.length : r;
+  }
+
+  final c = {for (final i in cands) i: cls(i)};
+  final order = [...cands]
+    ..sort((x, y) {
+      final cx = c[x]!, cy = c[y]!;
+      if (cx != cy) return cx - cy;
+      final rx = rank(x), ry = rank(y);
+      if (rx != ry) return rx - ry;
+      final t = cx == 0 ? now : (cx == 1 ? later : null);
+      final d = t != null
+          ? t.compare(x, y)
+          : perchGap(perches[from], perches[x])
+              .compareTo(perchGap(perches[from], perches[y]));
+      return d != 0 ? d : x - y;
+    });
+  // 行ける場所(いま、またはほかの鳥がどけば)を先に。行けない場所は、行ける場所が1つも無いときだけ。
+  for (final group in [
+    [for (final i in order) if (c[i]! <= 1) i],
+    [for (final i in order) if (c[i]! == 2) i],
+  ]) {
+    int? best;
+    var bestTrap = 1 << 30;
+    var bestRoomy = false;
+    var checked = 0;
+    for (final i in group) {
+      if (checked++ >= _kTrapChecks && best != null) break;
+      final t = trap(i);
+      if (t > bestTrap) continue;
+      final r = roomy(i);
+      if (t == 0 && r) return i;
+      if (t < bestTrap || (r && !bestRoomy)) {
+        best = i;
+        bestTrap = t;
+        bestRoomy = r;
+      }
+    }
+    if (best != null) return best;
+  }
+  return order.first;
+}
+
+/// 絵の上の鳥が、いまどこにいて、どこへ向かっているか(設計 §4「隣の場所へだけ移る」。
+/// 2026-12-06 CEO「大きな移動は極力控えたいな、リアリティ観点で。隣の点とかだけにするといいね」)。
+///
+/// - 行き先([goal])は [placeBirds] が決める。**記録上の段(`depthOf`・儀式の `branch`)はすぐ変わり、
+///   絵の上の鳥([at])が隣から隣へ跳んで、あとから追いつく。** 追いつく前に次の段の変わり目が来ても、
+///   今いる場所から続ける。
+/// - **1回の跳びは必ず隣**([GardenSceneData.neighbors]。庭の中で [kNeighborRadius] 以内)へ。
+/// - 途中に降りる場所も、ほかの鳥の絵(いる場所・跳んでいる間は前と後・行き先)と重ならない(1ドットのすき間込み)。
+///   いまリス・タカがいる所([animalsAt])にも降りない。リス・タカの居場所でも、いま誰もいなければ通れる
+///   (できるだけ避ける。シャーロットの日陰の木の右側は、居場所4か所を全部塞ぐと外とつながらないため)。
+///   塞がれていたら別の道を探し、無ければ同じ段のほかの空いた場所を行き先にし直し、それも無ければ**待つ**。
+/// - 途中の場所は種類を問わない。ただし池の浅瀬(`water`)はアオサギだけ。
+/// - 時計は持たない。跳ぶ時間(700ms・弧)は [SceneMotion] の仕事で、ここは「次にどの隣へ跳ぶか」だけ。
+///   画面([TreeScene])と試験が同じものを回す(試験は固定の乱数で何千回も)。
+class PerchHops {
+  PerchHops(this.scene);
+
+  final GardenSceneData scene;
+
+  /// 鳥ID → 行き先(記録上の段の場所)。
+  Map<String, int> goal = {};
+
+  /// 鳥ID → 絵の上でいる場所。跳んでいる間は、降りる先。
+  final Map<String, int> at = {};
+
+  /// 跳んでいる鳥 → 跳ぶ前の場所。降りたら消す。
+  final Map<String, int> from = {};
+
+  /// いまリス・タカがいる居場所の名前(`anchors` のキー。移っている間は前と後の2つ)。
+  Set<String> animalsAt = const {};
+
+  Map<String, SceneBird> _birds = {};
+  double _scale = 1;
+  ChibiSize _bound = kChibiFallback;
+  int _maxBirds = 4;
+
+  /// 跳んでいる途中か。
+  bool flying(String id) => from.containsKey(id);
+
+  /// 行き先に着いて止まっている。
+  bool settled(String id) =>
+      !flying(id) && at[id] != null && at[id] == goal[id];
+
+  /// 絵の上でいまふさいでいる場所(跳んでいる間は前と後)。
+  Set<int> busyOf(String id) => {
+        if (at[id] != null) at[id]!,
+        if (from[id] != null) from[id]!,
+      };
+
+  Map<String, Set<int>> _busyAll() => {for (final id in at.keys) id: busyOf(id)};
+
+  /// 来ている鳥と段を伝えて、行き先を決め直す(画面を作るたび)。戻り値は**新しく現れた鳥**
+  /// (その場に置く)。[settle] なら、跳ばずにその場で行き先に置く
+  /// (見えていない・動きを減らす・幅が変わった。D6・D7)。
+  Set<String> update({
+    required double scale,
+    required List<SceneBird> birds,
+    Set<String> reroll = const {},
+    Set<String>? animalsAt,
+    ChibiSize bound = kChibiFallback,
+    int maxBirds = 4,
+    bool settle = false,
+  }) {
+    if (animalsAt != null) this.animalsAt = animalsAt;
+    final ids = {for (final b in birds) b.id};
+    at.removeWhere((k, _) => !ids.contains(k));
+    from.removeWhere((k, _) => !ids.contains(k));
+    _birds = {for (final b in birds) b.id: b};
+    _scale = scale;
+    _bound = bound;
+    _maxBirds = maxBirds;
+    goal = placeBirds(
+      scene: scene,
+      scale: scale,
+      birds: birds,
+      previous: {
+        for (final e in goal.entries)
+          if (ids.contains(e.key)) e.key: e.value
+      },
+      reroll: reroll,
+      at: at,
+      busy: _busyAll(),
+      animalsAt: this.animalsAt,
+      bound: bound,
+      maxBirds: maxBirds,
+    );
+    final appeared = <String>{};
+    for (final b in birds) {
+      final g = goal[b.id];
+      if (g == null) {
+        at.remove(b.id);
+        from.remove(b.id);
+      } else if (!at.containsKey(b.id)) {
+        appeared.add(b.id);
+        at[b.id] = g;
+      } else if (settle) {
+        at[b.id] = g;
+        from.remove(b.id);
+      }
+    }
+    return appeared;
+  }
+
+  /// 跳び終えた(降りた)。
+  void land(String id) => from.remove(id);
+
+  /// 全部の鳥を、跳ばずにその場で行き先に置く(見えていない間・動きを減らす。D6・D7)。
+  void settleAll() {
+    goal.forEach((id, g) => at[id] = g);
+    from.clear();
+  }
+
+  /// [id] を隣へ1回跳ばせる(止まっていて、行き先に着いていないとき)。跳んだら (前, 後)。
+  /// 行き先への道が今は無ければ、同じ段で今行けるいちばん近い空いた場所を行き先にし直す。
+  /// それも無ければ null(**待つ**。ほかの鳥が降りたら、また聞かれる)。
+  ({int from, int to})? hop(String id) {
+    final a = at[id], g = goal[id];
+    if (a == null || g == null || !_birds.containsKey(id) || flying(id) || a == g) {
+      return null;
+    }
+    var path = _tree(id, a).pathTo(g);
+    if (path == null) {
+      final others = {
+        for (final e in goal.entries)
+          if (e.key != id) e.key: e.value
+      };
+      final ng = placeBirds(
+        scene: scene,
+        scale: _scale,
+        birds: _birds.values.toList(),
+        previous: others,
+        at: at,
+        busy: _busyAll(),
+        animalsAt: animalsAt,
+        bound: _bound,
+        maxBirds: _maxBirds,
+      )[id];
+      if (ng != null && ng != g) {
+        goal[id] = ng;
+        path = ng == a ? const <int>[] : _tree(id, a).pathTo(ng);
+      }
+    }
+    if (path == null || path.isEmpty) return null;
+    final to = path.first;
+    from[id] = a;
+    at[id] = to;
+    return (from: a, to: to);
+  }
+
+  /// 止まっていて行き先に着いていない鳥を、ID 順に1回ずつ跳ばせる。跳んだものを返す。
+  ///
+  /// 誰も跳べず、誰も跳んでいないのに、着いていない鳥がいるとき(途中で止まった鳥どうしが、
+  /// 互いの通り道をふさいでいる)は、1羽が隣の空いた場所へ**よける**([_stepAside])。
+  /// そのままだと、誰も降りないので次に聞かれることも無く、いつまでも動かない。
+  List<({String id, int from, int to})> hopAll() {
+    final out = [
+      for (final id in [...at.keys]..sort())
+        if (hop(id) case final h?) (id: id, from: h.from, to: h.to),
+    ];
+    if (out.isEmpty && from.isEmpty) {
+      final h = _stepAside();
+      if (h != null) out.add(h);
+    }
+    return out;
+  }
+
+  /// 途中で止まった鳥どうしが互いをふさいでいるとき、1羽を隣の空いた場所へよけさせる。
+  /// よけたあとで、ほかの止まった鳥のどれかが行き先へ行けるようになる場所だけ。ID 順に最初の1つ。
+  ({String id, int from, int to})? _stepAside() {
+    final waiting = [
+      for (final id in [...at.keys]..sort())
+        if (!settled(id) && _birds.containsKey(id)) id
+    ];
+    if (waiting.length < 2) return null;
+    final perches = scene.perches;
+    for (final w in waiting) {
+      final a = at[w]!;
+      final tree = _tree(w, a);
+      for (final n in scene.neighbors[a]) {
+        if (!tree.reaches(n) || tree.hopsTo(n) != 1) continue;
+        at[w] = n; // よけたつもりで、ほかの鳥の道を見る
+        final helps = waiting.any((v) =>
+            v != w && _tree(v, at[v]!).reaches(goal[v]!));
+        at[w] = a;
+        if (!helps) continue;
+        from[w] = a;
+        at[w] = n;
+        assert(perchGap(perches[a], perches[n]) <= kNeighborRadius);
+        return (id: w, from: a, to: n);
+      }
+    }
+    return null;
+  }
+
+  /// [id] から見た、いまの道(ほかの鳥の行き先・いる場所・いまリス・タカがいる所は通れない)。
+  HopTree _tree(String id, int start) {
+    final b = _birds[id]!;
+    final perches = scene.perches;
+    final walls = <BirdBox>[];
+    for (final e in goal.entries) {
+      final o = _birds[e.key];
+      if (e.key == id || o == null) continue;
+      walls.add(birdBox(perches[e.value], o.size, _scale));
+    }
+    for (final other in at.keys) {
+      final o = _birds[other];
+      if (other == id || o == null) continue;
+      for (final i in busyOf(other)) {
+        walls.add(birdBox(perches[i], o.size, _scale));
+      }
+    }
+    final soft = <BirdBox>[];
+    anchorBoxesByName(scene, _scale).forEach(
+        (name, box) => (animalsAt.contains(name) ? walls : soft).add(box));
+    final mine = List<BirdBox?>.filled(perches.length, null);
+    BirdBox boxOf(int i) => mine[i] ??= birdBox(perches[i], b.size, _scale);
+    return hopTree(scene, start,
+        ok: (i) => canPerch(id, perches[i]) && !walls.any(boxOf(i).hits),
+        avoid: soft.isEmpty ? null : (i) => soft.any(boxOf(i).hits));
+  }
 }
 
 /// その土地でいちばん大きい鳥の枠(幅も高さもいちばん大きいもの。先読みに使う)。
