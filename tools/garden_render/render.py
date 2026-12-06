@@ -94,6 +94,25 @@ if app:
     for t in ("b1", "b2", "b3"):
         print(t, "large birds that fit:", fit(t, 25, 22), " up high (branch/shrub/flat):", fit(t, 25, 22, {"branch", "shrub", "flat", "feeder"}),
               " on the ground:", fit(t, 25, 22, {"ground", "flat"}))
+    # birds move only to nearby places (CEO 12/06): how far apart are places in the garden (metres, from "g")?
+    # the longest link of the minimum spanning tree = the smallest "nearby" radius that still lets a bird reach every place in small hops
+    P = [q for q in meta["perches"] if "g" in q]
+    if P:
+        import math
+        dist = lambda a, b: math.dist(a["g"], b["g"])
+        def mst_max(ps):
+            if len(ps) < 2: return 0.0
+            best = {i: dist(ps[0], ps[i]) for i in range(1, len(ps))}; worst = 0.0
+            while best:
+                i = min(best, key=best.get); worst = max(worst, best.pop(i))
+                for j in best: best[j] = min(best[j], dist(ps[i], ps[j]))
+            return worst
+        print("graph: all places, smallest radius that connects them all: %.2f m" % mst_max(P))
+        for t in ("b1", "b2", "b3"):
+            print("graph:", t, "within the tier: %.2f m" % mst_max([q for q in P if q["tier"] == t]))
+        br = [q for q in P if q["kind"] == "branch"]
+        print("graph: inside the tree(s): %d places, radius %.2f m" % (len(br), mst_max(br)))
+        print("distances by kind:", {k: (round(min(q["d"] for q in P if q["kind"] == k), 1), round(max(q["d"] for q in P if q["kind"] == k), 1)) for k in sorted({q["kind"] for q in P})})
     # a preview with a few birds where the app would put them (only for looking)
     out = base.convert("RGBA"); used = []; placed = []
     plan = [("b1", "feeder", "hiyodori"), ("b1", "feeder", "mejiro"), ("b2", "flat", "shijukara"), ("b3", "shrub", "enaga"), ("b2", "ground", "suzume")] if any(p["kind"] == "feeder" for p in meta["perches"]) else [("b3", "branch", "hiyodori"), ("b3", "branch", "mejiro"), ("b2", "flat", "kawasemi"), ("b2", "shrub", "enaga"),

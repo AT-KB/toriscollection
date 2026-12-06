@@ -265,12 +265,14 @@ if (APP) {
   for (const b of [bushPond]) for (const p of topsOn(b, 0.3, 0.3).sort((a, c) => c.y - a.y).slice(0, 4)) cands.push({ p, kind: "shrub" });
   for (const r of [boulder, rockNear]) for (const p of topsOn(r, 0.15, 0.22).sort((a, c) => c.y - a.y).slice(0, 2)) cands.push({ p, kind: "stone" });
   const seen = p => { const top = p.clone().add(new THREE.Vector3(0, 0.12, 0)); rc.set(camW, top.clone().sub(camW).normalize()); const h = rc.intersectObjects(blockers, false)[0]; return !h || h.distance > camW.distanceTo(top) - 0.06; };
-  for (let i = 0; i < 6000 && cands.filter(c => c.kind === "branch").length < 90; i++) {
-    const lp = new THREE.Vector3(-1.8 + R() * 3.6, 1.4 + R() * 2.8, -1.8 + R() * 3.6), wp = tree.localToWorld(lp.clone());
+  // many places in the tree (CEO 12/06「木の中にとまるポイントが少なすぎ」): wide box incl. outer and lower branches, kept 0.2 m apart
+  for (let i = 0; i < 24000 && cands.filter(c => c.kind === "branch").length < 260; i++) {
+    const lp = new THREE.Vector3(-2.4 + R() * 4.8, 0.9 + R() * 4.0, -2.4 + R() * 4.8), wp = tree.localToWorld(lp.clone());
     rc.set(camW, wp.clone().sub(camW).normalize()); const h = rc.intersectObjects(treeMeshes, false)[0];
     if (!h || !isWood(h.object)) continue;
     const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); if (n.y < 0.35) continue;
     if (!visibleFromCamera(h.point.clone().add(new THREE.Vector3(0, 0.45, 0)))) continue;
+    if (cands.some(c => c.kind === "branch" && c.p.distanceTo(h.point) < 0.2)) continue;
     cands.push({ p: h.point.clone(), kind: "branch" });
   }
   { const c = topOf(meshesOf(stump), stumpW.x, stumpW.z); cands.push({ p: c, kind: "stump" });
@@ -279,7 +281,8 @@ if (APP) {
   for (const t of rockTops) cands.push({ p: t, kind: "stone" });
   for (const md of MOUNDS) { cands.push({ p: L(new THREE.Vector3(md.x, md.r * 0.78 + 0.06, md.z)), kind: "shrub" }); cands.push({ p: L(new THREE.Vector3(md.x - 0.25, md.r * 0.66 + 0.05, md.z + 0.2)), kind: "shrub" }); }
   for (let z = 7.2, k = 0; z > -1.6; z -= 0.45, k++) cands.push({ p: L(new THREE.Vector3(pathX(z) + (k % 2 ? 0.32 : -0.3), 0.0, z)), kind: "ground" });
-  for (let i = 0; i < 400 && cands.filter(c => c.kind === "ground").length < 34; i++) { const x = -5 + R() * 10, z = -1 + R() * 7.5;
+  // ground over the whole meadow, the far side too, so every place can be reached in small hops (CEO 12/06「隣の点とかだけ」)
+  for (let i = 0; i < 1200 && cands.filter(c => c.kind === "ground").length < 70; i++) { const x = -5.5 + R() * 11, z = -7 + R() * 13.5;
     if (inPond(x, z, 0.3) || onStone(x, z) || onPath(x, z) || Math.hypot(x - 0.7, z + 2.2) < 1.2 || MOUNDS.some(m => Math.hypot(x - m.x, z - m.z) < m.r + 0.2)) continue;
     cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "ground" }); }
   for (let a = 0.35; a < Math.PI - 0.35; a += 0.32) cands.push({ p: L(new THREE.Vector3(POND.x + Math.cos(a) * POND.rx * 0.78, 0.045, POND.z + Math.sin(a) * POND.rz * 0.72)), kind: "water" });
@@ -291,7 +294,8 @@ if (APP) {
     const [x, y] = px(c.p); if (x < 70 || x > OUT_W - 70 || y < OUT_H * 0.1 || y > OUT_H - 24) continue;
     if (c.kind !== "branch" && c.kind !== "water" && !seen(c.p)) continue;
     const d = camW.distanceTo(c.p), [sx, sy] = px(c.p.clone().addScaledVector(away, 0.1 / Math.tan(elev)));
-    perchesOut.push({ x: +x.toFixed(1), y: +y.toFixed(1), d: +d.toFixed(2), kind: c.kind, surface: c.kind !== "branch", shadow: [+(sx - x).toFixed(1), +(sy - y).toFixed(1)] });
+    const gl = world.worldToLocal(c.p.clone());   // where it is in the garden, metres (x right, y up, z toward the camera)
+    perchesOut.push({ x: +x.toFixed(1), y: +y.toFixed(1), d: +d.toFixed(2), kind: c.kind, surface: c.kind !== "branch", shadow: [+(sx - x).toFixed(1), +(sy - y).toFixed(1)], g: [+gl.x.toFixed(2), +gl.y.toFixed(2), +gl.z.toFixed(2)] });
   }
   appOut = { w: OUT_W, h: OUT_H, air: "#c4d2dc", perches: perchesOut };
   log("app perches", perchesOut.length, JSON.stringify(Object.fromEntries(["branch", "stump", "stone", "log", "shrub", "ground", "water"].map(k => [k, perchesOut.filter(p => p.kind === k).length]))));
