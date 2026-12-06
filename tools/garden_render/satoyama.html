@@ -317,6 +317,25 @@ for (const pc of (APP ? [] : perches)) {
 }
 log("perches", JSON.stringify(out));
 
+// ---------- style=toon (a trial, 12/06 CEO「ピクセルに合うような3D…ちょっとアニメ調でもいいのかも」): the same scene, lit in 2-3 flat bands,
+// rendered small (one art pixel per screen block) so the background sits on the same pixel grid as the birds. render.py snaps it to a palette.
+if (Q.get("style") === "toon") {
+  const bands = +(Q.get("bands") || 3), data = new Uint8Array(bands * 4);
+  for (let i = 0; i < bands; i++) { const v = Math.round(255 * (0.42 + 0.58 * i / Math.max(1, bands - 1))); data.set([v, v, v, 255], i * 4); }
+  const grad = new THREE.DataTexture(data, bands, 1, THREE.RGBAFormat); grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+  const toon = new Map();
+  const conv = m => { if (!m || m.isShaderMaterial || m.isMeshBasicMaterial || m.isMeshDepthMaterial) return m; if (toon.has(m)) return toon.get(m);
+    const t = new THREE.MeshToonMaterial({ color: m.color ? m.color.clone() : new THREE.Color(1, 1, 1), map: m.map || null, alphaMap: m.alphaMap || null,
+      alphaTest: m.alphaTest || 0, transparent: !!m.transparent, opacity: m.opacity ?? 1, side: m.side, gradientMap: grad, depthWrite: m.depthWrite,
+      polygonOffset: m.polygonOffset, polygonOffsetFactor: m.polygonOffsetFactor });
+    toon.set(m, t); return t; };
+  scene.traverse(o => { if (o.isMesh && !o.material.isShaderMaterial) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
+  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x6a7a48, +(Q.get("fill") || 1.1)));
+  sun.intensity = +(Q.get("toonsun") || 2.6);
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.render(scene, camera); await new Promise(r => setTimeout(r, 50)); renderer.render(scene, camera);
+  window.__result = { jpg: canvas.toDataURL("image/png"), perches: out, app: appOut, w: OUT_W, h: OUT_H, log: LOG }; throw "done";
+}
 // ---------- post: AO, depth of field (focus on the birds' middle distance), gentle bloom, AgX, grade, vignette ----------
 if (Q.get("nopost")) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.render(scene, camera); await new Promise(r => setTimeout(r, 50)); renderer.render(scene, camera);
   window.__result = { jpg: canvas.toDataURL("image/jpeg", 0.95), perches: out, app: appOut, w: OUT_W, h: OUT_H, log: LOG }; throw "done"; }
