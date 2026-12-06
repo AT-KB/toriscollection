@@ -29,8 +29,10 @@
 /// 「動きを減らす」のときにつつくと、跳ねずに**その場で向きだけ変える**(D5)。
 library;
 
+import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
 import '../ui/bird_mark.dart';
@@ -67,6 +69,62 @@ class PerchedBird {
 const Color kSceneShadow = Color(0x59141A12);
 
 
+/// 庭の絵の上で、鳥がいまどこにいるか(外から読む口。[TreeScene] が書く)。
+///
+/// 耳を澄まして「会えた」を、**鳥が絵の上で手前の場所に着いてから**見せるのに使う
+/// (設計 §4、2026-12-06。記録は会えた瞬間に今どおり済ませ、見せる時だけを合わせる)。
+/// 変わったら知らせる。画面を作っている途中には知らせず、その直後に1回だけ。
+class SceneWatch extends ChangeNotifier {
+  bool _animating = false;
+  Set<String> _drawn = const {};
+  Set<String> _atFront = const {};
+  bool _scheduled = false;
+  bool _disposed = false;
+
+  /// 鳥を跳ばせて見せているか(絵が見えていて、「動きを減らす」がオフ)。false のときは、
+  /// 鳥は跳ばずにその場で行き先に置かれる(着くのを待つ意味が無い)。
+  bool get animating => _animating;
+
+  /// 絵の上にいる鳥。
+  Set<String> get drawn => _drawn;
+
+  /// 手前の段(b1)の場所に降りて止まっている鳥(跳んでいる途中は含まない)。
+  Set<String> get atFront => _atFront;
+
+  /// [id] が絵の上で手前に着くのを待つか。跳ばせて見せていて、その鳥が絵の上にいて、
+  /// まだ手前の場所に降りていないときだけ待つ。
+  bool shouldWait(String id) =>
+      _animating && _drawn.contains(id) && !_atFront.contains(id);
+
+  /// [TreeScene] が書く。
+  void update(
+      {required bool animating,
+      required Set<String> drawn,
+      required Set<String> atFront}) {
+    if (_disposed) return;
+    if (animating == _animating &&
+        setEquals(drawn, _drawn) &&
+        setEquals(atFront, _atFront)) {
+      return;
+    }
+    _animating = animating;
+    _drawn = Set.unmodifiable(drawn);
+    _atFront = Set.unmodifiable(atFront);
+    if (_scheduled) return;
+    _scheduled = true;
+    scheduleMicrotask(() {
+      _scheduled = false;
+      if (!_disposed) notifyListeners();
+    });
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}
+
 class TreeScene extends StatefulWidget {
   final List<PerchedBird> birds;
 
@@ -81,6 +139,9 @@ class TreeScene extends StatefulWidget {
 
   /// その土地でいちばん大きい鳥の枠(置き場所の先読みに使う。[landBound])。
   final ChibiSize bound;
+
+  /// 鳥がいまどこにいるかを書く先([SceneWatch])。無ければ書かない。
+  final SceneWatch? watch;
 
   /// いま驚かされているか。'squirrel' / 'hawk' / null。
   ///
@@ -98,6 +159,7 @@ class TreeScene extends StatefulWidget {
     this.hasSquirrel = false,
     this.hasRaptor = false,
     this.bound = kChibiFallback,
+    this.watch,
   });
 
   /// 試験用: 画面が始めた跳び(鳥ID・前の場所・後の場所)を書き足す先。null なら書かない。
@@ -189,6 +251,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       _animalAt.clear();
       _animalFrom.clear();
       _precache();
+      _publish();
     }
   }
 
@@ -203,6 +266,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     final redraw = _motion.updateGate(g);
     // 動けなくなった(裏・画面の外): 跳んでいる途中の鳥も、その場で行き先に置く(D7)。
     if (!_motion.gate.animate) _settleHops();
+    _publish();
     if (redraw && mounted) setState(() {});
   }
 
@@ -246,6 +310,27 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     if (key.startsWith('bird:')) hops.land(key.substring(5));
     hops.animalsAt = _animalPlaces();
     if (_motion.gate.animate) _hopOn(hops, scale);
+    _publish();
+  }
+
+  /// 鳥がいまどこにいるかを [TreeScene.watch] に書く(跳ばせて見せているか・絵の上にいる鳥・
+  /// 手前の段の場所に降りて止まっている鳥)。
+  void _publish() {
+    final w = widget.watch;
+    if (w == null) return;
+    final hops = _hops;
+    if (hops == null || widget.scene == null) {
+      w.update(animating: false, drawn: const {}, atFront: const {});
+      return;
+    }
+    w.update(
+      animating: _motion.gate.animate,
+      drawn: hops.at.keys.toSet(),
+      atFront: {
+        for (final e in hops.at.entries)
+          if (!hops.flying(e.key) && hops.scene.perches[e.value].tier == 'b1') e.key
+      },
+    );
   }
 
   /// いまリス・タカがいる居場所(移っている間は前と後)。鳥は途中でもここに降りない。
@@ -284,6 +369,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _scroll?.removeListener(_checkOnScreen);
     _motion.dispose();
+    // 絵が無くなった。待っている側が、着くのを待ち続けないように。
+    widget.watch?.update(animating: false, drawn: const {}, atFront: const {});
     super.dispose();
   }
 
@@ -400,6 +487,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     }
     if (animate) _hopOn(hops, scale);
     _motion.forgetExcept(keep);
+    _publish();
 
     // 鳥・リス・タカは、移る間だけ毎秒30回まで描き直す(絵は描き直さない)。
     return ListenableBuilder(

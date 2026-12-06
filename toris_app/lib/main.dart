@@ -39,10 +39,14 @@ import 'garden/network_page.dart';
 import 'i18n.dart';
 import 'radio/radio_engine.dart' show loadBirdsData;
 import 'radio/radio_page.dart';
+import 'ui/orientation.dart';
 import 'ui/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // アプリは縦だけ(CEO 2026-12-06「基本縦向きで運用することね」)。本体はマニフェストの
+  // android:screenOrientation="portrait"。端末の自動回転の設定は変えない(`ui/orientation.dart`)。
+  await lockPortrait();
   // 広告 SDK。失敗しても投げない — 広告が無くてもアプリは全部動く(原則2)。
   await initAds();
   // 覚えていた言語を戻す。**画面を建てる前**に読む(英語で一瞬出てから

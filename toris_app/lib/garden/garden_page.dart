@@ -44,8 +44,11 @@ class GardenPage extends StatefulWidget {
 
   /// 夜の一言から、ラジオへ(毎日続く仕組み D1)。
   final VoidCallback? onOpenRadio;
+
+  /// 乱数(耳を澄ます・留守のぶん)。試験で同じ流れを2回たどるときだけ渡す。無ければ毎回ちがう。
+  final Random? random;
   const GardenPage(
-      {super.key, this.onChanged, this.onOpenAlarm, this.onOpenRadio});
+      {super.key, this.onChanged, this.onOpenAlarm, this.onOpenRadio, this.random});
 
   @override
   State<GardenPage> createState() => _GardenPageState();
@@ -54,7 +57,7 @@ class GardenPage extends StatefulWidget {
 class _GardenPageState extends State<GardenPage>
     with AutomaticKeepAliveClientMixin, WidgetsBindingObserver {
   Garden? _g;
-  final Random _rng = Random();
+  late final Random _rng = widget.random ?? Random();
 
   /// 広告を出している最中。二重に押させない。
   bool _busy = false;
@@ -64,6 +67,13 @@ class _GardenPageState extends State<GardenPage>
 
   /// この儀式で出会えた鳥(終わったらポップアップで見せる)。
   final List<MetBird> _metThisRitual = [];
+
+  /// 庭の絵の上で、鳥がいまどこにいるか(庭の情景 [TreeScene] が書く)。
+  final SceneWatch _sceneWatch = SceneWatch();
+
+  /// 会えた鳥を、**鳥が絵の上で手前の場所に着いてから**会えた板に渡す(最長 [kMetRevealMaxWait])。
+  /// 記録は会えた瞬間に今どおり済ませる。見せる時だけを合わせる(設計 §4、2026-12-06)。
+  late final MetRevealer _reveal;
 
   /// いま出会いの板を出しているか。**同時に2枚開かない。**
   ///
@@ -92,7 +102,15 @@ class _GardenPageState extends State<GardenPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _reveal = MetRevealer(_sceneWatch, _onMetReady);
     _boot();
+  }
+
+  /// 会えた鳥が、絵の上で手前に着いた(か、上限が来た・待たない場面)。会えた板に出す。
+  void _onMetReady(List<MetBird> ready) {
+    _metThisRitual.addAll(ready);
+    final g = _g;
+    if (g != null && mounted) _flushMet(g);
   }
 
   /// 前面に戻ってきたら、留守のぶんを進める。
@@ -346,6 +364,8 @@ class _GardenPageState extends State<GardenPage>
     WidgetsBinding.instance.removeObserver(this);
     _awake.release();
     _ritual?.stop();
+    _reveal.dispose();
+    _sceneWatch.dispose();
     super.dispose();
   }
 
@@ -480,10 +500,12 @@ class _GardenPageState extends State<GardenPage>
           g.observed[b] = (g.observed[b] ?? 0) + 1;
           // 近くで観察できた鳥は、当然「来た鳥」でもある。
           g.discovered.add(b);
-          _metThisRitual.add(MetBird(b, isFirst));
+          // 記録はここまで(会えた瞬間)。会えた板は、鳥が絵の上で手前の場所に
+          // 着いてから出す(跳んでいる途中・まだ奥にいる間は待つ。最長6秒)。
+          _reveal.add(MetBird(b, isFirst));
         }
       }
-      // **会えた瞬間に出す。** 儀式は止めない(他の鳥はまだ近づいてくる)。
+      // **着いた瞬間に出す。** 儀式は止めない(他の鳥はまだ近づいてくる)。
       _flushMet(g);
     }, assetOf: (b) => 'assets/birds/$b.mp3');
   }
@@ -518,6 +540,8 @@ class _GardenPageState extends State<GardenPage>
     _awake.release();
     // 会えた鳥がいたか(ritualDoneFor を置くかの判断に使う。下で消す前に見る)。
     final metAny = _ritual?.met.isNotEmpty ?? false;
+    // 絵の上でまだ手前に着いていなかった鳥も、終わるときは待たずに見せる(今どおり)。
+    _metThisRitual.addAll(_reveal.takeAll());
     final flewOff = _ritual?.flewOff ?? const <String>{};
     // ⚠️ **板が出ている最中は、ここで新しく開かない。**
     // 90秒で畳むときに、まだ閉じられていない板の上へもう1枚重ねてしまい、
@@ -628,6 +652,8 @@ class _GardenPageState extends State<GardenPage>
               // 植えたものは情景に置かない(下の「植えたもの」の一覧に出る)。
               TreeScene(
                 scene: GardenSceneData.cached(g.sceneName ?? ''),
+                // 鳥がいまどこにいるか(会えた板を、手前に着いてから出すため)。
+                watch: _sceneWatch,
                 scare: _ritual?.scare,
                 // リスとタカは `feeder_chain` が「いる」と言うときだけ(`Garden.sceneAnimals`)。
                 hasSquirrel: g.sceneAnimals.squirrel,
