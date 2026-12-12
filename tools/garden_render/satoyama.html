@@ -195,16 +195,16 @@ if (APP && !Q.get("nofir")) {   // conifers on the far slope, like the cedar pla
   for (const [cx, cz, n] of [[-26, -60, 14], [-9, -66, 12], [12, -62, 8]]) for (let i = 0; i < n; i++) {
     const t = vars[(i + n) % vars.length].clone(); t.position.set(0, 0, 0); t.rotation.set(0, R2() * 6.28, 0); t.updateMatrixWorld(true);
     const h = 17 + R2() * 8, k = h / new THREE.Box3().setFromObject(t).getSize(new THREE.Vector3()).y;
-    t.scale.set(k * (0.8 + R2() * 0.3), k, k * (0.8 + R2() * 0.3)); t.position.set(cx + (R2() - 0.5) * 16, -0.2, cz + (R2() - 0.5) * 9); world.add(t); }
+    t.scale.set(k * (0.8 + R2() * 0.3), k, k * (0.8 + R2() * 0.3)); t.position.set(cx + (R2() - 0.5) * 16, -0.2, cz + (R2() - 0.5) * 9); world.add(t); (window.__firs = window.__firs || []).push({ o: t, h }); }
 }
 if (APP && !Q.get("oldwoods")) {   // the woods across the meadow, seen from afar: rounded crowns crowding together (moss sprigs on big domes), no trunks in rows
   const crowns = [];
   for (let i = 0; i < 30; i++) crowns.push({ x: -50 + i * 3.6 + (R2() - 0.5) * 3, z: -36 - R2() * 16, r: 3.8 + R2() * 3.4, h: 7 + R2() * 7 });
-  window.__crowns = crowns;
-  for (const md of crowns) scatter(sprigs, sprigMat, Math.round(26 * md.r * md.h), () => {
+  window.__crowns = crowns; window.__crownMeshes = [];
+  for (const md of crowns) window.__crownMeshes.push(...scatter(sprigs, sprigMat, Math.round(26 * md.r * md.h), () => {
     const u = R2() * Math.PI * 2, v = Math.acos(1 - 1.1 * R2()), n = new THREE.Vector3(Math.sin(v) * Math.cos(u), Math.cos(v), Math.sin(v) * Math.sin(u));
     const p = new THREE.Vector3(md.x + n.x * md.r, Math.max(0, n.y * md.h), md.z + n.z * md.r);
-    const q = new THREE.Quaternion().setFromUnitVectors(Y, n).multiply(qy(R2() * 6.28)), k = 36 + R2() * 22; return { p, q, s: new THREE.Vector3(k, k, k) }; });
+    const q = new THREE.Quaternion().setFromUnitVectors(Y, n).multiply(qy(R2() * 6.28)), k = 36 + R2() * 22; return { p, q, s: new THREE.Vector3(k, k, k) }; }));
 }
 if (APP && !Q.get("norim")) {   // the pond's edge: a band of wet earth and grass running into it, so the water does not sit on the meadow like a sticker
   const mm = await texSet("forest_ground_04", 1, 0x5e5040); for (const k of ["map", "normalMap", "roughnessMap"]) mm[k].repeat.set(2.5, 2.5);
@@ -320,8 +320,187 @@ log("perches", JSON.stringify(out));
 
 // ---------- style=toon (a trial, 12/06 CEO「ピクセルに合うような3D…ちょっとアニメ調でもいいのかも」): the same scene, lit in 2-3 flat bands,
 // rendered small (one art pixel per screen block) so the background sits on the same pixel grid as the birds. render.py snaps it to a palette.
-if (Q.get("style") === "toon" || Q.get("style") === "pix") {
-  if (Q.get("style") === "pix") {   // pixelcore's laws in our 3D: foliage as lit MASSES (not leaf cards), calm ground, haze per depth
+// style=soft (12/12, a half step from the real look toward anime): leaves keep their real outline, but are SHADED as soft clumps
+// (each leaf's normal points out of its clump and out of the crown), the ground loses its fine pattern, half the grass cards go,
+// no depth-of-field blur. Everything stays at full resolution.
+if (Q.get("style") === "soft") {
+  const softLeaves = (root, cellWorld) => { root.updateMatrixWorld(true);
+    root.traverse(o => { if (!o.isMesh || !/leaves/.test(o.material.name)) return;
+      const g = o.geometry.clone(), pos = g.attributes.position, nor = g.attributes.normal, n = pos.count, v = new THREE.Vector3();
+      const sc = new THREE.Vector3(); o.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), sc); const cell = cellWorld / sc.x;
+      const cells = new Map(), all = new THREE.Vector3();
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i); all.add(v); const k = Math.floor(v.x / cell) + "," + Math.floor(v.y / cell) + "," + Math.floor(v.z / cell);
+        const c = cells.get(k) || [0, 0, 0, 0]; c[0] += v.x; c[1] += v.y; c[2] += v.z; c[3]++; cells.set(k, c); }
+      all.multiplyScalar(1 / n); const a = new THREE.Vector3(), b = new THREE.Vector3();
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i); const c = cells.get(Math.floor(v.x / cell) + "," + Math.floor(v.y / cell) + "," + Math.floor(v.z / cell));
+        a.set(v.x - c[0] / c[3], v.y - c[1] / c[3], v.z - c[2] / c[3]).normalize(); b.copy(v).sub(all).normalize();
+        a.multiplyScalar(0.55).addScaledVector(b, 0.45).add(new THREE.Vector3(0, 0.25, 0)).normalize(); nor.setXYZ(i, a.x, a.y, a.z); }
+      nor.needsUpdate = true; o.geometry = g; }); };
+  softLeaves(tree, +(Q.get("clump") || 1.4));
+  { const c = document.createElement("canvas"), src = moss.map.image; c.width = c.height = 48;   // the ground: its own colours, without the fine pattern
+    const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(src, 0, 0, 48, 48);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(34, 34); t.colorSpace = THREE.SRGBColorSpace; noMip(t);
+    moss.map = t; moss.normalScale = new THREE.Vector2(0.25, 0.25); moss.needsUpdate = true; }
+  scene.traverse(o => { if (o.isInstancedMesh && o.material === grassMat) o.count = Math.floor(o.count / 2); });
+  if (Q.get("toonveg")) {   // the next half step: plants and ground in smooth anime bands (outlines stay real), stones and wood without the fine photo pattern
+    const steps = 3, data = new Uint8Array(steps * 4);
+    for (let i = 0; i < steps; i++) { const v = Math.round(255 * (0.5 + 0.5 * i / (steps - 1))); data.set([v, v, v, 255], i * 4); }
+    const grad = new THREE.DataTexture(data, steps, 1, THREE.RGBAFormat); grad.minFilter = grad.magFilter = THREE.LinearFilter; grad.needsUpdate = true;
+    const veg = new Map(), soft = new Set();
+    const blurTex = t => { if (!t || !t.image || soft.has(t)) return t; const c = document.createElement("canvas"); c.width = c.height = 32;
+      c.getContext("2d").drawImage(t.image, 0, 0, 32, 32); const n = new THREE.CanvasTexture(c); n.wrapS = t.wrapS; n.wrapT = t.wrapT; n.repeat.copy(t.repeat);
+      n.colorSpace = THREE.SRGBColorSpace; n.flipY = t.flipY; noMip(n); soft.add(n); return n; };
+    scene.traverse(o => { if (!o.isMesh || !o.material || o.material.isShaderMaterial) return; const m = o.material, name = m.name || "";
+      const plant = /leaves|grass|fern|moss|shrub|fir/.test(name) || m === moss || m === grassMat || m === fernMat || m === sprigMat;
+      if (plant) { if (!veg.has(m)) veg.set(m, new THREE.MeshToonMaterial({ color: m.color.clone().offsetHSL(0.01, 0.12, 0.02), map: m.map, alphaMap: m.alphaMap,
+          alphaTest: m.alphaTest, transparent: m.transparent, side: m.side, gradientMap: grad, depthWrite: m.depthWrite, polygonOffset: m.polygonOffset, polygonOffsetFactor: m.polygonOffsetFactor }));
+        o.material = veg.get(m); }
+      else if (m.map && /rock|stump|trunk|tree_stump|dead_tree|boulder|island_tree_01$|island_tree_02$/.test(name)) { m.map = blurTex(m.map); m.normalScale = new THREE.Vector2(0.4, 0.4); m.needsUpdate = true; } });
+  }
+}
+// style=paint (12/12, the CEO's references: mogmek's forest, Where Water Goes, raea's fishing game): a painted-looking 3D garden,
+// sharp at full resolution. Foliage = big painted leaves on cards that face the camera, with normals that point out of their
+// clump and out of the crown, so each clump shades like one soft ball while its outline stays leafy. A meadow of painted tufts
+// and a few small flowers instead of the scanned grass and ferns. The light, the sky and the water stay real.
+if (Q.get("style") === "paint") {
+  let ps = 3; const PR = () => (ps = (ps * 16807) % 2147483647) / 2147483647;
+  const keepNormals = m => {   // double-sided cards keep the normals we give them on both faces (no flip on the back face)
+    m.onBeforeCompile = sh => { const a = THREE.ShaderChunk.normal_fragment_begin, b = a.replace("normal *= faceDirection;", "");
+      if (a === b) log("paint: normal chunk not patched"); sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_begin>", b); };
+    m.customProgramCacheKey = () => "keepNormals"; return m; };
+  // a painted texture: colour on an opaque map (gaps filled with the mean colour, so no dark fringes), the cut-out in an alpha map
+  const paintedTex = (S, draw) => { const c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d"); draw(g, S);
+    const id = g.getImageData(0, 0, S, S), d = id.data; let r = 0, gg = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; }
+    r /= n || 1; gg /= n || 1; b /= n || 1;
+    const ac = document.createElement("canvas"); ac.width = ac.height = S; const ag = ac.getContext("2d"), ad = ag.createImageData(S, S);
+    for (let i = 0; i < d.length; i += 4) { const a = d[i + 3]; ad.data[i] = ad.data[i + 1] = ad.data[i + 2] = a; ad.data[i + 3] = 255;
+      if (a < 250) { const t = a / 255; d[i] = d[i] * t + r * (1 - t); d[i + 1] = d[i + 1] * t + gg * (1 - t); d[i + 2] = d[i + 2] * t + b * (1 - t); } d[i + 3] = 255; }
+    g.putImageData(id, 0, 0); ag.putImageData(ad, 0, 0);
+    const map = new THREE.CanvasTexture(c), alphaMap = new THREE.CanvasTexture(ac); map.colorSpace = THREE.SRGBColorSpace;
+    noMip(map); noMip(alphaMap, true); return { map, alphaMap }; };
+  const rgb = (c, k) => `rgb(${Math.round(c[0] * k)},${Math.round(c[1] * k)},${Math.round(c[2] * k)})`;
+  // one leaf: a soft shadow on what is under it, a gradient from the stem to the tip, a pale midrib
+  const leaf = (g, x, y, len, wid, ang, c0, c1) => { g.save(); g.translate(x, y); g.rotate(ang);
+    const shape = () => { g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(len * 0.25, -wid * 1.05, len * 0.7, -wid * 0.8, len, 0); g.bezierCurveTo(len * 0.7, wid * 0.8, len * 0.25, wid * 1.05, 0, 0); };
+    g.save(); g.translate(2.5, 4); g.fillStyle = "rgba(10,30,20,0.28)"; shape(); g.fill(); g.restore();
+    const gr = g.createLinearGradient(0, 0, len, 0); gr.addColorStop(0, c0); gr.addColorStop(1, c1); g.fillStyle = gr; shape(); g.fill();
+    g.strokeStyle = "rgba(235,245,200,0.18)"; g.lineWidth = Math.max(1, wid * 0.09); g.beginPath(); g.moveTo(len * 0.08, 0); g.quadraticCurveTo(len * 0.5, -wid * 0.08, len * 0.86, 0); g.stroke(); g.restore(); };
+  // a spray of leaves hanging from a few twig points in the upper half (leaves point down and out, like layered foliage);
+  // the ones drawn last (in front) are a little lighter
+  const leafCluster = (base, tip, n) => paintedTex(256, (g, S) => {
+    const twigs = [[0.5, 0.26], [0.3, 0.36], [0.7, 0.34], [0.42, 0.5], [0.6, 0.52]].map(([x, y]) => [x * S, y * S]), L = [];
+    for (let i = 0; i < n; i++) { const [tx, ty] = twigs[i % twigs.length], side = PR() < 0.5 ? -1 : 1, ang = Math.PI / 2 + side * (0.25 + PR() * 1.05);
+      L.push({ x: tx + (PR() - 0.5) * 22, y: ty + (PR() - 0.5) * 16, ang, z: PR() }); }
+    L.sort((p, q) => p.z - q.z).forEach((l, i) => { const len = 50 + PR() * 38, wid = 14 + PR() * 8, k = 0.7 + 0.34 * i / n + (PR() - 0.5) * 0.1;
+      leaf(g, l.x, l.y, len, wid, l.ang, rgb(base, k), rgb(tip, k)); }); });
+  const leafMat = (t, color) => keepNormals(new THREE.MeshStandardMaterial({ map: t.map, alphaMap: t.alphaMap, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9, color: color || 0xffffff }));
+  // cards facing the camera; each corner's normal points out of its clump (and a little out of the whole crown)
+  camera.updateMatrixWorld(true);
+  const camR = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), camU = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+  const buildCards = (cards, mat) => { const P = [], N = [], U = [], I = []; const v = new THREE.Vector3(), n = new THREE.Vector3();
+    for (const c of cards) { const ca = Math.cos(c.spin), sa = Math.sin(c.spin), base = P.length / 3;
+      for (const [cx, cy, u, w] of [[-0.5, -0.5, 0, 0], [0.5, -0.5, 1, 0], [0.5, 0.5, 1, 1], [-0.5, 0.5, 0, 1], [0, 0, 0.5, 0.5]]) {
+        const rx = (cx * ca - cy * sa) * c.s, ry = (cx * sa + cy * ca) * c.s; v.copy(c.p).addScaledVector(camR, rx).addScaledVector(camU, ry);
+        n.copy(v).sub(c.clump).normalize().multiplyScalar(1).add(v.clone().sub(c.crown).normalize().multiplyScalar(c.crownW || 0.6)).add(new THREE.Vector3(0, 0.2, 0)).normalize();
+        P.push(v.x, v.y, v.z); N.push(n.x, n.y, n.z); U.push(u, w); }
+      I.push(base, base + 1, base + 4, base + 1, base + 2, base + 4, base + 2, base + 3, base + 4, base + 3, base, base + 4); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; scene.add(m); return cards.length; };
+  // the leaves of a plant (world points) -> clumps -> cards on the outer part of each clump
+  const foliage = (root, re, cell, per, size, mat, crownW) => {
+    const pts = [], v = new THREE.Vector3(); root.updateMatrixWorld(true);
+    root.traverse(o => { if (o.isMesh && re.test(o.material.name || "")) { const pos = o.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += 3) pts.push(v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).clone()); o.visible = false; } });
+    if (!pts.length) { log("paint: no leaves in", root.name); return 0; }
+    const cells = new Map(); for (const p of pts) { const key = Math.floor(p.x / cell) + "," + Math.floor(p.y / cell) + "," + Math.floor(p.z / cell);
+      const c = cells.get(key) || { x: 0, y: 0, z: 0, n: 0 }; c.x += p.x; c.y += p.y; c.z += p.z; c.n++; cells.set(key, c); }
+    const min = Math.max(3, pts.length / cells.size * 0.25);
+    const clumps = [...cells.values()].filter(c => c.n >= min).map(c => new THREE.Vector3(c.x / c.n, c.y / c.n, c.z / c.n));
+    const crown = clumps.reduce((a, c) => a.add(c), new THREE.Vector3()).multiplyScalar(1 / clumps.length), cards = [];
+    for (const c of clumps) for (let j = 0; j < per; j++) { const d = new THREE.Vector3(PR() * 2 - 1, PR() * 2 - 1, PR() * 2 - 1); if (d.lengthSq() > 1) { j--; continue; }
+      cards.push({ p: c.clone().addScaledVector(d, cell * 0.55), s: size[0] + PR() * (size[1] - size[0]), spin: (PR() - 0.5) * 1.2, clump: c, crown, crownW }); }
+    log("paint:", root.name || "?", "clumps", clumps.length, "cards", buildCards(cards, mat)); return clumps.length; };
+  const heroT = leafCluster([34, 72, 44], [138, 170, 62], 30), bushT = leafCluster([40, 74, 40], [126, 160, 60], 30), farT = leafCluster([50, 88, 70], [112, 148, 96], 24);
+  foliage(tree, /leaves/, +(Q.get("clump") || 1.0), +(Q.get("cards") || 14), [0.7, 1.05], leafMat(heroT), 0.7);
+  for (const b of [bushNear, bushPond]) foliage(b, /shrub/, 0.42, 10, [0.34, 0.5], leafMat(bushT), 0.5);
+  scene.traverse(o => { if (o.isInstancedMesh && o.material === sprigMat && !(window.__crownMeshes || []).includes(o)) o.visible = false; });
+  { const bm = leafMat(bushT), cards = [];
+    for (const md of MOUNDS) { const top = world.localToWorld(new THREE.Vector3(md.x, md.r * 0.35, md.z));
+      for (let i = 0; i < 40; i++) { const u = PR() * Math.PI * 2, vv = Math.acos(1 - 1.0 * PR()), n = new THREE.Vector3(Math.sin(vv) * Math.cos(u), Math.cos(vv), Math.sin(vv) * Math.sin(u));
+        const c = world.localToWorld(new THREE.Vector3(md.x + n.x * md.r * 0.75, Math.max(0.12, n.y * md.r * 0.6), md.z + n.z * md.r * 0.75));
+        for (let j = 0; j < 4; j++) { const d = new THREE.Vector3(PR() * 2 - 1, PR() * 2 - 1, PR() * 2 - 1).normalize();
+          cards.push({ p: c.clone().addScaledVector(d, 0.12 * PR()), s: 0.3 + PR() * 0.14, spin: (PR() - 0.5) * 1.2, clump: c, crown: top, crownW: 1.0 }); } } }
+    log("paint: mound cards", buildCards(cards, bm)); }
+  // the far woods: painted clumps on the crown domes, in place of the moss sprigs
+  for (const m of (window.__crownMeshes || [])) m.visible = false;
+  { const farMat = leafMat(farT), cards = [];
+    for (const md of (window.__crowns || [])) { const base = world.localToWorld(new THREE.Vector3(md.x, md.h * 0.45, md.z));
+      for (let i = 0; i < 24; i++) { const u = PR() * Math.PI * 2, vv = Math.acos(1 - 1.05 * PR());
+        const c = world.localToWorld(new THREE.Vector3(md.x + Math.sin(vv) * Math.cos(u) * md.r * 0.85, Math.cos(vv) * md.h * 0.9, md.z + Math.sin(vv) * Math.sin(u) * md.r * 0.85));
+        for (let j = 0; j < 8; j++) { const d = new THREE.Vector3(PR() * 2 - 1, PR() * 2 - 1, PR() * 2 - 1).normalize();
+          cards.push({ p: c.clone().addScaledVector(d, md.r * 0.3 * PR()), s: 2.2 + PR() * 1.6, spin: (PR() - 0.5) * 1.2, clump: c, crown: base, crownW: 0.8 }); } } }
+    log("paint: far cards", buildCards(cards, farMat)); }
+  // the meadow: painted grass tufts (two crossed cards, lit like the ground under them) and a few small flowers; no scanned grass or ferns
+  scene.traverse(o => { if (o.isInstancedMesh && (o.material === grassMat || o.material === fernMat)) o.visible = false; });
+  const tuftT = paintedTex(128, (g, S) => { for (let i = 0; i < 30; i++) { const x = 14 + PR() * (S - 28), h = S * (0.4 + PR() * 0.55), lean = (PR() - 0.5) * 34, k = 0.78 + PR() * 0.34;
+    const gr = g.createLinearGradient(0, S, 0, S - h); gr.addColorStop(0, rgb([44, 82, 36], k)); gr.addColorStop(1, rgb([112, 150, 58], k)); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(x - 4, S); g.quadraticCurveTo(x + lean * 0.3, S - h * 0.6, x + lean, S - h); g.quadraticCurveTo(x + lean * 0.35 + 2.5, S - h * 0.55, x + 4, S); g.fill(); } });
+  const crossGeo = () => { const a = new THREE.PlaneGeometry(1, 1); a.translate(0, 0.5, 0); const b = a.clone(); b.rotateY(Math.PI / 2);
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([...a.attributes.position.array, ...b.attributes.position.array], 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute([...a.attributes.uv.array, ...b.attributes.uv.array], 2)); g.setIndex([...a.index.array, ...[...b.index.array].map(i => i + 4)]);
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(new Array(8).fill([0, 1, 0]).flat(), 3)); return g; };
+  const freeSpot = (x, z) => !(inPond(x, z, 0.4) || onPath(x, z) || onStone(x, z) || Math.hypot(x - 1.9, z + 2.6) < 0.8 || MOUNDS.some(m => Math.hypot(x - m.x, z - m.z) < m.r + 0.1));
+  const tuftMat = keepNormals(new THREE.MeshStandardMaterial({ map: tuftT.map, alphaMap: tuftT.alphaMap, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1 }));
+  scatter([crossGeo()], tuftMat, +(Q.get("tufts") || 2600), () => { const x = -7 + PR() * 14.5, z = -9 + PR() * 16.5; if (!freeSpot(x, z)) return null;
+    const k = 0.11 + PR() * 0.13; return { p: new THREE.Vector3(x, 0, z), q: qy(PR() * 6.28), s: new THREE.Vector3(k * 1.6, k, k * 1.6) }; });
+  const flowerT = (petal, centre, n) => paintedTex(64, (g, S) => { g.translate(S / 2, S / 2);
+    for (let i = 0; i < n; i++) { g.rotate(Math.PI * 2 / n); g.fillStyle = petal; g.beginPath(); g.ellipse(0, -S * 0.24, S * 0.09, S * 0.2, 0, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = centre; g.beginPath(); g.arc(0, 0, S * 0.11, 0, Math.PI * 2); g.fill(); });
+  const flowerGeo = new THREE.PlaneGeometry(1, 1); flowerGeo.rotateX(-Math.PI / 2 + 0.6);
+  [[flowerT("#f7f4ec", "#f0c43a", 14), 160], [flowerT("#f2cf3c", "#d6981e", 8), 70], [flowerT("#8f86d8", "#efe6b0", 5), 60]].forEach(([t, n]) =>
+    scatter([flowerGeo], keepNormals(new THREE.MeshStandardMaterial({ map: t.map, alphaMap: t.alphaMap, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8 })), n, () => {
+      const x = -6.5 + PR() * 13, z = -7 + PR() * 14; if (!freeSpot(x, z)) return null; const k = 0.06 + PR() * 0.04;
+      return { p: new THREE.Vector3(x, 0.06 + PR() * 0.1, z), q: qy(PR() * 0.6 - 0.3), s: new THREE.Vector3(k, k, k) }; }));
+  moss.color = new THREE.Color(Q.get("ground") || "#6f9c52"); moss.needsUpdate = true;
+  // wood, stone and the path: their own colours, the fine photo grain painted out (Kuwahara: each pixel takes the mean of the
+  // calmest of its four neighbouring squares, so the edges between tones stay sharp), and the fine bumps turned down
+  const kuwahara = (img, rad) => { const w = img.width, h = img.height, W2 = w + 2 * rad, H2 = h + 2 * rad;
+    const c = document.createElement("canvas"); c.width = W2; c.height = H2; const g = c.getContext("2d");
+    for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) g.drawImage(img, rad + ox, rad + oy, w, h);   // wrapped, so tiling textures stay seamless
+    const d = g.getImageData(0, 0, W2, H2).data, S = (W2 + 1) * (H2 + 1), sr = new Float64Array(S), sg = new Float64Array(S), sb = new Float64Array(S), sl = new Float64Array(S), sq = new Float64Array(S);
+    for (let y = 0; y < H2; y++) { let ar = 0, ag = 0, ab = 0, al = 0, aq = 0;
+      for (let x = 0; x < W2; x++) { const i = (y * W2 + x) * 4, l = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; ar += d[i]; ag += d[i + 1]; ab += d[i + 2]; al += l; aq += l * l;
+        const k = (y + 1) * (W2 + 1) + x + 1, u = k - (W2 + 1); sr[k] = sr[u] + ar; sg[k] = sg[u] + ag; sb[k] = sb[u] + ab; sl[k] = sl[u] + al; sq[k] = sq[u] + aq; } }
+    const box = (A, x0, y0, x1, y1) => A[(y1 + 1) * (W2 + 1) + x1 + 1] - A[y0 * (W2 + 1) + x1 + 1] - A[(y1 + 1) * (W2 + 1) + x0] + A[y0 * (W2 + 1) + x0];
+    const oc = document.createElement("canvas"); oc.width = w; oc.height = h; const og = oc.getContext("2d"), od = og.createImageData(w, h), n = (rad + 1) * (rad + 1);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = x + rad, Y = y + rad; let best = 1e18, bq = null;
+      for (const [x0, y0] of [[X - rad, Y - rad], [X, Y - rad], [X - rad, Y], [X, Y]]) { const m = box(sl, x0, y0, x0 + rad, y0 + rad) / n, v = box(sq, x0, y0, x0 + rad, y0 + rad) / n - m * m;
+        if (v < best) { best = v; bq = [x0, y0]; } }
+      const [x0, y0] = bq, o = (y * w + x) * 4; od.data[o] = box(sr, x0, y0, x0 + rad, y0 + rad) / n; od.data[o + 1] = box(sg, x0, y0, x0 + rad, y0 + rad) / n; od.data[o + 2] = box(sb, x0, y0, x0 + rad, y0 + rad) / n; od.data[o + 3] = 255; }
+    og.putImageData(od, 0, 0); return oc; };
+  const painted = new Map(), KR = +(Q.get("kuw") || 4);
+  scene.traverse(o => { if (!o.isMesh || !o.visible || !o.material || o.material.isShaderMaterial) return; const m = o.material, name = m.name || "";
+    if (!m.map || !m.map.image || !/rock|stump|dead_tree|boulder|forest_ground|^island_tree_0[12]$/.test(name) && m !== moss) return;
+    if (!painted.has(m.map)) { const src = m.map.mipmaps && m.map.mipmaps[0] || m.map.image, t = new THREE.CanvasTexture(kuwahara(src, src.width > 1500 ? KR * 2 : KR));
+      t.wrapS = m.map.wrapS; t.wrapT = m.map.wrapT; t.repeat.copy(m.map.repeat); t.offset.copy(m.map.offset); t.flipY = m.map.flipY; t.colorSpace = THREE.SRGBColorSpace; noMip(t); painted.set(m.map, t); }
+    m.map = painted.get(m.map); if (m.normalMap) m.normalScale = new THREE.Vector2(0.45, 0.45); m.needsUpdate = true; });
+  log("paint: painted textures", painted.size);
+  // the cedars on the far slope: painted spires (tiers of drooping needle sprays on a narrow cone) in place of the scanned saplings
+  { const needleT = paintedTex(256, (g, S) => { for (let i = 0; i < 46; i++) { const x = S * (0.15 + PR() * 0.7), y = S * (0.12 + PR() * 0.5), len = 60 + PR() * 70, k = 0.72 + 0.34 * i / 46;
+      const ang = Math.PI / 2 + (x < S / 2 ? 1 : -1) * (0.5 + PR() * 0.7); g.save(); g.translate(x, y); g.rotate(ang);
+      const gr = g.createLinearGradient(0, 0, len, 0); gr.addColorStop(0, rgb([26, 56, 50], k)); gr.addColorStop(1, rgb([80, 116, 88], k)); g.fillStyle = gr;
+      g.beginPath(); g.moveTo(0, -5); g.quadraticCurveTo(len * 0.6, -9, len, 0); g.quadraticCurveTo(len * 0.6, 9, 0, 5); g.fill(); g.restore(); } });
+    const mat = leafMat(needleT), cards = [];
+    for (const f of (window.__firs || [])) { f.o.visible = false; f.o.updateMatrixWorld(true); const base = new THREE.Vector3().setFromMatrixPosition(f.o.matrixWorld), h = f.h, R0 = h * 0.17;
+      for (let y = h * 0.22; y < h; y += 0.9) { const t = (y - h * 0.22) / (h * 0.78), r = R0 * Math.pow(1 - t, 0.85) + 0.3, ring = Math.max(2, Math.round(r * 2.2));
+        for (let j = 0; j < ring; j++) { const a = (j / ring + PR() * 0.3) * Math.PI * 2, c = base.clone().add(new THREE.Vector3(Math.cos(a) * r * 0.7, y, Math.sin(a) * r * 0.7));
+          cards.push({ p: c, s: 1.4 + r * 0.9, spin: (PR() - 0.5) * 0.5, clump: base.clone().add(new THREE.Vector3(0, y + 0.8, 0)), crown: base.clone().add(new THREE.Vector3(0, h * 0.55, 0)), crownW: 0.3 }); } } }
+    log("paint: cedar cards", buildCards(cards, mat)); }
+}
+const STY = Q.get("style");
+if (STY === "toon" || STY === "pix" || STY === "anime") {
+  if (STY === "pix" || STY === "anime") {   // pixelcore's laws in our 3D: foliage as lit MASSES (not leaf cards), calm ground, haze per depth
     const leafGreen = new THREE.Color(Q.get("leaf") ? "#" + Q.get("leaf") : "#5f8a3a"), farGreen = new THREE.Color("#4f7a44");
     const blobGeo = new THREE.IcosahedronGeometry(1, 2);
     const blobs = (points, cell, rmin, rmax, color) => {   // voxel-cluster the leaf points; one lumpy ball per occupied cell
@@ -368,7 +547,8 @@ if (Q.get("style") === "toon" || Q.get("style") === "pix") {
 
   const bands = +(Q.get("bands") || 3), data = new Uint8Array(bands * 4);
   for (let i = 0; i < bands; i++) { const v = Math.round(255 * (0.42 + 0.58 * i / Math.max(1, bands - 1))); data.set([v, v, v, 255], i * 4); }
-  const grad = new THREE.DataTexture(data, bands, 1, THREE.RGBAFormat); grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+  // anime (12/12 CEO「ドット絵すぎる、ぼやける、汚い」): full resolution, the same shapes, bands that blend into each other instead of steps
+  const grad = new THREE.DataTexture(data, bands, 1, THREE.RGBAFormat); grad.minFilter = grad.magFilter = STY === "anime" ? THREE.LinearFilter : THREE.NearestFilter; grad.needsUpdate = true;
   const toon = new Map();
   const conv = m => { if (!m || m.isShaderMaterial || m.isMeshBasicMaterial || m.isMeshDepthMaterial) return m; if (toon.has(m)) return toon.get(m);
     const t = new THREE.MeshToonMaterial({ color: m.color ? m.color.clone() : new THREE.Color(1, 1, 1), map: m.map || null, alphaMap: m.alphaMap || null,
