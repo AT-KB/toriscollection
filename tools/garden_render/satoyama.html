@@ -373,7 +373,7 @@ if (Q.get("style") === "paint") {
   scene.traverse(o => { if (o.isInstancedMesh && (o.material === grassMat || o.material === fernMat)) o.visible = false; });
   const freeSpot = (x, z) => !(inPond(x, z, 0.4) || onPath(x, z) || onStone(x, z) || Math.hypot(x - 1.9, z + 2.6) < 0.8 || MOUNDS.some(m => Math.hypot(x - m.x, z - m.z) < m.r + 0.1));
   P.meadow({ scatter, qy, free: freeSpot, area: [-7, 7.5, -9, 7.5], tufts: +(Q.get("tufts") || 4200), height: [0.11, 0.24], farea: [-6.5, 6.5, -7, 7],
-    flowers: [["#f7f4ec", "#f0c43a", 14, 160, [0.06, 0.1]], ["#f2cf3c", "#d6981e", 8, 70, [0.06, 0.1]], ["#8f86d8", "#efe6b0", 5, 60, [0.06, 0.1]]] });
+    flowers: [] });   // no small flowers (CEO 12/13「白い草たんぽぽみたいなんいらん」: the white ones, and the pale violet and yellow ones that read the same on the phone)
   moss.color = new THREE.Color(Q.get("ground") || "#6f9c52"); moss.needsUpdate = true;
   P.paintTextures(m => /rock|stump|dead_tree|boulder|^island_tree_0[12]$/.test(m.name || "") || m === moss || /forest_ground/.test(m.map && m.map.image && m.map.image.src || ""), +(Q.get("kuw") || 4));   // the path too
   P.spires(window.__firs || []);   // the cedars on the far slope
@@ -402,8 +402,7 @@ if (Q.get("style") === "paint") {
     const padGeo = new THREE.PlaneGeometry(1, 1); padGeo.rotateX(-Math.PI / 2);
     let pads = 0; for (const [cx, cz, n] of [[-3.5, 0.75, 9], [-1.2, 1.85, 5], [-2.5, 0.35, 3]]) for (let i = 0; i < n; i++) { const x = cx + (P.PR() - 0.5) * 0.9, z = cz + (P.PR() - 0.5) * 0.5;
       if (!inPond(x, z, -0.2)) continue; const k = 0.14 + P.PR() * 0.08, m = new THREE.Mesh(padGeo, padMat); m.scale.setScalar(k); m.position.set(x, 0.05, z); m.rotation.y = P.PR() * 6.28; m.receiveShadow = true; world.add(m); pads++; }
-    const lilyT = P.flowerT("#fbfaf4", "#f1d04a", 12), lily = P.keepNormals(new THREE.MeshStandardMaterial({ map: lilyT.map, alphaMap: lilyT.alphaMap, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.7 }));
-    for (const [x, z] of [[-3.45, 0.62], [-1.2, 1.95]]) { const m = new THREE.Mesh(P.flowerGeo, lily); m.scale.setScalar(0.06); m.position.set(x, 0.07, z); world.add(m); }
+    // (no white water-lily flowers either: CEO 12/13)
     log("paint: pond pads", pads); }
 }
 const STY = Q.get("style");

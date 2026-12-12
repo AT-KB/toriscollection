@@ -294,10 +294,10 @@ if (Q.get("style") === "paint") {
   P.farWoods(window.__crowns || [], P.leafMat(farT));
   P.spires(window.__firs || []);
   scene.traverse(o => { if (o.isInstancedMesh && (o.material === grassMat || o.material === fernMat)) o.visible = false; });
-  // a mown lawn: short, even tufts and a few white clover heads
+  // a mown lawn: short, even tufts
   const free = (x, z) => !(nearThing(x, z) || z < bedZ(x) + 1.0 || Math.hypot(x - 2.05, z + 3.9) < 0.7 || Math.hypot(x + 3.3, z + 4.4) < 0.6);
   P.meadow({ scatter, qy, free, area: [-6, 6, -3.5, 8.5], tufts: +(Q.get("tufts") || 5200), height: [0.06, 0.12], lo: [50, 90, 40], hi: [116, 154, 62],
-    flowers: [["#f6f3ea", "#ece4c8", 12, 90, [0.04, 0.06]]] });
+    flowers: [] });   // no white clover heads (CEO 12/13「白い草たんぽぽみたいなんいらん」)
   lawn.color = new THREE.Color(Q.get("ground") || "#78a456"); lawn.needsUpdate = true;
   P.paintTextures(m => /stump|picnic|^island_tree_0[12]$/.test(m.name || "") || m === lawn || m === plank || m === postWood || /forest_ground/.test(m.map && m.map.image && m.map.image.src || ""), +(Q.get("kuw") || 4));
 }
