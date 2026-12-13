@@ -1,9 +1,10 @@
 // Planted plants drawn in the painted style (trial, CEO 12/13「植える植物わどこだ」). The player's plant stands on one of the four
-// planting spots of the garden and is drawn like the rest of the painted garden (paint.js): a slender trunk or stems (tubes with
+// planting spots of the garden and is drawn like the rest of the painted garden (paint.js): a short trunk or stems (tubes with
 // painted bark), leaf sprays on camera-facing cards, and the plant's own berries, fruit or flowers painted into some of the sprays,
 // so each kind reads at a glance. The picture has no seasons (CEO), so each plant shows the look it is known by (persimmon with
 // its fruit, nandina with its berries, yabu-tsubaki with its flowers).
 // Drawn so far: kaki, nanten, momiji, camellia (Kyoto); dogwood, pokeweed, beautyberry, sunflower (Charlotte).
+// CEO 12/13 after the first look:「茎が長すぎる」「もっと背が低く可愛い感じ」「いろんな木を植えるからシンプルがいい」「ナンテンはいい感じ」.
 // plant(id, [x, z]) returns { perches: [{ g, kind }] }: places on the plant where a bird can sit, in garden metres.
 export function makePlants({ THREE, world, camera, P, log, seed = 101 }) {
   let ps = seed; const R = () => (ps = (ps * 16807) % 2147483647) / 2147483647;
@@ -69,19 +70,15 @@ export function makePlants({ THREE, world, camera, P, log, seed = 101 }) {
   const flush = (cards) => { const by = new Map(); for (const c of cards) { if (!by.has(c.m)) by.set(c.m, []); by.get(c.m).push(c); }
     let n = 0; for (const [m, cs] of by) n += P.buildCards(cs, m); return n; };
   const pick = (list) => { let t = R() * list.reduce((a, [w]) => a + w, 0); for (const [w, m] of list) { if ((t -= w) <= 0) return m; } return list[list.length - 1][1]; };
-  // a young tree: trunk, a few branches rising outward, clumps at the branch ends and along them, a clump or two on top
-  const youngTree = (x, z, o) => { const { h, fork, nb, reach, lean = [0.12, 0.05], bark, mats, cr = 0.3, cpc = 9, cs = [0.36, 0.52], flat = 1, rise = [0.35, 0.7] } = o;
-    const top = V(x + lean[0], h * 0.86, z + lean[1]);
-    tube([V(x, -0.05, z), V(x + lean[0] * 0.3, fork * 0.6, z + lean[1] * 0.3), V(x + lean[0] * 0.7, fork, z + lean[1] * 0.7), top], o.r0 ?? 0.065, 0.02, bark);
-    const crown = V(x + lean[0], (fork + h) / 2 + 0.1, z + lean[1]), cards = [], ends = [];
-    for (let i = 0; i < nb; i++) { const a = (i / nb + rnd(-0.08, 0.08)) * Math.PI * 2 + 0.4, y0 = fork + (h * 0.8 - fork) * (i / nb) * 0.9, L = reach * rnd(0.8, 1.1);
-      const s = V(x + lean[0] * (y0 / h), y0, z + lean[1] * (y0 / h)), e = V(s.x + Math.cos(a) * L, y0 + rnd(...rise), s.z + Math.sin(a) * L), mid = s.clone().lerp(e, 0.5).add(V(0, 0.08, 0));
-      tube([s, mid, e], 0.026, 0.01, bark); ends.push(e);
-      clump(cards, e, cr, cpc, cs, crown, { flat, m: pick(mats) }); clump(cards, s.clone().lerp(e, 0.6).add(V(0, 0.1, 0)), cr * 0.9, Math.round(cpc * 0.8), cs, crown, { flat, m: pick(mats) });
-      if (o.inner) clump(cards, s.clone().lerp(e, 0.28).add(V(0, 0.12, 0)), cr * 0.8, Math.round(cpc * 0.6), cs, crown, { flat, m: pick(mats) }); }
-    clump(cards, top.clone().add(V(0, 0.12, 0)), cr * 1.1, cpc + 2, cs, crown, { flat, m: pick(mats) });
-    clump(cards, top.clone().add(V(0.05, -0.32, 0.12)), cr, cpc, cs, crown, { flat, m: pick(mats) });
-    return { n: flush(cards), ends, top, crown }; };
+  // a young tree, drawn simply and small (CEO 12/13「茎が長すぎる」「もっと背が低く可愛い感じ」「いろんな木を植えるからシンプルがいい」):
+  // a short trunk under one round crown of painted leaf cards. Kinds differ only by the crown's proportions, the leaves and their fruit or flowers.
+  const ballTree = (x, z, o) => { const { trunk = 0.4, rx = 0.55, ry = 0.5, mats, bark, lean = 0.04, cpc = 7, cs = [0.32, 0.46], cr = 0.2, r0 = 0.05 } = o, cards = [];
+    const cy = trunk + ry * 0.85, crown = V(x + lean, cy, z);
+    tube([V(x, -0.05, z), V(x + lean * 0.4, trunk * 0.6, z), V(x + lean, cy, z)], r0, r0 * 0.55, bark);
+    const n = Math.max(12, Math.round(4 * Math.PI * rx * ry / (cr * cr * 3.2)));
+    for (let i = 0; i < n; i++) { const u = R() * Math.PI * 2, cv = 1 - 1.84 * R(), sv = Math.sqrt(1 - cv * cv);   // all round but the underside
+      clump(cards, V(x + lean + sv * Math.cos(u) * rx * 0.82, cy + cv * ry * 0.82, z + sv * Math.sin(u) * rx * 0.82), cr, cpc, cs, crown, { crownW: 1.0, m: pick(mats) }); }
+    return { n: flush(cards), top: V(x + lean, cy + ry * 0.92, z + 0.08), side: V(x + lean + rx * 0.6, cy + ry * 0.5, z + rx * 0.45) }; };
   // a rounded shrub or a bushy small tree: clumps on an egg shape over a short stem
   const bush = (x, z, o) => { const { r, h, mats, bark, cpc = 7, cs = [0.3, 0.44], cr = 0.2, y0 = 0.15 } = o, cards = [];
     if (bark) tube([V(x, -0.05, z), V(x + 0.02, y0 + 0.15, z), V(x + 0.03, y0 + h * 0.35, z)], 0.045, 0.025, bark);
@@ -89,17 +86,19 @@ export function makePlants({ THREE, world, camera, P, log, seed = 101 }) {
     for (let i = 0; i < n; i++) { const u = R() * Math.PI * 2, v = Math.acos(1 - 1.9 * R()), sv = Math.sin(v);
       const c = V(x + sv * Math.cos(u) * r * 0.82, y0 + h * 0.5 + Math.cos(v) * h * 0.46, z + sv * Math.sin(u) * r * 0.82);
       clump(cards, c, cr, cpc, cs, crown, { crownW: 1.0, m: pick(mats) }); }
-    return { n: flush(cards), crown, top: V(x, y0 + h * 0.95, z) }; };
+    return { n: flush(cards), crown, top: V(x, y0 + h * 0.95, z), side: V(x + r * 0.55, y0 + h * 0.75, z + r * 0.5) }; };
 
   // ---------- the kinds ----------
-  const K = {};
-  // カキ (Diospyros kaki): a young persimmon, broad glossy leaves, orange fruit (ヒヨドリ・メジロ・シロハラ… eat them)
+  // Small and simple (CEO 12/13): trees are a short trunk under a round crown (about 1.5 m), shrubs a low dome (about 0.9 m), the
+  // sunflower about 0.8 m with big heads. ナンテン stays as it was (CEO「ナンテンはいい感じ」).
+  const K = {}, onTree = t => [{ g: t.top, kind: "branch" }, { g: t.side, kind: "branch" }], onBush = t => [{ g: t.top, kind: "shrub" }, { g: t.side, kind: "shrub" }];
+  // カキ (Diospyros kaki): broad glossy leaves, orange fruit (ヒヨドリ・メジロ・シロハラ… eat them)
   K.kaki = (x, z) => { const leaves = { shape: "ovate", len: [54, 70], wid: [24, 30], base: [30, 66, 30], tip: [98, 142, 52], gloss: 0.3, n: 22 };
     const fruit = (fx, fy, r) => ({ draw: (g, S) => { stalk(g, "#4a3a22", 3, [[fx * S, fy * S - r * 1.9], [fx * S, fy * S - r * 0.7]]); berry(g, fx * S, fy * S, r, [238, 124, 30]);
       g.fillStyle = "#47561f"; for (let i = 0; i < 4; i++) { g.save(); g.translate(fx * S, fy * S - r * 0.8); g.rotate(-Math.PI / 2 + (i - 1.5) * 0.75); g.beginPath(); g.ellipse(r * 0.3, 0, r * 0.34, r * 0.15, 0, 0, 7); g.fill(); g.restore(); } } });
-    const plain = mat(spray(leaves)), withFruit = mat(spray({ ...leaves, extras: [fruit(0.38, 0.6, 20), fruit(0.64, 0.7, 18)] }));
-    const t = youngTree(x, z, { h: 2.7, fork: 0.75, nb: 6, reach: 0.9, lean: [0.1, 0.04], bark: barkMat([132, 118, 104], [98, 88, 78]), mats: [[0.52, plain], [0.48, withFruit]], cr: 0.32, cpc: 10, cs: [0.4, 0.56], rise: [0.3, 0.6], inner: true, r0: 0.075 });
-    return { n: t.n, perches: [{ g: t.top.clone().add(V(0.05, 0.3, 0.25)), kind: "branch" }, ...t.ends.slice(0, 3).map(e => ({ g: e.clone().add(V(0, 0.14, 0.08)), kind: "branch" }))] }; };
+    const plain = mat(spray(leaves)), withFruit = mat(spray({ ...leaves, extras: [fruit(0.38, 0.6, 21), fruit(0.64, 0.7, 19)] }));
+    const t = ballTree(x, z, { trunk: 0.4, rx: 0.55, ry: 0.5, bark: barkMat([132, 112, 92], [100, 84, 70]), mats: [[0.5, plain], [0.5, withFruit]] });
+    return { n: t.n, perches: onTree(t) }; };
   // ナンテン (Nandina domestica): canes topped by fine leaflets (some reddened), drooping clusters of red berries (ヒヨドリ・ジョウビタキ)
   K.nanten = (x, z) => { const fine = { shape: "lance", len: [26, 38], wid: [8, 11], n: 70, droop: [0.15, 1.5] };
     const berries = (bx, by) => ({ z: rnd(0.75, 1), draw: (g, S) => { const X = bx * S, Y = by * S; stalk(g, "#6b4c30", 2.5, [[X, Y - 20], [X + 6, Y + 10], [X + 3, Y + 50]]);
@@ -113,48 +112,39 @@ export function makePlants({ THREE, world, camera, P, log, seed = 101 }) {
       for (const k of [0.72, 0.48]) clump(cards, V(bx + (tx - bx) * k, h * k, bz + (tz - bz) * k), 0.17, 6, [0.26, 0.38], crown, { crownW: 0.8, m: pick([[0.85, green], [0.15, red]]) }); }
     const front = tops.slice().sort((a, b) => (b.z + b.y) - (a.z + a.y));
     return { n: flush(cards), perches: front.slice(0, 3).map(p => ({ g: p.clone().add(V(0, 0.16, 0.06)), kind: "shrub" })) }; };
-  // イロハモミジ (Acer palmatum): a young maple, layered branches, small seven-lobed leaves in fresh green (シメ・ウソ eat the seeds)
-  K.momiji = (x, z) => { const palm = { shape: "palm", len: [30, 42], wid: [0, 0], n: 26, droop: [0.1, 1.2] };
-    const a = mat(spray({ ...palm, n: 30, base: [66, 110, 40], tip: [164, 198, 76] })), b = mat(spray({ ...palm, n: 30, base: [80, 118, 40], tip: [182, 204, 84] }));
-    const t = youngTree(x, z, { h: 2.6, fork: 0.7, nb: 7, reach: 0.95, lean: [-0.1, 0.05], bark: barkMat([128, 132, 118], [98, 104, 92]), mats: [[0.6, a], [0.4, b]], cr: 0.38, cpc: 12, cs: [0.38, 0.52], flat: 0.5, rise: [0.15, 0.4], r0: 0.06, inner: true });
-    return { n: t.n, perches: [{ g: t.top.clone().add(V(0, 0.24, 0.2)), kind: "branch" }, ...t.ends.slice(1, 4).map(e => ({ g: e.clone().add(V(0, 0.1, 0.06)), kind: "branch" }))] }; };
-  // ヤブツバキ (Camellia japonica): a dense evergreen bush-tree, dark glossy leaves, red cup flowers with yellow stamens (メジロ・ヒヨドリ visit)
+  // イロハモミジ (Acer palmatum): small seven-lobed leaves in fresh green, a wide low crown (シメ・ウソ eat the seeds)
+  K.momiji = (x, z) => { const palm = { shape: "palm", len: [30, 42], wid: [0, 0], n: 30, droop: [0.1, 1.2] };
+    const a = mat(spray({ ...palm, base: [66, 110, 40], tip: [164, 198, 76] })), b = mat(spray({ ...palm, base: [80, 118, 40], tip: [182, 204, 84] }));
+    const t = ballTree(x, z, { trunk: 0.36, rx: 0.6, ry: 0.42, lean: 0.06, bark: barkMat([128, 132, 118], [98, 104, 92]), mats: [[0.6, a], [0.4, b]] });
+    return { n: t.n, perches: onTree(t) }; };
+  // ヤブツバキ (Camellia japonica): dark glossy leaves, red cup flowers with yellow stamens (メジロ・ヒヨドリ visit)
   K.camellia = (x, z) => { const glossy = { shape: "ovate", len: [40, 54], wid: [17, 22], base: [18, 46, 28], tip: [58, 98, 46], gloss: 0.14, n: 30 };
     const fl = (fx, fy) => ({ z: rnd(0.6, 1), draw: (g, S) => bloom(g, fx * S, fy * S, rnd(21, 25), [154, 8, 28], [250, 216, 84]) });
     const plain = mat(spray(glossy)), blooming = mat(spray({ ...glossy, extras: [fl(0.36, 0.42), fl(0.64, 0.58), fl(0.5, 0.74)] }));
-    const t = bush(x, z, { r: 0.4, h: 1.05, mats: [[0.58, plain], [0.42, blooming]], bark: barkMat([126, 116, 102], [96, 88, 76]), cpc: 7, cs: [0.3, 0.42], cr: 0.19, y0: 0.14 });
-    return { n: t.n, perches: [{ g: t.top.clone().add(V(0, 0.05, 0.12)), kind: "shrub" }, { g: V(x + 0.22, 0.95, z + 0.24), kind: "shrub" }] }; };
-  // アメリカハナミズキ (Cornus florida, North Carolina's own tree): tiers of level branches, clusters of glossy red fruit (コマツグミ・ルリツグミ・ショウジョウコウカンチョウ…)
+    const t = bush(x, z, { r: 0.4, h: 0.85, y0: 0.1, mats: [[0.55, plain], [0.45, blooming]], bark: barkMat([126, 116, 102], [96, 88, 76]), cs: [0.3, 0.42], cr: 0.19 });
+    return { n: t.n, perches: onBush(t) }; };
+  // アメリカハナミズキ (Cornus florida, North Carolina's own tree): clusters of glossy red fruit (コマツグミ・ルリツグミ・ショウジョウコウカンチョウ…)
   K.dogwood = (x, z) => { const leaves = { shape: "ovate", len: [48, 62], wid: [21, 27], base: [46, 78, 36], tip: [136, 160, 62], n: 26, droop: [0.1, 1.1] };
     const fr = (fx, fy) => ({ z: rnd(0.6, 1), draw: (g, S) => { const X = fx * S, Y = fy * S; stalk(g, "#5a4630", 2.5, [[X, Y + 26], [X, Y + 4]]);
-      for (let i = 0; i < 4; i++) { const a = -Math.PI / 2 + (i - 1.5) * 0.5; berry(g, X + Math.cos(a) * 9, Y + Math.sin(a) * 9 + 4, rnd(6.5, 8), [180, 20, 30]); } } });
+      for (let i = 0; i < 4; i++) { const a = -Math.PI / 2 + (i - 1.5) * 0.5; berry(g, X + Math.cos(a) * 9, Y + Math.sin(a) * 9 + 4, rnd(7, 8.5), [180, 20, 30]); } } });
     const plain = mat(spray(leaves)), ripe = mat(spray({ ...leaves, extras: [fr(0.36, 0.3), fr(0.62, 0.36), fr(0.5, 0.62)] }));
-    const t = youngTree(x, z, { h: 2.6, fork: 0.6, nb: 7, reach: 1.0, lean: [0.06, 0.04], bark: barkMat([124, 114, 104], [94, 86, 78]), mats: [[0.55, plain], [0.45, ripe]], cr: 0.38, cpc: 12, cs: [0.38, 0.52], flat: 0.55, rise: [0.12, 0.4], inner: true });
-    return { n: t.n, perches: [{ g: t.top.clone().add(V(0, 0.24, 0.2)), kind: "branch" }, ...t.ends.slice(0, 3).map(e => ({ g: e.clone().add(V(0, 0.1, 0.06)), kind: "branch" }))] }; };
-  // ヨウシュヤマゴボウ (Phytolacca americana): a tall herb on magenta stems, big leaves, hanging strings of dark purple berries (チャイロツグミモドキ・ルリツグミ・ナゲキバト)
-  K.pokeweed = (x, z) => { const big = { shape: "lance", len: [72, 98], wid: [20, 28], base: [50, 94, 42], tip: [132, 170, 70], n: 16, droop: [0.3, 1.4] };
+    const t = ballTree(x, z, { trunk: 0.42, rx: 0.58, ry: 0.45, bark: barkMat([124, 114, 104], [94, 86, 78]), mats: [[0.5, plain], [0.5, ripe]] });
+    return { n: t.n, perches: onTree(t) }; };
+  // ヨウシュヤマゴボウ (Phytolacca americana): big leaves on a purple-red stem, hanging strings of dark purple berries (チャイロツグミモドキ・ルリツグミ・ナゲキバト)
+  K.pokeweed = (x, z) => { const big = { shape: "lance", len: [72, 98], wid: [20, 28], base: [40, 78, 34], tip: [104, 144, 54], n: 16, droop: [0.3, 1.4] };
     const raceme = (fx, fy) => ({ z: rnd(0.6, 1), draw: (g, S) => { const X = fx * S, Y = fy * S, bend = rnd(-12, 12); stalk(g, "#9a2f5c", 3, [[X, Y], [X + bend, Y + 50], [X + bend * 0.5, Y + 104]]);
       for (let i = 0; i < 17; i++) { const t = i / 16; berry(g, X + bend * (2 * t * (1 - t) + 0.5 * t * t) + (R() - 0.5) * 10, Y + 6 + t * 98, rnd(6.5, 8) * (1 - t * 0.25), [50, 20, 58]); } } });
     const plain = mat(spray(big)), fruiting = mat(spray({ ...big, n: 12, extras: [raceme(0.34, 0.34), raceme(0.64, 0.4)] }));
-    const stem = new THREE.MeshStandardMaterial({ color: 0x84405c, roughness: 0.7 }), cards = [], crown = V(x, 1.0, z), ends = [];
-    tube([V(x, -0.05, z), V(x + 0.03, 0.5, z), V(x + 0.05, 1.05, z)], 0.03, 0.018, stem);
-    for (const [y, a] of [[0.3, 0.5], [0.48, 2.6], [0.66, 4.4], [0.84, 1.4]]) clump(cards, V(x + 0.04 + Math.cos(a) * 0.16, y, z + Math.sin(a) * 0.16), 0.22, 5, [0.36, 0.5], crown, { m: plain });
-    for (let i = 0; i < 5; i++) { const a = i * 1.3 + 0.3, y0 = 0.62 + i * 0.12, s = V(x + 0.04, y0, z), e = V(s.x + Math.cos(a) * rnd(0.35, 0.5), y0 + rnd(0.35, 0.6), s.z + Math.sin(a) * rnd(0.35, 0.5));
-      tube([s, s.clone().lerp(e, 0.5).add(V(0, 0.06, 0)), e], 0.018, 0.01, stem); ends.push(e);
-      clump(cards, e, 0.24, 6, [0.36, 0.5], crown, { m: pick([[0.35, plain], [0.65, fruiting]]) }); clump(cards, s.clone().lerp(e, 0.5), 0.2, 4, [0.34, 0.46], crown, { m: plain }); }
-    clump(cards, V(x + 0.05, 1.3, z), 0.26, 7, [0.36, 0.5], crown, { m: pick([[0.5, plain], [0.5, fruiting]]) });
-    return { n: flush(cards), perches: ends.slice().sort((a, b) => b.z - a.z).slice(0, 3).map(e => ({ g: e.clone().add(V(0, 0.08, 0.05)), kind: "branch" })) }; };
-  // アメリカムラサキシキブ (Callicarpa americana): an arching shrub, soft light-green leaves, tight balls of violet berries along the stems
-  K.beautyberry = (x, z) => { const soft = { shape: "ovate", len: [46, 62], wid: [19, 25], base: [46, 86, 38], tip: [118, 156, 64], n: 24 };
+    const t = bush(x, z, { r: 0.42, h: 0.85, y0: 0.12, mats: [[0.45, plain], [0.55, fruiting]], bark: new THREE.MeshStandardMaterial({ color: 0x84405c, roughness: 0.7 }), cs: [0.34, 0.48], cr: 0.21 });
+    return { n: t.n, perches: onBush(t) }; };
+  // アメリカムラサキシキブ (Callicarpa americana): soft light-green leaves, tight balls of violet berries along the stems
+  K.beautyberry = (x, z) => { const soft = { shape: "ovate", len: [46, 62], wid: [19, 25], base: [40, 78, 34], tip: [106, 146, 58], n: 24 };
     const balls = { z: 0.55, draw: (g, S) => { stalk(g, "#7a6a4a", 3, [[S * 0.2, S * 0.2], [S * 0.5, S * 0.42], [S * 0.78, S * 0.86]]);
-      for (const [bx, by] of [[0.32, 0.31], [0.52, 0.47], [0.68, 0.68]]) for (let i = 0; i < 16; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * 17; berry(g, bx * S + Math.cos(a) * d, by * S + Math.sin(a) * d * 0.8, rnd(5, 6.5), [156, 62, 184]); } } };
+      for (const [bx, by] of [[0.32, 0.31], [0.52, 0.47], [0.68, 0.68]]) for (let i = 0; i < 16; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * 17; berry(g, bx * S + Math.cos(a) * d, by * S + Math.sin(a) * d * 0.8, rnd(5.5, 7), [156, 62, 184]); } } };
     const plain = mat(spray(soft)), ripe = mat(spray({ ...soft, n: 18, extras: [balls] }));
-    const bark = barkMat([116, 104, 80], [88, 78, 60]), cards = [], crown = V(x, 0.6, z), tops = [];
-    for (let i = 0; i < 7; i++) { const a = i * 0.9 + 0.2, L = rnd(0.32, 0.48), h = rnd(0.7, 0.95), e = V(x + Math.cos(a) * L, h * 0.62, z + Math.sin(a) * L * 0.8), m = V(x + Math.cos(a) * L * 0.4, h, z + Math.sin(a) * L * 0.32);
-      tube([V(x, -0.05, z), m, e], 0.016, 0.009, bark); tops.push(m);
-      for (const t of [0.35, 0.68, 1.0]) clump(cards, new THREE.CatmullRomCurve3([V(x, 0, z), m, e]).getPointAt(t), 0.2, 6, [0.3, 0.42], crown, { crownW: 0.9, m: pick([[0.45, plain], [0.55, ripe]]) }); }
-    return { n: flush(cards), perches: tops.slice().sort((a, b) => (b.z + b.y) - (a.z + a.y)).slice(0, 3).map(p => ({ g: p.clone().add(V(0, 0.12, 0.05)), kind: "shrub" })) }; };
-  // ヒマワリ (Helianthus annuus): a few stalks with big heart leaves and heads of yellow petals round a dark seed disc (オウゴンヒワ・アオカケス・カロライナコガラ…)
+    const t = bush(x, z, { r: 0.48, h: 0.75, y0: 0.06, mats: [[0.45, plain], [0.55, ripe]], bark: barkMat([116, 104, 80], [88, 78, 60]), cs: [0.3, 0.42], cr: 0.19 });
+    return { n: t.n, perches: onBush(t) }; };
+  // ヒマワリ (Helianthus annuus): three short stalks in big heart leaves, big heads of yellow petals round a dark seed disc (オウゴンヒワ・アオカケス・カロライナコガラ…)
   K.sunflower = (x, z) => { const hearts = mat(spray({ shape: "heart", len: [78, 98], wid: [40, 50], base: [40, 80, 34], tip: [108, 146, 56], n: 9, twigs: [[0.5, 0.3], [0.38, 0.42], [0.62, 0.44]], droop: [0.5, 1.3] }));
     const headT = P.paintedTex(256, (g, S) => { const c = S / 2; g.translate(c, c);
       for (const [n, r0, k] of [[22, 0.47, 0.86], [21, 0.44, 1.0]]) for (let i = 0; i < n; i++) { g.save(); g.rotate((i + (k < 1 ? 0.5 : 0)) / n * Math.PI * 2); const gr = g.createLinearGradient(0, 0, 0, -c * r0);
@@ -164,13 +154,13 @@ export function makePlants({ THREE, world, camera, P, log, seed = 101 }) {
     const headMat = P.keepNormals(new THREE.MeshStandardMaterial({ map: headT.map, alphaMap: headT.alphaMap, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.75 }));
     const stem = new THREE.MeshStandardMaterial({ color: 0x5f8436, roughness: 0.8 }), cards = [], perches = [];
     const cw = camera.getWorldPosition(new THREE.Vector3());
-    for (const [dx, dz, h] of [[-0.18, 0.02, 1.55], [0.12, -0.1, 1.9], [0.24, 0.16, 1.7]]) { const bx = x + dx, bz = z + dz, top = V(bx + 0.06, h, bz + 0.04);
-      tube([V(bx, -0.05, bz), V(bx + 0.02, h * 0.5, bz), V(bx + 0.05, h * 0.92, bz + 0.02), top], 0.024, 0.016, stem);
-      for (let y = 0.35; y < h - 0.25; y += 0.32) clump(cards, V(bx + 0.02, y, bz), 0.16, 2, [0.34, 0.44], V(bx, h * 0.5, bz), { crownW: 0.5, m: hearts });
+    for (const [dx, dz, h] of [[-0.15, 0.03, 0.64], [0.1, -0.09, 0.82], [0.18, 0.13, 0.72]]) { const bx = x + dx, bz = z + dz, top = V(bx + 0.03, h, bz + 0.03);
+      tube([V(bx, -0.05, bz), V(bx + 0.01, h * 0.5, bz), top], 0.02, 0.015, stem);
+      for (let y = 0.14; y < h - 0.1; y += 0.15) clump(cards, V(bx + 0.02, y, bz), 0.13, 3, [0.3, 0.38], V(bx, h * 0.45, bz), { crownW: 0.5, m: hearts });   // leaves up most of the stalk
       // the head: a disc turned toward you (and a little down), its normal kept facing out
-      const head = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), headMat), k = 0.44 + R() * 0.08; head.scale.setScalar(k); head.position.copy(top).add(V(0, 0.04, 0.05));
+      const head = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), headMat), k = 0.52 + R() * 0.06; head.scale.setScalar(k); head.position.copy(top).add(V(0, 0.04, 0.05));
       world.add(head); head.lookAt(cw.x, cw.y - 0.6, cw.z); head.castShadow = head.receiveShadow = true;
-      perches.push({ g: top.clone().add(V(0, 0.04 + k * 0.48, 0.05)), kind: "branch" }); }
+      perches.push({ g: top.clone().add(V(0, 0.04 + k * 0.22, 0.05)), kind: "branch" }); }   // on the top of the head (petal tips reach k * 0.245)
     return { n: flush(cards), perches }; };
 
   const plant = (id, [x, z]) => { const f = K[id]; if (!f) { log("plants: no drawing yet for", id); return { perches: [] }; }
