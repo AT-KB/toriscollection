@@ -1,0 +1,4 @@
+{
+ "rule": "places on a plant (second key) that a plant on another spot (first key) stands in front of: farther than the front plant and a 12x16-dot window above the feet more than 25% inside its mask. Written by tools/garden_render/cutouts.py; the app does not use them while the front plant stands.",
+ "covers": {}
+}

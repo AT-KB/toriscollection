@@ -69,6 +69,13 @@ class ScenePerch {
   /// (設計 §4。2026-12-06 から json の `g`)。無い一覧(古い形)では null で、どこの隣にもならない。
   final ({double x, double y, double z})? g;
 
+  /// 植えた物の上の場所なら、その植物の ID(イネ・ススキのそばの地面も、その植物の場所)。
+  /// 庭の絵そのものの場所は null(CEO 2026-12-13「植える植物わどこだ」。`planted_scene.dart`)。
+  final String? plant;
+
+  /// 植えた物の上の場所なら、その植える場所の番号(1〜4)。
+  final int? spot;
+
   const ScenePerch({
     required this.x,
     required this.y,
@@ -81,6 +88,8 @@ class ScenePerch {
     this.shadowY = 0,
     this.d = 0,
     this.g,
+    this.plant,
+    this.spot,
   });
 
   factory ScenePerch.fromJson(Map<String, dynamic> j) {
@@ -104,8 +113,44 @@ class ScenePerch {
       shadowX: (sh.isNotEmpty ? sh[0] as num : 0).toDouble(),
       shadowY: (sh.length > 1 ? sh[1] as num : 0).toDouble(),
       d: ((j['d'] as num?) ?? 0).toDouble(),
+      plant: j['plant'] is String ? j['plant'] as String : null,
+      spot: j['spot'] is num ? (j['spot'] as num).toInt() : null,
     );
   }
+}
+
+/// 庭の絵に重ねる、植えた物の切り抜き1枚(CEO 2026-12-13「植える植物わどこだ」)。
+/// 座標は絵の画素。切り抜きを植物なしの絵に (x0, y0) で重ねると、植物を描き込んだ絵とほぼ同じになる
+/// (`tools/garden_render/cutouts.py`。差は平均 1/255 未満)。
+class ScenePlant {
+  /// 植物の ID(`plants.json`)。
+  final String kind;
+
+  /// 植える場所の番号(1〜4)。
+  final int spot;
+
+  /// 切り抜きのアセットのパス(`assets/garden/plants/<土地>/<kind>_<spot>.webp`)。
+  final String asset;
+
+  /// 置く位置と大きさ(絵の画素)。
+  final int x0;
+  final int y0;
+  final int w;
+  final int h;
+
+  /// 植物のカメラからの距離(m)。遠いものから重ねる。
+  final double d;
+
+  const ScenePlant({
+    required this.kind,
+    required this.spot,
+    required this.asset,
+    required this.x0,
+    required this.y0,
+    required this.w,
+    required this.h,
+    required this.d,
+  });
 }
 
 /// リスとタカの居場所(シャーロット。設計 §5)。座標は絵の画素(足の点)。
@@ -134,6 +179,20 @@ class GardenSceneData {
   final List<ScenePerch> perches;
   final Map<String, SceneAnchor> anchors;
 
+  /// 土地の絵そのものの名前(`satoyama` / `backyard`)。植えた物を重ねた絵([plantedScene])でも、
+  /// もとの土地の絵の名前。土地の絵そのものなら [name] と同じ。
+  final String base;
+
+  /// 絵に重ねる植えた物の切り抜き(**遠いものから**。[plantedScene] が作る)。土地の絵そのものなら空。
+  final List<ScenePlant> plants;
+
+  /// 場所ごとの鍵(植えた物が変わっても、残った場所を引き直すため。[perchKey])。null なら番号のまま。
+  final List<String>? keys;
+
+  /// 絵を描いたときの問い合わせ(`render.py` が json の `query` に書く)。植えた物の切り抜きが
+  /// 同じ絵から作られたかを確かめるのに使う。無い一覧では null。
+  final String? query;
+
   const GardenSceneData({
     required this.name,
     required this.image,
@@ -143,7 +202,15 @@ class GardenSceneData {
     required this.perches,
     this.bg = const Color(0xFF7D836E),
     this.anchors = const {},
-  });
+    String? base,
+    this.plants = const [],
+    this.keys,
+    this.query,
+  }) : base = base ?? name;
+
+  /// 場所 [i] の鍵。土地の絵の場所は `g<番号>`、植えた物の場所は `p<植物>@<場所>#<番号>`
+  /// ([plantedScene])。植えた物が変わって番号がずれても、同じ場所は同じ鍵。
+  String perchKey(int i) => keys?[i] ?? 'g$i';
 
   /// 場所ごとの**隣**(`neighbors[i]` = 場所 i から庭の中で [kNeighborRadius] 以内の場所の番号、昇順)。設計 §4。
   /// json を読んだときに [perchNeighbors] で作る(ほかの作り方なら、最初に聞かれたときに作る)。
@@ -180,6 +247,7 @@ class GardenSceneData {
       bg: j['bg'] is String ? _hex('${j['bg']}') : _hex('${j['air'] ?? '#c4d2dc'}'),
       perches: perches,
       anchors: anchors,
+      query: j['query'] is String ? j['query'] as String : null,
     );
     // 隣の一覧は、読んだときに1回だけ作る(純粋な関数)。
     _neighbors[data] = perchNeighbors(perches);
@@ -268,6 +336,18 @@ const Map<String, List<String>> kPerchPrefs = {
 
 /// その鳥が好む場所の順。
 List<String> perchPrefsOf(String birdId) => kPerchPrefs[birdId] ?? const [];
+
+/// その鳥が食べる植物(種データの `eats_plants`)。植えた物の上の場所を先に選ぶのに使う
+/// (CEO 2026-12-13 植えた物を絵に。**見た目の置き場所だけ**で、[kPerchPrefs] と同じ扱い。
+/// 食物網の計算は変えない)。
+Set<String> eatsPlantsOf(Map<String, dynamic>? bird) => {
+      for (final p in ((bird?['eats_plants'] as List?) ?? const [])) '$p',
+    };
+
+/// [p] が、[likes](その鳥が食べる植物)のどれかの上の場所か。イネ・ススキのそばの地面も含む
+/// (その植物の場所として一覧に入っている)。
+bool isLikedPerch(Set<String> likes, ScenePerch p) =>
+    p.plant != null && likes.contains(p.plant);
 
 /// その鳥が [p] に降りられるか。池の浅瀬(`water`)はアオサギだけ(設計 §2)。
 bool canPerch(String birdId, ScenePerch p) =>
@@ -479,7 +559,12 @@ class SceneBird {
 
   /// 鳥ごとのゆらぎ(0〜1)。どの場所にするかを決める。
   final double jitter;
-  const SceneBird(this.id, this.tier, this.size, this.jitter);
+
+  /// その鳥が食べる植物([eatsPlantsOf])。植えてあれば、その植物の上の場所を**先に**選ぶ
+  /// (見た目だけ。[kPerchPrefs] より先。CEO 2026-12-13)。
+  final Set<String> likes;
+  const SceneBird(this.id, this.tier, this.size, this.jitter,
+      {this.likes = const {}});
 }
 
 /// 段ごとの「その土地のいちばん大きい鳥」の四角(先読み用)。縮尺ごとに作り直す。
@@ -556,7 +641,9 @@ bool _room(List<BirdBox> boxes, List<BirdBox> fixed, int need) {
 ///      いちばん大きい鳥([bound])が入る余地が残る場所を先に選ぶ。これが無いと、
 ///      大きい鳥が先に散らばったとき、あとから来た鳥の置き場所が無くなる
 ///      (2026-12-02 に試すと 28,800 回中 37 回。先読みありは 0 回)。
-///    - 好み([kPerchPrefs])の大分けを先に。好みの場所が空いていなければ、その段のどこでも。
+///    - その鳥が食べる植えた物の上の場所([SceneBird.likes]・[isLikedPerch])をいちばん先に、
+///      次に好み([kPerchPrefs])の大分けを先に。好みの場所が空いていなければ、その段のどこでも。
+///      (どちらも見た目の置き場所だけ。食物網の計算は変えない。)
 ///
 ///    選び方は鳥によって違う(設計 §4「隣の場所へだけ移る」。2026-12-06 CEO):
 ///    - **つつかれた鳥**: いまいる場所の**隣**([GardenSceneData.neighbors])の、同じ段の空いた場所から
@@ -898,12 +985,18 @@ int _jitterPick(List<ScenePerch> perches, List<int> free, SceneBird b,
       final px = perches[x], py = perches[y];
       return px.x != py.x ? px.x.compareTo(py.x) : px.y.compareTo(py.y);
     });
+  // 探す順: その鳥が食べる植えた物の上 → 好みの大分けの順 → どこでも。
+  final filters = <bool Function(int)?>[
+    if (b.likes.isNotEmpty) (i) => isLikedPerch(b.likes, perches[i]),
+    for (final kind in perchPrefsOf(b.id)) (i) => perches[i].kind == kind,
+    null,
+  ];
   final tried = <int>[];
   outer:
   for (final base in [keep, free]) {
     if (base.isEmpty) continue;
-    for (final kind in [...perchPrefsOf(b.id), null]) {
-      final pool = byX(kind == null ? base : base.where((i) => perches[i].kind == kind));
+    for (final f in filters) {
+      final pool = byX(f == null ? base : base.where(f));
       if (pool.isEmpty) continue;
       final k = at(pool);
       for (var n = 0; n < pool.length; n++) {
@@ -958,6 +1051,8 @@ int _nearestPick(GardenSceneData scene, SceneBird b, int from, List<int> cands,
 
   final prefs = perchPrefsOf(b.id);
   int rank(int i) {
+    // その鳥が食べる植えた物の上がいちばん先(見た目だけ。CEO 2026-12-13)。
+    if (isLikedPerch(b.likes, perches[i])) return -1;
     final r = prefs.indexOf(perches[i].kind);
     return r < 0 ? prefs.length : r;
   }
@@ -1033,13 +1128,17 @@ class PerchHops {
   /// いまリス・タカがいる居場所の名前(`anchors` のキー。移っている間は前と後の2つ)。
   Set<String> animalsAt = const {};
 
+  /// 跳んでいるが、跳ぶ前の場所がもう絵に無い鳥(植えた物が消えて、その上から隣へ跳んだ。[rebase])。
+  /// [from] には入れられない(番号が無い)ので、別に持つ。降りたら消す。
+  final Set<String> _airborne = {};
+
   Map<String, SceneBird> _birds = {};
   double _scale = 1;
   ChibiSize _bound = kChibiFallback;
   int _maxBirds = 4;
 
   /// 跳んでいる途中か。
-  bool flying(String id) => from.containsKey(id);
+  bool flying(String id) => from.containsKey(id) || _airborne.contains(id);
 
   /// 行き先に着いて止まっている。
   bool settled(String id) =>
@@ -1069,6 +1168,7 @@ class PerchHops {
     final ids = {for (final b in birds) b.id};
     at.removeWhere((k, _) => !ids.contains(k));
     from.removeWhere((k, _) => !ids.contains(k));
+    _airborne.removeWhere((k) => !ids.contains(k));
     _birds = {for (final b in birds) b.id: b};
     _scale = scale;
     _bound = bound;
@@ -1094,25 +1194,136 @@ class PerchHops {
       if (g == null) {
         at.remove(b.id);
         from.remove(b.id);
+        _airborne.remove(b.id);
       } else if (!at.containsKey(b.id)) {
         appeared.add(b.id);
         at[b.id] = g;
       } else if (settle) {
         at[b.id] = g;
         from.remove(b.id);
+        _airborne.remove(b.id);
       }
     }
     return appeared;
   }
 
   /// 跳び終えた(降りた)。
-  void land(String id) => from.remove(id);
+  void land(String id) {
+    from.remove(id);
+    _airborne.remove(id);
+  }
 
   /// 全部の鳥を、跳ばずにその場で行き先に置く(見えていない間・動きを減らす。D6・D7)。
   void settleAll() {
     goal.forEach((id, g) => at[id] = g);
     from.clear();
+    _airborne.clear();
   }
+
+  /// 同じ土地の、**植えた物が変わった絵** [next] に乗り換える(CEO 2026-12-13「植える植物わどこだ」
+  /// 「嵐は何もなくなるでいい」)。戻り値は新しい [PerchHops](この [PerchHops] は使わない)。
+  ///
+  /// - 場所は鍵([GardenSceneData.perchKey])で引き直す。**残った場所にいる鳥・残った場所へ向かう鳥は、
+  ///   そのまま**(1羽が動いても、ほかは1pxも動かない。設計 §4)。
+  /// - 行き先が消えた鳥(植えた物が消えた・新しく植えた物の後ろに隠れた)は行き先を持たない。
+  ///   次の [update] が、いまいる場所から隣から隣へ跳んで行ける場所を選び直す。
+  /// - **いる場所が消えた鳥は、今の「隣へ跳ぶ」決まりで移る**: 消えた場所から庭の中で
+  ///   [kNeighborRadius] 以内の、空いている場所へ1回跳ぶ(同じ段 → 近い順。池の浅瀬はアオサギだけ。
+  ///   ほかの鳥の絵・いまリス・タカがいる所とは重ならない)。跳び終えるまで [flying]。
+  ///   隣が1つも空いていなければ、その場から消えて、行き先にその場で現れる(新しく来た鳥と同じ。
+  ///   起きにくい: 植物の上の場所は、どれも庭の絵の場所と 2.2m 以内でつながっている。`perch_hops_test.dart`)。
+  /// 戻り値の [PerchHops.lastRebaseHops] に、隣へ跳んだ鳥(鳥ID → (消えた場所の鍵, 跳んだ先の番号))。
+  PerchHops rebase(GardenSceneData next) {
+    final out = PerchHops(next)
+      ..animalsAt = animalsAt
+      .._birds = _birds
+      .._scale = _scale
+      .._bound = _bound
+      .._maxBirds = _maxBirds;
+    final index = <String, int>{
+      for (var i = 0; i < next.perches.length; i++) next.perchKey(i): i,
+    };
+    int? map(int? i) => (i == null || i < 0 || i >= scene.perches.length)
+        ? null
+        : index[scene.perchKey(i)];
+    final lost = <String>[];
+    for (final id in [...at.keys]..sort()) {
+      final g = map(goal[id]);
+      if (g != null) out.goal[id] = g;
+      final a = map(at[id]);
+      if (a == null) {
+        lost.add(id);
+        continue;
+      }
+      out.at[id] = a;
+      if (from.containsKey(id)) {
+        final f = map(from[id]);
+        if (f != null) {
+          out.from[id] = f;
+        } else {
+          out._airborne.add(id);
+        }
+      } else if (_airborne.contains(id)) {
+        out._airborne.add(id);
+      }
+    }
+    // 絵の上にまだいない鳥の行き先(ふつうは無い)も引き継ぐ。
+    for (final e in goal.entries) {
+      if (out.goal.containsKey(e.key) || at.containsKey(e.key)) continue;
+      final g = map(e.value);
+      if (g != null) out.goal[e.key] = g;
+    }
+    // いる場所が消えた鳥: 消えた場所の隣の空いた場所へ跳ぶ。
+    final perches = next.perches;
+    BirdBox boxOf(String id, int i) =>
+        birdBox(perches[i], _birds[id]?.size ?? kChibiFallback, _scale);
+    final named = anchorBoxesByName(next, _scale);
+    for (final id in lost) {
+      final old = scene.perches[at[id]!];
+      final tier = _birds[id]?.tier ?? old.tier;
+      final walls = <BirdBox>[
+        for (final o in out.at.keys)
+          if (o != id) ...[
+            for (final i in out.busyOf(o)) boxOf(o, i),
+            if (out.goal[o] != null) boxOf(o, out.goal[o]!),
+          ],
+        for (final e in named.entries)
+          if (animalsAt.contains(e.key)) e.value,
+      ];
+      final near = [
+        for (var j = 0; j < perches.length; j++)
+          if (perchGap(old, perches[j]) <= kNeighborRadius &&
+              canPerch(id, perches[j]))
+            j
+      ]..sort((x, y) {
+          final tx = perches[x].tier == tier ? 0 : 1;
+          final ty = perches[y].tier == tier ? 0 : 1;
+          if (tx != ty) return tx - ty;
+          final d = perchGap(old, perches[x]).compareTo(perchGap(old, perches[y]));
+          return d != 0 ? d : x - y;
+        });
+      int? to;
+      for (final j in near) {
+        final bx = boxOf(id, j);
+        if (!walls.any(bx.hits)) {
+          to = j;
+          break;
+        }
+      }
+      if (to == null) {
+        // 隣が空いていない: その場から消える(行き先にその場で現れる)。
+        out.goal.remove(id);
+        continue;
+      }
+      out.at[id] = to;
+      out._airborne.add(id);
+      out.lastRebaseHops[id] = (gone: scene.perchKey(at[id]!), to: to);
+    }
+    return out;
+  }
+
+  /// 直前の [rebase] で、いる場所が消えて隣へ跳んだ鳥(試験と画面の記録用)。
+  final Map<String, ({String gone, int to})> lastRebaseHops = {};
 
   /// [id] を隣へ1回跳ばせる(止まっていて、行き先に着いていないとき)。跳んだら (前, 後)。
   /// 行き先への道が今は無ければ、同じ段で今行けるいちばん近い空いた場所を行き先にし直す。
@@ -1161,7 +1372,7 @@ class PerchHops {
       for (final id in [...at.keys]..sort())
         if (hop(id) case final h?) (id: id, from: h.from, to: h.to),
     ];
-    if (out.isEmpty && from.isEmpty) {
+    if (out.isEmpty && from.isEmpty && _airborne.isEmpty) {
       final h = _stepAside();
       if (h != null) out.add(h);
     }

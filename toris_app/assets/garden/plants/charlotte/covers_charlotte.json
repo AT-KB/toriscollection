@@ -1,0 +1,269 @@
+{
+ "rule": "places on a plant (second key) that a plant on another spot (first key) stands in front of: farther than the front plant and a 12x16-dot window above the feet more than 25% inside its mask. Written by tools/garden_render/cutouts.py; the app does not use them while the front plant stands.",
+ "covers": {
+  "dogwood@4": {
+   "pokeweed@2": [
+    1
+   ],
+   "beautyberry@2": [
+    1
+   ],
+   "buttonbush@2": [
+    1
+   ]
+  },
+  "magnolia@4": {
+   "pokeweed@2": [
+    1
+   ],
+   "dogwood@2": [
+    1
+   ],
+   "beautyberry@2": [
+    0,
+    1
+   ],
+   "sunflower@2": [
+    1,
+    2
+   ],
+   "buttonbush@2": [
+    1
+   ],
+   "magnolia@2": [
+    1
+   ],
+   "red_maple@2": [
+    1
+   ],
+   "redbud@2": [
+    1
+   ],
+   "service_berry@2": [
+    1
+   ],
+   "sourwood@2": [
+    1
+   ],
+   "sweetbay@2": [
+    1
+   ],
+   "tulip_tree@2": [
+    1
+   ],
+   "white_oak@2": [
+    1
+   ]
+  },
+  "red_maple@4": {
+   "pokeweed@2": [
+    1
+   ],
+   "dogwood@2": [
+    1
+   ],
+   "beautyberry@2": [
+    1
+   ],
+   "sunflower@2": [
+    2
+   ],
+   "buttonbush@2": [
+    1
+   ],
+   "magnolia@2": [
+    1
+   ],
+   "red_maple@2": [
+    1
+   ],
+   "redbud@2": [
+    1
+   ],
+   "service_berry@2": [
+    1
+   ],
+   "sourwood@2": [
+    1
+   ],
+   "sweetbay@2": [
+    1
+   ],
+   "white_oak@2": [
+    1
+   ]
+  },
+  "redbud@4": {
+   "pokeweed@2": [
+    1
+   ],
+   "beautyberry@2": [
+    1
+   ],
+   "sunflower@2": [
+    2
+   ],
+   "buttonbush@2": [
+    1
+   ]
+  },
+  "service_berry@4": {
+   "pokeweed@2": [
+    1
+   ],
+   "beautyberry@2": [
+    1
+   ],
+   "sunflower@2": [
+    2
+   ],
+   "buttonbush@2": [
+    1
+   ]
+  },
+  "sourwood@4": {
+   "pokeweed@2": [
+    1
+   ],
+   "dogwood@2": [
+    1
+   ],
+   "beautyberry@2": [
+    1
+   ],
+   "sunflower@2": [
+    2
+   ],
+   "buttonbush@2": [
+    1
+   ],
+   "redbud@2": [
+    1
+   ]
+  },
+  "sweetbay@4": {
+   "pokeweed@2": [
+    1
+   ],
+   "dogwood@2": [
+    1
+   ],
+   "beautyberry@2": [
+    0,
+    1
+   ],
+   "sunflower@2": [
+    2
+   ],
+   "buttonbush@2": [
+    1
+   ],
+   "red_maple@2": [
+    1
+   ],
+   "redbud@2": [
+    1
+   ],
+   "service_berry@2": [
+    1
+   ],
+   "sourwood@2": [
+    1
+   ],
+   "white_oak@2": [
+    1
+   ]
+  },
+  "tulip_tree@4": {
+   "pokeweed@2": [
+    0,
+    1
+   ],
+   "dogwood@2": [
+    1
+   ],
+   "beautyberry@2": [
+    0,
+    1
+   ],
+   "sunflower@2": [
+    1,
+    2
+   ],
+   "buttonbush@2": [
+    0,
+    1
+   ],
+   "loblolly@2": [
+    1
+   ],
+   "magnolia@2": [
+    1
+   ],
+   "red_maple@2": [
+    1
+   ],
+   "redbud@2": [
+    1
+   ],
+   "service_berry@2": [
+    1
+   ],
+   "sourwood@2": [
+    1
+   ],
+   "sweetbay@2": [
+    1
+   ],
+   "tulip_tree@2": [
+    1
+   ],
+   "white_oak@2": [
+    1
+   ]
+  },
+  "white_oak@4": {
+   "pokeweed@2": [
+    0,
+    1
+   ],
+   "dogwood@2": [
+    1
+   ],
+   "beautyberry@2": [
+    0,
+    1
+   ],
+   "sunflower@2": [
+    0,
+    1,
+    2
+   ],
+   "buttonbush@2": [
+    0,
+    1
+   ],
+   "red_cedar@2": [
+    0
+   ],
+   "red_maple@2": [
+    1
+   ],
+   "redbud@2": [
+    1
+   ],
+   "service_berry@2": [
+    1
+   ],
+   "sourwood@2": [
+    1
+   ],
+   "sweetbay@2": [
+    1
+   ],
+   "white_oak@2": [
+    1
+   ]
+  }
+ }
+}

@@ -23,9 +23,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/chibi.dart';
 import 'package:toris_app/garden/garden_scene.dart';
+import 'package:toris_app/garden/planted_scene.dart' show plantedScene;
 import 'package:toris_app/garden/tree_scene.dart';
 
 import 'garden_scene_fixture.dart';
+import 'planted_fixture.dart' show loadCatalog;
 
 const _widths = [320.0, 371.0, 411.0, 480.0];
 const _dprs = [2.625, 3.0];
@@ -376,8 +378,14 @@ void main() {
       return s.perches[m[id]!].kind;
     }
 
+    // 2026-12-13 から庭の絵に大きな木が無い(案B。CEO「植えた木が際立つように、元からの植生は木はなくってもいい」)。
+    // 枝は植えた木だけ。中の段(②)にカキを植えた庭で、メジロが枝を選ぶことを見る。
+    final kyotoTree = plantedScene(kyoto, loadCatalog('kyoto'), const {'kaki': 2});
+    expect(kyotoTree.perches.where((p) => p.tier == 'b2' && p.kind == 'branch'), isNotEmpty);
     for (final j in [0.0, 0.3, 0.7, 0.99]) {
-      expect(kindOf(kyoto, 'mejiro', 'b3', j), 'branch', reason: 'メジロは枝');
+      expect(kindOf(kyotoTree, 'mejiro', 'b2', j), 'branch', reason: 'メジロは枝(植えた木)');
+      // 奥の段に枝も茂みも無ければ、平ら(池の向こうの石。3番目の好み)。
+      expect(kindOf(kyoto, 'mejiro', 'b3', j), 'flat', reason: 'メジロ: 奥の段に枝が無ければ平ら');
       expect(kindOf(kyoto, 'suzume', 'b3', j), 'ground', reason: 'スズメは地面');
       expect(kindOf(kyoto, 'aosagi', 'b2', j), 'water', reason: 'アオサギは池');
       expect(kindOf(kyoto, 'kawasemi', 'b3', j), 'flat', reason: 'カワセミは池の石(平ら)');
@@ -526,15 +534,19 @@ void main() {
     expect(tintOf('enaga'), isNull);
   });
 
-  testWidgets('§6-5: 枝の上の鳥には影が無い(京都の奥の枝に4羽)', (tester) async {
-    final s = sceneOf('kyoto');
-    final birds = [
-      for (final id in ['mejiro', 'enaga', 'shijukara', 'yamagara']) _real(id, 'b3', sizes)
-    ];
+  // 2026-12-13 から庭の絵に大きな木が無い(案B)。枝は植えた木だけ。植えた木の枝に止まった鳥で見る
+  // (1本の木の枝の場所は2つで、小さい鳥でも絵が重なるので、1本に1羽)。
+  testWidgets('§6-5: 枝の上の鳥には影が無い(京都の植えた木の枝)', (tester) async {
+    final s = plantedScene(sceneOf('kyoto'), loadCatalog('kyoto'), const {'kaki': 2});
+    final birds = [_real('mejiro', 'b2', sizes)];
     await _pump(tester, s, birds, dpr: 2.625, bound: landBound(landIds('kyoto'), sizes));
-    for (final b in birds) {
-      expect(find.byKey(ValueKey('shadow_${b.id}')), findsNothing, reason: b.id);
-    }
+    final scale = sceneScale(s, 411.43, 2.625);
+    final r = _rect(tester, 'mejiro');
+    final onBranch = s.perches.where((p) =>
+        p.kind == 'branch' &&
+        (footPhysical(p.x, p.y, scale).y - r.bottom * 2.625).abs() < 1.5);
+    expect(onBranch, isNotEmpty, reason: 'メジロが植えた木の枝に止まっていない');
+    expect(find.byKey(const ValueKey('shadow_mejiro')), findsNothing);
   });
 
   testWidgets('§6-5: 平らな面の上の鳥には影がある(京都の手前の段は全部平らな面)', (tester) async {

@@ -9,10 +9,14 @@ import 'package:toris_app/garden/garden_scene.dart';
 import 'package:toris_core/toris_core.dart' show landBirds;
 
 /// `assets/garden/{name}.json` を、アプリと同じ読み方で。
+///
+/// 環境変数 `TORIS_GARDEN_DIR` があれば、そこの `{name}.json` を読む(差し替える前の絵の一覧で、
+/// 試験を先に回してみるため。アプリのアセットには触らない)。
 GardenSceneData loadScene(String name) {
+  final dir = Platform.environment['TORIS_GARDEN_DIR'] ?? 'assets/garden';
   final s = GardenSceneData.fromJson(
       name,
-      (jsonDecode(File('assets/garden/$name.json').readAsStringSync()) as Map)
+      (jsonDecode(File('$dir/$name.json').readAsStringSync()) as Map)
           .cast<String, dynamic>());
   GardenSceneData.putForTest(s);
   return s;

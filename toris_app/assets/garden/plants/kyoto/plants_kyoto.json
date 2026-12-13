@@ -1,0 +1,5827 @@
+{
+ "land": "kyoto",
+ "w": 1080,
+ "h": 1350,
+ "query": "mode=app&w=1080&h=1350&ss=2&fov=46&cam=[0.2,1.45,9.5]&look=[-0.4,1.6,0]&bokeh=0.001&style=paint&bigtrees=0&far=2&fog=0.0095&feeder=1",
+ "spot_order": {
+  "tree": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "low": [
+   4,
+   2,
+   3,
+   1
+  ]
+ },
+ "form": {
+  "kaki": "tree",
+  "nanten": "low",
+  "momiji": "tree",
+  "camellia": "low",
+  "egonoki": "tree",
+  "enoki": "tree",
+  "kobushi": "tree",
+  "kunugi": "tree",
+  "kuwa": "tree",
+  "murasaki_shikibu": "low",
+  "noibara": "low",
+  "pine": "tree",
+  "rice": "low",
+  "sakura": "tree",
+  "sazanka": "low",
+  "susuki": "low",
+  "ume": "tree"
+ },
+ "plants": {
+  "kaki": {
+   "1": {
+    "image": "kaki_1.webp",
+    "x0": 367,
+    "y0": 700,
+    "w": 141,
+    "h": 147,
+    "d": 15.73,
+    "perches": [
+     {
+      "x": 433.9,
+      "y": 716.6,
+      "d": 15.93,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.86,
+       1.28,
+       -6.3
+      ],
+      "plant": "kaki",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 464.9,
+      "y": 738,
+      "d": 15.73,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.53,
+       1.07,
+       -6.13
+      ],
+      "plant": "kaki",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "kaki_2.webp",
+    "x0": 651,
+    "y0": 705,
+    "w": 417,
+    "h": 295,
+    "d": 8.1,
+    "perches": [
+     {
+      "x": 924.7,
+      "y": 733,
+      "d": 8.2,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.62,
+       1.28,
+       1.43
+      ],
+      "plant": "kaki",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     },
+     {
+      "x": 999.4,
+      "y": 776.8,
+      "d": 8.1,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.95,
+       1.07,
+       1.6
+      ],
+      "plant": "kaki",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "kaki_3.webp",
+    "x0": 490,
+    "y0": 697,
+    "w": 271,
+    "h": 182,
+    "d": 12.96,
+    "perches": [
+     {
+      "x": 668.5,
+      "y": 720.1,
+      "d": 13.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.43,
+       1.28,
+       -3.61
+      ],
+      "plant": "kaki",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 709.8,
+      "y": 746.4,
+      "d": 12.96,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.76,
+       1.07,
+       -3.44
+      ],
+      "plant": "kaki",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "kaki_4.webp",
+    "x0": 0,
+    "y0": 683,
+    "w": 392,
+    "h": 507,
+    "d": 4.8,
+    "perches": [
+     {
+      "x": 165.7,
+      "y": 753.6,
+      "d": 5.04,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.26,
+       1.28,
+       4.68
+      ],
+      "plant": "kaki",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 258.1,
+      "y": 826.7,
+      "d": 4.8,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.93,
+       1.07,
+       4.85
+      ],
+      "plant": "kaki",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      326.1,
+      820.2,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "nanten": {
+   "1": {
+    "image": "nanten_1.webp",
+    "x0": 378,
+    "y0": 703,
+    "w": 108,
+    "h": 144,
+    "d": 15.62,
+    "perches": [
+     {
+      "x": 415.5,
+      "y": 741,
+      "d": 15.62,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -2,
+       1.05,
+       -5.96
+      ],
+      "plant": "nanten",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 445,
+      "y": 729.2,
+      "d": 15.69,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.72,
+       1.16,
+       -6.07
+      ],
+      "plant": "nanten",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 454.3,
+      "y": 714.8,
+      "d": 15.93,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.66,
+       1.3,
+       -6.32
+      ],
+      "plant": "nanten",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "nanten_2.webp",
+    "x0": 645,
+    "y0": 718,
+    "w": 369,
+    "h": 276,
+    "d": 7.93,
+    "perches": [
+     {
+      "x": 876.6,
+      "y": 744.9,
+      "d": 7.95,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.35,
+       1.23,
+       1.64
+      ],
+      "plant": "nanten",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     },
+     {
+      "x": 911.9,
+      "y": 778.3,
+      "d": 7.93,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.51,
+       1.07,
+       1.69
+      ],
+      "plant": "nanten",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     },
+     {
+      "x": 952.8,
+      "y": 787.6,
+      "d": 7.98,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.71,
+       1.03,
+       1.67
+      ],
+      "plant": "nanten",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "nanten_3.webp",
+    "x0": 519,
+    "y0": 706,
+    "w": 208,
+    "h": 171,
+    "d": 12.84,
+    "perches": [
+     {
+      "x": 643.8,
+      "y": 723.2,
+      "d": 12.92,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.23,
+       1.26,
+       -3.42
+      ],
+      "plant": "nanten",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 658,
+      "y": 738.1,
+      "d": 12.84,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.34,
+       1.14,
+       -3.34
+      ],
+      "plant": "nanten",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 687,
+      "y": 723.5,
+      "d": 13.14,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.58,
+       1.26,
+       -3.63
+      ],
+      "plant": "nanten",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "nanten_4.webp",
+    "x0": 0,
+    "y0": 751,
+    "w": 299,
+    "h": 433,
+    "d": 4.82,
+    "perches": [
+     {
+      "x": 93.3,
+      "y": 827.1,
+      "d": 4.82,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.39,
+       1.08,
+       4.97
+      ],
+      "plant": "nanten",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     },
+     {
+      "x": 184.2,
+      "y": 851.8,
+      "d": 4.83,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.14,
+       1,
+       4.88
+      ],
+      "plant": "nanten",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     },
+     {
+      "x": 230.3,
+      "y": 769.8,
+      "d": 5.01,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.06,
+       1.23,
+       4.66
+      ],
+      "plant": "nanten",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "momiji": {
+   "1": {
+    "image": "momiji_1.webp",
+    "x0": 377,
+    "y0": 718,
+    "w": 125,
+    "h": 131,
+    "d": 15.71,
+    "perches": [
+     {
+      "x": 435.9,
+      "y": 734.7,
+      "d": 15.93,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.84,
+       1.1,
+       -6.3
+      ],
+      "plant": "momiji",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 469.7,
+      "y": 753.1,
+      "d": 15.71,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.48,
+       0.93,
+       -6.11
+      ],
+      "plant": "momiji",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "momiji_2.webp",
+    "x0": 657,
+    "y0": 717,
+    "w": 423,
+    "h": 282,
+    "d": 8.2,
+    "perches": [
+     {
+      "x": 928.9,
+      "y": 769.3,
+      "d": 8.2,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.64,
+       1.1,
+       1.43
+      ],
+      "plant": "momiji",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      779.5,
+      914.7,
+      "ground"
+     ],
+     [
+      822.1,
+      934.5,
+      "ground"
+     ],
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "momiji_3.webp",
+    "x0": 506,
+    "y0": 719,
+    "w": 262,
+    "h": 160,
+    "d": 12.94,
+    "perches": [
+     {
+      "x": 671,
+      "y": 742.3,
+      "d": 13.12,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.45,
+       1.1,
+       -3.61
+      ],
+      "plant": "momiji",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 716.2,
+      "y": 764.8,
+      "d": 12.94,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.81,
+       0.93,
+       -3.42
+      ],
+      "plant": "momiji",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "momiji_4.webp",
+    "x0": 0,
+    "y0": 757,
+    "w": 398,
+    "h": 446,
+    "d": 4.78,
+    "perches": [
+     {
+      "x": 171.8,
+      "y": 812.7,
+      "d": 5.04,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.24,
+       1.1,
+       4.68
+      ],
+      "plant": "momiji",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 272.9,
+      "y": 877.8,
+      "d": 4.78,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.88,
+       0.93,
+       4.87
+      ],
+      "plant": "momiji",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ],
+     [
+      393.3,
+      898.3,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "camellia": {
+   "1": {
+    "image": "camellia_1.webp",
+    "x0": 373,
+    "y0": 731,
+    "w": 109,
+    "h": 118,
+    "d": 15.81,
+    "perches": [
+     {
+      "x": 431,
+      "y": 754.1,
+      "d": 16.03,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.9,
+       0.91,
+       -6.38
+      ],
+      "plant": "camellia",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 450.4,
+      "y": 772,
+      "d": 15.81,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.68,
+       0.74,
+       -6.18
+      ],
+      "plant": "camellia",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "camellia_2.webp",
+    "x0": 686,
+    "y0": 756,
+    "w": 348,
+    "h": 245,
+    "d": 8.14,
+    "perches": [
+     {
+      "x": 914.1,
+      "y": 807.4,
+      "d": 8.28,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.58,
+       0.91,
+       1.35
+      ],
+      "plant": "camellia",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     },
+     {
+      "x": 966.6,
+      "y": 844.9,
+      "d": 8.14,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.8,
+       0.74,
+       1.55
+      ],
+      "plant": "camellia",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      822.1,
+      934.5,
+      "ground"
+     ],
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "camellia_3.webp",
+    "x0": 555,
+    "y0": 744,
+    "w": 177,
+    "h": 136,
+    "d": 13.02,
+    "perches": [
+     {
+      "x": 663.5,
+      "y": 765.7,
+      "d": 13.2,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.39,
+       0.91,
+       -3.69
+      ],
+      "plant": "camellia",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 691.1,
+      "y": 787.7,
+      "d": 13.02,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.61,
+       0.74,
+       -3.49
+      ],
+      "plant": "camellia",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "camellia_4.webp",
+    "x0": 0,
+    "y0": 808,
+    "w": 352,
+    "h": 392,
+    "d": 4.92,
+    "perches": [
+     {
+      "x": 160.3,
+      "y": 873.5,
+      "d": 5.15,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.3,
+       0.91,
+       4.6
+      ],
+      "plant": "camellia",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     },
+     {
+      "x": 212.2,
+      "y": 938.1,
+      "d": 4.92,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.08,
+       0.74,
+       4.8
+      ],
+      "plant": "camellia",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "egonoki": {
+   "1": {
+    "image": "egonoki_1.webp",
+    "x0": 368,
+    "y0": 700,
+    "w": 142,
+    "h": 148,
+    "d": 15.72,
+    "perches": [
+     {
+      "x": 433.9,
+      "y": 725.2,
+      "d": 15.94,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.86,
+       1.2,
+       -6.3
+      ],
+      "plant": "egonoki",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 466.6,
+      "y": 744.3,
+      "d": 15.72,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.51,
+       1.01,
+       -6.12
+      ],
+      "plant": "egonoki",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "egonoki_2.webp",
+    "x0": 649,
+    "y0": 706,
+    "w": 426,
+    "h": 297,
+    "d": 8.1,
+    "perches": [
+     {
+      "x": 924.8,
+      "y": 750.3,
+      "d": 8.2,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.62,
+       1.2,
+       1.43
+      ],
+      "plant": "egonoki",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     },
+     {
+      "x": 1003.8,
+      "y": 789.5,
+      "d": 8.1,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.97,
+       1.01,
+       1.61
+      ],
+      "plant": "egonoki",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "egonoki_3.webp",
+    "x0": 503,
+    "y0": 706,
+    "w": 257,
+    "h": 174,
+    "d": 12.95,
+    "perches": [
+     {
+      "x": 668.5,
+      "y": 730.6,
+      "d": 13.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.43,
+       1.2,
+       -3.61
+      ],
+      "plant": "egonoki",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 712.1,
+      "y": 754,
+      "d": 12.95,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.78,
+       1.01,
+       -3.43
+      ],
+      "plant": "egonoki",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "egonoki_4.webp",
+    "x0": 0,
+    "y0": 739,
+    "w": 394,
+    "h": 465,
+    "d": 4.79,
+    "perches": [
+     {
+      "x": 165.6,
+      "y": 781.6,
+      "d": 5.04,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.26,
+       1.2,
+       4.68
+      ],
+      "plant": "egonoki",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 263,
+      "y": 847.8,
+      "d": 4.79,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.91,
+       1.01,
+       4.86
+      ],
+      "plant": "egonoki",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      326.1,
+      820.2,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "enoki": {
+   "1": {
+    "image": "enoki_1.webp",
+    "x0": 350,
+    "y0": 701,
+    "w": 158,
+    "h": 145,
+    "d": 15.69,
+    "perches": [
+     {
+      "x": 433.9,
+      "y": 721.7,
+      "d": 15.94,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.86,
+       1.23,
+       -6.3
+      ],
+      "plant": "enoki",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 469.9,
+      "y": 741.6,
+      "d": 15.69,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.48,
+       1.04,
+       -6.09
+      ],
+      "plant": "enoki",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "enoki_2.webp",
+    "x0": 633,
+    "y0": 708,
+    "w": 440,
+    "h": 295,
+    "d": 8.2,
+    "perches": [
+     {
+      "x": 924.7,
+      "y": 743.2,
+      "d": 8.2,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.62,
+       1.23,
+       1.43
+      ],
+      "plant": "enoki",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      779.5,
+      914.7,
+      "ground"
+     ],
+     [
+      822.1,
+      934.5,
+      "ground"
+     ],
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      766.8,
+      874.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "enoki_3.webp",
+    "x0": 490,
+    "y0": 701,
+    "w": 275,
+    "h": 179,
+    "d": 12.92,
+    "perches": [
+     {
+      "x": 668.5,
+      "y": 726.3,
+      "d": 13.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.43,
+       1.23,
+       -3.61
+      ],
+      "plant": "enoki",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 716.8,
+      "y": 750.8,
+      "d": 12.92,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.81,
+       1.04,
+       -3.4
+      ],
+      "plant": "enoki",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "enoki_4.webp",
+    "x0": 0,
+    "y0": 723,
+    "w": 407,
+    "h": 468,
+    "d": 4.75,
+    "perches": [
+     {
+      "x": 165.6,
+      "y": 770.1,
+      "d": 5.04,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.26,
+       1.23,
+       4.68
+      ],
+      "plant": "enoki",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 273,
+      "y": 839.5,
+      "d": 4.75,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.88,
+       1.04,
+       4.89
+      ],
+      "plant": "enoki",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      326.1,
+      820.2,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ],
+     [
+      393.3,
+      898.3,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "kobushi": {
+   "1": {
+    "image": "kobushi_1.webp",
+    "x0": 341,
+    "y0": 690,
+    "w": 166,
+    "h": 157,
+    "d": 15.73,
+    "perches": [
+     {
+      "x": 434,
+      "y": 712.6,
+      "d": 15.93,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.86,
+       1.32,
+       -6.3
+      ],
+      "plant": "kobushi",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 465.5,
+      "y": 734,
+      "d": 15.73,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.52,
+       1.11,
+       -6.13
+      ],
+      "plant": "kobushi",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "kobushi_2.webp",
+    "x0": 614,
+    "y0": 686,
+    "w": 436,
+    "h": 310,
+    "d": 8.1,
+    "perches": [
+     {
+      "x": 924.7,
+      "y": 725,
+      "d": 8.19,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.62,
+       1.32,
+       1.43
+      ],
+      "plant": "kobushi",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     },
+     {
+      "x": 1000.8,
+      "y": 768.7,
+      "d": 8.1,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.96,
+       1.11,
+       1.6
+      ],
+      "plant": "kobushi",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      822.1,
+      934.5,
+      "ground"
+     ],
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "kobushi_3.webp",
+    "x0": 489,
+    "y0": 692,
+    "w": 269,
+    "h": 187,
+    "d": 12.95,
+    "perches": [
+     {
+      "x": 668.5,
+      "y": 715.3,
+      "d": 13.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.43,
+       1.32,
+       -3.61
+      ],
+      "plant": "kobushi",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 710.6,
+      "y": 741.5,
+      "d": 12.95,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.77,
+       1.11,
+       -3.44
+      ],
+      "plant": "kobushi",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "kobushi_4.webp",
+    "x0": 0,
+    "y0": 673,
+    "w": 430,
+    "h": 521,
+    "d": 4.79,
+    "perches": [
+     {
+      "x": 165.7,
+      "y": 740.6,
+      "d": 5.04,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.26,
+       1.32,
+       4.68
+      ],
+      "plant": "kobushi",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 259.8,
+      "y": 813.3,
+      "d": 4.79,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.92,
+       1.11,
+       4.85
+      ],
+      "plant": "kobushi",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      326.1,
+      820.2,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ],
+     [
+      393.3,
+      898.3,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "kunugi": {
+   "1": {
+    "image": "kunugi_1.webp",
+    "x0": 339,
+    "y0": 693,
+    "w": 165,
+    "h": 153,
+    "d": 15.73,
+    "perches": [
+     {
+      "x": 434,
+      "y": 709,
+      "d": 15.93,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.86,
+       1.36,
+       -6.3
+      ],
+      "plant": "kunugi",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 464.9,
+      "y": 731.3,
+      "d": 15.73,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.53,
+       1.14,
+       -6.13
+      ],
+      "plant": "kunugi",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "kunugi_2.webp",
+    "x0": 613,
+    "y0": 682,
+    "w": 458,
+    "h": 319,
+    "d": 8.1,
+    "perches": [
+     {
+      "x": 924.6,
+      "y": 718,
+      "d": 8.19,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.62,
+       1.36,
+       1.43
+      ],
+      "plant": "kunugi",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     },
+     {
+      "x": 999.3,
+      "y": 763.1,
+      "d": 8.1,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.95,
+       1.14,
+       1.6
+      ],
+      "plant": "kunugi",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "kunugi_3.webp",
+    "x0": 508,
+    "y0": 693,
+    "w": 253,
+    "h": 186,
+    "d": 12.96,
+    "perches": [
+     {
+      "x": 668.5,
+      "y": 711,
+      "d": 13.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.43,
+       1.36,
+       -3.61
+      ],
+      "plant": "kunugi",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 709.8,
+      "y": 738.1,
+      "d": 12.96,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.76,
+       1.14,
+       -3.44
+      ],
+      "plant": "kunugi",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "kunugi_4.webp",
+    "x0": 0,
+    "y0": 702,
+    "w": 416,
+    "h": 494,
+    "d": 4.8,
+    "perches": [
+     {
+      "x": 165.8,
+      "y": 729.1,
+      "d": 5.04,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.26,
+       1.36,
+       4.68
+      ],
+      "plant": "kunugi",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 258.2,
+      "y": 804.1,
+      "d": 4.8,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.93,
+       1.14,
+       4.85
+      ],
+      "plant": "kunugi",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      326.1,
+      820.2,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ],
+     [
+      393.3,
+      898.3,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "kuwa": {
+   "1": {
+    "image": "kuwa_1.webp",
+    "x0": 363,
+    "y0": 701,
+    "w": 147,
+    "h": 147,
+    "d": 15.72,
+    "perches": [
+     {
+      "x": 433.9,
+      "y": 725.7,
+      "d": 15.94,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.86,
+       1.19,
+       -6.3
+      ],
+      "plant": "kuwa",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 466.6,
+      "y": 745.6,
+      "d": 15.72,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.51,
+       1,
+       -6.12
+      ],
+      "plant": "kuwa",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "kuwa_2.webp",
+    "x0": 646,
+    "y0": 712,
+    "w": 433,
+    "h": 287,
+    "d": 8.1,
+    "perches": [
+     {
+      "x": 924.8,
+      "y": 751.2,
+      "d": 8.2,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.62,
+       1.19,
+       1.43
+      ],
+      "plant": "kuwa",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     },
+     {
+      "x": 1003.9,
+      "y": 792.2,
+      "d": 8.1,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.97,
+       1,
+       1.61
+      ],
+      "plant": "kuwa",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      822.1,
+      934.5,
+      "ground"
+     ],
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "kuwa_3.webp",
+    "x0": 508,
+    "y0": 713,
+    "w": 242,
+    "h": 167,
+    "d": 12.95,
+    "perches": [
+     {
+      "x": 668.5,
+      "y": 731.2,
+      "d": 13.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.43,
+       1.19,
+       -3.61
+      ],
+      "plant": "kuwa",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 712.1,
+      "y": 755.6,
+      "d": 12.95,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.78,
+       1,
+       -3.43
+      ],
+      "plant": "kuwa",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "kuwa_4.webp",
+    "x0": 0,
+    "y0": 712,
+    "w": 419,
+    "h": 488,
+    "d": 4.79,
+    "perches": [
+     {
+      "x": 165.6,
+      "y": 783.1,
+      "d": 5.04,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.26,
+       1.19,
+       4.68
+      ],
+      "plant": "kuwa",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 263,
+      "y": 852.2,
+      "d": 4.79,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.91,
+       1,
+       4.86
+      ],
+      "plant": "kuwa",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      326.1,
+      820.2,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ],
+     [
+      393.3,
+      898.3,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "murasaki_shikibu": {
+   "1": {
+    "image": "murasaki_shikibu_1.webp",
+    "x0": 363,
+    "y0": 742,
+    "w": 131,
+    "h": 105,
+    "d": 15.78,
+    "perches": [
+     {
+      "x": 431,
+      "y": 762.8,
+      "d": 16.03,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.9,
+       0.82,
+       -6.38
+      ],
+      "plant": "murasaki_shikibu",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 453.3,
+      "y": 780,
+      "d": 15.78,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.65,
+       0.66,
+       -6.15
+      ],
+      "plant": "murasaki_shikibu",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "murasaki_shikibu_2.webp",
+    "x0": 687,
+    "y0": 775,
+    "w": 365,
+    "h": 227,
+    "d": 8.13,
+    "perches": [
+     {
+      "x": 914.2,
+      "y": 824.7,
+      "d": 8.29,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.58,
+       0.82,
+       1.35
+      ],
+      "plant": "murasaki_shikibu",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     },
+     {
+      "x": 974.7,
+      "y": 861.4,
+      "d": 8.13,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.83,
+       0.66,
+       1.58
+      ],
+      "plant": "murasaki_shikibu",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      822.1,
+      934.5,
+      "ground"
+     ],
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "murasaki_shikibu_3.webp",
+    "x0": 555,
+    "y0": 754,
+    "w": 184,
+    "h": 127,
+    "d": 12.99,
+    "perches": [
+     {
+      "x": 663.6,
+      "y": 776.3,
+      "d": 13.21,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.39,
+       0.82,
+       -3.69
+      ],
+      "plant": "murasaki_shikibu",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 695.3,
+      "y": 797.5,
+      "d": 12.99,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.64,
+       0.66,
+       -3.46
+      ],
+      "plant": "murasaki_shikibu",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "murasaki_shikibu_4.webp",
+    "x0": 0,
+    "y0": 818,
+    "w": 353,
+    "h": 381,
+    "d": 4.9,
+    "perches": [
+     {
+      "x": 160.2,
+      "y": 901.5,
+      "d": 5.16,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.3,
+       0.82,
+       4.6
+      ],
+      "plant": "murasaki_shikibu",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     },
+     {
+      "x": 220.3,
+      "y": 965.9,
+      "d": 4.9,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.05,
+       0.66,
+       4.83
+      ],
+      "plant": "murasaki_shikibu",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "noibara": {
+   "1": {
+    "image": "noibara_1.webp",
+    "x0": 365,
+    "y0": 749,
+    "w": 123,
+    "h": 100,
+    "d": 15.76,
+    "perches": [
+     {
+      "x": 431,
+      "y": 772.4,
+      "d": 16.03,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.9,
+       0.72,
+       -6.38
+      ],
+      "plant": "noibara",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 455.3,
+      "y": 788.2,
+      "d": 15.76,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.63,
+       0.58,
+       -6.13
+      ],
+      "plant": "noibara",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      483.8,
+      839.6,
+      "ground"
+     ]
+    ]
+   },
+   "2": {
+    "image": "noibara_2.webp",
+    "x0": 689,
+    "y0": 801,
+    "w": 361,
+    "h": 202,
+    "d": 8.12,
+    "perches": [
+     {
+      "x": 914.3,
+      "y": 843.8,
+      "d": 8.3,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.58,
+       0.72,
+       1.35
+      ],
+      "plant": "noibara",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     },
+     {
+      "x": 980.2,
+      "y": 878.2,
+      "d": 8.12,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.85,
+       0.58,
+       1.6
+      ],
+      "plant": "noibara",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      822.1,
+      934.5,
+      "ground"
+     ],
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "noibara_3.webp",
+    "x0": 557,
+    "y0": 765,
+    "w": 177,
+    "h": 114,
+    "d": 12.98,
+    "perches": [
+     {
+      "x": 663.6,
+      "y": 787.9,
+      "d": 13.21,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.39,
+       0.72,
+       -3.69
+      ],
+      "plant": "noibara",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 698.1,
+      "y": 807.6,
+      "d": 12.98,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.67,
+       0.58,
+       -3.44
+      ],
+      "plant": "noibara",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "noibara_4.webp",
+    "x0": 0,
+    "y0": 855,
+    "w": 386,
+    "h": 360,
+    "d": 4.89,
+    "perches": [
+     {
+      "x": 160,
+      "y": 932.2,
+      "d": 5.18,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.3,
+       0.72,
+       4.6
+      ],
+      "plant": "noibara",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     },
+     {
+      "x": 225.8,
+      "y": 994.2,
+      "d": 4.89,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.02,
+       0.58,
+       4.85
+      ],
+      "plant": "noibara",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ]
+    ]
+   }
+  },
+  "pine": {
+   "1": {
+    "image": "pine_1.webp",
+    "x0": 349,
+    "y0": 707,
+    "w": 157,
+    "h": 140,
+    "d": 15.92,
+    "perches": [
+     {
+      "x": 433.3,
+      "y": 715.9,
+      "d": 15.97,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.87,
+       1.29,
+       -6.33
+      ],
+      "plant": "pine",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 470.9,
+      "y": 775.7,
+      "d": 15.92,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.49,
+       0.7,
+       -6.31
+      ],
+      "plant": "pine",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "pine_2.webp",
+    "x0": 648,
+    "y0": 711,
+    "w": 432,
+    "h": 282,
+    "d": 8.22,
+    "perches": [
+     {
+      "x": 921.6,
+      "y": 731.7,
+      "d": 8.22,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.61,
+       1.29,
+       1.4
+      ],
+      "plant": "pine",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     },
+     {
+      "x": 999.9,
+      "y": 851.3,
+      "d": 8.31,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.99,
+       0.7,
+       1.42
+      ],
+      "plant": "pine",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "pine_3.webp",
+    "x0": 504,
+    "y0": 707,
+    "w": 257,
+    "h": 172,
+    "d": 13.14,
+    "perches": [
+     {
+      "x": 667.2,
+      "y": 719.4,
+      "d": 13.14,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.42,
+       1.29,
+       -3.64
+      ],
+      "plant": "pine",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 713.8,
+      "y": 792.1,
+      "d": 13.16,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.8,
+       0.7,
+       -3.62
+      ],
+      "plant": "pine",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "pine_4.webp",
+    "x0": 0,
+    "y0": 721,
+    "w": 401,
+    "h": 457,
+    "d": 5.01,
+    "perches": [
+     {
+      "x": 165.4,
+      "y": 751.4,
+      "d": 5.07,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.27,
+       1.29,
+       4.65
+      ],
+      "plant": "pine",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 284.5,
+      "y": 946.3,
+      "d": 5.01,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.89,
+       0.7,
+       4.67
+      ],
+      "plant": "pine",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "rice": {
+   "1": {
+    "image": "rice_1.webp",
+    "x0": 390,
+    "y0": 791,
+    "w": 87,
+    "h": 56,
+    "d": 15.68,
+    "perches": [
+     {
+      "x": 415.1,
+      "y": 848.4,
+      "d": 15.68,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -7.7,
+       -0.4
+      ],
+      "g": [
+       -2,
+       0,
+       -5.96
+      ],
+      "plant": "rice",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "ground"
+     },
+     {
+      "x": 457,
+      "y": 847.7,
+      "d": 15.73,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -7.8,
+       -0.4
+      ],
+      "g": [
+       -1.6,
+       0,
+       -6.06
+      ],
+      "plant": "rice",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "ground"
+     },
+     {
+      "x": 428.3,
+      "y": 789.8,
+      "d": 15.85,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.9,
+       0.56,
+       -6.18
+      ],
+      "plant": "rice",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "rice_2.webp",
+    "x0": 767,
+    "y0": 874,
+    "w": 231,
+    "h": 121,
+    "d": 7.97,
+    "perches": [
+     {
+      "x": 908.7,
+      "y": 1003.1,
+      "d": 7.97,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -18.6,
+       -1.7
+      ],
+      "g": [
+       1.48,
+       0,
+       1.77
+      ],
+      "plant": "rice",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "ground"
+     },
+     {
+      "x": 989.1,
+      "y": 1000.1,
+      "d": 8.14,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -18.8,
+       -1.7
+      ],
+      "g": [
+       1.88,
+       0,
+       1.67
+      ],
+      "plant": "rice",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "ground"
+     },
+     {
+      "x": 921.4,
+      "y": 880.8,
+      "d": 8.12,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.58,
+       0.56,
+       1.55
+      ],
+      "plant": "rice",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "rice_3.webp",
+    "x0": 595,
+    "y0": 811,
+    "w": 128,
+    "h": 68,
+    "d": 12.85,
+    "perches": [
+     {
+      "x": 651.9,
+      "y": 881.4,
+      "d": 12.85,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -10.3,
+       -0.6
+      ],
+      "g": [
+       0.29,
+       0,
+       -3.27
+      ],
+      "plant": "rice",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "ground"
+     },
+     {
+      "x": 701.7,
+      "y": 880.4,
+      "d": 12.96,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -10.4,
+       -0.6
+      ],
+      "g": [
+       0.69,
+       0,
+       -3.37
+      ],
+      "plant": "rice",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "ground"
+     },
+     {
+      "x": 664,
+      "y": 809.5,
+      "d": 13.02,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.39,
+       0.56,
+       -3.49
+      ],
+      "plant": "rice",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "rice_4.webp",
+    "x0": 0,
+    "y0": 982,
+    "w": 337,
+    "h": 203,
+    "d": 4.95,
+    "perches": [
+     {
+      "x": 80.5,
+      "y": 1207.1,
+      "d": 4.97,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -23.1,
+       -4.8
+      ],
+      "g": [
+       -1.4,
+       0,
+       5.02
+      ],
+      "plant": "rice",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "ground"
+     },
+     {
+      "x": 227.4,
+      "y": 1198.9,
+      "d": 4.95,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -24.1,
+       -4.6
+      ],
+      "g": [
+       -1,
+       0,
+       4.92
+      ],
+      "plant": "rice",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "ground"
+     },
+     {
+      "x": 139.7,
+      "y": 996.8,
+      "d": 5.01,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.3,
+       0.56,
+       4.8
+      ],
+      "plant": "rice",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ]
+    ]
+   }
+  },
+  "sakura": {
+   "1": {
+    "image": "sakura_1.webp",
+    "x0": 354,
+    "y0": 693,
+    "w": 157,
+    "h": 154,
+    "d": 15.7,
+    "perches": [
+     {
+      "x": 433.9,
+      "y": 715.1,
+      "d": 15.93,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.86,
+       1.3,
+       -6.3
+      ],
+      "plant": "sakura",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 468.8,
+      "y": 735.8,
+      "d": 15.7,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.49,
+       1.1,
+       -6.1
+      ],
+      "plant": "sakura",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "sakura_2.webp",
+    "x0": 587,
+    "y0": 675,
+    "w": 491,
+    "h": 327,
+    "d": 8.08,
+    "perches": [
+     {
+      "x": 924.7,
+      "y": 730.1,
+      "d": 8.2,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.62,
+       1.3,
+       1.43
+      ],
+      "plant": "sakura",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     },
+     {
+      "x": 1009.6,
+      "y": 772.4,
+      "d": 8.08,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.99,
+       1.1,
+       1.63
+      ],
+      "plant": "sakura",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "sakura_3.webp",
+    "x0": 490,
+    "y0": 688,
+    "w": 261,
+    "h": 191,
+    "d": 12.93,
+    "perches": [
+     {
+      "x": 668.5,
+      "y": 718.4,
+      "d": 13.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.43,
+       1.3,
+       -3.61
+      ],
+      "plant": "sakura",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 715.2,
+      "y": 743.7,
+      "d": 12.93,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.8,
+       1.1,
+       -3.41
+      ],
+      "plant": "sakura",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      735.5,
+      851.4,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "sakura_4.webp",
+    "x0": 0,
+    "y0": 680,
+    "w": 410,
+    "h": 514,
+    "d": 4.76,
+    "perches": [
+     {
+      "x": 165.7,
+      "y": 748.9,
+      "d": 5.04,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.26,
+       1.3,
+       4.68
+      ],
+      "plant": "sakura",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 269.7,
+      "y": 819.8,
+      "d": 4.76,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.89,
+       1.1,
+       4.88
+      ],
+      "plant": "sakura",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      326.1,
+      820.2,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ],
+     [
+      393.3,
+      898.3,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "sazanka": {
+   "1": {
+    "image": "sazanka_1.webp",
+    "x0": 372,
+    "y0": 728,
+    "w": 119,
+    "h": 120,
+    "d": 15.8,
+    "perches": [
+     {
+      "x": 431,
+      "y": 751.2,
+      "d": 16.03,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.9,
+       0.94,
+       -6.38
+      ],
+      "plant": "sazanka",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 451.4,
+      "y": 769.8,
+      "d": 15.8,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.67,
+       0.76,
+       -6.17
+      ],
+      "plant": "sazanka",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "sazanka_2.webp",
+    "x0": 681,
+    "y0": 757,
+    "w": 343,
+    "h": 243,
+    "d": 8.13,
+    "perches": [
+     {
+      "x": 914.1,
+      "y": 801.8,
+      "d": 8.28,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.58,
+       0.94,
+       1.35
+      ],
+      "plant": "sazanka",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     },
+     {
+      "x": 969.2,
+      "y": 840.6,
+      "d": 8.13,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.81,
+       0.76,
+       1.56
+      ],
+      "plant": "sazanka",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      822.1,
+      934.5,
+      "ground"
+     ],
+     [
+      868.2,
+      958.4,
+      "ground"
+     ],
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "sazanka_3.webp",
+    "x0": 530,
+    "y0": 735,
+    "w": 205,
+    "h": 146,
+    "d": 13.01,
+    "perches": [
+     {
+      "x": 663.5,
+      "y": 762.3,
+      "d": 13.2,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.39,
+       0.94,
+       -3.69
+      ],
+      "plant": "sazanka",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     },
+     {
+      "x": 692.5,
+      "y": 785,
+      "d": 13.01,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.62,
+       0.76,
+       -3.48
+      ],
+      "plant": "sazanka",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ],
+     [
+      701.2,
+      877.6,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "sazanka_4.webp",
+    "x0": 0,
+    "y0": 807,
+    "w": 321,
+    "h": 388,
+    "d": 4.91,
+    "perches": [
+     {
+      "x": 160.3,
+      "y": 864.3,
+      "d": 5.15,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.3,
+       0.94,
+       4.6
+      ],
+      "plant": "sazanka",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     },
+     {
+      "x": 214.9,
+      "y": 931.1,
+      "d": 4.91,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.07,
+       0.76,
+       4.81
+      ],
+      "plant": "sazanka",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ]
+    ]
+   }
+  },
+  "susuki": {
+   "1": {
+    "image": "susuki_1.webp",
+    "x0": 390,
+    "y0": 750,
+    "w": 70,
+    "h": 95,
+    "d": 15.66,
+    "perches": [
+     {
+      "x": 450.9,
+      "y": 848.4,
+      "d": 15.66,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -7.8,
+       -0.4
+      ],
+      "g": [
+       -1.65,
+       0,
+       -5.98
+      ],
+      "plant": "susuki",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "ground"
+     },
+     {
+      "x": 434.9,
+      "y": 759.1,
+      "d": 15.94,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.85,
+       0.86,
+       -6.3
+      ],
+      "plant": "susuki",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "susuki_2.webp",
+    "x0": 750,
+    "y0": 801,
+    "w": 239,
+    "h": 187,
+    "d": 8.05,
+    "perches": [
+     {
+      "x": 982.1,
+      "y": 1003.2,
+      "d": 8.05,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -19,
+       -1.7
+      ],
+      "g": [
+       1.83,
+       0,
+       1.75
+      ],
+      "plant": "susuki",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "ground"
+     },
+     {
+      "x": 927,
+      "y": 818,
+      "d": 8.22,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.63,
+       0.86,
+       1.43
+      ],
+      "plant": "susuki",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "susuki_3.webp",
+    "x0": 587,
+    "y0": 759,
+    "w": 122,
+    "h": 118,
+    "d": 12.88,
+    "perches": [
+     {
+      "x": 695.8,
+      "y": 881.5,
+      "d": 12.88,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -10.4,
+       -0.6
+      ],
+      "g": [
+       0.64,
+       0,
+       -3.29
+      ],
+      "plant": "susuki",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "ground"
+     },
+     {
+      "x": 669.8,
+      "y": 771.9,
+      "d": 13.13,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.44,
+       0.86,
+       -3.61
+      ],
+      "plant": "susuki",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "susuki_4.webp",
+    "x0": 0,
+    "y0": 864,
+    "w": 275,
+    "h": 304,
+    "d": 4.89,
+    "perches": [
+     {
+      "x": 202.9,
+      "y": 1207.3,
+      "d": 4.89,
+      "kind": "ground",
+      "surface": true,
+      "shadow": [
+       -24.3,
+       -4.8
+      ],
+      "g": [
+       -1.05,
+       0,
+       5
+      ],
+      "plant": "susuki",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "ground"
+     },
+     {
+      "x": 168.3,
+      "y": 891.9,
+      "d": 5.07,
+      "kind": "shrub",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.25,
+       0.86,
+       4.68
+      ],
+      "plant": "susuki",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "shrub"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ]
+    ]
+   }
+  },
+  "ume": {
+   "1": {
+    "image": "ume_1.webp",
+    "x0": 364,
+    "y0": 693,
+    "w": 130,
+    "h": 153,
+    "d": 15.72,
+    "perches": [
+     {
+      "x": 437.9,
+      "y": 721.7,
+      "d": 15.93,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.82,
+       1.23,
+       -6.3
+      ],
+      "plant": "ume",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 469.5,
+      "y": 741.5,
+      "d": 15.72,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.48,
+       1.04,
+       -6.13
+      ],
+      "plant": "ume",
+      "spot": 1,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": []
+   },
+   "2": {
+    "image": "ume_2.webp",
+    "x0": 634,
+    "y0": 706,
+    "w": 433,
+    "h": 291,
+    "d": 8.11,
+    "perches": [
+     {
+      "x": 932.8,
+      "y": 743.2,
+      "d": 8.2,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       1.66,
+       1.23,
+       1.43
+      ],
+      "plant": "ume",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     },
+     {
+      "x": 1009.2,
+      "y": 783.9,
+      "d": 8.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       2,
+       1.04,
+       1.6
+      ],
+      "plant": "ume",
+      "spot": 2,
+      "tier": "b2",
+      "dot": 5,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      914.8,
+      987.5,
+      "ground"
+     ],
+     [
+      812.5,
+      869.5,
+      "ground"
+     ],
+     [
+      875.7,
+      850.2,
+      "ground"
+     ],
+     [
+      879.2,
+      873.9,
+      "ground"
+     ],
+     [
+      928.7,
+      865.6,
+      "ground"
+     ],
+     [
+      944.5,
+      908.7,
+      "ground"
+     ],
+     [
+      963,
+      861.8,
+      "ground"
+     ]
+    ]
+   },
+   "3": {
+    "image": "ume_3.webp",
+    "x0": 508,
+    "y0": 695,
+    "w": 258,
+    "h": 183,
+    "d": 12.96,
+    "perches": [
+     {
+      "x": 673.4,
+      "y": 726.3,
+      "d": 13.11,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.47,
+       1.23,
+       -3.61
+      ],
+      "plant": "ume",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     },
+     {
+      "x": 715.5,
+      "y": 750.6,
+      "d": 12.96,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       0.81,
+       1.04,
+       -3.44
+      ],
+      "plant": "ume",
+      "spot": 3,
+      "tier": "b3",
+      "dot": 4,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      650.3,
+      858.3,
+      "ground"
+     ]
+    ]
+   },
+   "4": {
+    "image": "ume_4.webp",
+    "x0": 0,
+    "y0": 686,
+    "w": 421,
+    "h": 514,
+    "d": 4.79,
+    "perches": [
+     {
+      "x": 178.4,
+      "y": 770.2,
+      "d": 5.03,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -1.22,
+       1.23,
+       4.68
+      ],
+      "plant": "ume",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     },
+     {
+      "x": 273.1,
+      "y": 838.5,
+      "d": 4.79,
+      "kind": "branch",
+      "surface": false,
+      "shadow": [
+       0,
+       0
+      ],
+      "g": [
+       -0.88,
+       1.04,
+       4.85
+      ],
+      "plant": "ume",
+      "spot": 4,
+      "tier": "b1",
+      "dot": 6,
+      "what": "branch"
+     }
+    ],
+    "hides": [
+     [
+      193.4,
+      1081.6,
+      "flat"
+     ],
+     [
+      298.1,
+      1064,
+      "flat"
+     ],
+     [
+      73.6,
+      995.7,
+      "flat"
+     ],
+     [
+      365.4,
+      1002.5,
+      "flat"
+     ],
+     [
+      98.6,
+      914.5,
+      "ground"
+     ],
+     [
+      379.7,
+      926.7,
+      "ground"
+     ],
+     [
+      136.4,
+      870.7,
+      "shrub"
+     ],
+     [
+      163.9,
+      856.9,
+      "shrub"
+     ],
+     [
+      187.9,
+      871.8,
+      "shrub"
+     ],
+     [
+      109.9,
+      997.1,
+      "water"
+     ],
+     [
+      229.9,
+      997.4,
+      "water"
+     ],
+     [
+      343.9,
+      994.1,
+      "water"
+     ],
+     [
+      129.6,
+      803.1,
+      "flat"
+     ],
+     [
+      182.5,
+      823.9,
+      "flat"
+     ],
+     [
+      288.5,
+      800.4,
+      "flat"
+     ],
+     [
+      326.1,
+      820.2,
+      "flat"
+     ],
+     [
+      127.7,
+      872,
+      "ground"
+     ],
+     [
+      393.3,
+      898.3,
+      "ground"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -165,8 +165,11 @@ void main() {
     expect(tester.binding.hasScheduledFrame, isFalse, reason: '止まったあとに次の画が予約されている');
   });
 
+  // 中の段で見る(2026-12-14)。案Bの絵(大きな木なし)の奥の段は場所が細い列で、来たばかりの鳥の約18%が
+  // 隣がどれも「閉じ込め」になる場所(g52・g67)に降りる。そこでつつくと、決まりどおり跳ばずに向きだけ変える
+  // (設計 §4「隣が無ければ跳ばずに向きだけ変える」)ので、乱数しだいでこの試験が落ちた。中の段にはそういう場所が無い。
   testWidgets('D5: つつくと跳ねる(席の中で位置が変わる)', (tester) async {
-    await tester.pumpWidget(_scene(_one('b3')));
+    await tester.pumpWidget(_scene(_one('b2')));
     await tester.pump();
     final before = _at(tester);
     var moved = false;

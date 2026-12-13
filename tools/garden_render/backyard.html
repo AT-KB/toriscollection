@@ -18,7 +18,7 @@ import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect
 import { N8AOPostPass } from "n8ao";
 import { computeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
 import { makePainter } from "./paint.js";
-import { plantSpots } from "./plants.js";
+import { plantSpots, plantMask } from "./plants.js";
 import { makeFeeder } from "./feeder.js";
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -240,6 +240,15 @@ for (let z = -3.4; z < 3.2; z += 0.85) for (let x = -4.2; x < 4.3; x += 0.85) { 
   if (nearThing(jx, jz) || jz < bedZ(jx) + 0.9 || (BIG && (Math.hypot(jx - 2.05, jz + 3.9) < 0.9 || Math.hypot(jx + 3.3, jz + 4.4) < 0.9))) continue; cands.push({ p: L(new THREE.Vector3(jx, 0.0, jz)), kind: "lawn" }); }
 // the lawn near you, on a loose grid (random picks leave the near band thin, and that is where birds come closest)
 for (let z = 3.2; z < 6.9; z += 0.42) for (let x = -1.9; x < 2.1; x += 0.46) { const jx = x + (R() - 0.5) * 0.12; if (nearThing(jx, z) || Math.hypot(jx - 0.4, z - 5.65) < 0.75) continue; cands.push({ p: L(new THREE.Vector3(jx, 0.0, z)), kind: "lawn" }); }
+// 案B (bigtrees=0): lawn added so that a bird can hop everywhere whatever is planted where (12/13: without the big tree the stones
+// beyond the pond were an island, and some plants cut the far ground off). Chosen by a tool from the 0.3 m grid of gridcands, against
+// every plant's mask on every spot (cutouts.py), by the app's own rules (2.2 m hops, the four largest birds on every tier). [x, z] in metres.
+const BRIDGES = [[-3.1, -4.6], [1.4, -3.7], [0.5, -3.4], [2, -3.4], [0.5, -3.1], [0.2, -2.8], [1.1, -1.9], [0.5, -1.6], [1.1, -1.6], [0.5, -1.3], [0.8, -1.3], [-1.3, -0.7], [-1.3, -0.4], [-0.1, -0.4], [0.2, -0.1], [-0.1, 0.5], [0.5, 0.5]];
+if (!BIG) for (const [x, z] of BRIDGES) cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "lawn" });
+// for tuning only (12/13): gridcands=<step> adds lawn on a grid over the whole yard, marked `cand`, for a tool to choose from
+if (Q.get("gridcands")) { const st = +Q.get("gridcands");
+  for (let z = -7; z < 7; z += st) for (let x = -5.5; x < 5.5; x += st) { if (nearThing(x, z) || z < bedZ(x) - 0.35 || TALL.some(m => Math.hypot(x - m.x, z - m.z) < m.r + 0.1)) continue;   // the lawn, and the front of the bed under the shrubs (thrashers and towhees feed there)
+    cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "lawn", cand: [+x.toFixed(2), +z.toFixed(2)] }); } }
 
 const sunW = sunTex.clone().normalize(), elev = Math.asin(Math.max(0.05, sunW.y)), away = new THREE.Vector3(-sunW.x, 0, -sunW.z).normalize();
 const px = v => { const s = v.clone().project(camera); return [(s.x + 1) / 2 * OUT_W, (1 - s.y) / 2 * OUT_H]; };
@@ -250,7 +259,7 @@ for (const c of cands) {
   if (c.kind !== "branch" && !seen(c.p)) continue;
   const d = camW.distanceTo(c.p), [sx, sy] = px(c.p.clone().addScaledVector(away, 0.1 / Math.tan(elev)));
   const gl = world.worldToLocal(c.p.clone());   // where it is in the garden, metres (x right, y up, z toward the camera)
-    perchesOut.push({ x: +x.toFixed(1), y: +y.toFixed(1), d: +d.toFixed(2), kind: c.kind, surface: c.kind !== "branch", shadow: [+(sx - x).toFixed(1), +(sy - y).toFixed(1)], g: [+gl.x.toFixed(2), +gl.y.toFixed(2), +gl.z.toFixed(2)] });
+    perchesOut.push({ x: +x.toFixed(1), y: +y.toFixed(1), d: +d.toFixed(2), kind: c.kind, surface: c.kind !== "branch", shadow: [+(sx - x).toFixed(1), +(sy - y).toFixed(1)], g: [+gl.x.toFixed(2), +gl.y.toFixed(2), +gl.z.toFixed(2)], ...(c.cand ? { cand: c.cand } : {}) });
 }
 // the squirrel: on the lawn under the feeder; when it scares the birds it runs to the foot of their tree.
 // the hawk: on top of a far tree on the left; when it scares the birds it comes to a high branch of their tree.
@@ -260,6 +269,7 @@ const anchors = {};
 anchors.squirrel = anchor(L(new THREE.Vector3(FEED[0] + 0.42, 0, FEED[1] + 0.3)), 0);
 { const tw2 = tree.getWorldPosition(new THREE.Vector3()), toCam = camW.clone().sub(tw2).setY(0).normalize(), left = new THREE.Vector3(-toCam.z, 0, toCam.x);
   anchors.squirrel_near = anchor(tw2.clone().addScaledVector(toCam, 0.7).addScaledVector(left, 0.9).setY(0), 0); }
+if (!BIG) anchors.squirrel_near = anchor(L(new THREE.Vector3(-2.5, 0, 1.1)), 0);   // 案B: no shade tree to run to; a spot of lawn that no plant on any spot stands in front of (12/13)
 { let best = null; for (const t of woods) { const bb = new THREE.Box3().setFromObject(t), top = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y - 0.25, (bb.min.z + bb.max.z) / 2), [x, y] = px(top);
     if (x > 160 && x < 520 && y > OUT_H * 0.12 && (!best || y < best.y)) best = { p: top, y }; }
   if (best) anchors.hawk = anchor(best.p, 3); }
@@ -312,5 +322,7 @@ composer.addPass(new EffectPass(camera, new BloomEffect({ intensity: 0.32, lumin
 composer.setSize(W, H, false);
 composer.render(); await new Promise(r => setTimeout(r, 50)); composer.render();
 window.__result = { jpg: canvas.toDataURL("image/jpeg", 0.95), perches: out, app: appOut, w: OUT_W, h: OUT_H, log: LOG, focusD };
+// mask=1 (cutouts.py): the planted plants as a white-on-black mask, drawn last (plants.js plantMask)
+if (Q.get("mask")) { const m = plantMask({ THREE, renderer, scene, camera }); window.__result.mask = m.png; LOG.push("mask: planted meshes " + m.planted + " materials " + JSON.stringify(m.kinds)); }
 } catch (e) { if (e !== "done") window.__result = { error: String(e && e.stack || e), log: LOG }; }
 </script></body></html>

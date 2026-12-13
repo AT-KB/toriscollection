@@ -18,7 +18,7 @@ import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect
 import { N8AOPostPass } from "n8ao";
 import { computeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
 import { makePainter } from "./paint.js";
-import { plantSpots } from "./plants.js";
+import { plantSpots, plantMask } from "./plants.js";
 import { makeFeeder } from "./feeder.js";
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -307,6 +307,15 @@ if (APP) {
     if (inPond(x, z, 0.3) || onStone(x, z) || onPath(x, z) || Math.hypot(x - 0.7, z + 2.2) < 1.2 || MOUNDS.some(m => Math.hypot(x - m.x, z - m.z) < m.r + 0.2) || nearFeeder(x, z, 0.3)) continue;
     cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "ground" }); }
   for (let a = 0.35; a < Math.PI - 0.35; a += 0.32) cands.push({ p: L(new THREE.Vector3(POND.x + Math.cos(a) * POND.rx * 0.78, 0.045, POND.z + Math.sin(a) * POND.rz * 0.72)), kind: "water" });
+  // 案B (bigtrees=0): ground added so that a bird can hop everywhere whatever is planted where (12/13: without the big tree the stones
+  // beyond the pond were an island, and some plants cut the far ground off). Chosen by a tool from the 0.3 m grid of gridcands, against
+  // every plant's mask on every spot (cutouts.py), by the app's own rules (2.2 m hops, the four largest birds on every tier). [x, z] in metres.
+  const BRIDGES = [[-0.5, -6.2], [-1.4, -5.3], [-1.7, -4.1], [1, -2.6]];
+  if (!BIG) for (const [x, z] of BRIDGES) cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "ground" });
+  // for tuning only (12/13): gridcands=<step> adds ground on a grid over the whole meadow, marked `cand`, for a tool to choose from
+  if (Q.get("gridcands")) { const st = +Q.get("gridcands");
+    for (let z = -11; z < 7.5; z += st) for (let x = -6.5; x < 6.5; x += st) { if (inPond(x, z, 0.3) || onStone(x, z) || MOUNDS.some(m => Math.hypot(x - m.x, z - m.z) < m.r + 0.2) || nearFeeder(x, z, 0.3)) continue;
+      cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "ground", cand: [+x.toFixed(2), +z.toFixed(2)] }); } }
   // shadows on flat ground fall away from the sun; give the app that direction in output pixels for a 0.1 m tall bird
   const sunW = sunTex.clone().normalize(), elev = Math.asin(Math.max(0.05, sunW.y)), away = new THREE.Vector3(-sunW.x, 0, -sunW.z).normalize();
   const px = v => { const s = v.clone().project(camera); return [(s.x + 1) / 2 * OUT_W, (1 - s.y) / 2 * OUT_H]; };
@@ -317,7 +326,7 @@ if (APP) {
     if (c.kind !== "branch" && c.kind !== "water" && !seen(c.p)) continue;
     const d = camW.distanceTo(c.p), [sx, sy] = px(c.p.clone().addScaledVector(away, 0.1 / Math.tan(elev)));
     const gl = world.worldToLocal(c.p.clone());   // where it is in the garden, metres (x right, y up, z toward the camera)
-    perchesOut.push({ x: +x.toFixed(1), y: +y.toFixed(1), d: +d.toFixed(2), kind: c.kind, surface: c.kind !== "branch", shadow: [+(sx - x).toFixed(1), +(sy - y).toFixed(1)], g: [+gl.x.toFixed(2), +gl.y.toFixed(2), +gl.z.toFixed(2)] });
+    perchesOut.push({ x: +x.toFixed(1), y: +y.toFixed(1), d: +d.toFixed(2), kind: c.kind, surface: c.kind !== "branch", shadow: [+(sx - x).toFixed(1), +(sy - y).toFixed(1)], g: [+gl.x.toFixed(2), +gl.y.toFixed(2), +gl.z.toFixed(2)], ...(c.cand ? { cand: c.cand } : {}) });
   }
   appOut = { w: OUT_W, h: OUT_H, air: "#c4d2dc", perches: perchesOut };
   log("app perches", perchesOut.length, JSON.stringify(Object.fromEntries(["branch", "feeder", "stump", "stone", "log", "shrub", "ground", "water"].map(k => [k, perchesOut.filter(p => p.kind === k).length]))));
@@ -506,5 +515,7 @@ composer.addPass(new EffectPass(camera, new BloomEffect({ intensity: 0.32, lumin
 composer.setSize(W, H, false);
 composer.render(); await new Promise(r => setTimeout(r, 50)); composer.render();
 window.__result = { jpg: canvas.toDataURL("image/jpeg", 0.95), perches: out, app: appOut, w: OUT_W, h: OUT_H, log: LOG, focusD };
+// mask=1 (cutouts.py): the planted plants as a white-on-black mask, drawn last (plants.js plantMask)
+if (Q.get("mask")) { const m = plantMask({ THREE, renderer, scene, camera }); window.__result.mask = m.png; LOG.push("mask: planted meshes " + m.planted + " materials " + JSON.stringify(m.kinds)); }
 } catch (e) { if (e !== "done") window.__result = { error: String(e && e.stack || e), log: LOG }; }
 </script></body></html>

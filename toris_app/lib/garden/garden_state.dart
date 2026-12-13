@@ -20,6 +20,7 @@ import '../credits.dart' show photoIds, recordingIds;
 import '../i18n.dart';
 import 'chibi.dart';
 import 'garden_scene.dart' show kSceneOfBiome, landBound;
+import 'planted_scene.dart' show PlantCatalog, assignPlantSpots;
 
 class GardenData {
   final Map<String, dynamic> birds;
@@ -239,6 +240,8 @@ class Garden {
     feeders
       ..clear()
       ..addAll(feedersForLand(id, feedersByLand[id] ?? const []));
+    // 植える場所は土地ごとに覚えている(戻ってきたら、同じ場所に同じ物)。
+    syncPlantSpots();
   }
 
   /// 最初から開放型の餌台を置く土地。
@@ -285,6 +288,32 @@ class Garden {
 
   /// 土地ごとに植えていたもの(切り替えて戻ったときに戻すため)。端末ローカル。
   final Map<String, List<String>> plantedByLand = {};
+
+  /// **植えた物ごとの、庭の絵の植える場所**(土地 → 植物 → ①〜④の番号。CEO 2026-12-13「植える植物わどこだ」)。
+  ///
+  /// 端末ローカル。**セーブコードには入れない**(Python 側の SAVE_KEYS を変えずに済ませる)。
+  /// そのぶん、引っ越しのあとは覚えていないので、植えた順に決め直す([syncPlantSpots])。
+  final Map<String, Map<String, int>> plantSpotsByLand = {};
+
+  /// いまの土地の植える場所を、植えたものに合わせる(`assignPlantSpots`)。決めた場所を返す。
+  ///
+  /// **一度決まった場所は動かさない**(ほかの植物が嵐で消えても)。新しく植えた物は、その形の
+  /// `spot_order` で空いている最初の場所。植えていない物の場所は忘れる。
+  /// 植えたものが変わるところ(植える・取り除く・嵐・土地の切り替え・引っ越し)と、保存の前に呼ぶ。
+  /// 目録(`PlantCatalog`)がまだ無ければ、覚えている場所をそのまま返す(忘れない)。
+  Map<String, int> syncPlantSpots() {
+    final cat = PlantCatalog.cached(biomeId);
+    if (cat == null) return plantSpotsByLand[biomeId] ?? const {};
+    final next = assignPlantSpots(
+      planted: planted,
+      previous: plantSpotsByLand[biomeId] ?? const {},
+      form: cat.form,
+      spotOrder: cat.spotOrder,
+      spots: cat.spotCount,
+    );
+    plantSpotsByLand[biomeId] = next;
+    return next;
+  }
 
   /// 会った回数からの「近さ」。`radio.py` の _obs_to_depth と同じ区切り。
   String depthOf(String birdId) {
@@ -368,10 +397,16 @@ class Garden {
   bool plant(String plantId) {
     if (planted.length >= maxPlants || planted.contains(plantId)) return false;
     planted.add(plantId);
+    // 植えた時点で、庭の絵の植える場所を決める(空いている最初の場所。あとから動かさない)。
+    syncPlantSpots();
     return true;
   }
 
-  void remove(String plantId) => planted.remove(plantId);
+  void remove(String plantId) {
+    planted.remove(plantId);
+    // 取り除いた物の場所は空く。ほかの植物の場所は動かさない。
+    syncPlantSpots();
+  }
 
   /// 餌台を置く / 片づける。餌台は1つだけ(開放型とかご型は同時に置けない —
   /// 同時に置けると開放型が常に勝ってしまい、選ぶ意味が消える)。
@@ -451,6 +486,8 @@ class Garden {
       planted
         ..clear()
         ..addAll(r.plantedFinal);
+      // 倒れた物は庭の絵からも消える(CEO 2026-12-13「嵐は何もなくなるでいい」)。残った物の場所は動かさない。
+      syncPlantSpots();
       // 来た鳥は図鑑に載る(名前まで)。**近くで会うのは儀式を経てから。**
       // 「はじめまして」は**図鑑への新規登録かどうか**で見る(現行と同じ)。
       lastFirstTimers
@@ -802,6 +839,7 @@ class Garden {
   static const _visitingNameKey = 'toris_visiting_name';
   static const _hintsKey = 'toris_hints';
   static const _plantedByLandKey = 'toris_planted_by_land';
+  static const _plantSpotsKey = 'toris_plant_spots';
   static const _feedersByLandKey = 'toris_feeders_by_land';
   static const _staleKey = 'toris_stale_visits';
   static const _noticeKey = 'toris_new_bird_notice';
@@ -861,6 +899,8 @@ class Garden {
 
   Future<void> save() async {
     final p = await SharedPreferences.getInstance();
+    // 植える場所を、いま植えているものに合わせてから書く(引っ越しで戻した直後も)。
+    syncPlantSpots();
     await p.setString(_key, core.encodeCurrentState(toState()));
     await p.setInt(_tutorialKey, tutorialStep);
     final it = itemPlacement;
@@ -884,6 +924,7 @@ class Garden {
     await p.setStringList(_hintsKey, shownHints.toList());
     await p.setInt(_staleKey, staleVisits);
     await p.setString(_plantedByLandKey, jsonEncode(plantedByLand));
+    await p.setString(_plantSpotsKey, jsonEncode(plantSpotsByLand));
     await p.setString(_feedersByLandKey, jsonEncode(feedersByLand));
     final nb = notice;
     if (nb == null) {
@@ -936,6 +977,21 @@ class Garden {
       }
     } catch (_) {}
     try {
+      final raw = p.getString(_plantSpotsKey);
+      if (raw != null) {
+        plantSpotsByLand.clear();
+        (jsonDecode(raw) as Map).forEach((land, m) {
+          if (m is! Map) return;
+          plantSpotsByLand['$land'] = {
+            for (final e in m.entries)
+              if (e.value is num) '${e.key}': (e.value as num).toInt(),
+          };
+        });
+      }
+    } catch (_) {
+      // 読めなければ覚えていないだけ(植えた順に決め直す)。
+    }
+    try {
       final raw = p.getString(_feedersByLandKey);
       if (raw != null) {
         feedersByLand.clear();
@@ -986,6 +1042,8 @@ class Garden {
     // 餌台を土地の決まりに(空なら開放型。かご型はそのまま。京都も 2026-12-13 から同じ)。
     // ⚠️ `applyState` の中ではやらない — 状態の往復(書いたものがそのまま読み戻せる)を崩さないため。
     settleFeeders();
+    // 植える場所(覚えている場所はそのまま。覚えていない物は植えた順に)。同じ理由で applyState の外で。
+    syncPlantSpots();
     // **前の版から使っている人の通った日数を埋める。** 数え始めたのは 2.0.7 からなので、
     // そのままだと何週間も使ってきた人が「1日目」から始まる。会った日数(鳥ごと)の
     // 最大は、少なくともその日数は開いていた証拠になる。増やすだけで減らさない。

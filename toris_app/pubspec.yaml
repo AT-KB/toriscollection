@@ -85,6 +85,11 @@ flutter:
     # 庭の情景(土地ごとに先に描いた1枚の絵と、鳥の止まれる場所の一覧)。
     # `tools/garden_render/render.py --app` が書く。京都 = satoyama、シャーロット = backyard。
     - assets/garden/
+    # 植えた物の切り抜き(植物 × 植える場所①〜④の webp)と目録(CEO 2026-12-13「植える植物わどこだ」)。
+    # `tools/garden_render/cutouts.py` が作り、`tools/plant_cutouts_to_app.py` がここへ入れる。
+    # ⚠️ フォルダの指定は下の階層を含まないので、土地ごとに1行要る。
+    - assets/garden/plants/kyoto/
+    - assets/garden/plants/charlotte/
     # 本物の写真(Wikimedia Commons。CC0・PD・CC BY・CC BY-SA だけ)。
     # 長辺 640px の WebP。撮影者・ライセンス・出典は assets/data/photo_credits.json
     # (`tools/photo_fetch.py` が書く)。

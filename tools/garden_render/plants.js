@@ -421,9 +421,38 @@ export function makePlants({ THREE, world, camera, P, log, seed = 101 }) {
 // looks the same whatever else is planted) and adds its places for birds to the app perches, marked with the plant and the spot
 export function plantSpots({ THREE, world, camera, P, log, spots, ids, appOut, W, H }) {
   const cw = camera.getWorldPosition(new THREE.Vector3());
+  let root = world; while (root.parent) root = root.parent;   // the scene: the painter puts its leaf cards there, the wood goes in the world
   ids.split(",").forEach((id, i) => { if (!id || id === "-" || !spots[i]) return;
+    const had = new Set([...world.children, ...root.children]);
     const seed = 101 + 7919 * (i + 1) + [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 100003, 7), got = makePlants({ THREE, world, camera, P, log, seed }).plant(id, spots[i]);
+    // what this plant added, for the mask (plantMask)
+    for (const o of [...world.children, ...root.children]) if (!had.has(o)) o.traverse(c => { c.userData.planted = true; });
     if (appOut) for (const pc of got.perches) { const w = world.localToWorld(pc.g.clone()), s = w.clone().project(camera), flat = pc.kind === "ground";   // the ground by a plant: a shadow, like the garden's own ground
-      appOut.perches.push({ x: +((s.x + 1) / 2 * W).toFixed(1), y: +((1 - s.y) / 2 * H).toFixed(1), d: +cw.distanceTo(w).toFixed(2), kind: pc.kind, surface: flat, shadow: flat && window.__shadowOf ? window.__shadowOf(w) : [0, 0],
+      const x = (s.x + 1) / 2 * W, y = (1 - s.y) / 2 * H;
+      // not at the picture's edges, as the garden's own places (12/13: the largest bird stuck out of the picture on three of them)
+      if (x < 70 || x > W - 70 || y < H * 0.1 || y > H - 24) continue;
+      appOut.perches.push({ x: +x.toFixed(1), y: +y.toFixed(1), d: +cw.distanceTo(w).toFixed(2), kind: pc.kind, surface: flat, shadow: flat && window.__shadowOf ? window.__shadowOf(w) : [0, 0],
         g: pc.g.toArray().map(v => +v.toFixed(2)), plant: id, spot: i + 1 }); } });
+}
+
+// mask=1: the planted plants white on black, as much of them as the camera sees (whatever stands in front of them stays black).
+// cutouts.py takes the plant's own pixels from the drawing only inside this mask, and outside it only the darkening of its shadow,
+// so a plant laid in front does not paint the garden over a plant behind it (12/13: the plum on ④ wiped out the maple on ①).
+// Call it last: it changes every material.
+export function plantMask({ THREE, renderer, scene, camera }) {
+  const made = new Map(), kinds = {};
+  const conv = (m, on) => { const k = (on ? "w" : "b") + m.uuid; if (made.has(k)) return made.get(k);
+    const a = m.alphaMap || null, cut = m.alphaTest > 0 ? m.alphaTest : (a || m.transparent ? 0.5 : 0);
+    // white plants: the shape from the alpha map only (the plants' cards keep their alpha there); black rest: its own alpha too
+    const b = new THREE.MeshBasicMaterial({ color: on ? 0xffffff : 0x000000, map: on ? null : (m.map || null), alphaMap: a, alphaTest: cut,
+      side: m.side ?? THREE.FrontSide, fog: false, toneMapped: false });
+    kinds[m.type] = (kinds[m.type] || 0) + 1; made.set(k, b); return b; };
+  let planted = 0;
+  scene.traverse(o => { if (!o.isMesh) { if (o.isPoints || o.isLine || o.isSprite) o.visible = false; return; }
+    const on = !!o.userData.planted; planted += on && o.visible ? 1 : 0;
+    o.material = Array.isArray(o.material) ? o.material.map(m => conv(m, on)) : conv(o.material, on); });
+  scene.background = new THREE.Color(0); scene.fog = null; scene.overrideMaterial = null;
+  renderer.setRenderTarget(null); renderer.toneMapping = THREE.NoToneMapping; renderer.autoClear = true; renderer.setClearColor(0x000000, 1); renderer.clear();
+  renderer.render(scene, camera);
+  return { png: renderer.domElement.toDataURL("image/png"), planted, kinds };
 }

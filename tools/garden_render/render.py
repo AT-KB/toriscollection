@@ -50,6 +50,8 @@ raw = Image.open(io.BytesIO(base64.b64decode(res["jpg"].split(",", 1)[1]))).conv
 OW, OH = res.get("w", 1080), res.get("h", 1920)
 base = raw.resize((OW, OH), Image.LANCZOS)
 base.save(os.path.join(sp, f"{name}_bg.png"))
+if res.get("mask"):   # mask=1: the planted plants white on black (plants.js plantMask), at the picture's size
+    Image.open(io.BytesIO(base64.b64decode(res["mask"].split(",", 1)[1]))).convert("L").resize((OW, OH), Image.LANCZOS).save(os.path.join(sp, f"{name}_mask.png"))
 
 def paste(out, sid, x, y, dot, shadow=None):
     s = sprites[sid]; im = s["img"]

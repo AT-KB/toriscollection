@@ -4,8 +4,11 @@
 /// - 絵は土地ごとに1枚(京都 = 里山、シャーロット = 裏庭。`garden_scene.dart`)。
 ///   **朝昼夜・季節で変えない。** 画面の幅いっぱい(左右の余白なし・角丸なし)、高さは幅 × h / w。
 ///   タブレットでは幅を 560 論理px までにして真ん中に置く。読み込み中は絵の平均色で埋める。
-/// - 植えたものは**情景に置かない**(1枚の写実の絵に絵文字を置くと、そこだけ浮く。設計 §3)。
-///   下の「植えたもの」の一覧には今までどおり出る。
+/// - 植えたものは、**同じ描き方で描いた切り抜き**を絵の植える場所①〜④に重ねる(CEO 2026-12-13
+///   「植える植物わどこだ」→「いいね続けて」。`planted_scene.dart`)。遠いものから、鳥・リス・タカより下。
+///   絵文字は今までどおり情景に置かない(1枚の絵に絵文字を置くと、そこだけ浮く。設計 §3)。
+///   下の「植えたもの」の一覧には今までどおり出る。植えた物が消えたら(嵐・取り除く)切り抜きも消え、
+///   その上にいた鳥は隣の空いた場所へ跳ぶ([PerchHops.rebase])。
 /// - 鳥は一覧の場所(足の点)に、くっきり置く([placeBirds])。近さの3段(b1 手前・b2 中・b3 奥)は
 ///   `depthOf` と儀式の `branch` のまま。1ドット = max(1, round(`dot` × 情景の物理px幅 / `w`))
 ///   物理px。位置も物理pxにそろえる([PixelSnap])。**近さで大きさが変わる**(設計 §4)。
@@ -56,13 +59,18 @@ class PerchedBird {
 
   /// 種データ(絵が無いとき、その鳥の色で代役を描くのに使う)。
   final Map<String, dynamic>? data;
+
+  /// その鳥が食べる植物。植えてあれば、その植物の上の場所を先に選ぶ(見た目だけ)。
+  /// 無ければ [data] の `eats_plants`([eatsPlantsOf])。
+  final Set<String>? likes;
   const PerchedBird(
       {required this.id,
       required this.english,
       required this.depth,
       this.data,
       this.chibi,
-      this.dots});
+      this.dots,
+      this.likes});
 }
 
 /// 影の色(#141A12 の35%)。
@@ -128,7 +136,8 @@ class SceneWatch extends ChangeNotifier {
 class TreeScene extends StatefulWidget {
   final List<PerchedBird> birds;
 
-  /// 土地の絵と場所の一覧。null(読み込み中・まだ無い)なら、絵の無い箱だけ。
+  /// 土地の絵と場所の一覧(植えた物を重ねた絵なら [plantedScene] の結果)。
+  /// null(読み込み中・まだ無い)なら、絵の無い箱だけ。
   final GardenSceneData? scene;
 
   /// 餌台に来ている動物が居るか(リスを描く)。`feeder_chain` の結果そのもの。
@@ -245,21 +254,33 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   @override
   void didUpdateWidget(TreeScene old) {
     super.didUpdateWidget(old);
-    if (old.scene?.name != widget.scene?.name) {
+    final was = old.scene, now = widget.scene;
+    if (was?.name == now?.name) return;
+    final hops = _hops;
+    if (was != null && now != null && was.base == now.base && hops != null) {
+      // 同じ土地で、植えた物が変わった(植えた・取り除いた・嵐で倒れた。CEO 2026-12-13)。
+      // 残った場所の鳥はそのまま。消えた場所にいた鳥は、隣の空いた場所へ跳ぶ([PerchHops.rebase])。
+      _hops = hops.rebase(now);
+    } else {
       // 土地が変わった。前の絵の場所は使わない(鳥は新しい絵にその場で現れる)。
       _hops = null;
       _animalAt.clear();
       _animalFrom.clear();
-      _precache();
-      _publish();
     }
+    _precache();
+    _publish();
   }
 
-  /// 最初に出るときに白く抜けないよう、絵を先に読み始める(設計 §3)。
+  /// 最初に出るときに白く抜けないよう、絵(と植えた物の切り抜き)を先に読み始める(設計 §3)。
   void _precache() {
     final s = widget.scene;
     if (s == null) return;
     precacheImage(AssetImage(s.imageAsset), context).catchError((_) {});
+    for (final p in s.plants) {
+      // 切り抜きが読めなくても、その植物が絵に出ないだけ(知らせない。落ちない)。
+      precacheImage(AssetImage(p.asset), context, onError: (_, _) {})
+          .catchError((_) {});
+    }
   }
 
   void _setGate(MotionGate g) {
@@ -292,6 +313,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     final now = _motion.shown(key);
     final dist = now == null ? 0.0 : (to - now).distance;
     _motion.place(key, to, arc: dist * 0.15, instant: instant);
+    // 動いていなければ、もう降りている(その場に置いた・同じ場所)。跳んでいる印を残さない
+    // (植えた物が消えて隣へ跳んだ鳥も、ここか [_arrived] で降りる)。
+    if (!_motion.isMoving(key)) hops.land(id);
   }
 
   /// 止まっていて行き先に着いていない鳥を、隣へ1回ずつ跳ばせる(塞がれていれば待つ)。
@@ -401,6 +425,10 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
+        // 植えた物の切り抜き(CEO 2026-12-13「植える植物わどこだ」)。遠いものから、絵と同じ
+        // 拡大縮小・位置合わせ(絵の画素 × 幅 / 絵の幅)で。鳥・リス・タカより下。
+        if (scene != null)
+          for (final p in scene.plants) _plantLayer(p, w / scene.w),
       ];
       if (scene != null) {
         children.add(Positioned.fill(child: _creatures(scene, w, dpr)));
@@ -420,6 +448,26 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       );
     });
   }
+
+  /// 植えた物の切り抜き1枚。[k] は絵の1画素あたりの論理px(情景の幅 / 絵の幅。絵の [BoxFit.fill] と同じ)。
+  /// 絵と同じく `FilterQuality.medium`。押しても何も起きない(鳥をつつく邪魔をしない)。
+  Widget _plantLayer(ScenePlant p, double k) => Positioned(
+        key: ValueKey('scene_plant_${p.kind}'),
+        left: p.x0 * k,
+        top: p.y0 * k,
+        width: p.w * k,
+        height: p.h * k,
+        child: IgnorePointer(
+          child: Image.asset(
+            p.asset,
+            key: ValueKey('scene_plant_img_${p.kind}'),
+            fit: BoxFit.fill,
+            filterQuality: FilterQuality.medium,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
+        ),
+      );
 
   /// 鳥・リス・タカ。置き場所を決め(動いた鳥だけ)、移る動きは [SceneMotion] で刻む。
   Widget _creatures(GardenSceneData scene, double w, double dpr) {
@@ -465,7 +513,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       birds: [
         for (final b in widget.birds)
           SceneBird(b.id, b.depth, b.dots ?? kChibiFallback,
-              _pos.putIfAbsent(b.id, () => _rng.nextDouble())),
+              _pos.putIfAbsent(b.id, () => _rng.nextDouble()),
+              // その鳥が食べる植えた物の上を先に(見た目だけ。CEO 2026-12-13)。
+              likes: b.likes ?? eatsPlantsOf(b.data)),
       ],
       reroll: tapped,
       animalsAt: _animalPlaces(),

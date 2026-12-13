@@ -30,6 +30,7 @@ import 'garden_state.dart';
 import 'listening.dart';
 import 'new_bird_notifier.dart';
 import '../alarm/alarm.dart' show Alarm;
+import 'planted_scene.dart';
 import 'popups.dart';
 import 'ritual.dart';
 import 'transfer_sheet.dart';
@@ -192,6 +193,11 @@ class _GardenPageState extends State<GardenPage>
     // 庭の絵の場所の一覧(土地ごと)。読めない絵は null のまま(庭は平均色の箱。落ちない)。
     for (final name in kSceneOfBiome.values) {
       await GardenSceneData.load(name);
+    }
+    // 植えた物の切り抜きの目録(土地ごと)。読めなければ植えた物が絵に出ないだけ(落ちない)。
+    // `restore` が植える場所を決めるので、その前に読む。
+    for (final land in kSceneOfBiome.keys) {
+      await PlantCatalog.load(land);
     }
     final d = await GardenData.load();
     final g = Garden(d);
@@ -650,9 +656,10 @@ class _GardenPageState extends State<GardenPage>
             children: [
               // ── ① 庭の情景。ここが庭の顔。 ──
               // 先に描いた1枚の絵(土地ごと)と、その上のちびドットの鳥。
-              // 植えたものは情景に置かない(下の「植えたもの」の一覧に出る)。
+              // 植えたものは、絵の植える場所①〜④に同じ描き方の切り抜きで出す(CEO 2026-12-13)。
+              // 下の「植えたもの」の一覧も今までどおり。
               TreeScene(
-                scene: GardenSceneData.cached(g.sceneName ?? ''),
+                scene: gardenSceneFor(g),
                 // 鳥がいまどこにいるか(会えた板を、手前に着いてから出すため)。
                 watch: _sceneWatch,
                 scare: _ritual?.scare,
@@ -1106,6 +1113,17 @@ class _Label extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// 庭の情景に出す絵: この土地の絵に、植えた物を植える場所どおりに重ねたもの(CEO 2026-12-13
+/// 「植える植物わどこだ」。`planted_scene.dart`)。土地の絵がまだ無ければ null(絵の無い箱)。
+/// 目録が無い・何も植えていなければ、土地の絵そのもの。
+/// 植える場所はここで植えたものに合わせる([Garden.syncPlantSpots]。覚えている場所は動かさない)。
+/// 画面の外に出してあるのは、試験から呼ぶため。
+GardenSceneData? gardenSceneFor(Garden g) {
+  final base = GardenSceneData.cached(g.sceneName ?? '');
+  if (base == null) return null;
+  return plantedScene(base, PlantCatalog.cached(g.biomeId), g.syncPlantSpots());
 }
 
 /// おかえりのときの一言。優先順に1つだけ(説明戦略 2026-11-08 / 毎日続く仕組み D4)。

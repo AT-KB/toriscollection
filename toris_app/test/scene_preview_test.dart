@@ -25,9 +25,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/garden_scene.dart';
+import 'package:toris_app/garden/planted_scene.dart';
 import 'package:toris_app/garden/tree_scene.dart';
 
 import 'garden_scene_fixture.dart';
+import 'planted_fixture.dart' show loadCatalog;
 
 const _dpr = 2.625; // Pixel 6a
 const _width = 411.43; // 1080 物理px
@@ -99,17 +101,42 @@ void main() {
         dots: sizes[id],
       );
 
-  testWidgets('庭の情景を描き出す(京都: 奥4羽・中4羽・手前4羽・混ぜて4羽 / シャーロット: リスとタカ)',
+  testWidgets('庭の情景を描き出す(京都: 奥4羽・中4羽・手前4羽・混ぜて4羽 / シャーロット: リスとタカ / 4本植えた庭)',
       (tester) async {
     tester.view.devicePixelRatio = _dpr;
     tester.view.physicalSize = const Size(1080, 1800);
     addTearDown(tester.view.reset);
     final kyoto = sceneOf('kyoto'), charlotte = sceneOf('charlotte');
+    // 4本植えた庭(CEO 2026-12-13「植える植物わどこだ」)。場所はアプリと同じ割り当て(植えた順・形の順)。
+    // その植物を食べる鳥を、その植物の段に1羽ずつ(食べる鳥はその植物の上を先に選ぶ。見た目だけ)。
+    GardenSceneData planted(String land, GardenSceneData base, List<String> plants) {
+      final cat = loadCatalog(land);
+      return plantedScene(base, cat,
+          assignPlantSpots(planted: plants, form: cat.form, spotOrder: cat.spotOrder));
+    }
+
+    final kyotoPlanted = planted('kyoto', kyoto, const ['kaki', 'nanten', 'momiji', 'rice']);
+    // 木を4本(カキ③・モミジ①・サクラ②・ウメ④)。手前④の大きいウメと、奥①のモミジが両方見えるか
+    // (2026-12-14 PJ管理部長: 前の切り抜きは④ウメが①モミジを消していた)。
+    final kyotoTrees = planted('kyoto', kyoto, const ['kaki', 'momiji', 'sakura', 'ume']);
+    final charlottePlanted =
+        planted('charlotte', charlotte, const ['dogwood', 'pokeweed', 'sunflower', 'red_cedar']);
+    String tierOn(GardenSceneData s, String plant) =>
+        s.perches.firstWhere((p) => p.plant == plant).tier;
+    PerchedBird eater(GardenSceneData s, String id, String plant) => PerchedBird(
+          id: id,
+          english: id,
+          depth: tierOn(s, plant),
+          chibi: 'assets/sprites/chibi/$id.png',
+          dots: sizes[id],
+          likes: {plant},
+        );
     await _preload(tester, [
       kyoto.imageAsset,
       charlotte.imageAsset,
       for (final id in sizes.keys) 'assets/sprites/chibi/$id.png',
       for (final a in kAnimalDots.keys) 'assets/sprites/animals/$a.png',
+      for (final p in [...kyotoPlanted.plants, ...kyotoTrees.plants, ...charlottePlanted.plants]) p.asset,
     ]);
     final kb = landBound(landIds('kyoto'), sizes);
     final cb = landBound(landIds('charlotte'), sizes);
@@ -148,6 +175,33 @@ void main() {
           hasRaptor: true,
           scare: 'hawk',
           birds: [perch('carolina_wren', 'b3'), perch('downy_woodpecker', 'b3')]),
+      'scene_kyoto_planted_4': TreeScene(scene: kyotoPlanted, bound: kb, birds: [
+        eater(kyotoPlanted, 'hiyodori', 'kaki'),
+        eater(kyotoPlanted, 'jou_bitaki', 'nanten'),
+        eater(kyotoPlanted, 'uso', 'momiji'),
+        eater(kyotoPlanted, 'suzume', 'rice'),
+      ]),
+      'scene_kyoto_planted_empty': TreeScene(scene: kyotoPlanted, bound: kb, birds: const []),
+      'scene_kyoto_trees_4': TreeScene(scene: kyotoTrees, bound: kb, birds: [
+        eater(kyotoTrees, 'uso', 'momiji'),
+        eater(kyotoTrees, 'shime', 'ume'),
+        eater(kyotoTrees, 'mejiro', 'sakura'),
+        eater(kyotoTrees, 'hashibuto', 'kaki'),
+      ]),
+      'scene_kyoto_trees_empty': TreeScene(scene: kyotoTrees, bound: kb, birds: const []),
+      'scene_charlotte_planted_4': TreeScene(
+          scene: charlottePlanted,
+          bound: cb,
+          hasSquirrel: true,
+          hasRaptor: true,
+          birds: [
+            eater(charlottePlanted, 'northern_cardinal', 'dogwood'),
+            eater(charlottePlanted, 'eastern_bluebird', 'pokeweed'),
+            eater(charlottePlanted, 'american_goldfinch', 'sunflower'),
+            eater(charlottePlanted, 'cedar_waxwing', 'red_cedar'),
+          ]),
+      'scene_charlotte_planted_empty':
+          TreeScene(scene: charlottePlanted, bound: cb, birds: const []),
       'scene_charlotte_scared_squirrel': TreeScene(
           scene: charlotte,
           bound: cb,
@@ -172,6 +226,8 @@ void main() {
 
   // 設計 §4「隣の場所へだけ移る」(CEO 12/06)の見本。耳を澄ますで、奥の木の鳥(カワラヒワ)が
   // 中の段 → 手前の段へ、隣から隣へ跳んで切り株まで来る。倒木には先に2羽(動かない)。
+  // 2026-12-13 から庭の絵には大きな木が無い(案B。CEO「植えた木が際立つように、元からの植生は木はなくってもいい」)。
+  // 奥の木は、植えた木(カキ。木は奥の場所③から)にする。
   // 跳ぶ途中(半分)と降りたところを1コマずつ `hop_kyoto_NN.png` に、鳥の四角を `hop_kyoto.json` に書く
   // (並べた1枚は人が作る。絵の良し悪しは人が見る)。
   testWidgets('耳を澄ますで、奥の木の鳥が手前の切り株まで隣から隣へ跳んでくる(跳ぶ途中を数コマ)',
@@ -179,12 +235,15 @@ void main() {
     tester.view.devicePixelRatio = _dpr;
     tester.view.physicalSize = const Size(1080, 1800);
     addTearDown(tester.view.reset);
-    final kyoto = sceneOf('kyoto');
+    final cat = loadCatalog('kyoto');
+    final kyoto = plantedScene(sceneOf('kyoto'), cat,
+        assignPlantSpots(planted: const ['kaki'], form: cat.form, spotOrder: cat.spotOrder));
     final kb = landBound(landIds('kyoto'), sizes);
     const traveler = 'kawarahiwa';
     const resting = ['mejiro', 'shijukara'];
     await _preload(tester, [
       kyoto.imageAsset,
+      for (final p in kyoto.plants) p.asset,
       for (final id in [traveler, ...resting]) 'assets/sprites/chibi/$id.png',
     ]);
     final log = <({String id, int from, int to})>[];

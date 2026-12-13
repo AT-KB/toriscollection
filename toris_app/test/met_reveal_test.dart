@@ -342,11 +342,16 @@ void _unmockChannels() {
 }
 
 /// 京都の庭。3羽が来ていて、案内は済み。会った回数は0(名前の枠は開かない)。
+///
+/// 植えるのはサクラとウメ(どちらも木なので、奥の植える場所③・①に立つ)。2026-12-14 から植えた物が
+/// 庭の絵に出て、食べる鳥はその植物の上を先に選ぶ。前のサクラ+ヤブツバキだと、ヤブツバキが手前の④に立ち、
+/// それを食べるメジロとヒヨドリがいつも手前の茂みへまっすぐ来るので、6秒の上限で出る回が10通りの乱数で
+/// 1回も無くなった(M4 の「両方の道」が通らない)。奥の木2本なら、待つ回と上限の回の両方が出る。
 Future<void> _seedGarden() async {
   SharedPreferences.setMockInitialValues({});
   final g = Garden(_data());
   g.plant('sakura');
-  g.plant('camellia');
+  g.plant('ume');
   g.visiting
     ..clear()
     ..addAll(['mejiro', 'hiyodori', 'enaga']);

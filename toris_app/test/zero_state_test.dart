@@ -22,7 +22,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/credits.dart';
 import 'package:toris_app/garden/garden_page.dart' show GardenInsects, insectIconsFor;
+import 'package:toris_app/garden/garden_scene.dart' show GardenSceneData;
 import 'package:toris_app/garden/garden_state.dart' show Garden;
+import 'package:toris_app/garden/planted_scene.dart'
+    show PlantCatalog, assignPlantSpots, plantedScene;
 import 'package:toris_app/garden/guide_page.dart';
 import 'package:toris_app/radio/radio_engine.dart';
 import 'package:toris_core/toris_core.dart' as core;
@@ -136,6 +139,29 @@ void main() {
       await tester.pumpWidget(
           const MaterialApp(home: Scaffold(body: GardenInsects(0))));
       expect(find.byType(Text), findsNothing);
+    });
+
+    // 2026-12-13 植えた物を庭の絵に出した(CEO「植える植物わどこだ」→「いいね続けて」)。
+    test('庭: 何も植えていなければ、庭の絵に植物の切り抜きは出ない(土地の絵そのもの)', () {
+      for (final (land, name) in [('kyoto', 'satoyama'), ('charlotte', 'backyard')]) {
+        final base = GardenSceneData.fromJson(
+            name,
+            (jsonDecode(File('assets/garden/$name.json').readAsStringSync()) as Map)
+                .cast<String, dynamic>());
+        final cat = PlantCatalog.fromJson(
+            land,
+            (jsonDecode(File('assets/garden/plants/$land/plants_$land.json')
+                    .readAsStringSync()) as Map)
+                .cast<String, dynamic>());
+        // 植えた物が無い → 割り当ても無い → 土地の絵そのもの(切り抜きも植物の場所も無い)。
+        final spots = assignPlantSpots(
+            planted: const [], form: cat.form, spotOrder: cat.spotOrder);
+        expect(spots, isEmpty, reason: land);
+        final s = plantedScene(base, cat, spots);
+        expect(s, same(base), reason: land);
+        expect(s.plants, isEmpty, reason: land);
+        expect(s.perches.where((p) => p.plant != null), isEmpty, reason: land);
+      }
     });
   });
 }
