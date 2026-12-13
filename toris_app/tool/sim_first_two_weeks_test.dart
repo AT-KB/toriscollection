@@ -99,7 +99,8 @@ void main() {
     final sameFaces = List.filled(days + 1, 0); // その日、来た鳥が全部知っている顔
     for (var s = 0; s < runs; s++) {
       final rng = Random(s);
-      final g = Garden(data, biomeId: 'kyoto');
+      // アプリの初回起動と同じく、土地の決まりで餌台を置く(京都も 2026-12-13 から開放型)。
+      final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
       final shuffled = [...kyotoPlants]..shuffle(rng);
       var pi = 0;
       for (var i = 0; i < startPlants; i++) {

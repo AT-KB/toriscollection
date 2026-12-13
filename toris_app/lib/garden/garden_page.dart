@@ -196,7 +196,8 @@ class _GardenPageState extends State<GardenPage>
     final d = await GardenData.load();
     final g = Garden(d);
     // 餌台は `restore` の中で土地の決まりに当てはめる(`Garden.settleFeeders`)。
-    // シャーロットの裏庭には最初から開放型の餌台がある(CEO 2026-12-01)。京都には置かない。
+    // どちらの土地にも最初から開放型の餌台がある(シャーロット CEO 2026-12-01、
+    // 京都 CEO 2026-12-13)。リスとタカが来るのはシャーロットだけ(`core.kChainLands`)。
     // ⚠️ 2026-11-17〜12-01 はここで餌台を全部片づけていた(選ぶ画面を外したため)。
     await g.restore();
     await _advance(g);

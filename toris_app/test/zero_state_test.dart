@@ -84,12 +84,15 @@ void main() {
     });
 
     // 2026-12-02 シャーロットに最初から開放型の餌台を置いた(CEO 2026-12-01)ので1行足す。
-    // はじめての人の土地(京都)には、餌台もリスもタカも出ない。シャーロットを選んだ人には
-    // 最初から開放型の餌台がある(これは「持っている人向け」ではなく、その土地の庭の作り)。
-    test('餌台: はじめての人の庭(京都)には、餌台もリスもタカも出ない', () {
-      expect(Garden.feedersForLand('kyoto', const []), isEmpty);
-      expect(core.resolveFeeders(Garden.feedersForLand('kyoto', const []), const [])
-          .animals, isEmpty);
+    // 2026-12-13 京都にも同じ開放型の餌台を置いた(CEO「京都にも同じフィーダー置いていいよ」)。
+    // 餌台は「持っている人向け」ではなく、その土地の庭の作り。はじめての人の土地(京都)にも
+    // 最初からあるが、**リスとタカは出ない**(どちらも北アメリカの生き物。`core.kChainLands`)。
+    test('餌台: はじめての人の庭(京都)には、餌台はあってもリスもタカも出ない', () {
+      final kyoto = Garden.feedersForLand('kyoto', const []);
+      expect(kyoto, ['feeder_open']);
+      final chain = core.resolveFeeders(kyoto, const [], biomeId: 'kyoto');
+      expect(chain.animals, isEmpty);
+      expect(chain.raptors, isEmpty);
       expect(Garden.feedersForLand('charlotte', const []), ['feeder_open']);
     });
 

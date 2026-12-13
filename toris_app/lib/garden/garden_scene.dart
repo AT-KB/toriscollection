@@ -222,14 +222,23 @@ const List<String> _kTreeFirst = ['branch', 'shrub', 'flat'];
 const List<String> _kGroundFirst = ['ground', 'flat'];
 const List<String> _kFeederFirst = ['feeder', 'branch', 'shrub'];
 
+/// 京都の種を食べる鳥6種(シジュウカラ・ヤマガラ・カワラヒワ・イカル・シメ・カケス)。
+/// 餌台 → 枝 → 茂み → 平ら(CEO 2026-12-13「京都にも同じフィーダー置いていいよ」)。
+///
+/// シャーロットの [_kFeederFirst] と同じく**餌台を最初に**選ぶ。違いは最後に「平ら」が残ること:
+/// 里山の手前の段(b1)には枝も茂みも無く、平らと地面だけ。[_kFeederFirst] のままだと、
+/// 今まで平らを選んでいたこの6種が、手前の段で半分ほど地面に降りるようになる
+/// (2026-12-13 に置き場所を 18,000 通り記録して比べた: 1,458 通りが変わった)。
+/// これなら**里山の絵に餌台の場所が入るまでは、今までの [_kTreeFirst] と1か所も変わらない**
+/// (同じ記録で 0 通り)。餌台の場所が入ると、その段では餌台を先に選ぶ。
+const List<String> _kFeederThenTree = ['feeder', ..._kTreeFirst];
+
 /// 鳥 → 好む場所の大分けの順。ここに無い鳥は、その段のどこでも。
 const Map<String, List<String>> kPerchPrefs = {
   // 枝 → 茂み → 平ら
   'enaga': _kTreeFirst, 'hiyodori': _kTreeFirst, 'mejiro': _kTreeFirst,
   'kibitaki': _kTreeFirst, 'uso': _kTreeFirst, 'tsubame': _kTreeFirst,
-  'kogera': _kTreeFirst, 'shijukara': _kTreeFirst, 'yamagara': _kTreeFirst,
-  'mozu': _kTreeFirst, 'ikaru': _kTreeFirst, 'shime': _kTreeFirst,
-  'kawarahiwa': _kTreeFirst, 'kakesu': _kTreeFirst, 'jou_bitaki': _kTreeFirst,
+  'kogera': _kTreeFirst, 'mozu': _kTreeFirst, 'jou_bitaki': _kTreeFirst,
   'cedar_waxwing': _kTreeFirst, 'eastern_bluebird': _kTreeFirst,
   'pileated_woodpecker': _kTreeFirst, 'ruby_throated_hummingbird': _kTreeFirst,
   // 茂み → 枝 / 茂み → 地面
@@ -246,6 +255,10 @@ const Map<String, List<String>> kPerchPrefs = {
   'kawasemi': ['flat', 'branch'],
   // 水 → 地面(池の浅瀬はアオサギだけ)
   'aosagi': ['water', 'ground'],
+  // 餌台 → 枝 → 茂み → 平ら(京都の種を食べる鳥。CEO 2026-12-13 京都にも餌台)
+  'shijukara': _kFeederThenTree, 'yamagara': _kFeederThenTree,
+  'kawarahiwa': _kFeederThenTree, 'ikaru': _kFeederThenTree,
+  'shime': _kFeederThenTree, 'kakesu': _kFeederThenTree,
   // 餌台 → 枝 → 茂み
   'northern_cardinal': _kFeederFirst, 'blue_jay': _kFeederFirst,
   'carolina_chickadee': _kFeederFirst, 'tufted_titmouse': _kFeederFirst,

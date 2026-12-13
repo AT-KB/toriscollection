@@ -180,6 +180,30 @@ def main() -> None:
                 },
             })
 
+    # 土地を渡して解く連鎖(feeder_chain.CHAIN_LANDS。2026-12-13 京都にも開放型の餌台)。
+    # ⚠️ 上の feeder_cases(土地を渡さない呼び出し)には**手を入れない** — 土地を渡さない
+    # 呼び出しが今までと1ビットも変わらないことを、上の表がそのまま見張る。
+    # 土地は2つの土地と、CHAIN_LANDS に無い土地("nowhere": どの動物もいない)。
+    feeder_land_cases = []
+    for biome_id in ("kyoto", "charlotte", "nowhere"):
+        for feats in feeder_sets:
+            for pset in fc_plant_sets:
+                for baffled in (False, True):
+                    r = fc.resolve(feats, pset, baffled, biome_id=biome_id)
+                    feeder_land_cases.append({
+                        "biome": biome_id, "features": feats, "planted": pset,
+                        "baffled": baffled,
+                        "animals": r["animals"], "raptors": r["raptors"],
+                        "animals_direct": fc.animals_present(
+                            feats, pset, baffled, biome_id=biome_id),
+                    })
+        # 獲物を直に渡しても、その土地にいない猛禽は来ない。
+        for prey in ([], ["gray_squirrel"], ["unknown_animal"]):
+            feeder_land_cases.append({
+                "biome": biome_id, "prey": prey,
+                "raptors": fc.raptors_present(prey, biome_id=biome_id),
+            })
+
     # 加点(餌台・今日の道具)を足してよい鳥か(engine.arrival_bonus_applies。2026-12-03)。
     # **その土地の鳥で、加点前の確率が 0 より大きいときだけ**。全種 × 2つの土地 ×
     # 確率の境目(0 ちょうど・ごく小さい正・負・ふつう)に、データの汚れた鳥を足して総当たり。
@@ -566,8 +590,12 @@ def main() -> None:
                        "feeders": sorted(fc.FEEDERS),
                        "feeder_meta": {k: fc.FEEDERS[k]
                                        for k in sorted(fc.FEEDERS)},
+                       # どの動物・猛禽がどの土地にいるか(2026-12-13)。Dart の kChainLands と比べる。
+                       "chain_lands": {k: list(fc.CHAIN_LANDS[k])
+                                       for k in sorted(fc.CHAIN_LANDS)},
                    },
                    "feeder_chain": feeder_cases,
+                   "feeder_chain_lands": feeder_land_cases,
                    "bonus_gate": gate_bundle,
                    "centrality": cent_cases, "garden_items": item_bundle,
                    "helpers": helper_cases, "simulate": sim_cases,
@@ -594,7 +622,7 @@ def main() -> None:
           f"加点{len(bonus_cases)}")
     print(f"なぜ来たか: {len(reason_cases)} 通り / 記録: {len(eco_log_cases)} 段階")
     print(f"餌台の連鎖: {len(feeder_cases)} 状況 × 警戒心{len(wariness_values)}通り "
-          f"= {nf} 通り")
+          f"= {nf} 通り / 土地を渡して: {len(feeder_land_cases)} 通り")
     print(f"生態: {len(eco)} 組(37種の全ペア)")
     print(f"到来: {len(arrivals)} 状況 × {len(ids)}種 = {len(arrivals)*len(ids)} 通り")
     n = sum(len(c["sizes"]) for c in flock_cases)

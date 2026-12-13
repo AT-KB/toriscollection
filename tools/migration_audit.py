@@ -213,6 +213,8 @@ SHARED_CONSTANTS = [
     ("garden_items.DURATION_HOURS", "kItemDurationHours"),
     ("garden_items.NYJER_TARGET_BIRDS", "kNyjerTargets"),
     ("feeder_chain.FEEDERS", "kFeeders"),
+    # どの動物・猛禽がどの土地にいるか(2026-12-13 京都にも開放型の餌台。リスとタカはシャーロットだけ)。
+    ("feeder_chain.CHAIN_LANDS", "kChainLands"),
 ]
 
 # ─────────────────────────────────────────────────────────────

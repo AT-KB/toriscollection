@@ -310,8 +310,12 @@ TurnResult runTurn({
 }) {
   // 餌台の連鎖。開放型を置くとリスが来て、リスがタカを呼ぶ。
   // 空なら猛禽は居らず、確率は今まで通り。
-  final raptors =
-      resolveFeeders(placedFeatures, plantedPlants, baffled: baffled).raptors;
+  // **土地を渡す**(2026-12-13): リスとタカがいるのはシャーロットだけ(`kChainLands`)。
+  // 京都の開放型の餌台(CEO 2026-12-13)ではタカが来ないので、臆病な鳥も抑えられない
+  // (庭の絵にタカが出ないのに、確率だけタカに抑えられる、を作らない)。
+  final raptors = resolveFeeders(placedFeatures, plantedPlants,
+          baffled: baffled, biomeId: biomeId)
+      .raptors;
 
   final web = buildFoodWeb(
     plantedPlants: plantedPlants,

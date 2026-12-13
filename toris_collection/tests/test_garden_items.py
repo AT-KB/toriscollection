@@ -80,15 +80,21 @@ def test_squirrel_baffle_has_no_target_list_and_works_through_feeder_chain():
     item = gi.ITEMS["squirrel_baffle"]
     assert item["effect_kind"] == gi.EFFECT_SQUIRREL_BAFFLE
     assert item["value"] == 0.0
-    # 2. 選べるかは**開放型の餌台の有無**だけで決まる(守る相手が要る)。
+    # 2. 選べるかは**開放型の餌台の有無**で決まる(守る相手が要る)。
+    assert gi.is_available("squirrel_baffle", "charlotte", BIRDS,
+                           placed_feeders=["feeder_open"]) is True
     for biome in ("kyoto", "charlotte"):
-        assert gi.is_available("squirrel_baffle", biome, BIRDS,
-                               placed_feeders=["feeder_open"]) is True, biome
         assert gi.is_available("squirrel_baffle", biome, BIRDS,
                                placed_feeders=[]) is False, biome
         # かご型には元からリスが届かないので、付けても何も起きない。
         assert gi.is_available("squirrel_baffle", biome, BIRDS,
                                placed_feeders=["feeder_cage"]) is False, biome
+    # 2026-12-13: **京都にはリスがいない**(feeder_chain.CHAIN_LANDS)ので、京都の庭に
+    # 開放型の餌台を置いても(CEO 2026-12-13 から最初から置いてある)リス返しは選べない。
+    # 餌台を見ない呼び出しでも同じ(守る相手がその土地にいない)。
+    assert gi.is_available("squirrel_baffle", "kyoto", BIRDS,
+                           placed_feeders=["feeder_open"]) is False
+    assert gi.is_available("squirrel_baffle", "kyoto", BIRDS) is False
     # 3. 効き目は鎖のほう: リス返しが効いている間、開放型の餌台にリスは来ない(鷹も来ない)。
     import feeder_chain as fc
     assert fc.animals_present(["feeder_open"], []) == ["gray_squirrel"]

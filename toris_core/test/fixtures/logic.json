@@ -31600,6 +31600,14 @@
     "draws": "bold",
     "bonus_max": 0.2
    }
+  },
+  "chain_lands": {
+   "cooper_hawk": [
+    "charlotte"
+   ],
+   "gray_squirrel": [
+    "charlotte"
+   ]
   }
  },
  "feeder_chain": [
@@ -37094,6 +37102,3067 @@
     "1.4|0|0": 0.0,
     "1.4|0|1": 0.0
    }
+  }
+ ],
+ "feeder_chain_lands": [
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "kyoto",
+   "prey": [],
+   "raptors": []
+  },
+  {
+   "biome": "kyoto",
+   "prey": [
+    "gray_squirrel"
+   ],
+   "raptors": []
+  },
+  {
+   "biome": "kyoto",
+   "prey": [
+    "unknown_animal"
+   ],
+   "raptors": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ],
+   "animals_direct": [
+    "gray_squirrel"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "charlotte",
+   "prey": [],
+   "raptors": []
+  },
+  {
+   "biome": "charlotte",
+   "prey": [
+    "gray_squirrel"
+   ],
+   "raptors": [
+    "cooper_hawk"
+   ]
+  },
+  {
+   "biome": "charlotte",
+   "prey": [
+    "unknown_animal"
+   ],
+   "raptors": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_open",
+    "feeder_cage"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sunflower",
+    "white_oak"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": false,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "features": [
+    "feeder_cage",
+    "nonexistent_feeder"
+   ],
+   "planted": [
+    "sakura",
+    "sunflower"
+   ],
+   "baffled": true,
+   "animals": [],
+   "raptors": [],
+   "animals_direct": []
+  },
+  {
+   "biome": "nowhere",
+   "prey": [],
+   "raptors": []
+  },
+  {
+   "biome": "nowhere",
+   "prey": [
+    "gray_squirrel"
+   ],
+   "raptors": []
+  },
+  {
+   "biome": "nowhere",
+   "prey": [
+    "unknown_animal"
+   ],
+   "raptors": []
   }
  ],
  "bonus_gate": {
@@ -44720,10 +47789,10 @@
     "item": "squirrel_baffle",
     "biome": "kyoto",
     "targets": [],
-    "available": true,
+    "available": false,
     "available_by_feeders": {
      "none": false,
-     "feeder_open": true,
+     "feeder_open": false,
      "feeder_cage": false
     },
     "effect_kind": "squirrel_baffle",

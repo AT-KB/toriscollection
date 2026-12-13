@@ -10,6 +10,10 @@
 /// **かご型の餌台にすればリスは届かない。** リスが来なければタカも来ず、
 /// 臆病な鳥が来られる。これが唯一の駆け引き。餌台は罰ではなく、選択。
 ///
+/// **リスとタカがいるのはシャーロットだけ**([kChainLands]。2026-12-13)。
+/// 解くときに土地(`biomeId`)を渡すと、その土地にいない動物・猛禽は来ない。
+/// 土地を渡さない呼び出しは、今までと1ビットも変わらない。
+///
 /// ⚠️ Python 側ではこのモジュールは**書かれたが一度も配線されていない**
 /// (app.py も engine.py も import していない)。移植にあたり、
 /// 計算そのものは Python と機械的に突き合わせてあるが、
@@ -132,6 +136,27 @@ const Map<String, Map<String, Object>> kRaptors = {
   },
 };
 
+/// どの動物・猛禽が、どの土地にいるか(2026-12-13)。
+/// **`feeder_chain.CHAIN_LANDS` の写し**(正は Python。`logic_fixtures.py` が突き合わせる)。
+///
+/// CEO 2026-12-13「京都にも同じフィーダー置いていいよ」で、京都の庭にも最初から開放型の
+/// 餌台が置かれる。連鎖が土地を見ないままだと、京都の餌台にハイイロリスが来て、
+/// クーパーハイタカまで呼んでしまう。どちらも北アメリカの生き物で、京都にはいない
+/// (原則4「生態に誠実」)。
+///
+/// 土地を渡したときは、ここに書いていない動物・猛禽は**どの土地にも来ない**
+/// (書き忘れを「どこにでもいる」にしない)。土地を渡さなければ今までどおり。
+const Map<String, List<String>> kChainLands = {
+  'gray_squirrel': ['charlotte'], // Sciurus carolinensis — 北アメリカ東部
+  'cooper_hawk': ['charlotte'], // Accipiter cooperii — 北アメリカ
+};
+
+/// この動物・猛禽が、その土地にいるか([kChainLands])。
+/// 土地を渡さない(null)ときは、いつも true — 今までどおり。
+bool _livesIn(String creatureId, String? biomeId) =>
+    biomeId == null ||
+    (kChainLands[creatureId] ?? const <String>[]).contains(biomeId);
+
 /// 庭にある「動物向けの食べ物」の種別を返す。
 ///
 /// `large_access` は、大型動物が届く供給(開放型の餌台・地面の堅果)が
@@ -160,12 +185,17 @@ Set<String> availableFoods(
 }
 
 /// 庭の供給から、来る動物(リス等)を返す。
+///
+/// [biomeId] を渡すと、その土地にいない動物は来ない([kChainLands]。2026-12-13)。
+/// 渡さなければ今までどおり。
 List<String> animalsPresent(
     List<String> placedFeatures, List<String> plantedPlants,
-    {bool baffled = false}) {
+    {bool baffled = false, String? biomeId}) {
   final foods = availableFoods(placedFeatures, plantedPlants, baffled: baffled);
   final out = <String>[];
   for (final e in kAnimals.entries) {
+    // その土地にいない(京都のハイイロリスなど)
+    if (!_livesIn(e.key, biomeId)) continue;
     final eats = (e.value['eats'] as List).map((x) => '$x').toSet();
     if (eats.intersection(foods).isEmpty) continue;
     // かご型のみ等、大型が届かない供給しか無ければ来ない
@@ -179,9 +209,13 @@ List<String> animalsPresent(
 }
 
 /// 居る動物(獲物)から、寄ってくる猛禽を返す(eatenBy の連鎖)。
-List<String> raptorsPresent(List<String> animals) {
+///
+/// [biomeId] を渡すと、その土地にいない猛禽は来ない(獲物を渡されても。[kChainLands])。
+/// 渡さなければ今までどおり。
+List<String> raptorsPresent(List<String> animals, {String? biomeId}) {
   final out = <String>[];
   for (final e in kRaptors.entries) {
+    if (!_livesIn(e.key, biomeId)) continue;
     final prey = (e.value['preys_on_animals'] as List).map((x) => '$x').toSet();
     if (prey.intersection(animals.toSet()).isNotEmpty) out.add(e.key);
   }
@@ -217,9 +251,14 @@ class FeederChain {
 }
 
 /// 庭の状態から連鎖を一括で解く。UI・エンジンからはこれを呼ぶ。
+///
+/// [biomeId] = いまの土地。渡すと、その土地にいない動物・猛禽は来ない
+/// (京都の開放型の餌台にリスもタカも来ない。2026-12-13)。
+/// **渡さなければ今までと1ビットも変わらない。**
 FeederChain resolveFeeders(
         List<String> placedFeatures, List<String> plantedPlants,
-        {bool baffled = false}) {
-  final animals = animalsPresent(placedFeatures, plantedPlants, baffled: baffled);
-  return FeederChain(animals, raptorsPresent(animals));
+        {bool baffled = false, String? biomeId}) {
+  final animals = animalsPresent(placedFeatures, plantedPlants,
+      baffled: baffled, biomeId: biomeId);
+  return FeederChain(animals, raptorsPresent(animals, biomeId: biomeId));
 }

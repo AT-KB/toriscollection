@@ -203,6 +203,8 @@ void main() {
     expect(kItemDurationHours, c['item_duration_hours']);
     expect(kNyjerTargets.toList()..sort(), c['nyjer_targets']);
     expect(kFeeders.keys.toList()..sort(), c['feeders']);
+    // どの動物・猛禽がどの土地にいるか(2026-12-13)。正は Python の CHAIN_LANDS。
+    expect(kChainLands, c['chain_lands'], reason: 'リスとタカの土地がずれている');
 
     // 餌台の中身(気質・大型アクセス・上限)まで見る。名前だけ合っていても、
     // draws が入れ替わっていたら来る鳥が丸ごと変わる。
@@ -265,6 +267,47 @@ void main() {
     // 2026-12-03: 蜜だけの印を足して 1728 → 4032。
     // **数が減ったら、突き合わせている範囲が狭まったということ。**
     expect(checked, 4032, reason: '4032通りを見ているはず(減ったら手当てが要る)');
+  });
+
+  test('餌台の連鎖を土地を渡して解く: 225通りで Python 版と一致する(京都にはリスもタカも来ない)', () {
+    // 2026-12-13 京都にも開放型の餌台(CEO「京都にも同じフィーダー置いていいよ」)。
+    // ハイイロリスとクーパーハイタカは北アメリカの生き物なので、シャーロットにしかいない
+    // (`kChainLands`)。土地を渡さない呼び出しは上の 1728通りの表がそのまま見張る。
+    var n = 0;
+    var kyotoOpen = 0;
+    for (final row in fx['feeder_chain_lands'] as List) {
+      final c = row as Map<String, dynamic>;
+      final biome = c['biome'] as String;
+      if (c.containsKey('prey')) {
+        final prey = (c['prey'] as List).map((e) => '$e').toList();
+        expect(raptorsPresent(prey, biomeId: biome), c['raptors'],
+            reason: '$biome 獲物=$prey の猛禽が違う');
+        n++;
+        continue;
+      }
+      final feats = (c['features'] as List).map((e) => '$e').toList();
+      final pset = (c['planted'] as List).map((e) => '$e').toList();
+      final baffled = c['baffled'] as bool;
+      final label = '$biome 餌台=$feats 植えた=$pset baffled=$baffled';
+      final r = resolveFeeders(feats, pset, baffled: baffled, biomeId: biome);
+      expect(r.animals, c['animals'], reason: '$label の動物が違う');
+      expect(r.raptors, c['raptors'], reason: '$label の猛禽が違う');
+      expect(animalsPresent(feats, pset, baffled: baffled, biomeId: biome),
+          c['animals_direct'], reason: '$label の動物(直接)が違う');
+      if (biome == 'kyoto') {
+        // 京都は、どの組み合わせでもリスもタカも来ない。
+        expect(r.animals, isEmpty, reason: label);
+        expect(r.raptors, isEmpty, reason: label);
+        if (feats.contains('feeder_open')) kyotoOpen++;
+      }
+      n++;
+    }
+    // 3つの土地(京都・シャーロット・どこでもない土地)× 72状況 + 獲物を直に渡す 3 × 3。
+    expect(n, 225, reason: '225通りを見ているはず(減ったら手当てが要る)');
+    expect(kyotoOpen, greaterThan(0), reason: '京都の開放型の餌台を見ていない(空回り)');
+    // シャーロットは土地を渡さないのと同じ答え(今までどおり)。
+    expect(resolveFeeders(['feeder_open'], [], biomeId: 'charlotte').raptors,
+        ['cooper_hawk']);
   });
 
   test('加点を足してよい鳥か: その土地の鳥で、加点前の確率が 0 より大きいときだけ'

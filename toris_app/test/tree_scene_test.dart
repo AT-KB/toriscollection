@@ -399,6 +399,49 @@ void main() {
     expect(kPerchPrefs.keys.toSet(), birdsJson.keys.toSet());
   });
 
+  test('京都の種を食べる6種は餌台を最初に選ぶ。里山に餌台の場所が無い段では、今までどおり'
+      '(CEO 2026-12-13「京都にも同じフィーダー置いていいよ」)', () {
+    // 見た目の置き場所だけ(食物網の主張ではない)。
+    const six = ['shijukara', 'yamagara', 'kawarahiwa', 'ikaru', 'shime', 'kakesu'];
+    const before = ['branch', 'shrub', 'flat']; // 今までの好み(_kTreeFirst)
+    final kyoto = sceneOf('kyoto'), charlotte = sceneOf('charlotte');
+    String kindOf(GardenSceneData s, String id, String tier, double j) {
+      final scale = sceneScale(s, 411.43, 2.625);
+      final m = placeBirds(
+          scene: s, scale: scale, birds: [SceneBird(id, tier, sizes[id]!, j)]);
+      return s.perches[m[id]!].kind;
+    }
+
+    /// その段にある大分けのうち、[prefs] の順で最初のもの(無ければ null = どこでも)。
+    String? firstIn(GardenSceneData s, String tier, List<String> prefs) {
+      final kinds = {for (final p in s.perches) if (p.tier == tier) p.kind};
+      for (final k in prefs) {
+        if (kinds.contains(k)) return k;
+      }
+      return null;
+    }
+
+    for (final id in six) {
+      expect(perchPrefsOf(id).first, 'feeder', reason: id);
+      // 餌台のあとは今までの好みがそのまま(手前の段の「平ら」を落とさない)。
+      expect(perchPrefsOf(id).sublist(1), before, reason: id);
+      for (final tier in ['b1', 'b2', 'b3']) {
+        final hasFeeder =
+            kyoto.perches.any((p) => p.tier == tier && p.kind == 'feeder');
+        // 餌台の場所がある段は餌台、無い段は今までの好みどおり(里山の手前の段は平ら)。
+        final want = hasFeeder ? 'feeder' : firstIn(kyoto, tier, before);
+        if (want == null) continue;
+        for (final j in [0.0, 0.3, 0.7, 0.99]) {
+          expect(kindOf(kyoto, id, tier, j), want, reason: '$id $tier ゆらぎ$j');
+        }
+      }
+      // 餌台の場所がある段では餌台を選ぶ(シャーロットの裏庭の手前の段で確かめる)。
+      for (final j in [0.0, 0.3, 0.7, 0.99]) {
+        expect(kindOf(charlotte, id, 'b1', j), 'feeder', reason: '$id 餌台 ゆらぎ$j');
+      }
+    }
+  });
+
   // ── 画面の上で ──
   for (final (width, wantW) in [(411.43, 411.43), (320.0, 320.0), (800.0, 560.0)]) {
     testWidgets('§6-1: 情景は幅いっぱい・高さ = 幅 × 1350/1080(幅 $width → $wantW、最大560で真ん中)',
