@@ -63,6 +63,13 @@ def main():
             img = np.asarray(Image.open(os.path.join(out, name + "_bg.png")).convert("RGB"), np.int16)
             meta = json.load(open(os.path.join(out, name + ".json"), encoding="utf-8"))
             moved = (np.abs(img - base).max(axis=2) > THRESH).astype(np.uint8) * 255
+            # a few lone pixels far from the plant also move a little (seen 12/13: 3 single pixels for rice on ①). Keep only pixels in
+            # 8 px cells that hold at least 3 moved pixels, or next to such a cell. A thin stem still fills its cells.
+            C = 8; h, w = moved.shape; Hc, Wc = -(-h // C), -(-w // C)
+            pad = np.zeros((Hc * C, Wc * C), bool); pad[:h, :w] = moved > 0
+            keep = pad.reshape(Hc, C, Wc, C).sum(axis=(1, 3)) >= 3; near = keep.copy()
+            near[1:, :] |= keep[:-1, :]; near[:-1, :] |= keep[1:, :]; near[:, 1:] |= keep[:, :-1]; near[:, :-1] |= keep[:, 1:]
+            moved = moved * np.kron(near, np.ones((C, C), bool))[:h, :w].astype(np.uint8)
             m = Image.fromarray(moved).filter(ImageFilter.MaxFilter(2 * GROW + 1)).filter(ImageFilter.GaussianBlur(1.2))
             a = np.asarray(m)
             ys, xs = np.nonzero(a > 8)
@@ -70,7 +77,9 @@ def main():
             x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
             rgba = np.dstack([img[y0:y1, x0:x1].astype(np.uint8), a[y0:y1, x0:x1]])
             fn = f"{name}.webp"
-            Image.fromarray(rgba, "RGBA").save(os.path.join(out, fn), lossless=True, quality=100, method=6)
+            # lossy WebP with a lossless alpha: a third of the lossless size, mean difference under 1/255 once laid on the picture
+            # (checked 12/13), about what the app's JPEG picture already has
+            Image.fromarray(rgba, "RGBA").save(os.path.join(out, fn), quality=92, method=6)
             mine = [p for p in meta["perches"] if p.get("plant") == kid]
             d = min((p["d"] for p in mine), default=None)
             # the garden's own places behind the plant: a bird's body there (about 12 x 16 dots above its feet) would lie on the plant
