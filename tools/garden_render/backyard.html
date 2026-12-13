@@ -243,6 +243,7 @@ for (let z = 3.2; z < 6.9; z += 0.42) for (let x = -1.9; x < 2.1; x += 0.46) { c
 
 const sunW = sunTex.clone().normalize(), elev = Math.asin(Math.max(0.05, sunW.y)), away = new THREE.Vector3(-sunW.x, 0, -sunW.z).normalize();
 const px = v => { const s = v.clone().project(camera); return [(s.x + 1) / 2 * OUT_W, (1 - s.y) / 2 * OUT_H]; };
+window.__shadowOf = w => { const [x, y] = px(w), [sx, sy] = px(w.clone().addScaledVector(away, 0.1 / Math.tan(elev))); return [+(sx - x).toFixed(1), +(sy - y).toFixed(1)]; };   // for plants.js (ground by a planted plant)
 const perchesOut = [];
 for (const c of cands) {
   const [x, y] = px(c.p); if (x < 70 || x > OUT_W - 70 || y < OUT_H * 0.1 || y > OUT_H - 24) continue;
@@ -263,7 +264,11 @@ anchors.squirrel = anchor(L(new THREE.Vector3(FEED[0] + 0.42, 0, FEED[1] + 0.3))
     if (x > 160 && x < 520 && y > OUT_H * 0.12 && (!best || y < best.y)) best = { p: top, y }; }
   if (best) anchors.hawk = anchor(best.p, 3); }
 { const hi = cands.filter(c => c.kind === "branch").map(c => ({ c, s: px(c.p) })).filter(o => o.s[0] > 560 && o.s[0] < OUT_W - 120 && o.s[1] > OUT_H * 0.14).sort((a, b) => a.s[1] - b.s[1])[0];
-  if (hi) anchors.hawk_near = anchor(hi.c.p, 0); }
+  if (hi) anchors.hawk_near = anchor(hi.c.p, 0);
+  // without the shade tree (bigtrees=0) there is no high branch: the hawk comes to the top of a tall evergreen shrub behind the border
+  // (Cooper's hawks wait in cover near feeders), the one highest in the picture on the right half
+  else if (!BIG) { const t = TALL.map(md => ({ p: L(new THREE.Vector3(md.x, md.h + 0.02, md.z)) })).map(o => ({ ...o, s: px(o.p) })).filter(o => o.s[0] > 560 && o.s[0] < OUT_W - 120 && o.s[1] > OUT_H * 0.14).sort((a, b) => a.s[1] - b.s[1])[0];
+    if (t) anchors.hawk_near = anchor(t.p, 0); } }
 const appOut = { w: OUT_W, h: OUT_H, air: "#c4d2dc", perches: perchesOut, anchors };
 log("app perches", perchesOut.length, JSON.stringify(Object.fromEntries(["branch", "feeder", "table", "stump", "shrub", "lawn"].map(k => [k, perchesOut.filter(p => p.kind === k).length]))), "anchors", JSON.stringify(anchors));
 const out = [];
@@ -290,7 +295,8 @@ if (Q.get("style") === "paint") {
   lawn.color = new THREE.Color(Q.get("ground") || "#78a456"); lawn.needsUpdate = true;
   P.paintTextures(m => /stump|picnic|^island_tree_0[12]$/.test(m.name || "") || m === lawn || m === plank || m === postWood || /^feeder_/.test(m.name || "") || /forest_ground/.test(m.map && m.map.image && m.map.image.src || ""), +(Q.get("kuw") || 4));
   // planted plants on the four planting spots (trial, CEO 12/13「植える植物わどこだ」): plants=<id>,<id>,<id>,<id> in spot order ("-" = empty)
-  if (Q.get("plants")) plantSpots({ THREE, world, camera, P, log, spots: [[-2.9, 0.2], [0.9, -1.8], [-0.3, 1.6], [1.05, 4.2]], ids: Q.get("plants"), appOut, W: OUT_W, H: OUT_H });
+  // plantspots=[[x,z],...] puts them elsewhere (the catalogue of all kinds draws each one on the same spot)
+  if (Q.get("plants")) plantSpots({ THREE, world, camera, P, log, spots: Q.get("plantspots") ? JSON.parse(Q.get("plantspots")) : [[-2.9, 0.2], [0.9, -1.8], [-0.3, 1.6], [1.05, 4.2]], ids: Q.get("plants"), appOut, W: OUT_W, H: OUT_H });
 }
 
 // ---------- post: AO, depth of field (focus on the birds' middle distance), gentle bloom, AgX, grade, vignette ----------

@@ -279,6 +279,10 @@ if (APP) {
   for (const p of topsOn(logM, 0.08, 0.32)) cands.push({ p, kind: "log" });
   // only dense bushes hold a bird (the willow-like shrub_02/04 have thin leaves; a bird on top of them floats)
   for (const b of [bushPond]) for (const p of topsOn(b, 0.3, 0.3).sort((a, c) => c.y - a.y).slice(0, 4)) cands.push({ p, kind: "shrub" });
+  // without the big tree (bigtrees=0) the low bush by the pond is where tree birds wait until something is planted: its painted top
+  // (the leaf cards stand about 0.1 m above the scanned bush, which is lower than the 0.3 m the loop above asks for)
+  if (!BIG) { const bb = new THREE.Box3().setFromObject(bushPond), c = bb.getCenter(new THREE.Vector3());
+    for (const [dx, dz] of [[0, 0], [0.16, 0.12], [-0.15, 0.1]]) cands.push({ p: new THREE.Vector3(c.x + dx, bb.max.y + 0.1 - Math.hypot(dx, dz) * 0.4, c.z + dz), kind: "shrub" }); }
   for (const r of [boulder, rockNear]) for (const p of topsOn(r, 0.15, 0.22).sort((a, c) => c.y - a.y).slice(0, 2)) cands.push({ p, kind: "stone" });
   const seen = p => { const top = p.clone().add(new THREE.Vector3(0, 0.12, 0)); rc.set(camW, top.clone().sub(camW).normalize()); const h = rc.intersectObjects(blockers, false)[0]; return !h || h.distance > camW.distanceTo(top) - 0.06; };
   // many places in the tree (CEO 12/06「木の中にとまるポイントが少なすぎ」): wide box incl. outer and lower branches, kept 0.2 m apart
@@ -306,6 +310,7 @@ if (APP) {
   // shadows on flat ground fall away from the sun; give the app that direction in output pixels for a 0.1 m tall bird
   const sunW = sunTex.clone().normalize(), elev = Math.asin(Math.max(0.05, sunW.y)), away = new THREE.Vector3(-sunW.x, 0, -sunW.z).normalize();
   const px = v => { const s = v.clone().project(camera); return [(s.x + 1) / 2 * OUT_W, (1 - s.y) / 2 * OUT_H]; };
+  window.__shadowOf = w => { const [x, y] = px(w), [sx, sy] = px(w.clone().addScaledVector(away, 0.1 / Math.tan(elev))); return [+(sx - x).toFixed(1), +(sy - y).toFixed(1)]; };   // for plants.js (ground by a planted plant)
   const perchesOut = [];
   for (const c of cands) {
     const [x, y] = px(c.p); if (x < 70 || x > OUT_W - 70 || y < OUT_H * 0.1 || y > OUT_H - 24) continue;
@@ -421,7 +426,8 @@ if (Q.get("style") === "paint") {
     // (no white water-lily flowers either: CEO 12/13)
     log("paint: pond pads", pads); }
   // planted plants on the four planting spots (trial, CEO 12/13「植える植物わどこだ」): plants=<id>,<id>,<id>,<id> in spot order ("-" = empty)
-  if (Q.get("plants")) plantSpots({ THREE, world, camera, P, log, spots: [[-1.9, -6.38], [1.58, 1.35], [0.39, -3.69], [-1.3, 4.6]], ids: Q.get("plants"), appOut, W: OUT_W, H: OUT_H });
+  // plantspots=[[x,z],...] puts them elsewhere (the catalogue of all kinds draws each one on the same spot)
+  if (Q.get("plants")) plantSpots({ THREE, world, camera, P, log, spots: Q.get("plantspots") ? JSON.parse(Q.get("plantspots")) : [[-1.9, -6.38], [1.58, 1.35], [0.39, -3.69], [-1.3, 4.6]], ids: Q.get("plants"), appOut, W: OUT_W, H: OUT_H });
 }
 const STY = Q.get("style");
 if (STY === "toon" || STY === "pix" || STY === "anime") {
