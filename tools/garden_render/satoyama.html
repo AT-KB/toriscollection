@@ -18,6 +18,7 @@ import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect
 import { N8AOPostPass } from "n8ao";
 import { computeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
 import { makePainter } from "./paint.js";
+import { plantSpots } from "./plants.js";
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const Q = new URLSearchParams(location.search);
@@ -404,6 +405,8 @@ if (Q.get("style") === "paint") {
       if (!inPond(x, z, -0.2)) continue; const k = 0.14 + P.PR() * 0.08, m = new THREE.Mesh(padGeo, padMat); m.scale.setScalar(k); m.position.set(x, 0.05, z); m.rotation.y = P.PR() * 6.28; m.receiveShadow = true; world.add(m); pads++; }
     // (no white water-lily flowers either: CEO 12/13)
     log("paint: pond pads", pads); }
+  // planted plants on the four planting spots (trial, CEO 12/13「植える植物わどこだ」): plants=<id>,<id>,<id>,<id> in spot order ("-" = empty)
+  if (Q.get("plants")) plantSpots({ THREE, world, camera, P, log, spots: [[-1.9, -6.38], [1.58, 1.35], [0.39, -3.69], [-1.3, 4.6]], ids: Q.get("plants"), appOut, W: OUT_W, H: OUT_H });
 }
 const STY = Q.get("style");
 if (STY === "toon" || STY === "pix" || STY === "anime") {

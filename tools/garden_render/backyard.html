@@ -18,6 +18,7 @@ import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect
 import { N8AOPostPass } from "n8ao";
 import { computeBoundsTree, acceleratedRaycast } from "three-mesh-bvh";
 import { makePainter } from "./paint.js";
+import { plantSpots } from "./plants.js";
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const Q = new URLSearchParams(location.search);
@@ -337,6 +338,8 @@ if (Q.get("style") === "paint") {
     flowers: [] });   // no white clover heads (CEO 12/13「白い草たんぽぽみたいなんいらん」)
   lawn.color = new THREE.Color(Q.get("ground") || "#78a456"); lawn.needsUpdate = true;
   P.paintTextures(m => /stump|picnic|^island_tree_0[12]$/.test(m.name || "") || m === lawn || m === plank || m === postWood || /^feeder_/.test(m.name || "") || /forest_ground/.test(m.map && m.map.image && m.map.image.src || ""), +(Q.get("kuw") || 4));
+  // planted plants on the four planting spots (trial, CEO 12/13「植える植物わどこだ」): plants=<id>,<id>,<id>,<id> in spot order ("-" = empty)
+  if (Q.get("plants")) plantSpots({ THREE, world, camera, P, log, spots: [[-2.9, 0.2], [0.9, -1.8], [-0.3, 1.6], [1.05, 4.2]], ids: Q.get("plants"), appOut, W: OUT_W, H: OUT_H });
 }
 
 // ---------- post: AO, depth of field (focus on the birds' middle distance), gentle bloom, AgX, grade, vignette ----------
