@@ -1,0 +1,648 @@
+<title>Toris 庭の光の試作</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one column. The live garden (same size as the app's scene) is the hero; short notes follow. */
+:root {
+  --bg: #F7FAF2;      /* app kBg */
+  --card: #FFFFFF;
+  --ink: #2F4A2A;     /* app kInk */
+  --sub: #66765F;     /* app kSub, a touch darker for small text */
+  --accent: #3F7A46;
+  --sel: #D8ECC4;     /* app chip selected */
+  --line: #D3DEC4;
+  --warm: #9A5B1E;
+  --f-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121811; --card: #1A2318; --ink: #E2EBD8; --sub: #A3B19C; --accent: #9CCB94;
+    --sel: #2C4427; --line: #2E3C2A; --warm: #E3AC6C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121811; --card: #1A2318; --ink: #E2EBD8; --sub: #A3B19C; --accent: #9CCB94;
+  --sel: #2C4427; --line: #2E3C2A; --warm: #E3AC6C; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.75; }
+.wrap {
+  max-width: 720px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+  display: flex; flex-direction: column; gap: 32px;
+}
+h1, h2 { font-family: var(--f-display); font-weight: 700; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; line-height: 1.35; }
+h2 { font-size: 19px; line-height: 1.4; }
+p { margin: 0; }
+.lede { color: var(--sub); margin-top: 6px; }
+section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.stage { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.scene { width: 100%; max-width: 420px; margin: 0 auto; }
+canvas#garden { display: block; width: 100%; height: 260px; border-radius: 18px; touch-action: manipulation; cursor: pointer; }
+.caption { font-size: 13px; color: var(--sub); text-align: center; min-height: 1.75em; }
+
+.controls { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row > .lab { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--sub); width: 3.5em; flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; flex: 1; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; cursor: pointer; user-select: none;
+}
+.chips label small { font-size: 11px; color: var(--sub); }
+.chips input:checked + label { background: var(--sel); border-color: var(--accent); }
+.chips input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips input:disabled + label { opacity: .45; cursor: default; }
+.mode label { font-weight: 700; padding: 8px 16px; }
+.time { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.time input { width: 100%; accent-color: var(--accent); }
+.readout { font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.readout b { color: var(--ink); font-weight: 700; font-size: 15px; }
+
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.bird { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 4px; min-width: 0; }
+.bird .pair { display: flex; gap: 2px; }
+.bird img { width: 56px; height: 56px; image-rendering: pixelated; }
+.bird span { font-size: 11px; color: var(--sub); text-align: center; line-height: 1.4; }
+@media (max-width: 420px) { .bird img { width: 44px; height: 44px; } }
+
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; letter-spacing: .05em; color: var(--sub); font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+td.n { white-space: nowrap; font-weight: 700; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 8px; border: 1px solid var(--line); white-space: nowrap; }
+.tag.warn { color: var(--warm); border-color: var(--warm); }
+.note { font-size: 13px; color: var(--sub); }
+ol.decide { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>庭の光の試作</h1>
+    <p class="lede">参考の釣りゲームの「本物っぽさ」を、Toris の裏庭に持ち込んだらどう見えるか。アプリと同じ配置・同じ大きさで描いています。鳥はつつくと跳ねます。</p>
+  </header>
+
+  <div class="stage">
+    <div class="scene">
+      <canvas id="garden" role="img" aria-label="Toris の庭の試作。空、家の角、3段の枝の木、植えた植物、枝にとまる4羽の鳥。"></canvas>
+    </div>
+    <p class="caption" id="caption"></p>
+    <div class="controls">
+      <div class="row">
+        <span class="lab">表示</span>
+        <div class="chips mode">
+          <input type="radio" name="mode" id="m-old" value="old"><label for="m-old">現状</label>
+          <input type="radio" name="mode" id="m-new" value="new" checked><label for="m-new">改善案</label>
+        </div>
+      </div>
+      <div class="row">
+        <span class="lab">土地</span>
+        <div class="chips">
+          <input type="radio" name="land" id="l-kyoto" value="kyoto" checked><label for="l-kyoto">京都</label>
+          <input type="radio" name="land" id="l-charlotte" value="charlotte"><label for="l-charlotte">シャーロット</label>
+        </div>
+      </div>
+      <div class="row">
+        <span class="lab">月</span>
+        <div class="chips">
+          <input type="radio" name="month" id="mo-11" value="11" checked><label for="mo-11">11月</label>
+          <input type="radio" name="month" id="mo-7" value="7"><label for="mo-7">7月</label>
+        </div>
+      </div>
+      <div class="row">
+        <span class="lab">時刻</span>
+        <div class="time">
+          <input type="range" id="clock" min="0" max="1430" step="10" value="460" aria-describedby="readout">
+          <span class="readout" id="readout"></span>
+        </div>
+      </div>
+      <div class="row">
+        <span class="lab">効果</span>
+        <div class="chips" id="layers">
+          <input type="checkbox" id="t-sprites" checked><label for="t-sprites">鳥の絵 <small>小</small></label>
+          <input type="checkbox" id="t-light" checked><label for="t-light">空と光 <small>中</small></label>
+          <input type="checkbox" id="t-shadow" checked><label for="t-shadow">影 <small>小</small></label>
+          <input type="checkbox" id="t-komorebi" checked><label for="t-komorebi">木漏れ日 <small>中</small></label>
+          <input type="checkbox" id="t-motion" checked><label for="t-motion">風としぐさ <small>中</small></label>
+          <input type="checkbox" id="t-life" checked><label for="t-life">生き物 <small>要判断</small></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>参考映像の「本物っぽさ」はどこから来るか</h2>
+    <ul>
+      <li><b>形はデフォルメのまま。</b>岩は丸く、人はずんぐりしている。本物なのは<b>光のふるまい</b>で、水が透けて底が見え、水底に光の網が揺れ、水面がきらめき、ボートの影が落ちる。</li>
+      <li><b>いつも何かが少しだけ動いている。</b>波紋、魚の群れ、揺れる水草。</li>
+      <li><b>色の設計。</b>青緑の水の中で、ボート・魚・ヒトデの橙が主役になる。</li>
+    </ul>
+    <p>だから Toris に持ち込むのは<b>「形はかわいいまま、光と空気を本物にする」</b>。原則5(かわいさ)と原則4(生態に誠実)の両方に沿う。光は土地の緯度と季節から計算でき、生き物は食物網にいるものだけを描く。</p>
+  </section>
+
+  <section>
+    <h2>いちばん効くのは鳥の絵</h2>
+    <p>庭の鳥(64px)は、25種が<b>6つの型の色違い</b>になっている。メジロの白い目の輪も、エナガの長い尾も、ショウジョウコウカンチョウの黒い顔もない。図鑑の大きい絵(1024px)はデザインガイドどおり描けているので、<b>それを縮めて庭用にした</b>のが下の段。新しく描いた絵は1枚もない。</p>
+    <div class="strip" id="strip"></div>
+    <p class="note">上が今の庭の絵、下が大きい絵から作った絵。縮めて色数を24色にそろえただけで、手直しはしていない。</p>
+  </section>
+
+  <section>
+    <h2>段階案</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>段階</th><th>中身</th><th>手間</th><th>新しい絵</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1 鳥の絵</td><td>大きい絵が24種ある。道具で一括して64pxにし、目で見て手直しする</td><td>小</td><td>不要</td></tr>
+          <tr><td class="n">2 本物の太陽</td><td>土地の緯度経度(<code>biomes.json</code> にある)と日付・時刻から太陽の高さを計算し、空・色調・星・窓の灯りを変える。通信も位置情報も要らない</td><td>中</td><td>不要</td></tr>
+          <tr><td class="n">3 影と木漏れ日</td><td>足元の影、木の影、その影の中にだけできる丸い光</td><td>小〜中</td><td>不要</td></tr>
+          <tr><td class="n">4 風としぐさ</td><td>葉と植物の揺れ、鳥の小さな上下と向き替え。つつくと跳ねるのは今もある</td><td>中</td><td>不要</td></tr>
+          <tr><td class="n">5 生き物</td><td>食物網にいる虫を、本当に出る季節と時間帯にだけ描く。7月のシャーロットの夜のホタル、7月の京都の昼のアゲハなど</td><td>中</td><td>虫の小さな絵 <span class="tag warn">要判断</span></td></tr>
+          <tr><td class="n">6 背景をドット絵に</td><td>円と四角の木、絵文字の植物を、鳥と同じドット絵に描き直す。画風が1つにそろう</td><td>大</td><td>要</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">1〜4 は今の庭と同じ道具(Flutter の Canvas)で描ける。この試作もブラウザの Canvas の基本機能(グラデーション・合成・円と多角形)だけで描いている。</p>
+  </section>
+
+  <section>
+    <h2>やらないこと</h2>
+    <ul>
+      <li><b>3D にすること。</b>参考映像は 3D。Flutter の 3D はまだ実験段階で、ドット絵の鳥と画風がぶつかる。電池とアプリの大きさにも響く。</li>
+      <li><b>raea をそのまま使うこと。</b>TypeScript で書いて、パソコン向けのソフトとして書き出す道具(ライセンスは FSL-1.1-ALv2)。Flutter の Android アプリには組み込めない。持ち込めるのは技法だけ。</li>
+      <li><b>水の表現。</b>参考映像の主役だが、庭に水場はない。水浴び場は広告で置く道具なので、それを綺麗に描くと「癒しが広告の向こう」に見えかねない(原則3)。2026年の方針でも、水浴びの作り込みは見送っている。</li>
+      <li><b>宣伝用の映像だけ綺麗にすること。</b>アプリに無い絵を宣伝で見せない。アプリが綺麗になってから撮る。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>途中で見つかったこと</h2>
+    <ul>
+      <li>虫の適温の判定は、適温から外れても点がゆっくりしか下がらない。そのため、食べる植物を植えていれば<b>1月の京都(8°C)でも、アブラゼミ・カブトムシ・シオカラトンボが食物網に入る</b>(適合度 0.14〜0.24、入る線は 0.1)。庭の「Insects」の欄にも出る。虫を絵にするなら、先に「成虫が出る月」のデータが要る。この試作では本当の時期でだけ描いている。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>決めてほしいこと</h2>
+    <ol class="decide">
+      <li><b>段階1(鳥の絵)を進めてよいか。</b>庭の見た目が変わるので、ストアのスクショも撮り直しになる。</li>
+      <li><b>空は「自分の時計」か「土地の時計」か。</b>京都を選んだ日本の人なら同じ。シャーロットを選んだ日本の人に、昼にシャーロットの夜を見せるかどうか。おすすめは自分の時計(目覚ましや夜のラジオと同じ一日になる)。</li>
+      <li><b>生き物(段階5)をやるか。</b>やるなら、先に虫の活動期のデータを足す。</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+"use strict";
+const SPR = __SPRITES__;
+const NAMES = __NAMES__;
+
+const H = 260, GROUND = 0.76, TRUNK_X = 0.55;
+const SPECS = [ // far -> near, same numbers as tree_scene.dart kTreeSpecs
+  { d: "b3", top: 30, half: 26, trunkW: 14, branchH: 6, canopy: 78, op: 0.70 },
+  { d: "b2", top: 44, half: 30, trunkW: 19, branchH: 9, canopy: 102, op: 0.86 },
+  { d: "b1", top: 58, half: 34, trunkW: 26, branchH: 12, canopy: 130, op: 1.00 },
+];
+const LANDS = {
+  kyoto: { lat: 35.0, lon: 135.8, utc: { 11: 9, 7: 9 },
+    birds: [["mejiro", "b1"], ["suzume", "b1"], ["enaga", "b2"], ["shijukara", "b3"]],
+    plants: ["🌸", "🍁", "🌳", "🌺"] },
+  charlotte: { lat: 35.2, lon: -80.8, utc: { 11: -5, 7: -4 },
+    birds: [["northern_cardinal", "b1"], ["carolina_wren", "b1"], ["blue_jay", "b2"], ["tufted_titmouse", "b3"]],
+    plants: ["🟣", "🌲", "🍁", "🌸"] },
+};
+const JIT = { mejiro: .35, suzume: .6, enaga: .5, shijukara: .4, northern_cardinal: .3, carolina_wren: .65, blue_jay: .5, tufted_titmouse: .45 };
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => a.map((v, i) => Math.round(lerp(v, b[i], t)));
+const rgba = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function keyed(keys, x) {
+  if (x <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) {
+    if (x <= keys[i][0]) {
+      const t = (x - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]);
+      return keys[i].slice(1).map((v, j) => v.map((c, k) => lerp(keys[i - 1][j + 1][k], c, t)));
+    }
+  }
+  return keys[keys.length - 1].slice(1);
+}
+
+// Sky (top, horizon) and the colour cast laid over the ground, keyed by sun elevation in degrees.
+const SKY = [
+  [-18, hex("#0b1026"), hex("#17203d")],
+  [-10, hex("#121c3d"), hex("#2a345f")],
+  [-5, hex("#27366b"), hex("#6a5e8d")],
+  [-1, hex("#47598f"), hex("#e29a7b")],
+  [3, hex("#7095c4"), hex("#f2c48f")],
+  [10, hex("#9cc3e4"), hex("#f0e0bf")],
+  [25, hex("#c3dff0"), hex("#eef4e2")],
+  [70, hex("#bcdaf0"), hex("#eaf3e6")],
+];
+const TINT = [
+  [-18, [14, 22, 62, .64]],
+  [-8, [28, 34, 88, .55]],
+  [-3, [88, 58, 120, .34]],
+  [1, [232, 118, 78, .22]],
+  [6, [255, 168, 88, .14]],
+  [15, [255, 220, 170, .05]],
+  [30, [255, 255, 255, 0]],
+];
+const OLD = { sky: hex("#E3EFF4"), skyLow: hex("#F2F6E8"), lawn: "#8FB56A", lawnDark: "#83AA61", house: "#E9E2D5", roof: "#9A7F6A", leaf: hex("#9CBF8A"), branch: hex("#7A6A55") };
+const LEAF = hex("#7FAE6C"), LEAF_D = hex("#5A8B52"), LEAF_L = hex("#B4D68E"), BARK = hex("#76644F"), BARK_L = hex("#9A8468");
+
+function sunAt(land, month, clockMin) {
+  const N = month === 11 ? 333 : 196, r = Math.PI / 180;           // 11/29, 7/15
+  const decl = -23.44 * Math.cos(2 * Math.PI / 365 * (N + 10));
+  const B = 2 * Math.PI * (N - 81) / 364;
+  const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const tc = 4 * (land.lon - 15 * land.utc[month]) + eot;          // minutes
+  const hra = 15 * (clockMin / 60 + tc / 60 - 12);
+  const phi = land.lat * r, d = decl * r;
+  const el = Math.asin(Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(hra * r)) / r;
+  const cosH0 = (Math.sin(-0.833 * r) - Math.sin(phi) * Math.sin(d)) / (Math.cos(phi) * Math.cos(d));
+  const h0 = Math.acos(clamp(cosH0, -1, 1)) / r;
+  return { el, hra, h0, rise: (12 - h0 / 15 - tc / 60) * 60, set: (12 + h0 / 15 - tc / 60) * 60 };
+}
+
+// ---------- canvas setup ----------
+const cv = document.getElementById("garden");
+const ctx = cv.getContext("2d");
+const world = document.createElement("canvas"), wctx = world.getContext("2d");
+const birdsL = document.createElement("canvas"), bctx = birdsL.getContext("2d");
+let W = 360, DPR = 1;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  W = Math.round(cv.getBoundingClientRect().width) || 360;
+  for (const c of [cv, world, birdsL]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  draw(performance.now(), true);
+}
+
+const IMG = {};
+for (const [id, v] of Object.entries(SPR)) {
+  IMG[id] = {};
+  for (const k of ["new", "old"]) { const im = new Image(); im.onload = () => draw(performance.now(), true); im.src = v[k]; IMG[id][k] = im; }
+}
+
+// ---------- state ----------
+const $ = id => document.getElementById(id);
+function S() {
+  const q = n => document.querySelector(`input[name="${n}"]:checked`).value;
+  const mode = q("mode"), on = id => mode === "new" && $(id).checked;
+  return { mode, land: q("land"), month: +q("month"), clock: +$("clock").value,
+    sprites: on("t-sprites"), light: on("t-light"), shadow: on("t-shadow"), komorebi: on("t-komorebi"), motion: on("t-motion"), life: on("t-life") };
+}
+const birdState = {};   // id -> {flip, flipAt, bobAt, hopAt}
+function bs(id, t) {
+  if (!birdState[id]) birdState[id] = { flip: false, flipAt: t + 3 + Math.random() * 6, bobAt: t + Math.random() * 3, hopAt: -9 };
+  return birdState[id];
+}
+
+// Stars and spots are fixed so the scene does not shimmer between frames.
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const R1 = rng(7), STARS = Array.from({ length: 40 }, () => [R1(), R1() * 0.62, R1() * 6.28, 0.6 + R1() * 1.4, R1() < .25 ? 2 : 1]);
+const R2 = rng(11), SPOTS = Array.from({ length: 18 }, () => { const a = R2() * 6.28, m = Math.sqrt(R2()); return [Math.cos(a) * m, Math.sin(a) * m, 3.5 + R2() * 5, R2() * 6.28]; });
+const R3 = rng(23), FLIES = Array.from({ length: 12 }, () => [0.22 + R3() * 0.74, R3(), R3() * 6.28, R3() * 5.6]);
+const BLOBS = [[0, 0, .6], [-.44, .12, .48], [.44, .12, .48], [-.26, -.34, .46], [.26, -.34, .46], [0, -.5, .4], [-.58, -.12, .36], [.58, -.12, .36]];
+
+function placeBirds(list, w) {
+  const mates = list.map(b => b[0]).slice().sort();
+  return list.map(([id, d]) => {
+    const s = SPECS.find(x => x.d === d), size = 34 * (s.op * 0.5 + 0.6);
+    const trunk = TRUNK_X * w, reach = s.half / 100 * w, half = s.trunkW / 2;
+    const seg = [[trunk - reach, trunk - half], [trunk + half, trunk + reach]];
+    const usable = (seg[0][1] - seg[0][0]) + (seg[1][1] - seg[1][0]) - size;
+    const seat = usable / mates.length, slot = mates.indexOf(id), room = clamp(seat - size, 0, seat);
+    let off = clamp(seat * slot + (room > 0 ? (JIT[id] ?? .5) * room : 0), 0, usable > 0 ? usable : 0);
+    const leftRoom = seg[0][1] - seg[0][0];
+    const left = off < leftRoom ? seg[0][0] + off : seg[1][0] + (off - leftRoom);
+    return { id, s, size, x: clamp(left, 0, w - size), y: s.top / 100 * H - size + s.branchH };
+  });
+}
+function plantSpots(n, w) {
+  const icon = 30, ground = GROUND * H, from = w * 0.20, to = w - icon * 1.4;
+  const span = clamp(to - from - icon, 0, w), step = n === 1 ? 0 : span / (n - 1);
+  return Array.from({ length: n }, (_, i) => {
+    const stem = 20 + (i % 3) * 7;
+    const base = ground + (H - ground) * (i % 2 === 0 ? 0.10 : 0.46) - icon * 0.2 + 36; // foot of the stem
+    return { x: from + step * i + icon / 2, base, stem };
+  });
+}
+
+// ---------- drawing: the app as it is today ----------
+function drawOld(g, w, st, land) {
+  const ground = GROUND * H;
+  const sky = g.createLinearGradient(0, 0, 0, ground);
+  sky.addColorStop(0, rgba(OLD.sky)); sky.addColorStop(1, rgba(OLD.skyLow));
+  g.fillStyle = sky; g.fillRect(0, 0, w, ground);
+  drawHouse(g, w, null);
+  g.fillStyle = OLD.lawn; g.fillRect(0, ground, w, H - ground);
+  g.fillStyle = OLD.lawnDark;
+  for (let i = 0; i < 3; i++) g.fillRect(0, ground + (H - ground) * (i * 2 + 1) / 6, w, (H - ground) / 12);
+  const tx = TRUNK_X * w;
+  for (const s of SPECS) {
+    const top = s.top / 100 * H;
+    g.fillStyle = rgba(OLD.leaf, s.op * 0.9);
+    g.beginPath(); g.arc(tx, top - s.canopy * 0.30, s.canopy / 2, 0, 7); g.fill();
+    g.fillStyle = rgba(OLD.branch, s.op);
+    for (const [a, b] of [[tx - s.half / 100 * w, tx - s.trunkW / 2], [tx + s.trunkW / 2, tx + s.half / 100 * w]]) rrect(g, a, top, b - a, s.branchH, s.branchH / 2);
+    g.fillRect(tx - s.trunkW / 2, top, s.trunkW, ground - top);
+  }
+  drawPlants(g, w, land, 0, false);
+  g.imageSmoothingEnabled = false;
+  for (const b of placeBirds(land.birds, w)) {
+    const im = IMG[b.id].old; if (!im.complete) continue;
+    g.globalAlpha = b.s.op; g.drawImage(im, b.x, b.y, b.size, b.size); g.globalAlpha = 1;
+  }
+}
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); }
+function drawHouse(g, w, wallLit) {
+  const houseW = w * 0.15, eaves = H * 0.08, ground = GROUND * H;
+  g.fillStyle = wallLit || OLD.house; g.fillRect(0, eaves, houseW, ground - eaves);
+  g.fillStyle = OLD.roof; g.fillRect(0, eaves, houseW, H * 0.035);
+  const win = [houseW * 0.24, eaves + H * 0.09, houseW * 0.52, H * 0.12];
+  g.fillStyle = "#C6D6DA"; rrect(g, win[0], win[1], win[2], win[3], 2);
+  g.strokeStyle = wallLit || OLD.house; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(win[0] + win[2] / 2, win[1]); g.lineTo(win[0] + win[2] / 2, win[1] + win[3]); g.stroke();
+  return win;
+}
+function drawPlants(g, w, land, t, sway) {
+  const spots = plantSpots(land.plants.length, w);
+  g.textAlign = "center"; g.textBaseline = "bottom";
+  g.font = '30px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  spots.forEach((p, i) => {
+    g.save(); g.translate(p.x, p.base);
+    if (sway) g.rotate(Math.sin(t * 1.3 + i * 1.7) * 0.05);
+    g.fillStyle = "#3F6B2E"; rrect(g, -2, -p.stem, 4, p.stem, 2);
+    g.fillText(land.plants[i], 0, -p.stem + 4);
+    g.restore();
+  });
+}
+
+// ---------- drawing: the proposal ----------
+function drawNew(t, st, land) {
+  const w = W, ground = GROUND * H, tx = TRUNK_X * w;
+  const sun = sunAt(land, st.month, st.clock);
+  const el = st.light ? sun.el : 35;                 // without "空と光" the day stays at noon
+  const [skyT, skyB] = st.light ? keyed(SKY, el).map(c => c.map(Math.round)) : [OLD.sky, OLD.skyLow];
+  const [tint] = st.light ? keyed(TINT, el) : [[255, 255, 255, 0]];
+  const night = clamp((-el - 1) / 6, 0, 1);
+  const sunSide = !st.light ? -1 : (sun.hra < 0 ? -1 : 1);   // -1: sun on the left (east)
+  const sunLit = clamp((el - 0.5) / 8, 0, 1);
+  const sx = w * (0.5 + 0.44 * clamp(sun.hra / sun.h0, -1.1, 1.1)), sy = ground - clamp(el / 60, -0.2, 1) * ground * 0.9;
+
+  // sky
+  const g = ctx;
+  const sky = g.createLinearGradient(0, 0, 0, ground);
+  sky.addColorStop(0, rgba(skyT)); sky.addColorStop(1, rgba(skyB));
+  g.fillStyle = sky; g.fillRect(0, 0, w, ground);
+  if (st.light && night > 0) {
+    for (const [u, v, ph, sp, sz] of STARS) {
+      g.fillStyle = `rgba(255,250,230,${(night * (0.55 + 0.45 * Math.sin(t * sp + ph))).toFixed(3)})`;
+      g.fillRect(Math.round(u * w), Math.round(v * ground), sz, sz);
+    }
+    g.fillStyle = `rgba(244,241,222,${night})`; g.beginPath(); g.arc(w * 0.80, H * 0.15, 7, 0, 7); g.fill();
+    g.fillStyle = rgba(skyT); g.beginPath(); g.arc(w * 0.80 + 3.2, H * 0.15 - 1.5, 6.4, 0, 7); g.fill();
+  }
+  if (st.light && el > -6) {
+    const a = clamp((el + 6) / 10, 0, 1) * 0.55;
+    const glow = g.createRadialGradient(sx, sy, 0, sx, sy, 80);
+    glow.addColorStop(0, `rgba(255,238,185,${a})`); glow.addColorStop(1, "rgba(255,238,185,0)");
+    g.fillStyle = glow; g.fillRect(0, 0, w, ground);
+    if (el > -0.5) { g.fillStyle = "#FFF4D2"; g.beginPath(); g.arc(sx, sy, 8, 0, 7); g.fill(); }
+  }
+
+  // world layer: everything that receives light
+  const v = wctx; v.setTransform(DPR, 0, 0, DPR, 0, 0); v.clearRect(0, 0, w, H);
+  if (st.light) {   // far tree line, tinted toward the sky (aerial perspective)
+    v.fillStyle = rgba(mix(skyB, [79, 107, 69], 0.42));
+    v.beginPath(); v.moveTo(0, ground + 1);
+    for (let x = 0; x <= w + 6; x += 6) v.lineTo(x, ground - (17 + 7 * Math.sin(x * .045) + 5 * Math.sin(x * .11 + 1.3) + 3 * Math.sin(x * .23 + .5)));
+    v.lineTo(w, ground + 1); v.closePath(); v.fill();
+  }
+  const win = drawHouse(v, w, st.light ? "#ECE3D2" : null);
+  const lawn = v.createLinearGradient(0, ground, 0, H);
+  lawn.addColorStop(0, rgba(st.light ? mix([150, 190, 112], skyB, 0.18) : hex("#8FB56A")));
+  lawn.addColorStop(1, st.light ? "#77A158" : "#8FB56A");
+  v.fillStyle = lawn; v.fillRect(0, ground, w, H - ground);
+  v.fillStyle = "rgba(70,110,50,0.13)";
+  for (let i = 0; i < 3; i++) v.fillRect(0, ground + (H - ground) * (i * 2 + 1) / 6, w, (H - ground) / 12);
+
+  // ground shadows
+  const L = clamp(1 / Math.tan(Math.max(el, 3) * Math.PI / 180), 0.3, 6), dir = -sunSide;
+  const pool = { x: tx + dir * Math.min(L * 26, 110), y: ground + (H - ground) * 0.34, rx: 92 + Math.min(L * 16, 60), ry: 15 };
+  const plants = plantSpots(land.plants.length, w);
+  if (st.shadow && sunLit > 0) {
+    const si = 0.32 * sunLit;
+    v.save(); v.translate(pool.x, pool.y); v.scale(1, pool.ry / pool.rx);
+    const pg = v.createRadialGradient(0, 0, 0, 0, 0, pool.rx);
+    pg.addColorStop(0, `rgba(28,48,22,${si})`); pg.addColorStop(0.7, `rgba(28,48,22,${si * 0.75})`); pg.addColorStop(1, "rgba(28,48,22,0)");
+    v.fillStyle = pg; v.beginPath(); v.arc(0, 0, pool.rx, 0, 7); v.fill(); v.restore();
+    const len = clamp(L * 55, 18, 210), tw = SPECS[2].trunkW;
+    v.fillStyle = `rgba(28,48,22,${si * 0.9})`;
+    v.beginPath(); v.moveTo(tx - tw / 2, ground + 2); v.lineTo(tx + tw / 2, ground + 2);
+    v.lineTo(tx + dir * len + tw * 0.3, ground + 8); v.lineTo(tx + dir * len - tw * 0.3, ground + 8); v.closePath(); v.fill();
+    for (const p of plants) {
+      v.save(); v.translate(p.x + dir * Math.min(L * 9, 34), p.base); v.scale(1, 0.24);
+      const r = 9 + Math.min(L * 7, 26);
+      v.fillStyle = `rgba(28,48,22,${si * 0.9})`; v.beginPath(); v.arc(0, 0, r, 0, 7); v.fill(); v.restore();
+    }
+  }
+
+  // tree, far tier first
+  SPECS.forEach((s, ti) => {
+    const top = s.top / 100 * H, cy = top - s.canopy * 0.30, Rr = s.canopy / 2;
+    const atm = st.light ? (1 - s.op) * 0.9 : 0;
+    const base = mix(LEAF, skyB, atm), dark = mix(LEAF_D, skyB, atm), lite = mix(LEAF_L, skyB, atm);
+    const hl = st.light && el < 0 ? 0 : sunSide;   // at night the light comes from straight above
+    BLOBS.forEach(([ox, oy, rr], i) => {
+      const wind = st.motion ? Math.sin(t * 0.9 + i * 1.3 + ti) * (1.2 + ti * 0.3) : 0;
+      const bx = tx + ox * Rr + wind, by = cy + oy * Rr, r = rr * Rr;
+      v.fillStyle = rgba(dark); v.beginPath(); v.arc(bx, by, r, 0, 7); v.fill();
+      v.save(); v.beginPath(); v.arc(bx, by, r, 0, 7); v.clip();
+      v.fillStyle = rgba(base); v.beginPath(); v.arc(bx + hl * r * 0.28, by - r * 0.3, r * 0.86, 0, 7); v.fill();
+      v.fillStyle = rgba(lite, 0.55 + 0.45 * (st.light ? sunLit : 1)); v.beginPath(); v.arc(bx + hl * r * 0.46, by - r * 0.48, r * 0.42, 0, 7); v.fill();
+      v.restore();
+    });
+    const bark = mix(BARK, skyB, atm), barkL = mix(BARK_L, skyB, atm);
+    for (const [a, b] of [[tx - s.half / 100 * w, tx - s.trunkW / 2], [tx + s.trunkW / 2, tx + s.half / 100 * w]]) {
+      v.fillStyle = rgba(bark); rrect(v, a, top, b - a, s.branchH, s.branchH / 2);
+      v.fillStyle = rgba(barkL, 0.9); v.fillRect(a + s.branchH / 2, top, b - a - s.branchH, Math.max(1.5, s.branchH * 0.22));
+    }
+    const tg = v.createLinearGradient(tx - s.trunkW / 2, 0, tx + s.trunkW / 2, 0);
+    tg.addColorStop(0, rgba(sunSide < 0 ? barkL : bark)); tg.addColorStop(1, rgba(sunSide < 0 ? bark : barkL));
+    v.fillStyle = tg; v.fillRect(tx - s.trunkW / 2, top, s.trunkW, ground - top);
+  });
+
+  drawPlants(v, w, land, t, st.motion);
+
+  // dappled light: round images of the sun, only inside the tree's shadow
+  if (st.komorebi && sunLit > 0) {
+    const k = clamp((el - 3) / 10, 0, 1);
+    v.save(); v.globalCompositeOperation = "source-atop";
+    SPOTS.forEach(([u, q, r, ph], i) => {
+      const drift = st.motion ? Math.sin(t * 0.55 + ph) * 2.5 : 0;
+      const x = pool.x + u * pool.rx * 0.82 + drift, y = pool.y + q * pool.ry * 0.85;
+      v.save(); v.translate(x, y); v.scale(1, 0.42);
+      const sg = v.createRadialGradient(0, 0, 0, 0, 0, r);
+      sg.addColorStop(0, `rgba(255,246,205,${0.62 * k})`); sg.addColorStop(1, "rgba(255,246,205,0)");
+      v.fillStyle = sg; v.beginPath(); v.arc(0, 0, r, 0, 7); v.fill(); v.restore();
+    });
+    v.restore();
+  }
+  if (tint[3] > 0) { v.save(); v.globalCompositeOperation = "source-atop"; v.fillStyle = rgba(tint, tint[3]); v.fillRect(0, 0, w, H); v.restore(); }
+
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(world, 0, 0); ctx.restore();
+
+  // light shafts through the crown when the sun is low
+  if (st.komorebi && st.light && el > 1 && el < 22) {
+    const a = 0.09 * (1 - Math.abs(el - 9) / 13);
+    const cy = SPECS[2].top / 100 * H - SPECS[2].canopy * 0.3;
+    const ang = Math.max(el, 24) * Math.PI / 180, dx = dir * Math.cos(ang), dy = Math.sin(ang);  // away from the sun, downward
+    g.save(); g.globalCompositeOperation = "screen";
+    for (const off of [-38, 4, 36]) {
+      const x0 = tx + off, y0 = cy + 10, len = (H - y0) / dy;
+      const x1 = x0 + dx * len, y1 = y0 + dy * len;
+      const lg = g.createLinearGradient(x0, y0, x1, y1);
+      lg.addColorStop(0, `rgba(255,232,170,${a})`); lg.addColorStop(1, "rgba(255,232,170,0)");
+      g.fillStyle = lg; g.beginPath(); g.moveTo(x0 - 3, y0); g.lineTo(x0 + 3, y0); g.lineTo(x1 + 12, y1); g.lineTo(x1 - 12, y1); g.closePath(); g.fill();
+    }
+    g.restore();
+  }
+
+  // birds: own layer, so the night cast is lighter on them (plumage stays readable)
+  const b = bctx; b.setTransform(DPR, 0, 0, DPR, 0, 0); b.clearRect(0, 0, w, H); b.imageSmoothingEnabled = false;
+  for (const p of placeBirds(land.birds, w)) {
+    const im = IMG[p.id][st.sprites ? "new" : "old"]; if (!im.complete) continue;
+    const s = bs(p.id, t);
+    if (st.motion) {
+      if (t > s.flipAt) { s.flip = !s.flip; s.flipAt = t + 5 + Math.random() * 8; }
+      if (t > s.bobAt + 0.22) s.bobAt = t + 1.6 + Math.random() * 2.6;
+    }
+    const bob = st.motion && t > s.bobAt && t < s.bobAt + 0.22 ? -1.5 : 0;
+    const hp = clamp((t - s.hopAt) / 0.45, 0, 1), hop = hp > 0 && hp < 1 ? -Math.sin(Math.PI * hp) * 12 : 0;
+    const y = p.y + bob + hop;
+    if (st.shadow) {
+      b.fillStyle = `rgba(40,30,20,${hop ? 0.14 : 0.28})`;
+      b.beginPath(); b.ellipse(p.x + p.size / 2, p.y + p.size - p.s.branchH * 0.4 + 1, p.size * 0.26, 2.2, 0, 0, 7); b.fill();
+    }
+    b.save();
+    if (st.motion && s.flip) { b.translate(p.x + p.size, y); b.scale(-1, 1); b.drawImage(im, 0, 0, p.size, p.size); }
+    else b.drawImage(im, p.x, y, p.size, p.size);
+    b.restore();
+    const atm = st.light ? (1 - p.s.op) * 0.9 : 0;
+    if (atm > 0) { b.save(); b.globalCompositeOperation = "source-atop"; b.fillStyle = rgba(skyB, atm); b.fillRect(p.x - 2, y - 2, p.size + 4, p.size + 4); b.restore(); }
+  }
+  if (tint[3] > 0) { b.save(); b.globalCompositeOperation = "source-atop"; b.fillStyle = rgba(tint, tint[3] * 0.55); b.fillRect(0, 0, w, H); b.restore(); }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(birdsL, 0, 0); ctx.restore();
+
+  // things that give off their own light, drawn after the colour cast
+  if (st.light && el < -2) {
+    const on = clamp((-el - 2) / 4, 0, 1);
+    g.fillStyle = `rgba(255,214,130,${on})`; rrect(g, win[0], win[1], win[2], win[3], 2);
+    g.strokeStyle = `rgba(150,110,70,${on})`; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(win[0] + win[2] / 2, win[1]); g.lineTo(win[0] + win[2] / 2, win[1] + win[3]); g.stroke();
+    const cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2;
+    const wg = g.createRadialGradient(cx, cy, 2, cx, cy, 46);
+    wg.addColorStop(0, `rgba(255,200,110,${0.35 * on})`); wg.addColorStop(1, "rgba(255,200,110,0)");
+    g.save(); g.globalCompositeOperation = "screen"; g.fillStyle = wg; g.fillRect(0, 0, w * 0.4, H); g.restore();
+  }
+  lifeNow = "";
+  if (st.life && st.month === 7 && st.land === "charlotte" && el < -1) {
+    lifeNow = "fireflies";
+    const on = clamp((-el - 1) / 4, 0, 1);
+    g.save(); g.globalCompositeOperation = "screen";
+    for (const [u, q, ph, off] of FLIES) {
+      const bx = u * w + Math.sin(t * 0.25 + ph) * 10, by = ground - 70 + q * (H - ground + 58) + Math.cos(t * 0.21 + ph * 1.7) * 6;
+      const p = ((t + off) % 5.6) / 5.6; if (p > 0.11) continue;
+      const qq = p / 0.11, env = Math.sin(Math.PI * qq) * on;
+      const x = bx + qq * 4, y = by + (qq < 0.3 ? qq / 0.3 * 3 : 3 - (qq - 0.3) / 0.7 * 11);   // dip, then rise: the "J"
+      const fg = g.createRadialGradient(x, y, 0, x, y, 10);
+      fg.addColorStop(0, `rgba(232,255,150,${0.95 * env})`); fg.addColorStop(1, "rgba(190,255,90,0)");
+      g.fillStyle = fg; g.fillRect(x - 10, y - 10, 20, 20);
+      g.fillStyle = `rgba(250,255,215,${env})`; g.fillRect(x - 1, y - 1, 2, 2);
+    }
+    g.restore();
+  }
+  if (st.life && st.month === 7 && st.land === "kyoto" && el > 6) {
+    lifeNow = "swallowtail";
+    for (let i = 0; i < 2; i++) {
+      const x = w * (0.58 + 0.26 * Math.sin(t * 0.37 + i * 2.1)), y = ground - 22 + 16 * Math.sin(t * 0.53 + i * 1.4);
+      const f = 0.25 + 0.75 * Math.abs(Math.sin(t * 9 + i));
+      g.save(); g.translate(x, y); g.scale(f, 1);
+      g.fillStyle = "#F0CF4A"; g.strokeStyle = "#2A2A26"; g.lineWidth = 1;
+      for (const sgn of [-1, 1]) {
+        g.beginPath(); g.ellipse(sgn * 4, -2, 4.2, 3.4, 0, 0, 7); g.fill(); g.stroke();
+        g.beginPath(); g.ellipse(sgn * 3.2, 3, 2.8, 2.6, 0, 0, 7); g.fill(); g.stroke();
+      }
+      g.restore();
+      g.fillStyle = "#2A2A26"; g.fillRect(x - 0.75, y - 4, 1.5, 9);
+    }
+  }
+  return sun;
+}
+
+// ---------- loop ----------
+let lifeNow = "", last = 0;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+function fmt(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; }
+function draw(now, force) {
+  if (!force && now - last < 33) return;
+  last = now;
+  const t = reduce.matches ? 0 : now / 1000;
+  const st = S(), land = LANDS[st.land];
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  let sun;
+  if (st.mode === "old") { drawOld(ctx, W, st, land); sun = sunAt(land, st.month, st.clock); lifeNow = ""; }
+  else sun = drawNew(t, st, land);
+  $("readout").innerHTML = `<b>${fmt(st.clock)}</b>  日の出 ${fmt(sun.rise)} ・ 日の入 ${fmt(sun.set)} ・ 太陽 ${Math.round(sun.el)}°`;
+  $("caption").textContent = caption(st, sun);
+}
+function caption(st, sun) {
+  if (st.mode === "old") return "今のアプリの庭。空は一日中同じ色で、影はなく、奥の鳥は半透明。";
+  if (!st.life) return "";
+  if (lifeNow === "fireflies") return "アメリカホタル。テーダマツとアメリカハナノキの食物網にいて、7月の日没後だけ光る。光りながら沈んで上がる「J」の軌跡。";
+  if (lifeNow === "swallowtail") return "アゲハチョウ。サクラを食べる虫として食物網にいる。7月の昼だけ飛ぶ。";
+  if (st.month === 11) return "11月はホタルもアゲハも成虫の時期の外なので、何も描かない。";
+  return st.land === "charlotte" ? "7月のシャーロットは、日が沈むとホタルが出る。" : "7月の京都は、昼にアゲハが飛ぶ。";
+}
+function loop(now) { draw(now, false); if (!reduce.matches) requestAnimationFrame(loop); }
+
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => {
+  const old = document.querySelector('input[name="mode"]:checked').value === "old";
+  document.querySelectorAll("#layers input").forEach(x => x.disabled = old);
+  draw(performance.now(), true);
+}));
+cv.addEventListener("pointerdown", e => {
+  const st = S(); if (st.mode === "old") return;
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = performance.now() / 1000;
+  for (const p of placeBirds(LANDS[st.land].birds, W)) {
+    if (x >= p.x - 4 && x <= p.x + p.size + 4 && y >= p.y - 4 && y <= p.y + p.size + 4) { bs(p.id, t).hopAt = t; break; }
+  }
+  if (reduce.matches) draw(performance.now(), true);
+});
+
+// strip of old vs new sprites
+const strip = $("strip");
+for (const id of ["mejiro", "enaga", "shijukara", "suzume", "northern_cardinal", "blue_jay", "carolina_wren", "tufted_titmouse"]) {
+  const d = document.createElement("div"); d.className = "bird";
+  d.innerHTML = `<img alt="${NAMES[id]}(今の絵)" src="${SPR[id].old}"><img alt="${NAMES[id]}(大きい絵から作った絵)" src="${SPR[id].new}"><span>${NAMES[id]}</span>`;
+  strip.appendChild(d);
+}
+
+window.addEventListener("resize", resize);
+resize();
+requestAnimationFrame(loop);
+</script>

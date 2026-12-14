@@ -1,0 +1,4752 @@
+{
+ "about": [
+  "鳥と植物のつながり(toris_collection/data.py の BIRDS[*].eats_plants)の出典。1組 = links の1件。",
+  "data.py と1対1であること・段階 C が0件であること・植物を食べる鳥がみな1組以上を持つことを、tools/bird_plant_links.py が見る(監査 tools/migration_audit.py と pytest から呼ぶ)。",
+  "決まり: docs/team/proposals/2026-12-02_鳥と植物のつながり_直し方.md。元の明細: docs/team/audit/2026-11-30_鳥と植物のつながり/(classified.json・文献の裏取り_2026-12-02.md)。",
+  "GloBI の citations は監査の明細のまま(長い出典名は先頭60字で切れている)。"
+ ],
+ "grades": {
+  "1": "GloBI に、種まで一致する「食べる」記録(eats / preysOn)",
+  "2": "GloBI に、属・科のレベルの「食べる」記録。文献で同じ属の植物を食べる記録(元は B。from_grade: \"B\")もここ",
+  "A": "文献で裏が取れた(蜜を吸うのも「食べる」に入れる)",
+  "B": "近い記録だけ。データには入れない(同じ属の記録なら 2 に上げる)",
+  "C": "文献でも見つからない。データには入れない(監査のラチェット 0)"
+ },
+ "fields": {
+  "bird / plant": "data.py の id",
+  "grade": "1 / 2 / A(データに入れてよいのはこの3つだけ)",
+  "relation": "eats(食べる)/ nectar(蜜)",
+  "part": "fruit(実)/ seed(種)/ nectar(蜜)/ bud(芽)/ null(分からない)。GloBI の組は記録の部位でいちばん多いもの(空欄は数えない)",
+  "sources": "出典。kind=globi は GloBI の記録のかたまり(whole=true が段階の根拠。false は絞り込み検索の補足)、kind=literature は文献",
+  "checked": "確かめた日(出典ごとの checked のいちばん新しい日)",
+  "replaces": "差し替えのとき、代わりに外した植物"
+ },
+ "reuse_baseline": 8,
+ "reuse_note": "同じ鳥で GloBI の根拠(属・科の記録)がそっくり同じ組の数。監査の規則「同じ記録を複数の組の根拠に使い回さない」を数えたもの。増えたら落ちる(ラチェット)。いま: hibari: rice, susuki / isohiyodori: sakura, ume / shime: sakura, ume / uso: sakura, ume",
+ "plant_eaters": [
+  "shijukara",
+  "suzume",
+  "mejiro",
+  "hiyodori",
+  "yamagara",
+  "ikaru",
+  "kawarahiwa",
+  "kakesu",
+  "northern_cardinal",
+  "blue_jay",
+  "eastern_bluebird",
+  "american_robin",
+  "ruby_throated_hummingbird",
+  "mourning_dove",
+  "tufted_titmouse",
+  "american_goldfinch",
+  "carolina_chickadee",
+  "house_finch",
+  "red_bellied_woodpecker",
+  "brown_thrasher",
+  "song_sparrow",
+  "cedar_waxwing",
+  "kijibato",
+  "hibari",
+  "jou_bitaki",
+  "shirohara",
+  "aoji",
+  "isohiyodori",
+  "shime",
+  "uso",
+  "hashibuto"
+ ],
+ "links": [
+  {
+   "bird": "shijukara",
+   "plant": "pine",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.1 木本No.7 アカマツ × 列36 シジュウカラ ○(マツ類・クロマツも○)。表のみ"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "suzume",
+   "plant": "rice",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Oryza sativa",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "24.7609461801,121.8094201628",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs13806+agg4020)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "mejiro",
+   "plant": "sakura",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Cerasus jamasakura",
+     "n": 2,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 1
+     },
+     "localities": [
+      "Japan",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs363+agg128)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus mume",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "35.3512555672,139.4998408025",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs363+agg128)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "mejiro",
+   "plant": "camellia",
+   "grade": "A",
+   "relation": "nectar",
+   "part": "nectar",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Kunitake, Hasegawa, Miyashita & Higuchi (2004) Plant Species Biology 19(3):197–201",
+     "url": "https://doi.org/10.1111/j.1442-1984.2004.00115.x",
+     "checked": "2026-12-02",
+     "note": "Kunitake et al. 2004 Plant Species Biology 19:197-201 で訪花鳥の大部分がメジロ、主な送粉者。野田市 植物カードも。相関表 p.3 No.91 × 列43 にも〇"
+    },
+    {
+     "kind": "literature",
+     "title": "野田市「植物カード ヤブツバキ」",
+     "url": "https://www.city.noda.chiba.jp/_res/projects/default_project/_page_/001/021/667/plantcard_1809-11_C.pdf",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "mejiro",
+   "plant": "enoki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "金子尚樹・中田誠・千葉晃・伊藤泰夫 (2012)「新潟市の海岸林における鳥類による秋季の果実利用」日本鳥学会誌 61(1):100–111",
+     "url": "https://www.jstage.jst.go.jp/article/jjo/61/1/61_1_100/_pdf",
+     "checked": "2026-12-02",
+     "note": "金子ほか2012 表2でメジロの糞からエノキ種子298粒(調査地で最多)。相関表 p.2 No.49 × 列43 ○"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "mejiro",
+   "plant": "murasaki_shikibu",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "replaces": "nanten",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.7 木本No.266 ムラサキシキブ × 列43 メジロ",
+     "mark": "○(実)",
+     "checked": "2026-12-03",
+     "note": "候補は murasaki_shikibu と kuwa(どちらも表の○で同じ強さ。GloBI はどちらも0件)。調査の候補表の先のほうを採った。kuwa は使っていない"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "mejiro",
+   "plant": "kaki",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Diospyros morrisiana",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "Japan",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs363+agg128)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Diospyros sandwicensis",
+     "n": 2,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 1
+     },
+     "localities": [
+      "Hawaii",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs363+agg128)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "hiyodori",
+   "plant": "sakura",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Cerasus jamasakura",
+     "n": 2,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 1
+     },
+     "localities": [
+      "Japan",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs197+agg93)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "hiyodori",
+   "plant": "camellia",
+   "grade": "A",
+   "relation": "nectar",
+   "part": "nectar",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "野田市「植物カード ヤブツバキ」",
+     "url": "https://www.city.noda.chiba.jp/_res/projects/default_project/_page_/001/021/667/plantcard_1809-11_C.pdf",
+     "checked": "2026-12-02",
+     "note": "野田市 植物カード「花は鳥媒花で、メジロやヒヨドリなどが吸蜜におとずれます。」。BirdLife(高円宮妃久子2022)で花粉をつけたヒヨドリ。相関表 p.3 No.91 × 列38 ○(表の分類は実)。量を測った学術論文は見つからない"
+    },
+    {
+     "kind": "literature",
+     "title": "BirdLife International (2022) 高円宮妃久子「The special relationship between camellia flowers and white-eyes」",
+     "url": "https://www.birdlife.org/news/2022/02/01/the-special-relationship-between-camellia-flowers-and-white-eyes",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "hiyodori",
+   "plant": "enoki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "金子尚樹・中田誠・千葉晃・伊藤泰夫 (2012)「新潟市の海岸林における鳥類による秋季の果実利用」日本鳥学会誌 61(1):100–111",
+     "url": "https://www.jstage.jst.go.jp/article/jjo/61/1/61_1_100/_pdf",
+     "checked": "2026-12-02",
+     "note": "金子ほか2012 表2でヒヨドリの糞からエノキ種子18粒。高槻2020 p.5がエノキをヒヨドリが採食した記録として唐沢1978(鳥27:1-20)を引用。相関表 p.2 No.49 × 列38 ○"
+    },
+    {
+     "kind": "literature",
+     "title": "高槻成紀 (2020)「麻布大学キャンパスのカキノキへの鳥類による種子散布」麻布大学雑誌 32:1–9(唐沢孝一 1978 を引用)",
+     "url": "https://az.repo.nii.ac.jp/record/5404/files/bull_jau_vol32-001.pdf",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "hiyodori",
+   "plant": "nanten",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.2 木本No.84 ナンテン × 列38 ○。補足: 高槻2020で主にヒヨドリが運んだとみられるナンテン種子93粒(運び手の鳥種は特定せず)"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "hiyodori",
+   "plant": "kaki",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Diospyros kaki",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "34.9376620789,128.0694501111",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs197+agg93)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "yamagara",
+   "plant": "kunugi",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.1 木本No.39 クヌギ × 列34 ヤマガラ ○(ドングリ類も○)。同会パンフレットにもヤマガラがドングリ等を埋めて蓄える旨の記述"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "yamagara",
+   "plant": "egonoki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "「伊豆諸島三宅島におけるヤマガラによるエゴノキの種子の利用と種子散布」日本鳥学会誌 51(2):101(題名と要旨で確認)",
+     "url": "https://www.jstage.jst.go.jp/article/jjo1986/51/2/51_2_101/_article/-char/ja/",
+     "checked": "2026-12-02",
+     "note": "三宅島での種子利用と散布(日本鳥学会誌51(2):101)、貯蔵散布と発芽(日本森林学会誌88(3):174)。相関表 p.6 木本No.252 × 列34 ○"
+    },
+    {
+     "kind": "literature",
+     "title": "「ヤマガラによる貯蔵散布がエゴノキ種子の発芽に及ぼす影響」日本森林学会誌 88(3):174(題名と要旨で確認)",
+     "url": "https://www.jstage.jst.go.jp/article/jjfs/88/3/88_3_174/_article/-char/ja/",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "ikaru",
+   "plant": "kunugi",
+   "grade": "2",
+   "from_grade": "B",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.13 木本No.41 イチイガシ(Quercus gilva、コナラ属)× 列87 イカル",
+     "mark": "○(実)",
+     "checked": "2026-12-02",
+     "note": "クヌギそのもの(No.39)・ドングリ類(No.36)の行にイカルの○は無い。同じ属の植物を食べる記録なので段階2として残す(決まり §2-2)"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "ikaru",
+   "plant": "enoki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "replaces": "nanten",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.14 木本No.49 エノキ × 列87 イカル",
+     "mark": "○(実)",
+     "checked": "2026-12-03",
+     "note": "2026-12-03 に開発部が PDF の同じマスを読み直して○を確認"
+    },
+    {
+     "kind": "literature",
+     "title": "Yoshikawa, T. & Kikuzawa, K. (2009) Pre-dispersal seed predation by a granivorous bird, the masked grosbeak (Eophona personata), in two bird-dispersed Ulmaceae species. J. Ecol. Field Biol. 32(3):137–143",
+     "url": "https://accesson.kr/jecoenv/v.32/3/137/6714",
+     "note": "イカルがエノキの果実・種子の 24.3% を食べた(散布前の種子の捕食)",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "ikaru",
+   "plant": "pine",
+   "grade": "2",
+   "from_grade": "B",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.13 木本No.6 マツ類(マツ属・種名なし)× 列87 イカル",
+     "mark": "○(実)",
+     "checked": "2026-12-03",
+     "note": "アカマツ(No.7)・クロマツ(No.8)の行にイカルの○は無い。マツ属の種子を食べる記録なので段階2として残す(決まり §2-2)。2026-12-03 に開発部が同じマスを読み直して確認"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "kawarahiwa",
+   "plant": "susuki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.23 草本No.150 ススキ × 列77 ○。表のみ"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "kawarahiwa",
+   "plant": "rice",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.23 草本No.152 イネ × 列77 ○。表のみ"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "kawarahiwa",
+   "plant": "pine",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.13 木本No.7 アカマツ × 列77 カワラヒワ ○(マツ類・クロマツも○)。表のみ"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "kakesu",
+   "plant": "kunugi",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Quercus",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "37.5085891667,127.0477302783",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Quercus cerris",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Quercus petraea",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Quercus pubescens",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Quercus robur",
+     "n": 29,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 18,
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 2
+     },
+     "parts": {
+      "null": 27
+     },
+     "localities": [
+      "null",
+      "52.2654770921,10.5355692197",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Quercus rubra",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Quercus suber",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "38.6608,-9.167355",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "preysOn",
+     "target": "Quercus robur",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "58.5335700427,31.2923000934",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "kakesu",
+   "plant": "kaki",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Diospyros",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Diospyros lotus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Diospyros morrisiana",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "Taiwan",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs22547+agg6270)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "northern_cardinal",
+   "plant": "dogwood",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Cornus florida",
+     "n": 9,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 2
+     },
+     "parts": {
+      "fruit": 3,
+      "null": 3,
+      "seed": 1
+     },
+     "localities": [
+      "USA",
+      "39.3867836197,-86.4783655088",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1388+agg582)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "northern_cardinal",
+   "plant": "redbud",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Cercis canadensis",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "38.9163840132,-92.3760233247",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1388+agg582)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "northern_cardinal",
+   "plant": "tulip_tree",
+   "grade": "1",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Liriodendron tulipifera",
+     "n": 6,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 2,
+      "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+     },
+     "parts": {
+      "null": 3,
+      "seed": 1
+     },
+     "localities": [
+      "40.6525842432,-73.9938891184",
+      "null",
+      "North America"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1388+agg582)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "blue_jay",
+   "plant": "sunflower",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "replaces": "loblolly",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "NC State Extension(Pamlico County, 2022)",
+     "quote": "Striped sunflower seeds are more popular with blue jays and cardinals",
+     "note": "ほかに Pennsylvania Game Commission(餌台のヒマワリの種)。どちらも調査 2026-12-02 の記録で、URL は記録に無い",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Helianthus annuus",
+     "n": 1,
+     "citations": {
+      "https://www.inaturalist.org/observations/348933940": 1
+     },
+     "source_citations": [
+      "http://iNaturalist.org is a place where you can record what "
+     ],
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "44.8533250888,-76.2401637924"
+     ],
+     "whole": false,
+     "retrieval": "絞り込み検索(sourceTaxon・targetTaxon・interactionType)。補足で、段階の判定には使っていない",
+     "checked": "2026-12-03"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "eastern_bluebird",
+   "plant": "dogwood",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Cornus florida",
+     "n": 6,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 2,
+      "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+     },
+     "parts": {
+      "fruit": 4
+     },
+     "localities": [
+      "USA",
+      "null",
+      "North America"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs943+agg571)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "eastern_bluebird",
+   "plant": "pokeweed",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "replaces": "redbud",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Cornell Lab of Ornithology「All About Birds」 Eastern Bluebird, Life History",
+     "quote": "In fall and winter, bluebirds eat large amounts of fruit including … dogwood berries, … pokeweed, and juniper berries.",
+     "note": "本文は Cloudflare で直接開けず、検索エンジンの本文抜粋で確認(調査 2026-12-02)。候補は pokeweed と red_cedar。pokeweed は種名で書かれ、GloBI にも種まで一致する記録がある(red_cedar は juniper=属の書き方)ので pokeweed を採った",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Phytolacca americana",
+     "n": 2,
+     "citations": {
+      "Skeate 1985": 1,
+      "https://www.inaturalist.org/observations/99728035": 1
+     },
+     "source_citations": [
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th",
+      "http://iNaturalist.org is a place where you can record what "
+     ],
+     "parts": {
+      "null": 2
+     },
+     "localities": [
+      "USA",
+      "42.4643621226,-71.228709752"
+     ],
+     "whole": false,
+     "retrieval": "絞り込み検索(sourceTaxon・targetTaxon・interactionType)。補足で、段階の判定には使っていない",
+     "checked": "2026-12-03"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "american_robin",
+   "plant": "dogwood",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Cornus florida",
+     "n": 9,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "(出典名なし)": 2,
+      "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+     },
+     "parts": {
+      "fruit": 7
+     },
+     "localities": [
+      "USA",
+      "null",
+      "North America"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs3897+agg1229)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "american_robin",
+   "plant": "magnolia",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Magnolia grandiflora",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "USA",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs3897+agg1229)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "american_robin",
+   "plant": "red_cedar",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "replaces": "redbud",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Cornell Lab of Ornithology「All About Birds」 American Robin, Life History",
+     "note": "実の一覧に「juniper berries」(属の書き方。シャーロットの野生のビャクシン属は主にエンピツビャクシン)。GloBI に種まで一致する記録が4件ある(補足)",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Juniperus virginiana",
+     "n": 4,
+     "citations": {
+      "Jordon Tourville (Expert)": 1,
+      "https://www.inaturalist.org/observations/196047893": 1,
+      "https://www.inaturalist.org/observations/258604838": 1,
+      "https://www.inaturalist.org/observations/146343755": 1
+     },
+     "source_citations": [
+      "@article{Hale_2024, title={A highly resolved network reveals",
+      "http://iNaturalist.org is a place where you can record what "
+     ],
+     "parts": {
+      "null": 4
+     },
+     "localities": [
+      "null",
+      "38.9462283333,-92.4465733333",
+      "42.4478930379,-83.9878326767"
+     ],
+     "whole": false,
+     "retrieval": "絞り込み検索(sourceTaxon・targetTaxon・interactionType)。補足で、段階の判定には使っていない",
+     "checked": "2026-12-03"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "ruby_throated_hummingbird",
+   "plant": "redbud",
+   "grade": "A",
+   "relation": "nectar",
+   "part": "nectar",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Georgia DNR Wildlife Resources Division, T. W. Johnson「Out My Backdoor: Redbuds Are on Parade」(Wayback Machine)",
+     "url": "https://web.archive.org/web/20210225102832/https://georgiawildlife.com/node/1271",
+     "checked": "2026-12-02",
+     "note": "Georgia DNR WRD(T. W. Johnson)のコラム2本: redbudの花は ruby-throated hummingbirds の花粉・蜜源、蜜は少ないが到着直後のハチドリが利用。州の一般向けコラム(確信度やや低め)"
+    },
+    {
+     "kind": "literature",
+     "title": "Georgia DNR Wildlife Resources Division「Food Hard to Find for First-Arriving Hummingbirds」(Wayback Machine)",
+     "url": "https://web.archive.org/web/20260613053020/https://georgiawildlife.com/out-my-backdoor-food-hard-find-first-arriving-hummingbirds",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "ruby_throated_hummingbird",
+   "plant": "tulip_tree",
+   "grade": "A",
+   "relation": "nectar",
+   "part": "nectar",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "NC State Extension Plant Toolbox: Liriodendron tulipifera",
+     "url": "https://plants.ces.ncsu.edu/plants/liriodendron-tulipifera/",
+     "checked": "2026-12-02",
+     "note": "NC State Extension「Hummingbirds, butterflies, bees, and birds like cedar waxwings feed on the nectar from flowers.」。Purdue Extensionもハチドリの蜜源樹にtulip poplar"
+    },
+    {
+     "kind": "literature",
+     "title": "Purdue Extension FNR-249-W",
+     "url": "https://www.extension.purdue.edu/extmedia/FNR/FNR-249-W.pdf",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "ruby_throated_hummingbird",
+   "plant": "buttonbush",
+   "grade": "A",
+   "relation": "nectar",
+   "part": "nectar",
+   "replaces": "magnolia",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "NC State Extension Plant Toolbox: Cephalanthus occidentalis",
+     "url": "https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/",
+     "quote": "Flowers are attractive to hummingbirds, butterflies … and bees. / This plant provides nectar for pollinators.",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Cephalanthus occidentalis",
+     "n": 2,
+     "citations": {
+      "Jordon Tourville (Expert)": 1,
+      "https://www.inaturalist.org/observations/3970149": 1
+     },
+     "source_citations": [
+      "@article{Hale_2024, title={A highly resolved network reveals",
+      "http://iNaturalist.org is a place where you can record what "
+     ],
+     "parts": {
+      "null": 2
+     },
+     "localities": [
+      "null",
+      "45.0981685027,-79.5453061675"
+     ],
+     "whole": false,
+     "retrieval": "絞り込み検索(sourceTaxon・targetTaxon・interactionType)。補足で、段階の判定には使っていない",
+     "checked": "2026-12-03"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "visitsFlowersOf",
+     "target": "Cephalanthus occidentalis",
+     "n": 5,
+     "citations": {
+      "https://www.inaturalist.org/observations/88618674": 1,
+      "https://www.inaturalist.org/observations/53499183": 1,
+      "https://www.inaturalist.org/observations/18591017": 1,
+      "https://www.inaturalist.org/observations/3970149": 1,
+      "https://www.inaturalist.org/observations/2773874": 1
+     },
+     "source_citations": [
+      "http://iNaturalist.org is a place where you can record what "
+     ],
+     "parts": {
+      "null": 5
+     },
+     "localities": [
+      "40.0115807534,-74.9054241079",
+      "40.1136712936,-74.8609779571",
+      "40.74451,-73.739677"
+     ],
+     "whole": false,
+     "retrieval": "絞り込み検索(sourceTaxon・targetTaxon・interactionType)。補足で、段階の判定には使っていない",
+     "checked": "2026-12-03"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "mourning_dove",
+   "plant": "loblolly",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Pinus",
+     "n": 4,
+     "citations": {
+      " @article{Hale_2024, title={A highly resolved network reveal": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs2030+agg500)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "mourning_dove",
+   "plant": "pokeweed",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "replaces": "red_maple",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Illinois Extension (2024)「The duality of American pokeweed」",
+     "url": "https://extension.illinois.edu/blogs/good-growing/2024-07-12-duality-american-pokeweed",
+     "quote": "deep purple to black berries that are important food sources for some birds, such as northern cardinals, cedar waxwings, pigeons, and mourning doves.",
+     "note": "本文を 2026-12-03 に開発部が開いて確認(部位=実)",
+     "checked": "2026-12-03"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "tufted_titmouse",
+   "plant": "sunflower",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "replaces": "red_maple",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Cornell Lab of Ornithology「All About Birds」 Tufted Titmouse, Life History",
+     "note": "餌台のヒマワリの種を足で押さえて割る(調査 2026-12-02)",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Helianthus annuus",
+     "n": 2,
+     "citations": {
+      "https://www.inaturalist.org/observations/100523404": 1,
+      "https://www.inaturalist.org/observations/331729813": 1
+     },
+     "source_citations": [
+      "http://iNaturalist.org is a place where you can record what "
+     ],
+     "parts": {
+      "null": 2
+     },
+     "localities": [
+      "38.1931179388,-85.7610855137",
+      "39.1362299475,-86.5082282"
+     ],
+     "whole": false,
+     "retrieval": "絞り込み検索(sourceTaxon・targetTaxon・interactionType)。補足で、段階の判定には使っていない",
+     "checked": "2026-12-03"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "tufted_titmouse",
+   "plant": "tulip_tree",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Liriodendron tulipifera",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "40.6524113216,-73.9936918483",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs492+agg189)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "american_goldfinch",
+   "plant": "sunflower",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "replaces": "dogwood",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Cornell Lab of Ornithology「All About Birds」 American Goldfinch, Life History",
+     "note": "食べ物の中心はキク科の種子(sunflowers, thistle, asters など)(調査 2026-12-02)",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Helianthus annuus",
+     "n": 8,
+     "citations": {
+      "https://www.inaturalist.org/observations/94070780": 1,
+      "https://www.inaturalist.org/observations/88736350": 1,
+      "https://www.inaturalist.org/observations/88736584": 1,
+      "https://www.inaturalist.org/observations/190640613": 1,
+      "https://www.inaturalist.org/observations/179428559": 1,
+      "https://www.inaturalist.org/observations/55072813": 1,
+      "https://www.inaturalist.org/observations/13900227": 1,
+      "https://www.inaturalist.org/observations/8898808": 1
+     },
+     "source_citations": [
+      "http://iNaturalist.org is a place where you can record what "
+     ],
+     "parts": {
+      "null": 8
+     },
+     "localities": [
+      "43.6465461293,-79.4636902213",
+      "40.1105583333,-83.1580583333",
+      "40.1106221667,-83.1579971667"
+     ],
+     "whole": false,
+     "retrieval": "絞り込み検索(sourceTaxon・targetTaxon・interactionType)。補足で、段階の判定には使っていない",
+     "checked": "2026-12-03"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "visitsFlowersOf",
+     "target": "Helianthus annuus",
+     "n": 2,
+     "citations": {
+      "https://www.inaturalist.org/observations/176646751": 1,
+      "https://www.inaturalist.org/observations/230318848": 1
+     },
+     "source_citations": [
+      "http://iNaturalist.org is a place where you can record what "
+     ],
+     "parts": {
+      "null": 2
+     },
+     "localities": [
+      "41.63060362,-93.62629528",
+      "40.5849530996,-79.9348975284"
+     ],
+     "whole": false,
+     "retrieval": "絞り込み検索(sourceTaxon・targetTaxon・interactionType)。補足で、段階の判定には使っていない",
+     "checked": "2026-12-03"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "american_goldfinch",
+   "plant": "redbud",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Fairfax County (VA)「A Field Guide to Fairfax County's Plants and Wildlife」p.47(Wayback Machine 2018-08-27)",
+     "url": "https://web.archive.org/web/20180827005044/https://www.fairfaxcounty.gov/publicworks/sites/publicworks/files/assets/fieldguide/files/basic-html/page47.html",
+     "checked": "2026-12-02",
+     "note": "Fairfax County(VA)の図鑑 p.47「The seeds are eaten by some birds (including Bobwhite Quail, pheasants and American Goldfinches)」。郡の資料1つのみ、現行サイトから削除済みでWayback保存版で確認(確信度低め)"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "carolina_chickadee",
+   "plant": "sunflower",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "Cornell Lab of Ornithology「All About Birds」Carolina Chickadee, Life History",
+     "url": "https://www.allaboutbirds.org/guide/Carolina_Chickadee/lifehistory",
+     "checked": "2026-12-02",
+     "note": "Cornell Lab All About Birds「Carolina Chickadees visit feeders for sunflower seeds, peanut chips, and suet.」(餌台)"
+    },
+    {
+     "kind": "literature",
+     "title": "Project FeederWatch: Black-oil sunflower seeds",
+     "url": "https://feederwatch.org/food_type/black-oil-sunflower-seeds/",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "house_finch",
+   "plant": "sunflower",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Helianthus annuus",
+     "n": 25,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 24,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 24
+     },
+     "localities": [
+      "38.1931234759,-85.7610799118",
+      "35.0298230384,-106.7414023093",
+      "40.67209667,-73.95118667"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1808+agg540)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "preysOn",
+     "target": "Helianthus annuus",
+     "n": 9,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 8,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 8
+     },
+     "localities": [
+      "43.6606507179,-79.4963665615",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1808+agg540)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "house_finch",
+   "plant": "service_berry",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Amelanchier",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "42.7155,-74.0938",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1808+agg540)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "house_finch",
+   "plant": "beautyberry",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Callicarpa americana",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "30.2357451712,-90.0414402127",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1808+agg540)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "red_bellied_woodpecker",
+   "plant": "white_oak",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Quercus",
+     "n": 10,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 6,
+      " @article{Hale_2024, title={A highly resolved network reveal": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "41.3105210331,-79.4335991418",
+      "35.1485939492,-90.7019712723"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs759+agg241)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "red_bellied_woodpecker",
+   "plant": "sunflower",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Helianthus annuus",
+     "n": 5,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 4,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 4
+     },
+     "localities": [
+      "26.5589269126,-80.1093300033",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs759+agg241)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "brown_thrasher",
+   "plant": "beautyberry",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Callicarpa americana",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "USA",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs545+agg244)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "brown_thrasher",
+   "plant": "pokeweed",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Phytolacca americana",
+     "n": 7,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 6
+     },
+     "localities": [
+      "USA",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs545+agg244)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "brown_thrasher",
+   "plant": "service_berry",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Amelanchier arborea",
+     "n": 2,
+     "citations": {
+      " @article{Hale_2024, title={A highly resolved network reveal": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs545+agg244)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "song_sparrow",
+   "plant": "sunflower",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Helianthus annuus",
+     "n": 5,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 4,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 4
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1361+agg750)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "cedar_waxwing",
+   "plant": "red_cedar",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Juniperus virginiana",
+     "n": 22,
+     "citations": {
+      "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 8,
+      " @article{Hale_2024, title={A highly resolved network reveal": 6,
+      "http://iNaturalist.org is a place where you can record what ": 6
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 8
+     },
+     "localities": [
+      "null",
+      "United States",
+      "41.9269075728,-74.6149377638"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1300+agg407)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "cedar_waxwing",
+   "plant": "service_berry",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Amelanchier arborea",
+     "n": 8,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 6,
+      " @article{Hale_2024, title={A highly resolved network reveal": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 7
+     },
+     "localities": [
+      "38.8807399,-77.0904705",
+      "null",
+      "41.8666999972,-87.6155404463"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1300+agg407)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "cedar_waxwing",
+   "plant": "dogwood",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Cornus florida",
+     "n": 7,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 6
+     },
+     "localities": [
+      "USA",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1300+agg407)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "cedar_waxwing",
+   "plant": "beautyberry",
+   "grade": "1",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Callicarpa americana",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "USA",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs1300+agg407)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "kijibato",
+   "plant": "rice",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Oryza sativa",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "37.4965583333,127.516765",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs94+agg54)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "kijibato",
+   "plant": "kunugi",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.1 木本No.39 クヌギ × 列10 キジバト ○。表のみで他の裏付けは見つからない(確信度低め)"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "kijibato",
+   "plant": "egonoki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.6 木本No.252 エゴノキ × 列10 キジバト ○。表のみ(確信度低め)"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "hibari",
+   "plant": "rice",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "family",
+     "interaction": "eats",
+     "target": "Poaceae",
+     "n": 7,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 2,
+      "http://iNaturalist.org is a place where you can record what ": 2,
+      "Pocock, Michael J. O.; Evans, Darren M.; Memmott, Jane (2012": 2
+     },
+     "parts": {
+      "null": 6
+     },
+     "localities": [
+      "Global",
+      "52.4753283333,13.3915983333",
+      "Norwood Farm | Somerset | UK"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8878+agg2778)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "hibari",
+   "plant": "susuki",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "family",
+     "interaction": "eats",
+     "target": "Poaceae",
+     "n": 7,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 2,
+      "http://iNaturalist.org is a place where you can record what ": 2,
+      "Pocock, Michael J. O.; Evans, Darren M.; Memmott, Jane (2012": 2
+     },
+     "parts": {
+      "null": 6
+     },
+     "localities": [
+      "Global",
+      "52.4753283333,13.3915983333",
+      "Norwood Farm | Somerset | UK"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8878+agg2778)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "jou_bitaki",
+   "plant": "nanten",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.2 木本No.84 ナンテン × 列61 ジョウビタキ ○。表のみ"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "jou_bitaki",
+   "plant": "murasaki_shikibu",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "金子尚樹・中田誠・千葉晃・伊藤泰夫 (2012)「新潟市の海岸林における鳥類による秋季の果実利用」日本鳥学会誌 61(1):100–111",
+     "url": "https://www.jstage.jst.go.jp/article/jjo/61/1/61_1_100/_pdf",
+     "checked": "2026-12-02",
+     "note": "金子ほか2012 日本鳥学会誌61:100-111 表2でジョウビタキの糞からムラサキシキブ種子25粒。相関表 p.7 木本No.266 × 列61 ○"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "jou_bitaki",
+   "plant": "noibara",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "相関表 p.4 木本No.135 ノイバラ × 列61 ○(テリハノイバラにも〇)。表のみ"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "shirohara",
+   "plant": "enoki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "replaces": "nanten",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "金子尚樹・中田誠・千葉晃・伊藤泰夫 (2012)「新潟市の海岸林における鳥類による秋季の果実利用」日本鳥学会誌 61(1):100–111",
+     "url": "https://www.jstage.jst.go.jp/article/jjo/61/1/61_1_100/_pdf",
+     "note": "表2 でシロハラの糞からエノキの種子 60 粒",
+     "checked": "2026-12-02"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.2 木本No.49 エノキ × 列55 シロハラ",
+     "mark": "○(実)",
+     "checked": "2026-12-03",
+     "note": "2026-12-03 に開発部が PDF の同じマスを読み直して○を確認"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "shirohara",
+   "plant": "murasaki_shikibu",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Callicarpa formosana",
+     "n": 2,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 1
+     },
+     "localities": [
+      "Taiwan",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs138+agg84)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Callicarpa kochiana",
+     "n": 2,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 1
+     },
+     "localities": [
+      "Taiwan",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs138+agg84)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "shirohara",
+   "plant": "noibara",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "replaces": "kuwa",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.4 木本No.135 ノイバラ × 列55 シロハラ",
+     "mark": "○(実)",
+     "checked": "2026-12-03",
+     "note": "shirohara の C は2組(nanten・kuwa)。候補 enoki を nanten の代わりに使ったので、kuwa の代わりは次の候補 noibara"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "shirohara",
+   "plant": "kaki",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Diospyros morrisiana",
+     "n": 7,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 6
+     },
+     "localities": [
+      "Japan",
+      "Taiwan",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs138+agg84)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "aoji",
+   "plant": "susuki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "同表 p.23 草本No.150 ススキ × 列94 アオジ ○。表のみ"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "aoji",
+   "plant": "rice",
+   "grade": "A",
+   "relation": "eats",
+   "part": "seed",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "checked": "2026-12-02",
+     "note": "日本野鳥の会 野鳥採食植物相関表(本州完全版) p.23 草本No.152 イネ × 列94 アオジ ○。表のみ(マスごとの出典なし)"
+    }
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "bird": "aoji",
+   "plant": "kaki",
+   "grade": "A",
+   "relation": "eats",
+   "part": "fruit",
+   "replaces": "noibara",
+   "sources": [
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.18 木本No.248 カキノキ × 列94 アオジ",
+     "mark": "○(実)",
+     "checked": "2026-12-03",
+     "note": "調査(2026-12-02)の差し替え候補。2026-12-03 に開発部が PDF の同じマスを読み直して○を確認"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "isohiyodori",
+   "plant": "noibara",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Rosa canina",
+     "n": 7,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3,
+      "fruit": 3
+     },
+     "localities": [
+      "Global",
+      "France",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs937+agg470)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "isohiyodori",
+   "plant": "sakura",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus mahaleb",
+     "n": 7,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3,
+      "fruit": 3
+     },
+     "localities": [
+      "Global",
+      "France",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs937+agg470)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus spinosa",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "France",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs937+agg470)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "isohiyodori",
+   "plant": "ume",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus mahaleb",
+     "n": 7,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3,
+      "fruit": 3
+     },
+     "localities": [
+      "Global",
+      "France",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs937+agg470)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus spinosa",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "France",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs937+agg470)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "isohiyodori",
+   "plant": "enoki",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Celtis australis",
+     "n": 7,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3,
+      "fruit": 3
+     },
+     "localities": [
+      "Global",
+      "France",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs937+agg470)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "shime",
+   "plant": "sakura",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus armeniaca",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus avium",
+     "n": 25,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "Sarah E Miller. 5/30/2016. Interations from various papers.": 3
+     },
+     "parts": {
+      "null": 18,
+      "fruit": 6
+     },
+     "localities": [
+      "null",
+      "Germany",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus cerasifera",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus cerasus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus domestica",
+     "n": 19,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9,
+      "fruit": 9
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus dulcis",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus laurocerasus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus lusitanica",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus mahaleb",
+     "n": 19,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 6
+     },
+     "localities": [
+      "null",
+      "Spain",
+      "Europe"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus padus",
+     "n": 46,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 33,
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 33
+     },
+     "localities": [
+      "Poland",
+      "null",
+      "Germany"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus persica",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus prostrata",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "Spain",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus serotina",
+     "n": 13,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9,
+      "fruit": 3
+     },
+     "localities": [
+      "null",
+      "Switzerland",
+      "Germany"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus spinosa",
+     "n": 25,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "Sarah E Miller. 5/30/2016. Interations from various papers.": 3
+     },
+     "parts": {
+      "null": 18,
+      "fruit": 6
+     },
+     "localities": [
+      "null",
+      "Germany",
+      "Europe"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus subhirtella",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.15 木本No.118 サクラ類 × 列85 シメ",
+     "mark": "○(実)",
+     "checked": "2026-12-03",
+     "note": "2026-12-03 開発部が PDF を読んだ。○は実を食べる記録。説明文の「硬い種を割って」は記録の部位(実・不明)より細かい言い方で、食い違いはしないが、種を割ることまでは書かれていない"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "shime",
+   "plant": "ume",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus armeniaca",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus avium",
+     "n": 25,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "Sarah E Miller. 5/30/2016. Interations from various papers.": 3
+     },
+     "parts": {
+      "null": 18,
+      "fruit": 6
+     },
+     "localities": [
+      "null",
+      "Germany",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus cerasifera",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus cerasus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus domestica",
+     "n": 19,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9,
+      "fruit": 9
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus dulcis",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus laurocerasus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus lusitanica",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus mahaleb",
+     "n": 19,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 6
+     },
+     "localities": [
+      "null",
+      "Spain",
+      "Europe"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus padus",
+     "n": 46,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 33,
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 33
+     },
+     "localities": [
+      "Poland",
+      "null",
+      "Germany"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus persica",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus prostrata",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "Spain",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus serotina",
+     "n": 13,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9,
+      "fruit": 3
+     },
+     "localities": [
+      "null",
+      "Switzerland",
+      "Germany"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus spinosa",
+     "n": 25,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+      "Sarah E Miller. 5/30/2016. Interations from various papers.": 3
+     },
+     "parts": {
+      "null": 18,
+      "fruit": 6
+     },
+     "localities": [
+      "null",
+      "Germany",
+      "Europe"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus subhirtella",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "shime",
+   "plant": "noibara",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Rosa multiflora",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "shime",
+   "plant": "momiji",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer campestre",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer monspessulanum",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer negundo",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer opalus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer platanoides",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer pseudoplatanus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer saccharinum",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs8320+agg2133)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "uso",
+   "plant": "sakura",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus armeniaca",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus avium",
+     "n": 22,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 9
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Global"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus cerasifera",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus cerasus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus domestica",
+     "n": 34,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 21,
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 21
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Global"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus dulcis",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus laurocerasus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus lusitanica",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus mahaleb",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus padus",
+     "n": 22,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 9
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Global"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus persica",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus serotina",
+     "n": 16,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 3
+     },
+     "localities": [
+      "null",
+      "Global",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus spinosa",
+     "n": 28,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 18,
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9,
+      "fruit": 18
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus subhirtella",
+     "n": 2,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.15 木本No.118 サクラ類 × 列84 ウソ",
+     "mark": "□(花・つぼみ・葉等)",
+     "checked": "2026-12-03",
+     "note": "説明文の「サクラのつぼみ」の確かめ。2026-12-03 開発部が PDF を読んだ"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "uso",
+   "plant": "ume",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus armeniaca",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus avium",
+     "n": 22,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 9
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Global"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus cerasifera",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus cerasus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus domestica",
+     "n": 34,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 21,
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 21
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Global"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus dulcis",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus laurocerasus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus lusitanica",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus mahaleb",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus padus",
+     "n": 22,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 9
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Global"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus persica",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus serotina",
+     "n": 16,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12,
+      "fruit": 3
+     },
+     "localities": [
+      "null",
+      "Global",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus spinosa",
+     "n": 28,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 18,
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9,
+      "fruit": 18
+     },
+     "localities": [
+      "Germany",
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Prunus subhirtella",
+     "n": 2,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "literature",
+     "title": "日本野鳥の会「野鳥採食植物相関表 本州完全版」(2012〜2014年度。凡例 p.11: ○=実採食植物、□=花・つぼみ・葉等採食植物)",
+     "url": "https://www.wbsj.org/nature/research/img/honshu-kanzen.pdf",
+     "where": "p.15 木本No.123 ウメ × 列84 ウソ",
+     "mark": "○(実)",
+     "checked": "2026-12-03",
+     "note": "ウメは□(つぼみ等)ではなく○(実)。説明文から「ウメのつぼみ」を外した根拠"
+    }
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "bird": "uso",
+   "plant": "noibara",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Rosa multiflora",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "uso",
+   "plant": "momiji",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "55.6422778576,37.7323306069",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer campestre",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer monspessulanum",
+     "n": 4,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "Global",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer negundo",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer opalus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer platanoides",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer pseudoplatanus",
+     "n": 13,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 12
+     },
+     "localities": [
+      "null",
+      "Global",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "preysOn",
+     "target": "Acer",
+     "n": 10,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "58.5255698,31.2741928",
+      "58.538497694,31.2885660026",
+      "58.5430917743,31.2901978533"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "preysOn",
+     "target": "Acer ginnala",
+     "n": 2,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 1,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "58.5359886731,31.2926365384",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "uso",
+   "plant": "pine",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Pinus cembra",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Pinus mugo",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Pinus strobus",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Pinus sylvestris",
+     "n": 10,
+     "citations": {
+      "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 9
+     },
+     "localities": [
+      "null",
+      "Switzerland"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs6889+agg2387)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "hashibuto",
+   "plant": "kaki",
+   "grade": "1",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Diospyros kaki",
+     "n": 4,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "null": 3
+     },
+     "localities": [
+      "34.8655215788,128.7316432254",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs343+agg195)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "hashibuto",
+   "plant": "kuwa",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Morus alba",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "India",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs343+agg195)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "bird": "hashibuto",
+   "plant": "kobushi",
+   "grade": "2",
+   "relation": "eats",
+   "part": "fruit",
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Magnolia champaca",
+     "n": 4,
+     "citations": {
+      "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+      "(出典名なし)": 1
+     },
+     "parts": {
+      "fruit": 3
+     },
+     "localities": [
+      "Bangladesh",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "鳥ごとに全件を取って手元で照合(obs343+agg195)",
+     "snapshot": "docs/team/audit/2026-11-30_鳥と植物のつながり/classified.json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "checked": "2026-11-30"
+  }
+ ],
+ "removed": [
+  {
+   "bird": "mejiro",
+   "plant": "nanten",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "相関表のナンテン行(p.2 No.84)にメジロの○なし。他の文献でも見つからない",
+   "replaced_by": "murasaki_shikibu"
+  },
+  {
+   "bird": "ikaru",
+   "plant": "nanten",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "相関表のナンテン行(p.2 No.84)にイカルの○なし。ナンテン属は1属1種で同属の近い記録もない",
+   "replaced_by": "enoki"
+  },
+  {
+   "bird": "blue_jay",
+   "plant": "loblolly",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "アオカケスの食べ物(ドングリ・ブナの実・種子・穀物・実)にマツの種子の記載が見つからない。テーダマツの種子食者の列挙にもなし。別種ステラーカケスのPinus記録はGloBIにあるが鳥の種が違う",
+   "replaced_by": "sunflower"
+  },
+  {
+   "bird": "blue_jay",
+   "plant": "red_maple",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "アメリカハナノキの種子を食べる鳥を種名で挙げた資料が見つからない(NC State Ext.等は birds / songbirds のみ)",
+   "replaced_by": null,
+   "why_no_replacement": "候補の sunflower は loblolly の代わりに入れた。white_oak はドングリを食べるが種を特定していない(B 相当)ので入れない"
+  },
+  {
+   "bird": "blue_jay",
+   "plant": "magnolia",
+   "grade": "B",
+   "removed_on": "2026-12-03",
+   "note": "Chesapeake Bay Programの図鑑が果実を食べる鳥にjaysを挙げる(種名なし、同じ列挙にハチドリを含む科レベル)。Audubonの引きつける科にCrows, Magpies, Jays。種まで特定した記録は見つからない",
+   "replaced_by": null,
+   "why_no_replacement": "B(「jays」とだけ書いた列挙)なので外した。候補の sunflower は loblolly の代わりに入れた"
+  },
+  {
+   "bird": "eastern_bluebird",
+   "plant": "redbud",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "redbudの種子を食べる鳥の列挙(USDA Silvics: cardinals, pheasants, rose-breasted grosbeaks, bobwhites / Fairfax / NC State Ext.)にもルリツグミの食べ物一覧(All About Birds)にも入っていない",
+   "replaced_by": "pokeweed"
+  },
+  {
+   "bird": "american_robin",
+   "plant": "redbud",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "redbudの種子を食べる鳥の列挙にコマツグミなし。GloBIはiNaturalistの訪問のみ",
+   "replaced_by": "red_cedar"
+  },
+  {
+   "bird": "ruby_throated_hummingbird",
+   "plant": "magnolia",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "タイサンボクの花の蜜を吸う記録が見つからない。Audubonの引きつける科にハチドリなし。Chesapeake Bay Programの果実食の列挙にhummingbirdsがあるが科の列挙の誤りとみなした",
+   "replaced_by": "buttonbush"
+  },
+  {
+   "bird": "mourning_dove",
+   "plant": "red_maple",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "ナゲキバトの食べ物は99%が種子(穀物・草・雑草)でカエデの記載なし(All About Birds)。カエデの種子を食べる鳥を種名で挙げた資料なし",
+   "replaced_by": "pokeweed"
+  },
+  {
+   "bird": "tufted_titmouse",
+   "plant": "red_maple",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "エボシガラの食べ物(昆虫、種子・堅果・実、ドングリ、餌台のヒマワリ)にカエデの記載なし(All About Birds)",
+   "replaced_by": "sunflower"
+  },
+  {
+   "bird": "american_goldfinch",
+   "plant": "dogwood",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "ハナミズキの実を食べる鳥の列挙(USDA Silvics 36種, FEIS抜粋, Chesapeake Bay Program)にオウゴンヒワなし。オウゴンヒワはキク科などの種子食",
+   "replaced_by": "sunflower"
+  },
+  {
+   "bird": "song_sparrow",
+   "plant": "pokeweed",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "ヨウシュヤマゴボウの実を食べる鳥の列挙(Rotzell 1895, Illinois Extension 2024, Virginia DWR 2022)にウタスズメなし。新聞コラム1件の言及は本文未確認(リンク切れ)",
+   "replaced_by": null,
+   "why_no_replacement": "候補無し(裏が取れたのは sunflower だけで、すでに付いている)"
+  },
+  {
+   "bird": "shirohara",
+   "plant": "nanten",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "相関表のナンテン行(p.2 No.84)にシロハラの○なし。他の文献でも見つからない",
+   "replaced_by": "enoki"
+  },
+  {
+   "bird": "shirohara",
+   "plant": "kuwa",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "相関表のクワ・ヤマグワ行(p.2 No.60, 61)にシロハラの○なし(同属のアカハラ・ツグミにはある)。補足(推論): クワの実は初夏、シロハラは京都では冬鳥で季節が合わない",
+   "replaced_by": "noibara"
+  },
+  {
+   "bird": "aoji",
+   "plant": "noibara",
+   "grade": "C",
+   "removed_on": "2026-12-03",
+   "note": "日本野鳥の会 相関表のノイバラ・テリハノイバラ行にアオジの○なし。新潟の糞分析(金子ほか2012)でもアオジからはエノキ1粒のみ。文献で見つからない",
+   "replaced_by": "kaki"
+  }
+ ]
+}

@@ -16,6 +16,8 @@
 /// 新しい恣意的な指標は作らない(原則4)。
 library;
 
+import 'feeder_chain.dart' show animalsPresent;
+
 /// 1回の配置が効く時間。
 const int kItemDurationHours = 6;
 
@@ -100,7 +102,12 @@ Set<String> targetBirdIds(
     final m = (b as Map?) ?? const {};
     switch (itemId) {
       case 'feeder':
-        if ((m['eats_plants'] as List?)?.isNotEmpty ?? false) out.add(bid);
+        // シードの継ぎ足し。種・実を食べる鳥だけ。**蜜だけの鳥(ハチドリ)は外す**
+        // ([feederArrivalBonus] と同じ決まり。2026-12-03)。
+        if (((m['eats_plants'] as List?)?.isNotEmpty ?? false) &&
+            m['nectar_only'] != true) {
+          out.add(bid);
+        }
         break;
       case 'suet_feeder':
         if ('${m['english'] ?? ''}'.toLowerCase().contains('woodpecker')) {
@@ -121,6 +128,11 @@ Set<String> targetBirdIds(
 /// [placedFeeders] を渡すと、餌台に依存するアイテムの条件も見る
 /// (継ぎ足しは継ぎ足す先が、リス返しは守る対象=開放型が要る)。
 /// 渡さない呼び出しは従来どおり餌台を見ない。
+///
+/// リス返しは、**開放型の餌台に来る動物がその土地にいなければ**選べない
+/// (`kChainLands`。2026-12-13)。京都にも開放型の餌台を置くようになったが、
+/// ハイイロリスは北アメリカの生き物で京都にはいない。いない相手を守れるとは言わない(原則4)。
+/// シードの継ぎ足しは、京都でも餌台があれば選べる(継ぎ足す先がある)。
 bool itemIsAvailable(
     String itemId, String biomeId, Map<String, dynamic> birdsData,
     {List<String>? placedFeeders}) {
@@ -133,6 +145,11 @@ bool itemIsAvailable(
     if (it.requiresFeeder && placedFeeders.isEmpty) return false;
   }
   if (it.effectKind == kEffectSquirrelBaffle) {
+    // 守る相手(開放型の餌台に来る動物)が、この土地にいるか。いなければ意味が無い。
+    if (animalsPresent(const ['feeder_open'], const [], biomeId: biomeId)
+        .isEmpty) {
+      return false;
+    }
     // 対象種ではなく鎖で効くので、上の餌台条件を満たせば意味がある。
     return placedFeeders == null || placedFeeders.contains('feeder_open');
   }

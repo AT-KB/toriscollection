@@ -305,6 +305,28 @@ def calculate_arrival_probability(bird_id: str, G: nx.DiGraph, biome_id: str, mo
     }
 
 
+def arrival_bonus_applies(bird: dict, biome_id: str, base_probability: float) -> bool:
+    """到来の加点(餌台・今日の道具)を、この鳥に足してよいか(2026-12-03)。
+
+    加点は**その土地の鳥**(`biome_pref` にその土地がある)で、かつ
+    **加点前の到来確率が 0 より大きい**鳥にだけ足す。
+    ほかの土地の鳥・いまは来られない鳥(その庭・その季節に食べ物が無いなど)を、
+    加点だけで呼び込まない(原則4)。
+
+    ## なぜ要るか
+    加点は確率に**足す**ので、元の確率が 0 の鳥も来られるようになっていた。
+    2026-12-02 にシャーロットへ最初から開放型の餌台を置いてから、京都の植物を
+    食べる鳥がシャーロットの庭に来ていた(14日で8〜9割の回。開発部のシミュレーション)。
+
+    `base_probability` は**加点を足す前**の値(Flutter 版は arrivalScaleFn を掛けたあと)。
+    """
+    if not isinstance(bird, dict):
+        return False
+    if biome_id not in (bird.get("biome_pref") or []):
+        return False
+    return base_probability > 0
+
+
 def run_turn(planted_plants, biome_id, month, resident_birds, rng,
              max_residents=4, max_arrivals_per_turn=1,
              arrival_bonus_fn=None, departure_bonus=0.0):
@@ -343,7 +365,8 @@ def run_turn(planted_plants, biome_id, month, resident_birds, rng,
             continue
         info = calculate_arrival_probability(b_id, G, biome_id, month)
         p = info["probability"]
-        if arrival_bonus_fn:
+        # 加点は、その土地の鳥で、加点前の確率が 0 より大きいときだけ(arrival_bonus_applies)。
+        if arrival_bonus_fn and arrival_bonus_applies(BIRDS[b_id], biome_id, p):
             p = min(1.0, p + arrival_bonus_fn(b_id))
         if p > 0:
             candidates.append((b_id, p))

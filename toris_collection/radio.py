@@ -340,7 +340,10 @@ def render_radio(
     if not st.session_state[_ready_key]:
         # 開始前: 鳥チップ一覧(在籍+季節外)で「誰が鳴けるか」を見せる
         _render_bird_chips(in_season, out_season, observed, birds_data, season)
-        total_observed = len(observed_in_biome)
+        # ⚠️ `observed_in_biome` は関数名。2026-08-21 に変数名を `observed_in_biome_ids` に
+        # 変えたときにここだけ取り残し、会った鳥がいる土地でラジオを開くと落ちていた
+        # (2026-12-03 直す。試験 tests/test_radio_opens_with_met_birds.py)。
+        total_observed = len(observed_in_biome_ids)
         st.markdown(
             f'<div style="color:#5a7a5a;font-size:0.85em;">'
             f'{t("🗂 コレクション {total} 羽 · 今の季節に {n} 羽が鳴ける", total=total_observed, n=len(in_season))}</div>',

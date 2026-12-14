@@ -23,6 +23,13 @@ library;
 /// 段の数。0=土地 / 1=植える / 2=虫が湧いた / 3=閉じて待つ。
 const int kTutorialSteps = 4;
 
+/// 「植える」段で植えてもらう数(CEO 2026-11-18 承認、機能の戦略 F1)。
+///
+/// 1本だけだと来られる鳥が少なく、初日に開いた人の約6割が空の庭を見て、
+/// 2週間で4〜5種で頭打ちになる。2本なら初日の空の庭は約4割、7日目の図鑑は
+/// 3.7種 → 6.0種(`toris_app/tool/sim_first_two_weeks_test.dart`)。
+const int kTutorialPlants = 2;
+
 /// 実際の進み具合を見て、必要なら段を繰り上げる。
 ///
 /// **「次へ」ボタンでは進まない段がある** — 植える段は、実際に1つ植えた
@@ -64,8 +71,9 @@ TutorialStep tutorialStepContent(int step, {bool hasInsects = true}) {
       );
     case 1:
       return const TutorialStep(
-        'Plant something',
-        'Plants bring insects. Insects bring birds.',
+        'Plant two things',
+        'Plants bring insects. Insects bring birds. '
+            'Two plants bring more birds.',
       );
     case 2:
       return hasInsects

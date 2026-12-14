@@ -12,6 +12,10 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, AlarmChannel.CHANNEL)
             .setMethodCallHandler { call, result -> alarm.handle(call, result) }
 
+        val newBird = NewBirdChannel(this)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, NewBirdNotifier.CHANNEL)
+            .setMethodCallHandler { call, result -> newBird.handle(call, result) }
+
         val radio = RadioChannel(this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, RadioChannel.CHANNEL)
             .setMethodCallHandler { call, result -> radio.handle(call, result) }

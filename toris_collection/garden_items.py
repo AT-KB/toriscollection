@@ -13,19 +13,21 @@ garden_items.py - 広告リワード「今日の庭アイテム」(6種)
     (交渉不能の原則2)。
   - `feeder_chain.py`(リス→Hawk連鎖)とは別枠の軽量・独立実装。
     `engine.build_network`(GloBIベースの食物網エッジ)自体は一切変更しない。
+    (リス返しが選べるかだけは、その土地にリスがいるかを feeder_chain に聞く。2026-12-13)
   - 対象種の絞り込みは既存の `data.py` フィールド(eats_plants/eats_insects/
     english/wariness/biome_pref)だけを根拠にする。新しい恣意的な指標は作らない。
   - 「なぜ来たか」生態ログ(GloBI由来の理由文)にはこのアイテム効果を混ぜない。
     UI上は別枠のバッジで「今日はこのアイテムを置いています」とだけ示す
     (app.py 側の責務)。
 
-依存は標準ライブラリのみ(datetime)。Streamlit にも依存しないため、
-`app.py` から独立してユニットテストできる。
+依存は標準ライブラリ(datetime)と `feeder_chain`(これも標準ライブラリのみ)。
+Streamlit にも依存しないため、`app.py` から独立してユニットテストできる。
 """
 from __future__ import annotations
 
 from datetime import datetime, timedelta
 
+import feeder_chain as fc
 from i18n import t
 
 # 1回の配置が効果を持つ時間
@@ -160,7 +162,9 @@ def target_bird_ids(item_id: str, biome_id: str, birds_data: dict) -> set:
         if biome_id not in (b.get("biome_pref") or []):
             continue
         if item_id == "feeder":
-            if b.get("eats_plants"):
+            # シードの継ぎ足し。種・実を食べる鳥だけ。**蜜だけの鳥(ハチドリ)は外す**
+            # (feeder_chain.feeder_arrival_bonus と同じ決まり。2026-12-03)。
+            if b.get("eats_plants") and b.get("nectar_only") is not True:
                 out.add(bid)
         elif item_id == "suet_feeder":
             if "woodpecker" in (b.get("english") or "").lower():
@@ -183,6 +187,11 @@ def is_available(item_id: str, biome_id: str, birds_data: dict,
     2026-08-21 追加: 餌台に依存するアイテムは、庭に餌台が無ければ選べない。
     継ぎ足しは**継ぎ足す先**が、リス返しは**守る対象(開放型)**が要る。
     `placed_feeders` を渡さない呼び出しは、餌台の条件を見ない(従来どおり)。
+
+    2026-12-13 追加: リス返しは、**開放型の餌台に来る動物がその土地にいなければ**選べない
+    (`feeder_chain.CHAIN_LANDS`)。京都にも開放型の餌台を置くようになったが、
+    ハイイロリスは北アメリカの生き物で京都にはいない。いない相手を守れるとは言わない(原則4)。
+    シードの継ぎ足しは、京都でも餌台があれば選べる(継ぎ足す先がある)。
     """
     item = ITEMS.get(item_id)
     if not item:
@@ -193,6 +202,9 @@ def is_available(item_id: str, biome_id: str, birds_data: dict,
         if item.get("requires_feeder") and not placed_feeders:
             return False
     if item.get("effect_kind") == EFFECT_SQUIRREL_BAFFLE:
+        # 守る相手(開放型の餌台に来る動物)が、この土地にいるか。いなければ意味が無い。
+        if not fc.animals_present(["feeder_open"], [], biome_id=biome_id):
+            return False
         # 対象種ではなく鎖で効くので、上の餌台条件を満たせば意味がある。
         return placed_feeders is None or "feeder_open" in placed_feeders
     if item_id == "bird_bath":

@@ -1,0 +1,192 @@
+[1] ch コマツグミ <- アメリカハナミズキ (Turdus migratorius x Cornus florida)
+     S      eat     eats | Cornus floridax9 || src={'Fricke&Svenning2020': 6, '': 2, 'AvianDietDB': 1} part={'fruit': 7} loc=['USA', 'null', 'North America']
+     S      non-eat dispersalVectorOf | Cornus floridax4; mutualistOf | Cornus floridax4 || src={'WebOfLife': 3, '': 2, 'mangal': 3} part={'null': 6} loc=['40.331926,-74.666728', 'null', '40.3319,-74.6667']
+     G      eat     eats | Cornus drummondiix13; eats | Cornus racemosax11; eats | Cornus sericeax7; eats | Cornusx6; eats | Cornus alternifoliax6 || src={'Hale2024': 15, 'iNaturalist': 15, 'AvianDietDB': 6, '': 8, 'Fricke&Svenning2020': 3} part={'null': 30, 'fruit': 9} loc=['null', '38.9462283333,-92.4465733333', 'North America']
+     G      non-eat visitsFlowersOf | Cornusx16; visitsFlowersOf | Cornus racemosax10; interactsWith | Cornusx7 || src={'iNaturalist': 30, '': 3} part={'null': 30} loc=['44.2542491,-73.1240077', 'null', '35.0992285089,-92.4663116532']
+[1] ch コマツグミ <- タイサンボク (Turdus migratorius x Magnolia grandiflora)
+     S      eat     eats | Magnolia grandiflorax4 || src={'Fricke&Svenning2020': 3, '': 1} part={'fruit': 3} loc=['USA', 'null']
+     G      non-eat interactsWith | Magnolia stellatax4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['41.0530055556,-73.9518027778', 'null']
+[1] ch チャイロツグミモドキ <- アメリカムラサキシキブ (Toxostoma rufum x Callicarpa americana)
+     S      eat     eats | Callicarpa americanax4 || src={'Fricke&Svenning2020': 3, '': 1} part={'fruit': 3} loc=['USA', 'null']
+[1] ch チャイロツグミモドキ <- ヨウシュヤマゴボウ (Toxostoma rufum x Phytolacca americana)
+     S      eat     eats | Phytolacca americanax7 || src={'Fricke&Svenning2020': 6, '': 1} part={'fruit': 6} loc=['USA', 'null']
+[1] ch チャイロツグミモドキ <- サービスベリー (Toxostoma rufum x Amelanchier arborea)
+     S      eat     eats | Amelanchier arboreax2 || src={'Hale2024': 1, '': 1} part={'null': 1} loc=['null']
+     G      eat     eats | Amelanchierx4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['37.2482273165,-80.4190795086', 'null']
+[1] ch ヒメレンジャク <- アメリカムラサキシキブ (Bombycilla cedrorum x Callicarpa americana)
+     S      eat     eats | Callicarpa americanax4 || src={'Fricke&Svenning2020': 3, '': 1} part={'fruit': 3} loc=['USA', 'null']
+     G      eat     eats | Callicarpa dichotomax4; eats | Callicarpax4 || src={'iNaturalist': 6, '': 2} part={'null': 6} loc=['49.2868181652,-123.0389524362', 'null', '47.6534861111,-122.3024777778']
+[1] ch ヒメレンジャク <- アメリカハナミズキ (Bombycilla cedrorum x Cornus florida)
+     S      eat     eats | Cornus floridax7 || src={'Fricke&Svenning2020': 6, '': 1} part={'fruit': 6} loc=['USA', 'null']
+     G      eat     eats | Cornus sericeax10; eats | Cornusx4; eats | Cornus foeminax4 || src={'Hale2024': 9, '': 3, 'iNaturalist': 3, 'Fricke&Svenning2020': 3} part={'null': 12, 'fruit': 3} loc=['null', '49.1656135546,-122.9805015019', 'USA']
+[1] ch ヒメレンジャク <- エンピツビャクシン (Bombycilla cedrorum x Juniperus virginiana)
+     S      eat     eats | Juniperus virginianax22 || src={'AvianDietDB': 8, 'Hale2024': 6, 'iNaturalist': 6} part={'null': 12, 'fruit': 8} loc=['null', 'United States', '41.9269075728,-74.6149377638']
+     S      non-eat visits | Juniperus virginianax7; visitsFlowersOf | Juniperus virginianax7; interactsWith | Juniperus virginianax4 || src={'iNaturalist': 15, '': 3} part={'null': 15} loc=['41.2660704233,-73.7276352494', '38.9962708557,-84.4808418688', 'null']
+     G      eat     eats | Juniperusx7 || src={'Hale2024': 3, 'iNaturalist': 3, '': 1} part={'null': 6} loc=['null', '32.7198857804,-117.2414724702']
+     G      non-eat interactsWith | Juniperus asheix4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['30.394296,-97.682677', 'null']
+[1] ch ヒメレンジャク <- サービスベリー (Bombycilla cedrorum x Amelanchier arborea)
+     S      eat     eats | Amelanchier arboreax8 || src={'iNaturalist': 6, 'Hale2024': 1, '': 1} part={'null': 7} loc=['38.8807399,-77.0904705', 'null', '41.8666999972,-87.6155404463']
+     G      eat     eats | Amelanchierx22; eats | Amelanchier alnifoliax10; eats | Amelanchier canadensisx5 || src={'iNaturalist': 24, 'Hale2024': 6, '': 3, 'AvianDietDB': 4} part={'null': 30, 'fruit': 4} loc=['null', '38.8792620586,-77.093759', '40.642754998,-73.9680655673']
+     G      non-eat visits | Amelanchierx10; interactsWith | Amelanchierx10; hasHost | Amelanchierx4 || src={'iNaturalist': 21, '': 3} part={'null': 21} loc=['42.7154087975,-74.093948192', '40.739545,-74.010575', '40.642685,-73.9682049722']
+     F_only eat     eats | Rosaceaex5 || src={'Hale2024': 2, '': 2, 'AvianDietDB': 1} part={'null': 3} loc=['null', 'Alabama']
+[1] ch ルリツグミ <- アメリカハナミズキ (Sialia sialis x Cornus florida)
+     S      eat     eats | Cornus floridax6 || src={'Fricke&Svenning2020': 3, '': 2, 'AvianDietDB': 1} part={'fruit': 4} loc=['USA', 'null', 'North America']
+     G      eat     eats | Cornus racemosax8; eats | Cornusx6; eats | Cornus alternifoliax6; eats | Cornus sericeax4; eats | Cornus foeminax4 || src={'Hale2024': 12, 'AvianDietDB': 6, '': 9, 'Fricke&Svenning2020': 3} part={'null': 12, 'fruit': 9} loc=['null', 'North America', 'USA']
+[1] ch メキシコマシコ <- アメリカムラサキシキブ (Haemorhous mexicanus x Callicarpa americana)
+     S      eat     eats | Callicarpa americanax4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['30.2357451712,-90.0414402127', 'null']
+     S      non-eat interactsWith | Callicarpa americanax4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['30.2357451712,-90.0414402127', 'null']
+[1] ch メキシコマシコ <- ヒマワリ (Haemorhous mexicanus x Helianthus annuus)
+     S      eat     eats | Helianthus annuusx25; preysOn | Helianthus annuusx9 || src={'iNaturalist': 32, '': 2} part={'null': 32} loc=['43.6606507179,-79.4963665615', 'null', '38.1931234759,-85.7610799118']
+     S      non-eat visits | Helianthus annuusx17 || src={'iNaturalist': 16, '': 1} part={'null': 16} loc=['34.2315647919,-118.446946264', '34.2315405108,-118.4464947943', '32.9466654571,-117.0539328951']
+     G      eat     eats | Helianthusx4 || src={'': 2, 'iNaturalist': 1, 'AvianDietDB': 1} part={'null': 1, 'seed': 1} loc=['null', '32.7746131595,-97.3746987047', 'California']
+     G      non-eat interactsWith | Helianthusx2 || src={'iNaturalist': 1, '': 1} part={'null': 1} loc=['37.3405366667,-121.848245', 'null']
+[1] ch ショウジョウコウカンチョウ <- アメリカハナミズキ (Cardinalis cardinalis x Cornus florida)
+     S      eat     eats | Cornus floridax9 || src={'Fricke&Svenning2020': 3, 'iNaturalist': 3, '': 2} part={'fruit': 3, 'null': 3, 'seed': 1} loc=['USA', '39.3867836197,-86.4783655088', 'null']
+     S      non-eat dispersalVectorOf | Cornus floridax4; mutualistOf | Cornus floridax4 || src={'WebOfLife': 3, '': 2, 'mangal': 3} part={'null': 6} loc=['40.331926,-74.666728', 'null', '40.3319,-74.6667']
+     G      eat     eats | Cornusx4; eats | Cornus sericeax4 || src={'Hale2024': 6, '': 2} part={'null': 6} loc=['null']
+     G      non-eat visitsFlowersOf | Cornusx10 || src={'iNaturalist': 9, '': 1} part={'null': 9} loc=['44.2542491,-73.1240077', 'null']
+[1] ch ショウジョウコウカンチョウ <- アメリカハナズオウ (Cardinalis cardinalis x Cercis canadensis)
+     S      eat     eats | Cercis canadensisx4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['38.9163840132,-92.3760233247', 'null']
+     S      non-eat interactsWith | Cercis canadensisx7 || src={'iNaturalist': 6, '': 1} part={'null': 6} loc=['38.9163840132,-92.3760233247', '39.1437904946,-84.4497445307', 'null']
+[1] ch ショウジョウコウカンチョウ <- ユリノキ (Cardinalis cardinalis x Liriodendron tulipifera)
+     S      eat     eats | Liriodendron tulipiferax6 || src={'iNaturalist': 3, '': 2, 'AvianDietDB': 1} part={'null': 3, 'seed': 1} loc=['40.6525842432,-73.9938891184', 'null', 'North America']
+     S      non-eat interactsWith | Liriodendron tulipiferax10; visits | Liriodendron tulipiferax7 || src={'iNaturalist': 15, '': 2} part={'null': 15} loc=['39.1437904946,-84.4497445307', '38.97481802,-77.000414119', 'null']
+[1] ch ズアカアメリカコゲラ <- ヒマワリ (Melanerpes carolinus x Helianthus annuus)
+     S      eat     eats | Helianthus annuusx5 || src={'iNaturalist': 4, '': 1} part={'null': 4} loc=['26.5589269126,-80.1093300033', 'null']
+[1] ch ウタスズメ <- ヒマワリ (Melospiza melodia x Helianthus annuus)
+     S      eat     eats | Helianthus annuusx5 || src={'trophiCH': 4, '': 1} part={'null': 4} loc=['Global', 'null']
+     G      eat     eats | Helianthus × laetiflorusx6; eats | Helianthusx6; eats | Helianthus tuberosusx5; eats | Helianthus giganteusx5; eats | Helianthus ×multiflorusx5 || src={'trophiCH': 22, '': 9, 'iNaturalist': 1, 'Hale2024': 2} part={'null': 25, 'seed': 1} loc=['Global', 'null', '39.5031606445,-76.6877568094']
+[1] ch エボシガラ <- ユリノキ (Baeolophus bicolor x Liriodendron tulipifera)
+     S      eat     eats | Liriodendron tulipiferax4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['40.6524113216,-73.9936918483', 'null']
+[1] ky ハシブトガラス <- カキ (Corvus macrorhynchos x Diospyros kaki)
+     S      eat     eats | Diospyros kakix4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['34.8655215788,128.7316432254', 'null']
+     G      eat     eats | Diospyros ferreax8 || src={'Fricke&Svenning2020': 6, '': 2} part={'fruit': 6} loc=['India', 'null']
+[1] ky ヒヨドリ <- カキ (Hypsipetes amaurotis x Diospyros kaki)
+     S      eat     eats | Diospyros kakix4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['34.9376620789,128.0694501111', 'null']
+     G      eat     eats | Diospyros morrisianax4 || src={'Fricke&Svenning2020': 3, '': 1} part={'fruit': 3} loc=['Japan', 'null']
+[1] ky キジバト <- イネ(水田) (Streptopelia orientalis x Oryza sativa)
+     S      eat     eats | Oryza sativax4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['37.4965583333,127.516765', 'null']
+[1] ky シメ <- ノイバラ (Coccothraustes coccothraustes x Rosa multiflora)
+     S      eat     eats | Rosa multiflorax10 || src={'trophiCH': 9, '': 1} part={'null': 9} loc=['null', 'Switzerland']
+     G      eat     eats | Rosa caninax22; eats | Rosa rubiginosax19; eats | Rosa gallicax10; eats | Rosa rugosax10; eats | Rosa arvensisx10 || src={'trophiCH': 286, '': 36, 'Fricke&Svenning2020': 9} part={'null': 286, 'fruit': 9} loc=['null', 'Switzerland', 'Spain']
+     G      non-eat dispersalVectorOf | Rosa caninax7 || src={'WebOfLife': 6, '': 1} part={'null': 6} loc=['37.9409,-2.792725', '37.927466,-2.866349', 'null']
+[1] ky スズメ <- イネ(水田) (Passer montanus x Oryza sativa)
+     S      eat     eats | Oryza sativax4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['24.7609461801,121.8094201628', 'null']
+     F_only eat     eats | Poaceaex3 || src={'trophiCH': 2, '': 1} part={'null': 2} loc=['Global', 'null']
+[1] ky ウソ <- ノイバラ (Pyrrhula pyrrhula x Rosa multiflora)
+     S      eat     eats | Rosa multiflorax10 || src={'trophiCH': 9, '': 1} part={'null': 9} loc=['null', 'Switzerland']
+     G      eat     eats | Rosa caninax25; eats | Rosa gallicax10; eats | Rosa rugosax10; eats | Rosa rubiginosax10; eats | Rosa arvensisx10 || src={'trophiCH': 129, '': 15, 'Fricke&Svenning2020': 9} part={'null': 129, 'fruit': 9} loc=['null', 'Switzerland', 'Germany']
+     G      non-eat interactsWith | Rosax4; dispersalVectorOf | Rosa caninax4 || src={'Miller': 3, '': 2, 'WebOfLife': 3} part={'null': 6} loc=['Wytham woods, near Oxford, South Britain', 'null', '51.766667,-1.333333']
+[2G] ch メキシコマシコ <- サービスベリー (Haemorhous mexicanus x Amelanchier arborea)
+     G      eat     eats | Amelanchierx4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['42.7155,-74.0938', 'null']
+     G      non-eat interactsWith | Amelanchierx7; visits | Amelanchierx4 || src={'iNaturalist': 9, '': 2} part={'null': 9} loc=['40.6427395747,-73.9680706976', 'null', '40.642705,-73.968089']
+[2G] ch ナゲキバト <- テーダマツ (Zenaida macroura x Pinus taeda)
+     G      eat     eats | Pinusx4 || src={'Hale2024': 3, '': 1} part={'null': 3} loc=['null']
+     G      non-eat interactsWith | Pinusx7; interactsWith | Pinus canariensisx7; interactsWith | Pinus halepensisx4 || src={'iNaturalist': 15, '': 3} part={'null': 15} loc=['33.0265469643,-117.2716940809', '34.1264933333,-118.305005', 'null']
+[2G] ch ズアカアメリカコゲラ <- アメリカホワイトオーク (Melanerpes carolinus x Quercus alba)
+     S      non-eat visitsFlowersOf | Quercus albax4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['44.2542491,-73.1240077', 'null']
+     G      eat     eats | Quercusx10 || src={'iNaturalist': 6, 'Hale2024': 3, '': 1} part={'null': 9} loc=['null', '41.3105210331,-79.4335991418', '35.1485939492,-90.7019712723']
+     G      non-eat interactsWith | Quercusx10; interactsWith | Quercus virginianax10; visits | Quercus rubrax4; visitsFlowersOf | Quercus palustrisx4 || src={'iNaturalist': 24, '': 4} part={'null': 24} loc=['30.2751624597,-90.0970708698', '27.3544325826,-82.5493187593', '27.3544030433,-82.5493402172']
+[2G] ky ハシブトガラス <- コブシ (Corvus macrorhynchos x Magnolia kobus)
+     G      eat     eats | Magnolia champacax4 || src={'Fricke&Svenning2020': 3, '': 1} part={'fruit': 3} loc=['Bangladesh', 'null']
+[2G] ky ハシブトガラス <- クワ (Corvus macrorhynchos x Morus australis)
+     G      eat     eats | Morus albax4 || src={'Fricke&Svenning2020': 3, '': 1} part={'fruit': 3} loc=['India', 'null']
+[2G] ky ヒヨドリ <- サクラ (Hypsipetes amaurotis x Prunus serrulata)
+     G      eat     eats | Cerasus jamasakurax2 || src={'Fricke&Svenning2020': 1, '': 1} part={'fruit': 1} loc=['Japan', 'null']
+     G      non-eat visitsFlowersOf | Prunusx7; visitsFlowersOf | Prunus persicax4; dispersalVectorOf | Prunus jamasakurax4 || src={'iNaturalist': 9, '': 3, 'WebOfLife': 3} part={'null': 12} loc=['37.80976414,127.1352066617', 'null', '37.9841127667,127.2829262833']
+[2G] ky イソヒヨドリ <- エノキ (Monticola solitarius x Celtis sinensis)
+     G      eat     eats | Celtis australisx7 || src={'trophiCH': 3, 'Fricke&Svenning2020': 3, '': 1} part={'null': 3, 'fruit': 3} loc=['Global', 'France', 'null']
+[2G] ky イソヒヨドリ <- ノイバラ (Monticola solitarius x Rosa multiflora)
+     G      eat     eats | Rosa caninax7 || src={'trophiCH': 3, 'Fricke&Svenning2020': 3, '': 1} part={'null': 3, 'fruit': 3} loc=['Global', 'France', 'null']
+[2G] ky イソヒヨドリ <- サクラ (Monticola solitarius x Prunus serrulata)
+     G      eat     eats | Prunus mahalebx7; eats | Prunus spinosax4 || src={'Fricke&Svenning2020': 6, '': 2, 'trophiCH': 3} part={'fruit': 6, 'null': 3} loc=['France', 'null', 'Global']
+[2G] ky イソヒヨドリ <- ウメ (Monticola solitarius x Prunus mume)
+     G      eat     eats | Prunus mahalebx7; eats | Prunus spinosax4 || src={'Fricke&Svenning2020': 6, '': 2, 'trophiCH': 3} part={'fruit': 6, 'null': 3} loc=['France', 'null', 'Global']
+[2G] ky カケス <- カキ (Garrulus glandarius x Diospyros kaki)
+     G      eat     eats | Diospyros lotusx10; eats | Diospyrosx4; eats | Diospyros morrisianax4 || src={'trophiCH': 12, '': 3, 'Fricke&Svenning2020': 3} part={'null': 12, 'fruit': 3} loc=['Global', 'null', 'Switzerland']
+[2G] ky カケス <- クヌギ (Garrulus glandarius x Quercus acutissima)
+     G      eat     eats | Quercus roburx29; eats | Quercus rubrax10; eats | Quercus pubescensx10; eats | Quercus cerrisx10; eats | Quercusx4 || src={'iNaturalist': 27, '': 9, 'trophiCH': 39} part={'null': 66} loc=['37.5085891667,127.0477302783', 'null', 'Switzerland']
+     G      non-eat interactsWith | Quercus rubrax13; interactsWith | Quercus roburx10; interactsWith | Quercusx4; interactsWith | Quercus suberx4; interactsWith | Quercus ilexx4 || src={'Thessen2014(EOLtext)': 19, '': 8, 'iNaturalist': 18} part={'null': 37} loc=['null', '53.26985362,34.36799545', '53.27007076,34.36890364']
+[2G] ky メジロ <- カキ (Zosterops japonicus x Diospyros kaki)
+     G      eat     eats | Diospyros morrisianax4; eats | Diospyros sandwicensisx2 || src={'Fricke&Svenning2020': 4, '': 2} part={'fruit': 4} loc=['Japan', 'null', 'Hawaii']
+[2G] ky メジロ <- サクラ (Zosterops japonicus x Prunus serrulata)
+     G      eat     eats | Prunus mumex4; eats | Cerasus jamasakurax2 || src={'iNaturalist': 3, '': 2, 'Fricke&Svenning2020': 1} part={'null': 3, 'fruit': 1} loc=['35.3512555672,139.4998408025', 'null', 'Japan']
+[2G] ky シメ <- イロハモミジ (Coccothraustes coccothraustes x Acer palmatum)
+     G      eat     eats | Acer negundox10; eats | Acer saccharinumx10; eats | Acer campestrex10; eats | Acer pseudoplatanusx10; eats | Acer monspessulanumx10 || src={'trophiCH': 63, '': 7} part={'null': 63} loc=['null', 'Switzerland']
+[2G] ky シメ <- サクラ (Coccothraustes coccothraustes x Prunus serrulata)
+     G      eat     eats | Prunus padusx46; eats | Prunus spinosax25; eats | Prunus aviumx25; eats | Prunus domesticax19; eats | Prunus mahalebx19 || src={'trophiCH': 138, 'Fricke&Svenning2020': 66, '': 13, 'Miller': 6} part={'null': 144, 'fruit': 66} loc=['null', 'Switzerland', 'Germany']
+     G      non-eat interactsWith | Prunusx10; dispersalVectorOf | Prunus mahalebx7 || src={'iNaturalist': 9, '': 2, 'WebOfLife': 6} part={'null': 15} loc=['53.26753121,34.36259243', '53.26714649,34.3617148', '53.3003277778,34.2459333333']
+[2G] ky シメ <- ウメ (Coccothraustes coccothraustes x Prunus mume)
+     G      eat     eats | Prunus padusx46; eats | Prunus spinosax25; eats | Prunus aviumx25; eats | Prunus domesticax19; eats | Prunus mahalebx19 || src={'trophiCH': 138, 'Fricke&Svenning2020': 66, '': 13, 'Miller': 6} part={'null': 144, 'fruit': 66} loc=['null', 'Switzerland', 'Germany']
+     G      non-eat interactsWith | Prunusx10; dispersalVectorOf | Prunus mahalebx7 || src={'iNaturalist': 9, '': 2, 'WebOfLife': 6} part={'null': 15} loc=['53.26753121,34.36259243', '53.26714649,34.3617148', '53.3003277778,34.2459333333']
+[2G] ky シロハラ <- カキ (Turdus pallidus x Diospyros kaki)
+     G      eat     eats | Diospyros morrisianax7 || src={'Fricke&Svenning2020': 6, '': 1} part={'fruit': 6} loc=['Japan', 'Taiwan', 'null']
+[2G] ky シロハラ <- ムラサキシキブ (Turdus pallidus x Callicarpa japonica)
+     G      eat     eats | Callicarpa kochianax2; eats | Callicarpa formosanax2 || src={'Fricke&Svenning2020': 2, '': 2} part={'fruit': 2} loc=['Taiwan', 'null']
+[2G] ky ウソ <- イロハモミジ (Pyrrhula pyrrhula x Acer palmatum)
+     G      eat     eats | Acer pseudoplatanusx13; eats | Acer negundox10; preysOn | Acerx10; eats | Acer campestrex10; eats | Acer opalusx10 || src={'trophiCH': 51, '': 9, 'iNaturalist': 13} part={'null': 64} loc=['null', 'Switzerland', '55.6422778576,37.7323306069']
+     G      non-eat interactsWith | Acer platanoidesx10 || src={'iNaturalist': 9, '': 1} part={'null': 9} loc=['53.2539559551,34.3532288074', '53.3004837036,34.2458496092', 'null']
+[2G] ky ウソ <- アカマツ (Pyrrhula pyrrhula x Pinus densiflora)
+     G      eat     eats | Pinus sylvestrisx10; eats | Pinus strobusx10; eats | Pinus cembrax10; eats | Pinus mugox10 || src={'trophiCH': 36, '': 4} part={'null': 36} loc=['null', 'Switzerland']
+     G      non-eat visitsFlowersOf | Pinus sylvestrisx7; visits | Pinus sylvestrisx7 || src={'DoPI': 6, '': 2, 'iNaturalist': 6} part={'null': 12} loc=['52.31041,0.29126', 'null', '62.041382,129.701568']
+[2G] ky ウソ <- サクラ (Pyrrhula pyrrhula x Prunus serrulata)
+     G      eat     eats | Prunus domesticax34; eats | Prunus spinosax28; eats | Prunus padusx22; eats | Prunus aviumx22; eats | Prunus serotinax16 || src={'trophiCH': 121, 'Fricke&Svenning2020': 60, '': 15} part={'null': 121, 'fruit': 60} loc=['null', 'Global', 'Switzerland']
+     G      non-eat visitsFlowersOf | Prunus spinosax10 || src={'DoPI': 9, '': 1} part={'null': 9} loc=['52.31041,0.29126', 'null']
+[2G] ky ウソ <- ウメ (Pyrrhula pyrrhula x Prunus mume)
+     G      eat     eats | Prunus domesticax34; eats | Prunus spinosax28; eats | Prunus padusx22; eats | Prunus aviumx22; eats | Prunus serotinax16 || src={'trophiCH': 121, 'Fricke&Svenning2020': 60, '': 15} part={'null': 121, 'fruit': 60} loc=['null', 'Global', 'Switzerland']
+     G      non-eat visitsFlowersOf | Prunus spinosax10 || src={'DoPI': 9, '': 1} part={'null': 9} loc=['52.31041,0.29126', 'null']
+[2F] ky ヒバリ <- イネ(水田) (Alauda arvensis x Oryza sativa)
+     F_only eat     eats | Poaceaex7 || src={'trophiCH': 2, 'iNaturalist': 2, 'Pocock2012': 2} part={'null': 6} loc=['Global', '52.4753283333,13.3915983333', 'Norwood Farm | Somerset | UK']
+[2F] ky ヒバリ <- ススキ (Alauda arvensis x Miscanthus sinensis)
+     F_only eat     eats | Poaceaex7 || src={'trophiCH': 2, 'iNaturalist': 2, 'Pocock2012': 2} part={'null': 6} loc=['Global', '52.4753283333,13.3915983333', 'Norwood Farm | Somerset | UK']
+[4] ch オウゴンヒワ <- アメリカハナミズキ (Spinus tristis x Cornus florida)
+     F_only non-eat visits | Cornaceaex3 || src={'iNaturalist': 2, '': 1} part={'null': 2} loc=['42.4515166667,-71.087455', 'null']
+[4] ch コマツグミ <- アメリカハナズオウ (Turdus migratorius x Cercis canadensis)
+     S      non-eat visits | Cercis canadensisx4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['40.6845237402,-73.8919813558', 'null']
+[4] ch アオカケス <- テーダマツ (Cyanocitta cristata x Pinus taeda)
+     G      non-eat visitsFlowersOf | Pinusx22; interactsWith | Pinus banksianax4; visits | Pinus strobusx4 || src={'iNaturalist': 27, '': 3} part={'null': 27} loc=['44.2542491,-73.1240077', 'null', '44.5373118188,-89.5595909273']
+[4] ch アオカケス <- タイサンボク (Cyanocitta cristata x Magnolia grandiflora)
+     G      non-eat visitsFlowersOf | Magnoliax7 || src={'iNaturalist': 6, '': 1} part={'null': 6} loc=['44.2542491,-73.1240077', 'null']
+[4] ch アオカケス <- アメリカハナノキ (Cyanocitta cristata x Acer rubrum)
+     G      non-eat visitsFlowersOf | Acerx43; visits | Acer saccharinumx4 || src={'iNaturalist': 45, '': 2} part={'null': 45} loc=['42.0877381488,-87.9548082634', 'null', '44.2542491,-73.1240077']
+[4] ch カロライナコガラ <- ヒマワリ (Poecile carolinensis x Helianthus annuus)
+     G      non-eat visits | Helianthusx4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['40.0249861667,-83.0158777833', '40.0249028333,-83.0159083333', '40.0250055,-83.0159']
+[4] ch ナゲキバト <- アメリカハナノキ (Zenaida macroura x Acer rubrum)
+     G      non-eat visitsFlowersOf | Acerx4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['44.2542491,-73.1240077', 'null']
+[4] ch ルビーノドハチドリ <- アメリカハナズオウ (Archilochus colubris x Cercis canadensis)
+     S      non-eat visitsFlowersOf | Cercis canadensisx7; interactsWith | Cercis canadensisx4 || src={'iNaturalist': 9, '': 2} part={'null': 9} loc=['30.59198,-96.40483', 'null', '40.3499441086,-74.5593471273']
+     G      non-eat interactsWith | Cercisx7 || src={'iNaturalist': 6, '': 1} part={'null': 6} loc=['30.5920983333,-96.4046832778', '30.59187,-96.4045866111', 'null']
+     F_only non-eat visitsFlowersOf | Fabaceaex3; interactsWith | Fabaceaex3 || src={'iNaturalist': 2, '': 2, 'Thessen2014(EOLtext)': 2} part={'null': 4} loc=['16.9997750458,-97.9350355249', 'null']
+[4] ch ルビーノドハチドリ <- ユリノキ (Archilochus colubris x Liriodendron tulipifera)
+     S      non-eat visitsFlowersOf | Liriodendron tulipiferax7 || src={'iNaturalist': 6, '': 1} part={'null': 6} loc=['39.9151883333,-75.9868266667', '40.7966724323,-73.959278398', 'null']
+[4] ch エボシガラ <- アメリカハナノキ (Baeolophus bicolor x Acer rubrum)
+     G      non-eat visitsFlowersOf | Acerx4 || src={'iNaturalist': 3, '': 1} part={'null': 3} loc=['44.2542491,-73.1240077', 'null']
+[3] ch オウゴンヒワ <- アメリカハナズオウ (Spinus tristis x Cercis canadensis)
+[3] ch ルリツグミ <- アメリカハナズオウ (Sialia sialis x Cercis canadensis)
+[3] ch ルビーノドハチドリ <- タイサンボク (Archilochus colubris x Magnolia grandiflora)
+[3] ch ウタスズメ <- ヨウシュヤマゴボウ (Melospiza melodia x Phytolacca americana)
+[3] ky アオジ <- ノイバラ (Emberiza spodocephala x Rosa multiflora)
+[3] ky アオジ <- イネ(水田) (Emberiza spodocephala x Oryza sativa)
+[3] ky アオジ <- ススキ (Emberiza spodocephala x Miscanthus sinensis)
+[3] ky ヒヨドリ <- ヤブツバキ (Hypsipetes amaurotis x Camellia japonica)
+[3] ky ヒヨドリ <- エノキ (Hypsipetes amaurotis x Celtis sinensis)
+[3] ky ヒヨドリ <- ナンテン (Hypsipetes amaurotis x Nandina domestica)
+[3] ky イカル <- クヌギ (Eophona personata x Quercus acutissima)
+[3] ky イカル <- ナンテン (Eophona personata x Nandina domestica)
+[3] ky イカル <- アカマツ (Eophona personata x Pinus densiflora)
+[3] ky ジョウビタキ <- ムラサキシキブ (Phoenicurus auroreus x Callicarpa japonica)
+[3] ky ジョウビタキ <- ナンテン (Phoenicurus auroreus x Nandina domestica)
+[3] ky ジョウビタキ <- ノイバラ (Phoenicurus auroreus x Rosa multiflora)
+[3] ky カワラヒワ <- アカマツ (Chloris sinica x Pinus densiflora)
+[3] ky カワラヒワ <- イネ(水田) (Chloris sinica x Oryza sativa)
+[3] ky カワラヒワ <- ススキ (Chloris sinica x Miscanthus sinensis)
+[3] ky キジバト <- エゴノキ (Streptopelia orientalis x Styrax japonica)
+[3] ky キジバト <- クヌギ (Streptopelia orientalis x Quercus acutissima)
+[3] ky メジロ <- ヤブツバキ (Zosterops japonicus x Camellia japonica)
+[3] ky メジロ <- エノキ (Zosterops japonicus x Celtis sinensis)
+[3] ky メジロ <- ナンテン (Zosterops japonicus x Nandina domestica)
+[3] ky シジュウカラ <- アカマツ (Parus minor x Pinus densiflora)
+[3] ky シロハラ <- クワ (Turdus pallidus x Morus australis)
+[3] ky シロハラ <- ナンテン (Turdus pallidus x Nandina domestica)
+[3] ky ヤマガラ <- エゴノキ (Sittiparus varius x Styrax japonica)
+[3] ky ヤマガラ <- クヌギ (Sittiparus varius x Quercus acutissima)

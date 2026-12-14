@@ -1,0 +1,5557 @@
+{
+ "american_goldfinch|dogwood": {
+  "bird": "オウゴンヒワ",
+  "bird_sci": "Spinus tristis",
+  "plant": "アメリカハナミズキ",
+  "plant_sci": "Cornus florida",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs1146+agg307",
+  "S": {},
+  "G": {},
+  "F_only": {
+   "visits | Cornaceae": {
+    "n": 3,
+    "parts": {
+     "null": 2
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 2,
+     "": 1
+    },
+    "locs": {
+     "42.4515166667,-71.087455": 2,
+     "null": 1
+    }
+   }
+  },
+  "only_in_unfiltered": []
+ },
+ "american_goldfinch|redbud": {
+  "bird": "オウゴンヒワ",
+  "bird_sci": "Spinus tristis",
+  "plant": "アメリカハナズオウ",
+  "plant_sci": "Cercis canadensis",
+  "biome": "charlotte",
+  "cat": "3",
+  "whole_mode": "obs1146+agg307",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "american_robin|dogwood": {
+  "bird": "コマツグミ",
+  "bird_sci": "Turdus migratorius",
+  "plant": "アメリカハナミズキ",
+  "plant_sci": "Cornus florida",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs3897+agg1229",
+  "S": {
+   "eats | Cornus florida": {
+    "n": 9,
+    "parts": {
+     "fruit": 7
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "": 2,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "USA": 6,
+     "null": 2,
+     "North America": 1
+    }
+   },
+   "dispersalVectorOf | Cornus florida": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Web of Life. http://www.web-of-life.es .": 3,
+     "": 1
+    },
+    "locs": {
+     "40.331926,-74.666728": 3,
+     "null": 1
+    }
+   },
+   "mutualistOf | Cornus florida": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "https://mangal.io - the ecological interaction database.": 3,
+     "": 1
+    },
+    "locs": {
+     "40.3319,-74.6667": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Cornus racemosa": {
+    "n": 11,
+    "parts": {
+     "null": 6,
+     "fruit": 3
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 3
+    },
+    "locs": {
+     "null": 5,
+     "38.9462283333,-92.4465733333": 3,
+     "North America": 3
+    }
+   },
+   "visitsFlowersOf | Cornus racemosa": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 9,
+     "null": 1
+    }
+   },
+   "eats | Cornus": {
+    "n": 6,
+    "parts": {
+     "null": 3,
+     "fruit": 1
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 2,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "null": 5,
+     "Eastern North America": 1
+    }
+   },
+   "interactsWith | Cornus": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "35.0992285089,-92.4663116532": 3,
+     "35.0992152607,-92.4662803615": 3,
+     "null": 1
+    }
+   },
+   "visitsFlowersOf | Cornus": {
+    "n": 16,
+    "parts": {
+     "null": 15
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 15,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 15,
+     "null": 1
+    }
+   },
+   "eats | Cornus sericea": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 6,
+     "": 1
+    },
+    "locs": {
+     "null": 7
+    }
+   },
+   "eats | Cornus drummondii": {
+    "n": 13,
+    "parts": {
+     "null": 12
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 12,
+     "": 1
+    },
+    "locs": {
+     "38.9462572501,-92.4465139834": 9,
+     "38.94625725,-92.4465139833": 3,
+     "null": 1
+    }
+   },
+   "eats | Cornus foemina": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "USA": 3,
+     "null": 1
+    }
+   },
+   "eats | Cornus alternifolia": {
+    "n": 6,
+    "parts": {
+     "null": 3,
+     "fruit": 1
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 2,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "null": 5,
+     "North America": 1
+    }
+   },
+   "eats | Cornus asperifolia": {
+    "n": 2,
+    "parts": {
+     "fruit": 1
+    },
+    "sources": {
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1,
+     "": 1
+    },
+    "locs": {
+     "North America": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Cornus asperifolia"
+  ]
+ },
+ "american_robin|magnolia": {
+  "bird": "コマツグミ",
+  "bird_sci": "Turdus migratorius",
+  "plant": "タイサンボク",
+  "plant_sci": "Magnolia grandiflora",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs3897+agg1229",
+  "S": {
+   "eats | Magnolia grandiflora": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "USA": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "interactsWith | Magnolia stellata": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "41.0530055556,-73.9518027778": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "american_robin|redbud": {
+  "bird": "コマツグミ",
+  "bird_sci": "Turdus migratorius",
+  "plant": "アメリカハナズオウ",
+  "plant_sci": "Cercis canadensis",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs3897+agg1229",
+  "S": {
+   "visits | Cercis canadensis": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "40.6845237402,-73.8919813558": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "aoji|susuki": {
+  "bird": "アオジ",
+  "bird_sci": "Emberiza spodocephala",
+  "plant": "ススキ",
+  "plant_sci": "Miscanthus sinensis",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs138+agg21",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "aoji|rice": {
+  "bird": "アオジ",
+  "bird_sci": "Emberiza spodocephala",
+  "plant": "イネ(水田)",
+  "plant_sci": "Oryza sativa",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs138+agg21",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "aoji|noibara": {
+  "bird": "アオジ",
+  "bird_sci": "Emberiza spodocephala",
+  "plant": "ノイバラ",
+  "plant_sci": "Rosa multiflora",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs138+agg21",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "blue_jay|loblolly": {
+  "bird": "アオカケス",
+  "bird_sci": "Cyanocitta cristata",
+  "plant": "テーダマツ",
+  "plant_sci": "Pinus taeda",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs1473+agg490",
+  "S": {},
+  "G": {
+   "visitsFlowersOf | Pinus": {
+    "n": 22,
+    "parts": {
+     "null": 21
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 21,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 21,
+     "null": 1
+    }
+   },
+   "interactsWith | Pinus banksiana": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "44.5373118188,-89.5595909273": 3,
+     "null": 1
+    }
+   },
+   "visits | Pinus strobus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "41.3893376262,-70.5796619241": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "blue_jay|red_maple": {
+  "bird": "アオカケス",
+  "bird_sci": "Cyanocitta cristata",
+  "plant": "アメリカハナノキ",
+  "plant_sci": "Acer rubrum",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs1473+agg490",
+  "S": {},
+  "G": {
+   "visits | Acer saccharinum": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "42.0877381488,-87.9548082634": 3,
+     "null": 1
+    }
+   },
+   "visitsFlowersOf | Acer": {
+    "n": 43,
+    "parts": {
+     "null": 42
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 42,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 42,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "blue_jay|magnolia": {
+  "bird": "アオカケス",
+  "bird_sci": "Cyanocitta cristata",
+  "plant": "タイサンボク",
+  "plant_sci": "Magnolia grandiflora",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs1473+agg490",
+  "S": {},
+  "G": {
+   "visitsFlowersOf | Magnolia": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 6,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "brown_thrasher|beautyberry": {
+  "bird": "チャイロツグミモドキ",
+  "bird_sci": "Toxostoma rufum",
+  "plant": "アメリカムラサキシキブ",
+  "plant_sci": "Callicarpa americana",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs545+agg244",
+  "S": {
+   "eats | Callicarpa americana": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "USA": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "brown_thrasher|pokeweed": {
+  "bird": "チャイロツグミモドキ",
+  "bird_sci": "Toxostoma rufum",
+  "plant": "ヨウシュヤマゴボウ",
+  "plant_sci": "Phytolacca americana",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs545+agg244",
+  "S": {
+   "eats | Phytolacca americana": {
+    "n": 7,
+    "parts": {
+     "fruit": 6
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "": 1
+    },
+    "locs": {
+     "USA": 6,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "brown_thrasher|service_berry": {
+  "bird": "チャイロツグミモドキ",
+  "bird_sci": "Toxostoma rufum",
+  "plant": "サービスベリー",
+  "plant_sci": "Amelanchier arborea",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs545+agg244",
+  "S": {
+   "eats | Amelanchier arborea": {
+    "n": 2,
+    "parts": {
+     "null": 1
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 1,
+     "": 1
+    },
+    "locs": {
+     "null": 2
+    }
+   }
+  },
+  "G": {
+   "eats | Amelanchier": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "37.2482273165,-80.4190795086": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "S:eats|Amelanchier arborea"
+  ]
+ },
+ "carolina_chickadee|sunflower": {
+  "bird": "カロライナコガラ",
+  "bird_sci": "Poecile carolinensis",
+  "plant": "ヒマワリ",
+  "plant_sci": "Helianthus annuus",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs105+agg69",
+  "S": {},
+  "G": {
+   "visits | Helianthus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "40.0249861667,-83.0158777833": 1,
+     "40.0249028333,-83.0159083333": 1,
+     "40.0250055,-83.0159": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:visits|Helianthus"
+  ]
+ },
+ "cedar_waxwing|red_cedar": {
+  "bird": "ヒメレンジャク",
+  "bird_sci": "Bombycilla cedrorum",
+  "plant": "エンピツビャクシン",
+  "plant_sci": "Juniperus virginiana",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1300+agg407",
+  "S": {
+   "eats | Juniperus virginiana": {
+    "n": 22,
+    "parts": {
+     "null": 12,
+     "fruit": 8
+    },
+    "sources": {
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 8,
+     " @article{Hale_2024, title={A highly resolved network reveal": 6,
+     "http://iNaturalist.org is a place where you can record what ": 6
+    },
+    "locs": {
+     "null": 8,
+     "United States": 8,
+     "41.9269075728,-74.6149377638": 3
+    }
+   },
+   "visits | Juniperus virginiana": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "41.2660704233,-73.7276352494": 3,
+     "38.9962708557,-84.4808418688": 3,
+     "null": 1
+    }
+   },
+   "interactsWith | Juniperus virginiana": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "42.7776450207,-70.8077196146": 3,
+     "null": 1
+    }
+   },
+   "visitsFlowersOf | Juniperus virginiana": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 6,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Juniperus": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4,
+     "32.7198857804,-117.2414724702": 3
+    }
+   },
+   "interactsWith | Juniperus ashei": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "30.394296,-97.682677": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "cedar_waxwing|service_berry": {
+  "bird": "ヒメレンジャク",
+  "bird_sci": "Bombycilla cedrorum",
+  "plant": "サービスベリー",
+  "plant_sci": "Amelanchier arborea",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1300+agg407",
+  "S": {
+   "eats | Amelanchier arborea": {
+    "n": 8,
+    "parts": {
+     "null": 7
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     " @article{Hale_2024, title={A highly resolved network reveal": 1,
+     "": 1
+    },
+    "locs": {
+     "38.8807399,-77.0904705": 4,
+     "null": 2,
+     "41.8666999972,-87.6155404463": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Amelanchier": {
+    "n": 22,
+    "parts": {
+     "null": 21
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 15,
+     " @article{Hale_2024, title={A highly resolved network reveal": 6,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "38.8792620586,-77.093759": 6,
+     "40.642754998,-73.9680655673": 3
+    }
+   },
+   "visits | Amelanchier": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "42.7154087975,-74.093948192": 3,
+     "40.739545,-74.010575": 3,
+     "40.642685,-73.9682049722": 3
+    }
+   },
+   "interactsWith | Amelanchier": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "41.6108602139,-81.3004408061": 3,
+     "39.8752593007,-105.2002555558": 3,
+     "42.7154758589,-74.0937443442": 3
+    }
+   },
+   "hasHost | Amelanchier": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "41.0770899,-81.9099399": 3,
+     "null": 1
+    }
+   },
+   "eats | Amelanchier alnifolia": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "48.8724772888,-123.3125617193": 3,
+     "48.8719526243,-123.3110402564": 3,
+     "48.8718939644,-123.3108652423": 3
+    }
+   },
+   "eats | Amelanchier canadensis": {
+    "n": 5,
+    "parts": {
+     "fruit": 4
+    },
+    "sources": {
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 4,
+     "": 1
+    },
+    "locs": {
+     "United States": 4,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {
+   "eats | Rosaceae": {
+    "n": 5,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 2,
+     "": 2,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "null": 4,
+     "Alabama": 1
+    }
+   }
+  },
+  "only_in_unfiltered": [
+   "G:eats|Amelanchier canadensis",
+   "S:eats|Amelanchier arborea"
+  ]
+ },
+ "cedar_waxwing|dogwood": {
+  "bird": "ヒメレンジャク",
+  "bird_sci": "Bombycilla cedrorum",
+  "plant": "アメリカハナミズキ",
+  "plant_sci": "Cornus florida",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1300+agg407",
+  "S": {
+   "eats | Cornus florida": {
+    "n": 7,
+    "parts": {
+     "fruit": 6
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "": 1
+    },
+    "locs": {
+     "USA": 6,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Cornus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "eats | Cornus sericea": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 6,
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "49.1656135546,-122.9805015019": 3
+    }
+   },
+   "eats | Cornus foemina": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "USA": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "cedar_waxwing|beautyberry": {
+  "bird": "ヒメレンジャク",
+  "bird_sci": "Bombycilla cedrorum",
+  "plant": "アメリカムラサキシキブ",
+  "plant_sci": "Callicarpa americana",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1300+agg407",
+  "S": {
+   "eats | Callicarpa americana": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "USA": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Callicarpa dichotoma": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "49.2868181652,-123.0389524362": 3,
+     "null": 1
+    }
+   },
+   "eats | Callicarpa": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "47.6534861111,-122.3024777778": 1,
+     "45.4619944444,-122.6424416667": 1,
+     "47.6536444807,-122.3024094477": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Callicarpa"
+  ]
+ },
+ "eastern_bluebird|dogwood": {
+  "bird": "ルリツグミ",
+  "bird_sci": "Sialia sialis",
+  "plant": "アメリカハナミズキ",
+  "plant_sci": "Cornus florida",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs943+agg571",
+  "S": {
+   "eats | Cornus florida": {
+    "n": 6,
+    "parts": {
+     "fruit": 4
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 2,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "USA": 3,
+     "null": 2,
+     "North America": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Cornus racemosa": {
+    "n": 8,
+    "parts": {
+     "null": 3,
+     "fruit": 3
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 3,
+     "": 2
+    },
+    "locs": {
+     "null": 5,
+     "North America": 3
+    }
+   },
+   "eats | Cornus": {
+    "n": 6,
+    "parts": {
+     "null": 3,
+     "fruit": 1
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 2,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "null": 5,
+     "North America": 1
+    }
+   },
+   "eats | Cornus sericea": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "eats | Cornus foemina": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "USA": 3,
+     "null": 1
+    }
+   },
+   "eats | Cornus alternifolia": {
+    "n": 6,
+    "parts": {
+     "null": 3,
+     "fruit": 1
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 2,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "null": 5,
+     "North America": 1
+    }
+   },
+   "eats | Cornus asperifolia": {
+    "n": 2,
+    "parts": {
+     "fruit": 1
+    },
+    "sources": {
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1,
+     "": 1
+    },
+    "locs": {
+     "North America": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Cornus asperifolia"
+  ]
+ },
+ "eastern_bluebird|redbud": {
+  "bird": "ルリツグミ",
+  "bird_sci": "Sialia sialis",
+  "plant": "アメリカハナズオウ",
+  "plant_sci": "Cercis canadensis",
+  "biome": "charlotte",
+  "cat": "3",
+  "whole_mode": "obs943+agg571",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "hashibuto|kaki": {
+  "bird": "ハシブトガラス",
+  "bird_sci": "Corvus macrorhynchos",
+  "plant": "カキ",
+  "plant_sci": "Diospyros kaki",
+  "biome": "kyoto",
+  "cat": "1",
+  "whole_mode": "obs343+agg195",
+  "S": {
+   "eats | Diospyros kaki": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "34.8655215788,128.7316432254": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Diospyros ferrea": {
+    "n": 8,
+    "parts": {
+     "fruit": 6
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "": 2
+    },
+    "locs": {
+     "India": 6,
+     "null": 2
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "hashibuto|kuwa": {
+  "bird": "ハシブトガラス",
+  "bird_sci": "Corvus macrorhynchos",
+  "plant": "クワ",
+  "plant_sci": "Morus australis",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs343+agg195",
+  "S": {},
+  "G": {
+   "eats | Morus alba": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "India": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "hashibuto|kobushi": {
+  "bird": "ハシブトガラス",
+  "bird_sci": "Corvus macrorhynchos",
+  "plant": "コブシ",
+  "plant_sci": "Magnolia kobus",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs343+agg195",
+  "S": {},
+  "G": {
+   "eats | Magnolia champaca": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Bangladesh": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "hibari|rice": {
+  "bird": "ヒバリ",
+  "bird_sci": "Alauda arvensis",
+  "plant": "イネ(水田)",
+  "plant_sci": "Oryza sativa",
+  "biome": "kyoto",
+  "cat": "2F",
+  "whole_mode": "obs8878+agg2778",
+  "S": {},
+  "G": {},
+  "F_only": {
+   "eats | Poaceae": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 2,
+     "http://iNaturalist.org is a place where you can record what ": 2,
+     "Pocock, Michael J. O.; Evans, Darren M.; Memmott, Jane (2012": 2
+    },
+    "locs": {
+     "Global": 2,
+     "52.4753283333,13.3915983333": 2,
+     "Norwood Farm | Somerset | UK": 2
+    }
+   }
+  },
+  "only_in_unfiltered": []
+ },
+ "hibari|susuki": {
+  "bird": "ヒバリ",
+  "bird_sci": "Alauda arvensis",
+  "plant": "ススキ",
+  "plant_sci": "Miscanthus sinensis",
+  "biome": "kyoto",
+  "cat": "2F",
+  "whole_mode": "obs8878+agg2778",
+  "S": {},
+  "G": {},
+  "F_only": {
+   "eats | Poaceae": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 2,
+     "http://iNaturalist.org is a place where you can record what ": 2,
+     "Pocock, Michael J. O.; Evans, Darren M.; Memmott, Jane (2012": 2
+    },
+    "locs": {
+     "Global": 2,
+     "52.4753283333,13.3915983333": 2,
+     "Norwood Farm | Somerset | UK": 2
+    }
+   }
+  },
+  "only_in_unfiltered": []
+ },
+ "hiyodori|sakura": {
+  "bird": "ヒヨドリ",
+  "bird_sci": "Hypsipetes amaurotis",
+  "plant": "サクラ",
+  "plant_sci": "Prunus serrulata",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs197+agg93",
+  "S": {},
+  "G": {
+   "visitsFlowersOf | Prunus persica": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "37.80976414,127.1352066617": 3,
+     "null": 1
+    }
+   },
+   "visitsFlowersOf | Prunus": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "37.9841127667,127.2829262833": 3,
+     "37.976852,127.276813": 3,
+     "null": 1
+    }
+   },
+   "dispersalVectorOf | Prunus jamasakura": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Web of Life. http://www.web-of-life.es .": 3,
+     "": 1
+    },
+    "locs": {
+     "30.333333,130.5": 3,
+     "null": 1
+    }
+   },
+   "eats | Cerasus jamasakura": {
+    "n": 2,
+    "parts": {
+     "fruit": 1
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+     "": 1
+    },
+    "locs": {
+     "Japan": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Cerasus jamasakura"
+  ]
+ },
+ "hiyodori|camellia": {
+  "bird": "ヒヨドリ",
+  "bird_sci": "Hypsipetes amaurotis",
+  "plant": "ヤブツバキ",
+  "plant_sci": "Camellia japonica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs197+agg93",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "hiyodori|enoki": {
+  "bird": "ヒヨドリ",
+  "bird_sci": "Hypsipetes amaurotis",
+  "plant": "エノキ",
+  "plant_sci": "Celtis sinensis",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs197+agg93",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "hiyodori|nanten": {
+  "bird": "ヒヨドリ",
+  "bird_sci": "Hypsipetes amaurotis",
+  "plant": "ナンテン",
+  "plant_sci": "Nandina domestica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs197+agg93",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "hiyodori|kaki": {
+  "bird": "ヒヨドリ",
+  "bird_sci": "Hypsipetes amaurotis",
+  "plant": "カキ",
+  "plant_sci": "Diospyros kaki",
+  "biome": "kyoto",
+  "cat": "1",
+  "whole_mode": "obs197+agg93",
+  "S": {
+   "eats | Diospyros kaki": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "34.9376620789,128.0694501111": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Diospyros morrisiana": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Japan": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "house_finch|sunflower": {
+  "bird": "メキシコマシコ",
+  "bird_sci": "Haemorhous mexicanus",
+  "plant": "ヒマワリ",
+  "plant_sci": "Helianthus annuus",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1808+agg540",
+  "S": {
+   "preysOn | Helianthus annuus": {
+    "n": 9,
+    "parts": {
+     "null": 8
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 8,
+     "": 1
+    },
+    "locs": {
+     "43.6606507179,-79.4963665615": 8,
+     "null": 1
+    }
+   },
+   "eats | Helianthus annuus": {
+    "n": 25,
+    "parts": {
+     "null": 24
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 24,
+     "": 1
+    },
+    "locs": {
+     "38.1931234759,-85.7610799118": 4,
+     "35.0298230384,-106.7414023093": 4,
+     "40.67209667,-73.95118667": 4
+    }
+   },
+   "visits | Helianthus annuus": {
+    "n": 17,
+    "parts": {
+     "null": 16
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 16,
+     "": 1
+    },
+    "locs": {
+     "34.2315647919,-118.446946264": 4,
+     "34.2315405108,-118.4464947943": 4,
+     "32.9466654571,-117.0539328951": 4
+    }
+   }
+  },
+  "G": {
+   "interactsWith | Helianthus": {
+    "n": 2,
+    "parts": {
+     "null": 1
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 1,
+     "": 1
+    },
+    "locs": {
+     "37.3405366667,-121.848245": 1,
+     "null": 1
+    }
+   },
+   "eats | Helianthus": {
+    "n": 4,
+    "parts": {
+     "null": 1,
+     "seed": 1
+    },
+    "sources": {
+     "": 2,
+     "http://iNaturalist.org is a place where you can record what ": 1,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "null": 2,
+     "32.7746131595,-97.3746987047": 1,
+     "California": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Helianthus",
+   "G:interactsWith|Helianthus"
+  ]
+ },
+ "house_finch|service_berry": {
+  "bird": "メキシコマシコ",
+  "bird_sci": "Haemorhous mexicanus",
+  "plant": "サービスベリー",
+  "plant_sci": "Amelanchier arborea",
+  "biome": "charlotte",
+  "cat": "2G",
+  "whole_mode": "obs1808+agg540",
+  "S": {},
+  "G": {
+   "eats | Amelanchier": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "42.7155,-74.0938": 3,
+     "null": 1
+    }
+   },
+   "visits | Amelanchier": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "40.6427395747,-73.9680706976": 3,
+     "null": 1
+    }
+   },
+   "interactsWith | Amelanchier": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "40.642705,-73.968089": 3,
+     "40.642716,-73.968087": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "house_finch|beautyberry": {
+  "bird": "メキシコマシコ",
+  "bird_sci": "Haemorhous mexicanus",
+  "plant": "アメリカムラサキシキブ",
+  "plant_sci": "Callicarpa americana",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1808+agg540",
+  "S": {
+   "eats | Callicarpa americana": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "30.2357451712,-90.0414402127": 3,
+     "null": 1
+    }
+   },
+   "interactsWith | Callicarpa americana": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "30.2357451712,-90.0414402127": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "ikaru|kunugi": {
+  "bird": "イカル",
+  "bird_sci": "Eophona personata",
+  "plant": "クヌギ",
+  "plant_sci": "Quercus acutissima",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs3+agg3",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "ikaru|nanten": {
+  "bird": "イカル",
+  "bird_sci": "Eophona personata",
+  "plant": "ナンテン",
+  "plant_sci": "Nandina domestica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs3+agg3",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "ikaru|pine": {
+  "bird": "イカル",
+  "bird_sci": "Eophona personata",
+  "plant": "アカマツ",
+  "plant_sci": "Pinus densiflora",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs3+agg3",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "isohiyodori|noibara": {
+  "bird": "イソヒヨドリ",
+  "bird_sci": "Monticola solitarius",
+  "plant": "ノイバラ",
+  "plant_sci": "Rosa multiflora",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs937+agg470",
+  "S": {},
+  "G": {
+   "eats | Rosa canina": {
+    "n": 7,
+    "parts": {
+     "null": 3,
+     "fruit": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "France": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "isohiyodori|sakura": {
+  "bird": "イソヒヨドリ",
+  "bird_sci": "Monticola solitarius",
+  "plant": "サクラ",
+  "plant_sci": "Prunus serrulata",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs937+agg470",
+  "S": {},
+  "G": {
+   "eats | Prunus spinosa": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "France": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus mahaleb": {
+    "n": 7,
+    "parts": {
+     "null": 3,
+     "fruit": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "France": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "isohiyodori|ume": {
+  "bird": "イソヒヨドリ",
+  "bird_sci": "Monticola solitarius",
+  "plant": "ウメ",
+  "plant_sci": "Prunus mume",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs937+agg470",
+  "S": {},
+  "G": {
+   "eats | Prunus spinosa": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "France": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus mahaleb": {
+    "n": 7,
+    "parts": {
+     "null": 3,
+     "fruit": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "France": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "isohiyodori|enoki": {
+  "bird": "イソヒヨドリ",
+  "bird_sci": "Monticola solitarius",
+  "plant": "エノキ",
+  "plant_sci": "Celtis sinensis",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs937+agg470",
+  "S": {},
+  "G": {
+   "eats | Celtis australis": {
+    "n": 7,
+    "parts": {
+     "null": 3,
+     "fruit": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "France": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "jou_bitaki|nanten": {
+  "bird": "ジョウビタキ",
+  "bird_sci": "Phoenicurus auroreus",
+  "plant": "ナンテン",
+  "plant_sci": "Nandina domestica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs72+agg26",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "jou_bitaki|murasaki_shikibu": {
+  "bird": "ジョウビタキ",
+  "bird_sci": "Phoenicurus auroreus",
+  "plant": "ムラサキシキブ",
+  "plant_sci": "Callicarpa japonica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs72+agg26",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "jou_bitaki|noibara": {
+  "bird": "ジョウビタキ",
+  "bird_sci": "Phoenicurus auroreus",
+  "plant": "ノイバラ",
+  "plant_sci": "Rosa multiflora",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs72+agg26",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "kakesu|kunugi": {
+  "bird": "カケス",
+  "bird_sci": "Garrulus glandarius",
+  "plant": "クヌギ",
+  "plant_sci": "Quercus acutissima",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs22547+agg6270",
+  "S": {},
+  "G": {
+   "eats | Quercus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "37.5085891667,127.0477302783": 3,
+     "null": 1
+    }
+   },
+   "interactsWith | Quercus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "A. Thessen. 2014. Species associations extracted from EOL te": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "eats | Quercus rubra": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "interactsWith | Quercus rubra": {
+    "n": 13,
+    "parts": {
+     "null": 12
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 12,
+     "": 1
+    },
+    "locs": {
+     "53.26985362,34.36799545": 6,
+     "53.27007076,34.36890364": 3,
+     "53.2699088,34.36794468": 3
+    }
+   },
+   "eats | Quercus robur": {
+    "n": 29,
+    "parts": {
+     "null": 27
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 18,
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 2
+    },
+    "locs": {
+     "null": 8,
+     "52.2654770921,10.5355692197": 6,
+     "Switzerland": 3
+    }
+   },
+   "interactsWith | Quercus robur": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "A. Thessen. 2014. Species associations extracted from EOL te": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4,
+     "53.3760543699,34.48160563": 3,
+     "50.4537835053,4.8401050487": 3
+    }
+   },
+   "preysOn | Quercus robur": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "58.5335700427,31.2923000934": 3,
+     "null": 1
+    }
+   },
+   "eats | Quercus suber": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "38.6608,-9.167355": 3,
+     "null": 1
+    }
+   },
+   "interactsWith | Quercus suber": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "A. Thessen. 2014. Species associations extracted from EOL te": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "eats | Quercus pubescens": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "interactsWith | Quercus ilex": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "A. Thessen. 2014. Species associations extracted from EOL te": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "interactsWith | Quercus faginea": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "A. Thessen. 2014. Species associations extracted from EOL te": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "eats | Quercus cerris": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "interactsWith | Quercus petraea": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "A. Thessen. 2014. Species associations extracted from EOL te": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "eats | Quercus petraea": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   },
+   "interactsWith | Quercus coccifera": {
+    "n": 2,
+    "parts": {
+     "null": 1
+    },
+    "sources": {
+     "A. Thessen. 2014. Species associations extracted from EOL te": 1,
+     "": 1
+    },
+    "locs": {
+     "null": 2
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Quercus petraea",
+   "G:interactsWith|Quercus coccifera"
+  ]
+ },
+ "kakesu|kaki": {
+  "bird": "カケス",
+  "bird_sci": "Garrulus glandarius",
+  "plant": "カキ",
+  "plant_sci": "Diospyros kaki",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs22547+agg6270",
+  "S": {},
+  "G": {
+   "eats | Diospyros": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Diospyros lotus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Diospyros morrisiana": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Taiwan": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "kawarahiwa|susuki": {
+  "bird": "カワラヒワ",
+  "bird_sci": "Chloris sinica",
+  "plant": "ススキ",
+  "plant_sci": "Miscanthus sinensis",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs225+agg17",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "kawarahiwa|rice": {
+  "bird": "カワラヒワ",
+  "bird_sci": "Chloris sinica",
+  "plant": "イネ(水田)",
+  "plant_sci": "Oryza sativa",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs225+agg17",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "kawarahiwa|pine": {
+  "bird": "カワラヒワ",
+  "bird_sci": "Chloris sinica",
+  "plant": "アカマツ",
+  "plant_sci": "Pinus densiflora",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs225+agg17",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "kijibato|rice": {
+  "bird": "キジバト",
+  "bird_sci": "Streptopelia orientalis",
+  "plant": "イネ(水田)",
+  "plant_sci": "Oryza sativa",
+  "biome": "kyoto",
+  "cat": "1",
+  "whole_mode": "obs94+agg54",
+  "S": {
+   "eats | Oryza sativa": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "37.4965583333,127.516765": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "kijibato|kunugi": {
+  "bird": "キジバト",
+  "bird_sci": "Streptopelia orientalis",
+  "plant": "クヌギ",
+  "plant_sci": "Quercus acutissima",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs94+agg54",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "kijibato|egonoki": {
+  "bird": "キジバト",
+  "bird_sci": "Streptopelia orientalis",
+  "plant": "エゴノキ",
+  "plant_sci": "Styrax japonica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs94+agg54",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "mejiro|sakura": {
+  "bird": "メジロ",
+  "bird_sci": "Zosterops japonicus",
+  "plant": "サクラ",
+  "plant_sci": "Prunus serrulata",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs363+agg128",
+  "S": {},
+  "G": {
+   "eats | Prunus mume": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "35.3512555672,139.4998408025": 3,
+     "null": 1
+    }
+   },
+   "eats | Cerasus jamasakura": {
+    "n": 2,
+    "parts": {
+     "fruit": 1
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+     "": 1
+    },
+    "locs": {
+     "Japan": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Cerasus jamasakura"
+  ]
+ },
+ "mejiro|camellia": {
+  "bird": "メジロ",
+  "bird_sci": "Zosterops japonicus",
+  "plant": "ヤブツバキ",
+  "plant_sci": "Camellia japonica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs363+agg128",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "mejiro|enoki": {
+  "bird": "メジロ",
+  "bird_sci": "Zosterops japonicus",
+  "plant": "エノキ",
+  "plant_sci": "Celtis sinensis",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs363+agg128",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "mejiro|nanten": {
+  "bird": "メジロ",
+  "bird_sci": "Zosterops japonicus",
+  "plant": "ナンテン",
+  "plant_sci": "Nandina domestica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs363+agg128",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "mejiro|kaki": {
+  "bird": "メジロ",
+  "bird_sci": "Zosterops japonicus",
+  "plant": "カキ",
+  "plant_sci": "Diospyros kaki",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs363+agg128",
+  "S": {},
+  "G": {
+   "eats | Diospyros morrisiana": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Japan": 3,
+     "null": 1
+    }
+   },
+   "eats | Diospyros sandwicensis": {
+    "n": 2,
+    "parts": {
+     "fruit": 1
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+     "": 1
+    },
+    "locs": {
+     "Hawaii": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Diospyros sandwicensis"
+  ]
+ },
+ "mourning_dove|loblolly": {
+  "bird": "ナゲキバト",
+  "bird_sci": "Zenaida macroura",
+  "plant": "テーダマツ",
+  "plant_sci": "Pinus taeda",
+  "biome": "charlotte",
+  "cat": "2G",
+  "whole_mode": "obs2030+agg500",
+  "S": {},
+  "G": {
+   "eats | Pinus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "interactsWith | Pinus": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "33.0265469643,-117.2716940809": 3,
+     "34.1264933333,-118.305005": 3,
+     "null": 1
+    }
+   },
+   "interactsWith | Pinus canariensis": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "37.52534343,-120.85533972": 6,
+     "null": 1
+    }
+   },
+   "interactsWith | Pinus halepensis": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "33.7845980997,-116.5413022997": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "mourning_dove|red_maple": {
+  "bird": "ナゲキバト",
+  "bird_sci": "Zenaida macroura",
+  "plant": "アメリカハナノキ",
+  "plant_sci": "Acer rubrum",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs2030+agg500",
+  "S": {},
+  "G": {
+   "visitsFlowersOf | Acer": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "northern_cardinal|dogwood": {
+  "bird": "ショウジョウコウカンチョウ",
+  "bird_sci": "Cardinalis cardinalis",
+  "plant": "アメリカハナミズキ",
+  "plant_sci": "Cornus florida",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1388+agg582",
+  "S": {
+   "eats | Cornus florida": {
+    "n": 9,
+    "parts": {
+     "fruit": 3,
+     "null": 3,
+     "seed": 1
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 2
+    },
+    "locs": {
+     "USA": 3,
+     "39.3867836197,-86.4783655088": 3,
+     "null": 2
+    }
+   },
+   "dispersalVectorOf | Cornus florida": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Web of Life. http://www.web-of-life.es .": 3,
+     "": 1
+    },
+    "locs": {
+     "40.331926,-74.666728": 3,
+     "null": 1
+    }
+   },
+   "mutualistOf | Cornus florida": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "https://mangal.io - the ecological interaction database.": 3,
+     "": 1
+    },
+    "locs": {
+     "40.3319,-74.6667": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Cornus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   },
+   "visitsFlowersOf | Cornus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 9,
+     "null": 1
+    }
+   },
+   "eats | Cornus sericea": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "northern_cardinal|redbud": {
+  "bird": "ショウジョウコウカンチョウ",
+  "bird_sci": "Cardinalis cardinalis",
+  "plant": "アメリカハナズオウ",
+  "plant_sci": "Cercis canadensis",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1388+agg582",
+  "S": {
+   "interactsWith | Cercis canadensis": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "38.9163840132,-92.3760233247": 3,
+     "39.1437904946,-84.4497445307": 3,
+     "null": 1
+    }
+   },
+   "eats | Cercis canadensis": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "38.9163840132,-92.3760233247": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "northern_cardinal|tulip_tree": {
+  "bird": "ショウジョウコウカンチョウ",
+  "bird_sci": "Cardinalis cardinalis",
+  "plant": "ユリノキ",
+  "plant_sci": "Liriodendron tulipifera",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1388+agg582",
+  "S": {
+   "interactsWith | Liriodendron tulipifera": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "39.1437904946,-84.4497445307": 6,
+     "38.97481802,-77.000414119": 3,
+     "null": 1
+    }
+   },
+   "visits | Liriodendron tulipifera": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "38.8046578174,-84.4168453874": 3,
+     "41.354206,-73.040716": 3,
+     "null": 1
+    }
+   },
+   "eats | Liriodendron tulipifera": {
+    "n": 6,
+    "parts": {
+     "null": 3,
+     "seed": 1
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 2,
+     "Hurlbert, A. H., Olsen, A. M., Sawyer, M. M., and Winner, P.": 1
+    },
+    "locs": {
+     "40.6525842432,-73.9938891184": 3,
+     "null": 2,
+     "North America": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "red_bellied_woodpecker|white_oak": {
+  "bird": "ズアカアメリカコゲラ",
+  "bird_sci": "Melanerpes carolinus",
+  "plant": "アメリカホワイトオーク",
+  "plant_sci": "Quercus alba",
+  "biome": "charlotte",
+  "cat": "2G",
+  "whole_mode": "obs759+agg241",
+  "S": {
+   "visitsFlowersOf | Quercus alba": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Quercus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     " @article{Hale_2024, title={A highly resolved network reveal": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 4,
+     "41.3105210331,-79.4335991418": 3,
+     "35.1485939492,-90.7019712723": 3
+    }
+   },
+   "interactsWith | Quercus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "30.2751624597,-90.0970708698": 3,
+     "27.3544325826,-82.5493187593": 3,
+     "27.3544030433,-82.5493402172": 3
+    }
+   },
+   "visits | Quercus rubra": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "42.4514166667,-71.081715": 3,
+     "null": 1
+    }
+   },
+   "visitsFlowersOf | Quercus palustris": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 3,
+     "null": 1
+    }
+   },
+   "interactsWith | Quercus virginiana": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "26.4999867129,-80.2121040685": 6,
+     "25.694635,-80.371195": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "red_bellied_woodpecker|sunflower": {
+  "bird": "ズアカアメリカコゲラ",
+  "bird_sci": "Melanerpes carolinus",
+  "plant": "ヒマワリ",
+  "plant_sci": "Helianthus annuus",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs759+agg241",
+  "S": {
+   "eats | Helianthus annuus": {
+    "n": 5,
+    "parts": {
+     "null": 4
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 4,
+     "": 1
+    },
+    "locs": {
+     "26.5589269126,-80.1093300033": 4,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "ruby_throated_hummingbird|redbud": {
+  "bird": "ルビーノドハチドリ",
+  "bird_sci": "Archilochus colubris",
+  "plant": "アメリカハナズオウ",
+  "plant_sci": "Cercis canadensis",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs3869+agg803",
+  "S": {
+   "interactsWith | Cercis canadensis": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "30.59198,-96.40483": 3,
+     "null": 1
+    }
+   },
+   "visitsFlowersOf | Cercis canadensis": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "40.3499441086,-74.5593471273": 3,
+     "40.1320785986,-75.3306514018": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "interactsWith | Cercis": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "30.5920983333,-96.4046832778": 3,
+     "30.59187,-96.4045866111": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {
+   "visitsFlowersOf | Fabaceae": {
+    "n": 3,
+    "parts": {
+     "null": 2
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 2,
+     "": 1
+    },
+    "locs": {
+     "16.9997750458,-97.9350355249": 2,
+     "null": 1
+    }
+   },
+   "interactsWith | Fabaceae": {
+    "n": 3,
+    "parts": {
+     "null": 2
+    },
+    "sources": {
+     "A. Thessen. 2014. Species associations extracted from EOL te": 2,
+     "": 1
+    },
+    "locs": {
+     "null": 3
+    }
+   }
+  },
+  "only_in_unfiltered": []
+ },
+ "ruby_throated_hummingbird|tulip_tree": {
+  "bird": "ルビーノドハチドリ",
+  "bird_sci": "Archilochus colubris",
+  "plant": "ユリノキ",
+  "plant_sci": "Liriodendron tulipifera",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs3869+agg803",
+  "S": {
+   "visitsFlowersOf | Liriodendron tulipifera": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "39.9151883333,-75.9868266667": 3,
+     "40.7966724323,-73.959278398": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "ruby_throated_hummingbird|magnolia": {
+  "bird": "ルビーノドハチドリ",
+  "bird_sci": "Archilochus colubris",
+  "plant": "タイサンボク",
+  "plant_sci": "Magnolia grandiflora",
+  "biome": "charlotte",
+  "cat": "3",
+  "whole_mode": "obs3869+agg803",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "shijukara|pine": {
+  "bird": "シジュウカラ",
+  "bird_sci": "Parus minor",
+  "plant": "アカマツ",
+  "plant_sci": "Pinus densiflora",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs6+agg5",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "shime|sakura": {
+  "bird": "シメ",
+  "bird_sci": "Coccothraustes coccothraustes",
+  "plant": "サクラ",
+  "plant_sci": "Prunus serrulata",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs8320+agg2133",
+  "S": {},
+  "G": {
+   "eats | Prunus serotina": {
+    "n": 13,
+    "parts": {
+     "null": 9,
+     "fruit": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3,
+     "Germany": 3
+    }
+   },
+   "eats | Prunus padus": {
+    "n": 46,
+    "parts": {
+     "null": 12,
+     "fruit": 33
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 33,
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "": 1
+    },
+    "locs": {
+     "Poland": 27,
+     "null": 7,
+     "Germany": 6
+    }
+   },
+   "eats | Prunus domestica": {
+    "n": 19,
+    "parts": {
+     "null": 9,
+     "fruit": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+     "": 1
+    },
+    "locs": {
+     "Germany": 9,
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus spinosa": {
+    "n": 25,
+    "parts": {
+     "null": 18,
+     "fruit": 6
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "Sarah E Miller. 5/30/2016. Interations from various papers.": 3
+    },
+    "locs": {
+     "null": 7,
+     "Germany": 6,
+     "Europe": 3
+    }
+   },
+   "eats | Prunus avium": {
+    "n": 25,
+    "parts": {
+     "null": 18,
+     "fruit": 6
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "Sarah E Miller. 5/30/2016. Interations from various papers.": 3
+    },
+    "locs": {
+     "null": 7,
+     "Germany": 6,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus cerasus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus laurocerasus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus persica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "interactsWith | Prunus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "53.26753121,34.36259243": 3,
+     "53.26714649,34.3617148": 3,
+     "53.3003277778,34.2459333333": 3
+    }
+   },
+   "eats | Prunus dulcis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus cerasifera": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus armeniaca": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus mahaleb": {
+    "n": 19,
+    "parts": {
+     "null": 12,
+     "fruit": 6
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Spain": 6,
+     "Europe": 3
+    }
+   },
+   "dispersalVectorOf | Prunus mahaleb": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "Web of Life. http://www.web-of-life.es .": 6,
+     "": 1
+    },
+    "locs": {
+     "37.927466,-2.866349": 3,
+     "37.9409,-2.792725": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus lusitanica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus prostrata": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Spain": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus subhirtella": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Prunus subhirtella"
+  ]
+ },
+ "shime|ume": {
+  "bird": "シメ",
+  "bird_sci": "Coccothraustes coccothraustes",
+  "plant": "ウメ",
+  "plant_sci": "Prunus mume",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs8320+agg2133",
+  "S": {},
+  "G": {
+   "eats | Prunus serotina": {
+    "n": 13,
+    "parts": {
+     "null": 9,
+     "fruit": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3,
+     "Germany": 3
+    }
+   },
+   "eats | Prunus padus": {
+    "n": 46,
+    "parts": {
+     "null": 12,
+     "fruit": 33
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 33,
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "": 1
+    },
+    "locs": {
+     "Poland": 27,
+     "null": 7,
+     "Germany": 6
+    }
+   },
+   "eats | Prunus domestica": {
+    "n": 19,
+    "parts": {
+     "null": 9,
+     "fruit": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+     "": 1
+    },
+    "locs": {
+     "Germany": 9,
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus spinosa": {
+    "n": 25,
+    "parts": {
+     "null": 18,
+     "fruit": 6
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "Sarah E Miller. 5/30/2016. Interations from various papers.": 3
+    },
+    "locs": {
+     "null": 7,
+     "Germany": 6,
+     "Europe": 3
+    }
+   },
+   "eats | Prunus avium": {
+    "n": 25,
+    "parts": {
+     "null": 18,
+     "fruit": 6
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "Sarah E Miller. 5/30/2016. Interations from various papers.": 3
+    },
+    "locs": {
+     "null": 7,
+     "Germany": 6,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus cerasus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus laurocerasus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus persica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "interactsWith | Prunus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "53.26753121,34.36259243": 3,
+     "53.26714649,34.3617148": 3,
+     "53.3003277778,34.2459333333": 3
+    }
+   },
+   "eats | Prunus dulcis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus cerasifera": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus armeniaca": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus mahaleb": {
+    "n": 19,
+    "parts": {
+     "null": 12,
+     "fruit": 6
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Spain": 6,
+     "Europe": 3
+    }
+   },
+   "dispersalVectorOf | Prunus mahaleb": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "Web of Life. http://www.web-of-life.es .": 6,
+     "": 1
+    },
+    "locs": {
+     "37.927466,-2.866349": 3,
+     "37.9409,-2.792725": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus lusitanica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus prostrata": {
+    "n": 4,
+    "parts": {
+     "fruit": 3
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "Spain": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus subhirtella": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Prunus subhirtella"
+  ]
+ },
+ "shime|noibara": {
+  "bird": "シメ",
+  "bird_sci": "Coccothraustes coccothraustes",
+  "plant": "ノイバラ",
+  "plant_sci": "Rosa multiflora",
+  "biome": "kyoto",
+  "cat": "1",
+  "whole_mode": "obs8320+agg2133",
+  "S": {
+   "eats | Rosa multiflora": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   }
+  },
+  "G": {
+   "eats | Rosa gallica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa rugosa": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa canina": {
+    "n": 22,
+    "parts": {
+     "null": 12,
+     "fruit": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Spain": 6,
+     "Europe": 3
+    }
+   },
+   "dispersalVectorOf | Rosa canina": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "Web of Life. http://www.web-of-life.es .": 6,
+     "": 1
+    },
+    "locs": {
+     "37.9409,-2.792725": 3,
+     "37.927466,-2.866349": 3,
+     "null": 1
+    }
+   },
+   "eats | Rosa rubiginosa": {
+    "n": 19,
+    "parts": {
+     "null": 18
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 18,
+     "": 1
+    },
+    "locs": {
+     "null": 13,
+     "Switzerland": 6
+    }
+   },
+   "eats | Rosa arvensis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa foetida": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa micrantha": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa majalis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa glauca": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa agrestis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa dumalis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa montana": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa sherardii": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa caesia": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa mollis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa spinosissima": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa pendulina": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa jundzillii": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa inodora": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa balsamica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa stylosa": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa elliptica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa abietina": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa subcollina": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa rhaetica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa subcanina": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa chavinii": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa pseudoscabriuscula": {
+    "n": 7,
+    "parts": {
+     "null": 5
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 5,
+     "": 2
+    },
+    "locs": {
+     "null": 6,
+     "Switzerland": 1
+    }
+   },
+   "eats | Rosa uriensis": {
+    "n": 7,
+    "parts": {
+     "null": 5
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 5,
+     "": 2
+    },
+    "locs": {
+     "null": 6,
+     "Switzerland": 1
+    }
+   },
+   "eats | Rosa × polliniana": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa virginiana": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   },
+   "eats | Rosa tomentosa": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   },
+   "eats | Rosa villosa": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   },
+   "eats | Rosa corymbifera": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Rosa corymbifera",
+   "G:eats|Rosa tomentosa",
+   "G:eats|Rosa villosa",
+   "G:eats|Rosa virginiana"
+  ]
+ },
+ "shime|momiji": {
+  "bird": "シメ",
+  "bird_sci": "Coccothraustes coccothraustes",
+  "plant": "イロハモミジ",
+  "plant_sci": "Acer palmatum",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs8320+agg2133",
+  "S": {},
+  "G": {
+   "eats | Acer negundo": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer saccharinum": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer campestre": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer pseudoplatanus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer monspessulanum": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer opalus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer platanoides": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "shirohara|nanten": {
+  "bird": "シロハラ",
+  "bird_sci": "Turdus pallidus",
+  "plant": "ナンテン",
+  "plant_sci": "Nandina domestica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs138+agg84",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "shirohara|murasaki_shikibu": {
+  "bird": "シロハラ",
+  "bird_sci": "Turdus pallidus",
+  "plant": "ムラサキシキブ",
+  "plant_sci": "Callicarpa japonica",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs138+agg84",
+  "S": {},
+  "G": {
+   "eats | Callicarpa kochiana": {
+    "n": 2,
+    "parts": {
+     "fruit": 1
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+     "": 1
+    },
+    "locs": {
+     "Taiwan": 1,
+     "null": 1
+    }
+   },
+   "eats | Callicarpa formosana": {
+    "n": 2,
+    "parts": {
+     "fruit": 1
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 1,
+     "": 1
+    },
+    "locs": {
+     "Taiwan": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Callicarpa formosana",
+   "G:eats|Callicarpa kochiana"
+  ]
+ },
+ "shirohara|kuwa": {
+  "bird": "シロハラ",
+  "bird_sci": "Turdus pallidus",
+  "plant": "クワ",
+  "plant_sci": "Morus australis",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs138+agg84",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "shirohara|kaki": {
+  "bird": "シロハラ",
+  "bird_sci": "Turdus pallidus",
+  "plant": "カキ",
+  "plant_sci": "Diospyros kaki",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs138+agg84",
+  "S": {},
+  "G": {
+   "eats | Diospyros morrisiana": {
+    "n": 7,
+    "parts": {
+     "fruit": 6
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 6,
+     "": 1
+    },
+    "locs": {
+     "Japan": 3,
+     "Taiwan": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "song_sparrow|sunflower": {
+  "bird": "ウタスズメ",
+  "bird_sci": "Melospiza melodia",
+  "plant": "ヒマワリ",
+  "plant_sci": "Helianthus annuus",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs1361+agg750",
+  "S": {
+   "eats | Helianthus annuus": {
+    "n": 5,
+    "parts": {
+     "null": 4
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 4,
+     "": 1
+    },
+    "locs": {
+     "Global": 4,
+     "null": 1
+    }
+   }
+  },
+  "G": {
+   "eats | Helianthus tuberosus": {
+    "n": 5,
+    "parts": {
+     "null": 4
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 4,
+     "": 1
+    },
+    "locs": {
+     "Global": 4,
+     "null": 1
+    }
+   },
+   "eats | Helianthus giganteus": {
+    "n": 5,
+    "parts": {
+     "null": 4
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 4,
+     "": 1
+    },
+    "locs": {
+     "Global": 4,
+     "null": 1
+    }
+   },
+   "eats | Helianthus pauciflorus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Helianthus ×multiflorus": {
+    "n": 5,
+    "parts": {
+     "null": 4
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 4,
+     "": 1
+    },
+    "locs": {
+     "Global": 4,
+     "null": 1
+    }
+   },
+   "eats | Helianthus × laetiflorus": {
+    "n": 6,
+    "parts": {
+     "null": 4
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 2,
+     "http://iNaturalist.org is a place where you can record what ": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 2,
+     "39.5031606445,-76.6877568094": 1
+    }
+   },
+   "eats | Helianthus decapetalus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Helianthus": {
+    "n": 6,
+    "parts": {
+     "null": 3,
+     "seed": 1
+    },
+    "sources": {
+     " @article{Hale_2024, title={A highly resolved network reveal": 2,
+     "": 2,
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 1
+    },
+    "locs": {
+     "null": 4,
+     "Global": 1,
+     "California": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Helianthus"
+  ]
+ },
+ "song_sparrow|pokeweed": {
+  "bird": "ウタスズメ",
+  "bird_sci": "Melospiza melodia",
+  "plant": "ヨウシュヤマゴボウ",
+  "plant_sci": "Phytolacca americana",
+  "biome": "charlotte",
+  "cat": "3",
+  "whole_mode": "obs1361+agg750",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "suzume|rice": {
+  "bird": "スズメ",
+  "bird_sci": "Passer montanus",
+  "plant": "イネ(水田)",
+  "plant_sci": "Oryza sativa",
+  "biome": "kyoto",
+  "cat": "1",
+  "whole_mode": "obs13806+agg4020",
+  "S": {
+   "eats | Oryza sativa": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "24.7609461801,121.8094201628": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {
+   "eats | Poaceae": {
+    "n": 3,
+    "parts": {
+     "null": 2
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 2,
+     "": 1
+    },
+    "locs": {
+     "Global": 2,
+     "null": 1
+    }
+   }
+  },
+  "only_in_unfiltered": []
+ },
+ "tufted_titmouse|red_maple": {
+  "bird": "エボシガラ",
+  "bird_sci": "Baeolophus bicolor",
+  "plant": "アメリカハナノキ",
+  "plant_sci": "Acer rubrum",
+  "biome": "charlotte",
+  "cat": "4",
+  "whole_mode": "obs492+agg189",
+  "S": {},
+  "G": {
+   "visitsFlowersOf | Acer": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "44.2542491,-73.1240077": 3,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "tufted_titmouse|tulip_tree": {
+  "bird": "エボシガラ",
+  "bird_sci": "Baeolophus bicolor",
+  "plant": "ユリノキ",
+  "plant_sci": "Liriodendron tulipifera",
+  "biome": "charlotte",
+  "cat": "1",
+  "whole_mode": "obs492+agg189",
+  "S": {
+   "eats | Liriodendron tulipifera": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "40.6524113216,-73.9936918483": 3,
+     "null": 1
+    }
+   }
+  },
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "uso|sakura": {
+  "bird": "ウソ",
+  "bird_sci": "Pyrrhula pyrrhula",
+  "plant": "サクラ",
+  "plant_sci": "Prunus serrulata",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs6889+agg2387",
+  "S": {},
+  "G": {
+   "eats | Prunus serotina": {
+    "n": 16,
+    "parts": {
+     "null": 12,
+     "fruit": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Global": 3,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus padus": {
+    "n": 22,
+    "parts": {
+     "null": 12,
+     "fruit": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+     "": 1
+    },
+    "locs": {
+     "Germany": 9,
+     "null": 7,
+     "Global": 3
+    }
+   },
+   "eats | Prunus domestica": {
+    "n": 34,
+    "parts": {
+     "null": 12,
+     "fruit": 21
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 21,
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "": 1
+    },
+    "locs": {
+     "Germany": 21,
+     "null": 7,
+     "Global": 3
+    }
+   },
+   "eats | Prunus spinosa": {
+    "n": 28,
+    "parts": {
+     "null": 9,
+     "fruit": 18
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 18,
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "Germany": 15,
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "visitsFlowersOf | Prunus spinosa": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnso": 9,
+     "": 1
+    },
+    "locs": {
+     "52.31041,0.29126": 9,
+     "null": 1
+    }
+   },
+   "eats | Prunus avium": {
+    "n": 22,
+    "parts": {
+     "null": 12,
+     "fruit": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+     "": 1
+    },
+    "locs": {
+     "Germany": 9,
+     "null": 7,
+     "Global": 3
+    }
+   },
+   "eats | Prunus cerasus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus laurocerasus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus persica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus dulcis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus cerasifera": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus armeniaca": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus mahaleb": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus lusitanica": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus subhirtella": {
+    "n": 2,
+    "parts": {
+     "null": 1
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 1,
+     "": 1
+    },
+    "locs": {
+     "Global": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Prunus subhirtella"
+  ]
+ },
+ "uso|ume": {
+  "bird": "ウソ",
+  "bird_sci": "Pyrrhula pyrrhula",
+  "plant": "ウメ",
+  "plant_sci": "Prunus mume",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs6889+agg2387",
+  "S": {},
+  "G": {
+   "eats | Prunus serotina": {
+    "n": 16,
+    "parts": {
+     "null": 12,
+     "fruit": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Global": 3,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus padus": {
+    "n": 22,
+    "parts": {
+     "null": 12,
+     "fruit": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+     "": 1
+    },
+    "locs": {
+     "Germany": 9,
+     "null": 7,
+     "Global": 3
+    }
+   },
+   "eats | Prunus domestica": {
+    "n": 34,
+    "parts": {
+     "null": 12,
+     "fruit": 21
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 21,
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "": 1
+    },
+    "locs": {
+     "Germany": 21,
+     "null": 7,
+     "Global": 3
+    }
+   },
+   "eats | Prunus spinosa": {
+    "n": 28,
+    "parts": {
+     "null": 9,
+     "fruit": 18
+    },
+    "sources": {
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 18,
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "Germany": 15,
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "visitsFlowersOf | Prunus spinosa": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnso": 9,
+     "": 1
+    },
+    "locs": {
+     "52.31041,0.29126": 9,
+     "null": 1
+    }
+   },
+   "eats | Prunus avium": {
+    "n": 22,
+    "parts": {
+     "null": 12,
+     "fruit": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+     "": 1
+    },
+    "locs": {
+     "Germany": 9,
+     "null": 7,
+     "Global": 3
+    }
+   },
+   "eats | Prunus cerasus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus laurocerasus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus persica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus dulcis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus cerasifera": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus armeniaca": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus mahaleb": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Prunus lusitanica": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Prunus subhirtella": {
+    "n": 2,
+    "parts": {
+     "null": 1
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 1,
+     "": 1
+    },
+    "locs": {
+     "Global": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Prunus subhirtella"
+  ]
+ },
+ "uso|noibara": {
+  "bird": "ウソ",
+  "bird_sci": "Pyrrhula pyrrhula",
+  "plant": "ノイバラ",
+  "plant_sci": "Rosa multiflora",
+  "biome": "kyoto",
+  "cat": "1",
+  "whole_mode": "obs6889+agg2387",
+  "S": {
+   "eats | Rosa multiflora": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   }
+  },
+  "G": {
+   "eats | Rosa gallica": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa rugosa": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "interactsWith | Rosa": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Sarah E Miller. 6/20/2015. Species associations manually ext": 3,
+     "": 1
+    },
+    "locs": {
+     "Wytham woods, near Oxford, South Britain": 3,
+     "null": 1
+    }
+   },
+   "eats | Rosa canina": {
+    "n": 25,
+    "parts": {
+     "null": 15,
+     "fruit": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 15,
+     "Fricke, E.C., Svenning, J. Accelerating homogenization of th": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Germany": 6,
+     "Global": 3
+    }
+   },
+   "dispersalVectorOf | Rosa canina": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Web of Life. http://www.web-of-life.es .": 3,
+     "": 1
+    },
+    "locs": {
+     "51.766667,-1.333333": 3,
+     "null": 1
+    }
+   },
+   "eats | Rosa rubiginosa": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa arvensis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa majalis": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa glauca": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa montana": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa caesia": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa spinosissima": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa pendulina": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa jundzillii": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa chavinii": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Rosa tomentosa": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   },
+   "eats | Rosa corymbifera": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "null": 3,
+     "Switzerland": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:eats|Rosa corymbifera",
+   "G:eats|Rosa tomentosa"
+  ]
+ },
+ "uso|momiji": {
+  "bird": "ウソ",
+  "bird_sci": "Pyrrhula pyrrhula",
+  "plant": "イロハモミジ",
+  "plant_sci": "Acer palmatum",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs6889+agg2387",
+  "S": {},
+  "G": {
+   "eats | Acer negundo": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 3,
+     "": 1
+    },
+    "locs": {
+     "55.6422778576,37.7323306069": 3,
+     "null": 1
+    }
+   },
+   "preysOn | Acer": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "58.5255698,31.2741928": 3,
+     "58.538497694,31.2885660026": 3,
+     "58.5430917743,31.2901978533": 3
+    }
+   },
+   "eats | Acer campestre": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer pseudoplatanus": {
+    "n": 13,
+    "parts": {
+     "null": 12
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 12,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Global": 3,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer monspessulanum": {
+    "n": 4,
+    "parts": {
+     "null": 3
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 3,
+     "": 1
+    },
+    "locs": {
+     "Global": 3,
+     "null": 1
+    }
+   },
+   "eats | Acer opalus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Acer platanoides": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "interactsWith | Acer platanoides": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 9,
+     "": 1
+    },
+    "locs": {
+     "53.2539559551,34.3532288074": 6,
+     "53.3004837036,34.2458496092": 3,
+     "null": 1
+    }
+   },
+   "preysOn | Acer ginnala": {
+    "n": 2,
+    "parts": {
+     "null": 1
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 1,
+     "": 1
+    },
+    "locs": {
+     "58.5359886731,31.2926365384": 1,
+     "null": 1
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": [
+   "G:preysOn|Acer ginnala"
+  ]
+ },
+ "uso|pine": {
+  "bird": "ウソ",
+  "bird_sci": "Pyrrhula pyrrhula",
+  "plant": "アカマツ",
+  "plant_sci": "Pinus densiflora",
+  "biome": "kyoto",
+  "cat": "2G",
+  "whole_mode": "obs6889+agg2387",
+  "S": {},
+  "G": {
+   "eats | Pinus sylvestris": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "visitsFlowersOf | Pinus sylvestris": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "Balfour NJ, Castellanos MC, Goulson D, Philippides A, Johnso": 6,
+     "": 1
+    },
+    "locs": {
+     "52.31041,0.29126": 6,
+     "null": 1
+    }
+   },
+   "visits | Pinus sylvestris": {
+    "n": 7,
+    "parts": {
+     "null": 6
+    },
+    "sources": {
+     "http://iNaturalist.org is a place where you can record what ": 6,
+     "": 1
+    },
+    "locs": {
+     "62.041382,129.701568": 3,
+     "62.0438907808,129.6976302657": 3,
+     "null": 1
+    }
+   },
+   "eats | Pinus strobus": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Pinus cembra": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   },
+   "eats | Pinus mugo": {
+    "n": 10,
+    "parts": {
+     "null": 9
+    },
+    "sources": {
+     "Reji Chacko, M., Albouy, C., Altermatt, F., Brändle, M., Cas": 9,
+     "": 1
+    },
+    "locs": {
+     "null": 7,
+     "Switzerland": 3
+    }
+   }
+  },
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "yamagara|kunugi": {
+  "bird": "ヤマガラ",
+  "bird_sci": "Sittiparus varius",
+  "plant": "クヌギ",
+  "plant_sci": "Quercus acutissima",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs19+agg10",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ },
+ "yamagara|egonoki": {
+  "bird": "ヤマガラ",
+  "bird_sci": "Sittiparus varius",
+  "plant": "エゴノキ",
+  "plant_sci": "Styrax japonica",
+  "biome": "kyoto",
+  "cat": "3",
+  "whole_mode": "obs19+agg10",
+  "S": {},
+  "G": {},
+  "F_only": {},
+  "only_in_unfiltered": []
+ }
+}

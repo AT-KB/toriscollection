@@ -35,6 +35,15 @@ class RadioNative {
   /// 画面の明るさ。-1 で端末の設定に戻す。
   static Future<void> setBrightness(double v) =>
       _ch.invokeMethod<void>('setBrightness', {'value': v});
+
+  /// 庭で耳を澄ましている間(最長120秒)だけ、画面を点けたままにする(2026-12-03)。
+  /// `false` で必ず外す。呼ぶのは `garden/listening.dart` の [ScreenAwake] だけ。
+  ///
+  /// 睡眠モードの「画面を起こし続けない」とは別の印で持つ(`RadioChannel.kt` の
+  /// listeningHold)。耳を澄ましている間はラジオの明るさの切り替えでも外れず、
+  /// 終われば睡眠モードの決まりがそのまま効く。
+  static Future<void> keepScreenOn(bool on) =>
+      _ch.invokeMethod<void>('keepScreenOn', {'on': on});
 }
 
 /// 選べる長さ。数字は「眠りにつくまで」の見当。

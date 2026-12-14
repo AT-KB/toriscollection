@@ -20,6 +20,7 @@
 
     py -3 tools/bird_audio_collect.py            # 何が取れるか調べるだけ
     py -3 tools/bird_audio_collect.py --download # 実際に取得して加工する
+    py -3 tools/bird_audio_collect.py --download --only uso,shime  # その種だけ(追記)
 """
 import json
 import os
@@ -106,11 +107,18 @@ def main() -> None:
         raise SystemExit("xeno-canto の API キーが未設定"
                          "(toris_collection/xc_api_key.txt)")
     download = "--download" in sys.argv
+    # --only id,id: その種だけ取り、既存の _credits.json に**追記**する(2026-11-19)。
+    # 全種で回すと、既にある録音まで別の録音に入れ替わるおそれがあるため。
+    only = None
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
     if download:
         os.makedirs(OUT_DIR, exist_ok=True)
 
     credits, missing, nc_count = [], [], 0
     for bid, en, sci in species_list():
+        if only is not None and bid not in only:
+            continue
         rec, stype, q = find_for(sci)
         if not rec:
             missing.append(f"{en} ({sci})")
@@ -173,6 +181,11 @@ def main() -> None:
     if credits:
         p = os.path.join(OUT_DIR if download else os.path.dirname(__file__),
                          "_credits.json")
+        if only is not None and os.path.exists(p):
+            # 追記:既にある種は残し、今回の種だけ足す(置き換える)。
+            old = [r for r in json.load(open(p, encoding="utf-8"))
+                   if r.get("id") not in only]
+            credits = old + credits
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
             json.dump(credits, f, ensure_ascii=False, indent=1)

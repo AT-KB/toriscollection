@@ -1,0 +1,870 @@
+<title>庭を歩く試作</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one column. The playable garden (same size as the app's scene) comes first; the rules follow. */
+:root {
+  --bg: #F7FAF2; --card: #FFFFFF; --ink: #2F4A2A; --sub: #66765F; --accent: #3F7A46;
+  --sel: #D8ECC4; --line: #D3DEC4; --warm: #B4532E; --plant: #6E9F5E; --birdc: #D08442; --away: #9AA3AE;
+  --f-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121811; --card: #1A2318; --ink: #E2EBD8; --sub: #A3B19C; --accent: #9CCB94;
+    --sel: #2C4427; --line: #2E3C2A; --warm: #EE9A72; --plant: #8CC27A; --birdc: #E59A5A; --away: #8A93A0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121811; --card: #1A2318; --ink: #E2EBD8; --sub: #A3B19C; --accent: #9CCB94;
+  --sel: #2C4427; --line: #2E3C2A; --warm: #EE9A72; --plant: #8CC27A; --birdc: #E59A5A; --away: #8A93A0; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.75; }
+.wrap {
+  max-width: 720px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+  display: flex; flex-direction: column; gap: 30px;
+}
+h1, h2 { font-family: var(--f-display); font-weight: 700; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; line-height: 1.35; }
+h2 { font-size: 19px; line-height: 1.4; }
+p { margin: 0; }
+.lede { color: var(--sub); margin-top: 6px; }
+section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.stage { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.scene { width: 100%; max-width: 420px; margin: 0 auto; }
+canvas#garden { display: block; width: 100%; height: 260px; border-radius: 18px; touch-action: manipulation; cursor: pointer; }
+.status { font-size: 14px; text-align: center; min-height: 1.75em; font-weight: 500; }
+.status.met { color: var(--warm); }
+.birds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.birds div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding-block: 2px; min-width: 0; }
+.birds b { color: var(--ink); font-weight: 500; }
+.birds .m { color: var(--warm); font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row > .lab { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--sub); width: 3.8em; flex: none; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label { display: inline-flex; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px; cursor: pointer; user-select: none; }
+.chips input:checked + label { background: var(--sel); border-color: var(--accent); }
+.chips input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.time { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.time input { width: 100%; accent-color: var(--accent); }
+.readout { font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.howto { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.howto li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 14px; min-width: 0; }
+.howto b { display: block; font-size: 12px; color: var(--sub); letter-spacing: .04em; }
+@media (max-width: 420px) { .howto { grid-template-columns: 1fr; } .birds { grid-template-columns: 1fr; } }
+.note { font-size: 13px; color: var(--sub); }
+.miracles { font-size: 13px; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
+.miracles b { color: var(--warm); font-size: 12px; letter-spacing: .04em; }
+.ruler { border-top: 1px dashed var(--line); padding-top: 8px; }
+.rtitle { font-size: 13px; font-weight: 700; }
+.rtitle small { font-weight: 400; color: var(--sub); font-size: 11px; }
+#ruler svg { width: 100%; height: auto; display: block; }
+#ruler .grid { stroke: var(--line); stroke-width: 1; }
+#ruler .tick { font-size: 9px; fill: var(--sub); text-anchor: middle; }
+#ruler .lab2 { font-size: 10px; fill: var(--ink); }
+#ruler .plant { fill: var(--plant); } #ruler .bird { fill: var(--birdc); } #ruler .away { fill: var(--away); }
+#ruler .out { opacity: .3; }
+#ruler .now { stroke: var(--warm); stroke-width: 2; }
+#ruler .nowlab { font-size: 10px; fill: var(--warm); font-weight: 700; text-anchor: middle; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.gallery figure { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px 6px; min-width: 0; }
+.gallery img { image-rendering: pixelated; }
+.gallery figcaption { font-size: 11px; color: var(--sub); text-align: center; line-height: 1.35; }
+.gallery .land { font-size: 12px; font-weight: 700; color: var(--sub); grid-column: 1 / -1; letter-spacing: .04em; margin-top: 4px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>庭を歩く試作</h1>
+    <p class="lede">今の庭のまま、自分を1人置いてみた。歩くと警戒心の強い鳥ほど奥へ下がり、ベンチに座って耳を澄ますと少しずつ寄ってくる。音は出ないので、声は ♪ で表しています。</p>
+  </header>
+
+  <div class="stage">
+    <div class="scene">
+      <canvas id="garden" role="img" aria-label="庭の試作。家の角、3段の枝の木、ベンチ、植えた植物、枝の鳥と、庭を歩くキャラクター。"></canvas>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="birds" id="birds"></div>
+    <div class="miracles" id="miracles" aria-live="polite"></div>
+    <div class="ruler">
+      <p class="rtitle">気温のものさし <small>いまの気温と、それぞれの「ちょうどいい気温」(アプリの計算に使っている幅)</small></p>
+      <div id="ruler"></div>
+    </div>
+    <div class="row">
+      <span class="lab">鳥の絵</span>
+      <div class="chips">
+        <input type="radio" name="art" id="a-chibi" value="chibi" checked><label for="a-chibi">ちびドット(試作)</label>
+        <input type="radio" name="art" id="a-detail" value="detail"><label for="a-detail">図鑑の絵から</label>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">画面</span>
+      <div class="chips">
+        <input type="radio" name="px" id="p-smooth" value="smooth" checked><label for="p-smooth">光はなめらか</label>
+        <input type="radio" name="px" id="p-dot" value="dot"><label for="p-dot">全部ドット</label>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">土地</span>
+      <div class="chips">
+        <input type="radio" name="land" id="l-kyoto" value="kyoto" checked><label for="l-kyoto">京都</label>
+        <input type="radio" name="land" id="l-charlotte" value="charlotte"><label for="l-charlotte">シャーロット</label>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">時刻</span>
+      <div class="time">
+        <input type="range" id="clock" min="0" max="1430" step="10" value="460" aria-describedby="readout">
+        <span class="readout" id="readout"></span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>鳥と植物のつながり</h2>
+    <ul>
+      <li><b>来た理由が見える。</b>植えた植物を食べる鳥は、ときどきその植物に降りてついばみ、枝に戻る。鳥をタップすると、来た理由の植物が吹き出しと点線で出る。虫を食べに来た鳥は 🐛 だけで、虫の種類は分けない。</li>
+      <li>つながりはデータ(<code>birds.json</code> の <code>eats_plants</code>)にあるものだけ。京都ではメジロとヒヨドリがサクラ・ヤブツバキに来る。エナガとシジュウカラは虫を食べに来る。</li>
+      <li><b>気温のものさし。</b>いまの気温の線が、植物や鳥の帯の中にあれば元気・来られる。帯が薄いのは、いまの気温では来られない鳥(京都のツバメ)。</li>
+      <li>植物に人が近づくと、食べていた鳥は枝に戻る。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>ちびドット 全43種</h2>
+    <p>京都26種・シャーロット17種。絵がまだ無かった19種も含む。見分けどころ(目の輪・長い尾・冠羽・ネクタイ・黒い顔)を入れ、本物に無い模様は足していない。大きい鳥は一回り大きい枠にして、大きさの順を本物に合わせた。</p>
+    <div class="gallery" id="gallery"></div>
+    <p class="note">1ドットを3pxで表示。庭の中では1ドット=2px。</p>
+  </section>
+
+  <section>
+    <h2>さわり方</h2>
+    <ul class="howto">
+      <li><b>地面をタップ</b>そこまで歩く</li>
+      <li><b>ベンチをタップ</b>座って耳を澄ます。鳥が寄ってくる</li>
+      <li><b>植物をタップ</b>近くまで行って水やり</li>
+      <li><b>座っている自分をタップ</b>立ち上がる</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>確かめてほしいこと</h2>
+    <ul>
+      <li>歩く速さと、キャラの大きさ・見た目。</li>
+      <li>座ってから寄ってくるまでの間。今のアプリの「耳を澄ます」と同じ確率で動かしている(前へ 0.55、手前の枝では 0.45、手前に2回とどまると出会い)。</li>
+      <li>逃げ方。鳥の近くを歩くと、警戒心(<code>birds.json</code> の値)が強いほど奥の枝へ下がる。エナガ 0.5 はすぐ下がり、スズメ 0.2 はあまり動かない。</li>
+      <li>水やりがかわいいか。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>決まりごと</h2>
+    <ul>
+      <li><b>近づくと逃げるはかなさと、待っていると寄ってきてくれる奇跡。</b>歩いて近づくと、警戒心の強い鳥ほど羽を残して奥へ下がる。ベンチで待っていると、鳥のほうから寄ってきて、こちらを向いてそばで鳴く。その瞬間が「奇跡のノート」に1行残る。</li>
+      <li><b>座って待つのが、いちばん近くで会える。</b>歩き回るより、じっとしているほうが報われる。原則1(受動的)をそのまま遊びにしている。</li>
+      <li><b>お世話は、やると少し嬉しいだけ。</b>水やりで増えるものはなく、しなくても何も減らない。毎日やる理由も作らない。</li>
+      <li><b>捕まえない。</b>見る・待つ・手入れするだけ。</li>
+      <li>これは試作で、アプリにはまだ入っていない。入れるなら、キャラの絵(立つ・歩く2コマ・座る・水やり)とベンチの絵を注文する。</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+"use strict";
+const SPR = __SPRITES__;
+const CHIBI = __CHIBI__;
+const NAMES = __NAMES__;
+const WARY = __WARY__;
+const LANDOF = __LANDOF__;
+// Pixel art: the Charlotte backyard layers (far fields, farmhouse, the big oak, feeder, squirrel) and the planted
+// plants in late-November form. One dot = 2 px, drawn without smoothing.
+const BY = __BACKYARD__, PLX = __PLANTS__;
+const BYI = {}; for (const [k, u] of Object.entries(BY)) { const im = new Image(); im.src = u; BYI[k] = im; }
+const PLI = {}; for (const [k, u] of Object.entries(PLX)) { const im = new Image(); im.src = u; PLI[k] = im; }
+const KY = __KYOTO__;
+const KYI = {}; for (const [k, u] of Object.entries(KY)) { const im = new Image(); im.src = u; KYI[k] = im; }
+// each land's pixel background; the feeder and squirrel belong to the Charlotte backyard only
+const LANDBG = () => landKey() === "charlotte" ? { far: BYI.far, house: BYI.house, tree: BYI.oak } : { far: KYI.far, house: KYI.house, tree: KYI.tree };
+// windows that light up at night, in px from the top-left of the house picture
+const WINDOWS = () => landKey() === "charlotte" ? [[12, 92, 20, 32], [52, 92, 20, 32]] : [[4, 92, 24, 80], [32, 92, 24, 80], [64, 92, 24, 80]];
+const pixelYard = () => landKey() === "charlotte";
+const FEEDER_X = () => Math.round(W * 0.24);
+const sq = { x: 40, face: 1, away: 0 };   // the squirrel under the feeder
+const REL = __REL__;   // per land: the planted plants, which of them each bird eats (birds.json eats_plants), and the comfortable temperatures (temp_fit)
+function reasonOf(id) {
+  const R = REL[landKey()], b = R.birds[id];
+  const idx = b ? b.eats.map(p => R.plants.findIndex(q => q.id === p)).filter(i => i >= 0) : [];
+  return { plants: idx, insects: b ? b.insects : 0 };
+}
+function reasonText(id) {
+  const R = REL[landKey()], r = reasonOf(id);
+  if (r.plants.length) return `${NAMES[id]}:${r.plants.map(i => R.plants[i].name).join("・")}に来ている`;
+  return `${NAMES[id]}:虫を食べに来ている`;
+}
+const CH_W = 18, CH_H = 16, CH_S = 2;   // chibi sprites: 18x16 dots for small birds (bigger birds are 1.2x/1.4x), one dot = 2px
+const chW = id => (CIMG[id] && CIMG[id].naturalWidth) || CH_W, chH = id => (CIMG[id] && CIMG[id].naturalHeight) || CH_H;
+
+const H = 260, GROUND = 0.76, TRUNK_X = 0.55, LANE = 246;
+const SPECS = [ // far -> near (index = depth: 0 far b3, 1 b2, 2 near b1). Numbers from tree_scene.dart
+  { d: "b3", top: 30, half: 26, halfPx: 94, trunkW: 14, branchH: 6, canopy: 78, op: 0.70 },
+  { d: "b2", top: 44, half: 30, halfPx: 108, trunkW: 19, branchH: 9, canopy: 102, op: 0.86 },
+  { d: "b1", top: 58, half: 34, halfPx: 122, trunkW: 26, branchH: 12, canopy: 130, op: 1.00 },
+];
+const LANDS = {
+  kyoto: { lat: 35.0, lon: 135.8, utc: 9, birds: ["mejiro", "hiyodori", "enaga", "shijukara"], plants: ["🌸", "🍁", "🌳", "🌺"] },
+  charlotte: { lat: 35.2, lon: -80.8, utc: -5, birds: ["northern_cardinal", "carolina_wren", "blue_jay", "tufted_titmouse"], plants: ["🟣", "🌲", "🍁", "🌸"] },
+};
+const DEPTH_NAME = ["奥の枝", "中の枝", "手前の枝"];
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => a.map((v, i) => Math.round(lerp(v, b[i], t)));
+const rgba = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function keyed(keys, x) {
+  if (x <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) {
+    if (x <= keys[i][0]) {
+      const t = (x - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]);
+      return keys[i].slice(1).map((v, j) => v.map((c, k) => lerp(keys[i - 1][j + 1][k], c, t)));
+    }
+  }
+  return keys[keys.length - 1].slice(1);
+}
+const SKY = [
+  [-18, hex("#0b1026"), hex("#17203d")], [-10, hex("#121c3d"), hex("#2a345f")], [-5, hex("#27366b"), hex("#6a5e8d")],
+  [-1, hex("#47598f"), hex("#e29a7b")], [3, hex("#7095c4"), hex("#f2c48f")], [10, hex("#9cc3e4"), hex("#f0e0bf")],
+  [25, hex("#c3dff0"), hex("#eef4e2")], [70, hex("#bcdaf0"), hex("#eaf3e6")],
+];
+const TINT = [
+  [-18, [14, 22, 62, .64]], [-8, [28, 34, 88, .55]], [-3, [88, 58, 120, .34]], [1, [232, 118, 78, .22]],
+  [6, [255, 168, 88, .14]], [15, [255, 220, 170, .05]], [30, [255, 255, 255, 0]],
+];
+const LEAF = hex("#7FAE6C"), LEAF_D = hex("#5A8B52"), LEAF_L = hex("#B4D68E"), BARK = hex("#76644F"), BARK_L = hex("#9A8468");
+const BLOBS = [[0, 0, .6], [-.44, .12, .48], [.44, .12, .48], [-.26, -.34, .46], [.26, -.34, .46], [0, -.5, .4], [-.58, -.12, .36], [.58, -.12, .36]];
+
+function sunAt(land, clockMin) {
+  const N = 333, r = Math.PI / 180;   // today, 11/29
+  const decl = -23.44 * Math.cos(2 * Math.PI / 365 * (N + 10));
+  const B = 2 * Math.PI * (N - 81) / 364;
+  const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const tc = 4 * (land.lon - 15 * land.utc) + eot;
+  const hra = 15 * (clockMin / 60 + tc / 60 - 12);
+  const phi = land.lat * r, d = decl * r;
+  const el = Math.asin(Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(hra * r)) / r;
+  const h0 = Math.acos(clamp((Math.sin(-0.833 * r) - Math.sin(phi) * Math.sin(d)) / (Math.cos(phi) * Math.cos(d)), -1, 1)) / r;
+  return { el, hra, h0, rise: (12 - h0 / 15 - tc / 60) * 60, set: (12 + h0 / 15 - tc / 60) * 60 };
+}
+
+// ---------- canvases ----------
+// "光はなめらか": draw straight at device resolution. "全部ドット": draw everything at half size and blow it up
+// with no smoothing, so the sky, tree, plants, birds and the person all share one dot size (1 dot = 2px).
+const cv = document.getElementById("garden"), ctx = cv.getContext("2d");
+const low = document.createElement("canvas"), lctx = low.getContext("2d");
+const world = document.createElement("canvas"), wctx = world.getContext("2d");
+const props = document.createElement("canvas"), pctx = props.getContext("2d");
+const birdsL = document.createElement("canvas"), bctx = birdsL.getContext("2d");
+const gframe = document.createElement("canvas"), gfctx = gframe.getContext("2d");
+const isl = document.createElement("canvas"), ictx = isl.getContext("2d");
+const DH = 340;
+let W = 360, DPR = 1, RS = 1;
+const dotMode = () => document.querySelector('input[name="px"]:checked').value === "dot";
+const artMode = () => document.querySelector('input[name="art"]:checked').value;
+const viewMode = () => "garden";
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  W = Math.round(cv.getBoundingClientRect().width) || 360;
+  RS = dotMode() ? 0.5 : DPR;
+  const ch = viewMode() === "diorama" ? DH : H;
+  cv.style.height = ch + "px";
+  cv.width = Math.round(W * DPR); cv.height = Math.round(ch * DPR);
+  isl.width = Math.round(W * DPR); isl.height = Math.round(DH * DPR);
+  for (const c of [low, world, props, birdsL, gframe]) { c.width = Math.round(W * RS); c.height = Math.round(H * RS); }
+  av.x = clamp(av.x, 24, W - 24); av.tx = clamp(av.tx, 24, W - 24);
+}
+const IMG = {}, CIMG = {};
+for (const [id, v] of Object.entries(SPR)) { const im = new Image(); im.src = v.new; IMG[id] = im; }
+for (const [id, v] of Object.entries(CHIBI)) { const im = new Image(); im.src = v; CIMG[id] = im; }
+const snap = v => dotMode() ? Math.round(v / 2) * 2 : Math.round(v);
+
+// ---------- the person: 20x24 pixel grid, painted once per frame kind ----------
+const AV_W = 20, AV_H = 24, AV_S = 2;
+const AV = {};
+function paintAvatar(kind) {
+  const c = document.createElement("canvas"); c.width = AV_W + 2; c.height = AV_H + 2;
+  const g = c.getContext("2d");
+  const P = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x + 1, y + 1, w, h); };
+  const HAT = "#EACF92", BAND = "#6E9F68", SKIN = "#F4CBA6", CHEEK = "#EE9A8C", HAIR = "#6B4A33", COAT = "#7FAD74", COATD = "#5F8C58",
+    SCARF = "#E2774C", PANTS = "#4E5C7A", BOOT = "#6A4A33", BINO = "#3A3A3A", CAN = "#86AFC2", CAND = "#5E8496", EYE = "#2B2622";
+  const sit = kind === "sit" || kind === "listen";
+  const bob = kind === "walkB" ? -1 : 0;
+  const y0 = (sit ? 4 : 2) + bob;
+  // hat
+  P(6, y0 - 1, 6, 1, HAT); P(5, y0, 8, 2, HAT); P(5, y0 + 2, 8, 1, BAND); P(3, y0 + 3, 12, 1, HAT);
+  // head
+  P(5, y0 + 4, 2, 3, HAIR); P(7, y0 + 4, 5, 6, SKIN); P(6, y0 + 7, 1, 3, SKIN); P(12, y0 + 5, 1, 4, SKIN);
+  if (kind === "listen") { P(10, y0 + 6, 2, 1, EYE); } else { P(10, y0 + 5, 1, 2, EYE); }
+  P(11, y0 + 8, 1, 1, CHEEK);
+  // scarf + coat
+  P(6, y0 + 10, 7, 1, SCARF); P(5, y0 + 10, 1, 3, SCARF);
+  P(6, y0 + 11, 7, 5, COAT); P(6, y0 + 11, 1, 5, COATD);
+  P(11, y0 + 12, 2, 2, BINO);
+  if (kind === "water") {
+    P(10, y0 + 12, 4, 1, COATD); P(14, y0 + 12, 1, 1, SKIN);
+    P(14, y0 + 11, 4, 3, CAN); P(14, y0 + 13, 4, 1, CAND); P(18, y0 + 10, 1, 2, CAND); P(13, y0 + 10, 1, 2, CAND);
+  } else {
+    P(8, y0 + 11, 2, 4, COATD); P(8, y0 + 15, 2, 1, SKIN);
+  }
+  if (sit) {
+    P(7, y0 + 16, 6, 2, PANTS); P(11, y0 + 18, 2, 2, PANTS); P(11, y0 + 20, 3, 1, BOOT);
+  } else if (kind === "walkA") {
+    P(6, y0 + 16, 2, 3, PANTS); P(10, y0 + 16, 2, 3, PANTS); P(5, y0 + 19, 3, 1, BOOT); P(10, y0 + 19, 3, 1, BOOT);
+  } else if (kind === "walkB") {
+    P(8, y0 + 16, 3, 3, PANTS); P(8, y0 + 19, 4, 1, BOOT);
+  } else {
+    P(7, y0 + 16, 2, 3, PANTS); P(10, y0 + 16, 2, 3, PANTS); P(7, y0 + 19, 3, 1, BOOT); P(10, y0 + 19, 3, 1, BOOT);
+  }
+  // 1px outline around the silhouette
+  const id = g.getImageData(0, 0, c.width, c.height), d = id.data, w = c.width, h = c.height;
+  const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 0 && !(d[(y * w + x) * 4] === 59 && d[(y * w + x) * 4 + 1] === 50);
+  const add = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (d[(y * w + x) * 4 + 3] > 0) continue;
+    if (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1)) add.push((y * w + x) * 4);
+  }
+  for (const i of add) { d[i] = 59; d[i + 1] = 50; d[i + 2] = 41; d[i + 3] = 255; }
+  g.putImageData(id, 0, 0);
+  return c;
+}
+for (const k of ["stand", "walkA", "walkB", "sit", "listen", "water"]) AV[k] = paintAvatar(k);
+
+// ---------- state ----------
+const av = { x: 170, tx: 170, face: 1, state: "stand", t0: 0, then: null, plant: -1, idleAt: 0 };
+let birds = {}, particles = [], met = [], miracles = [], wiggle = {}, statusText = "", statusMet = false, lastLand = "";
+function landKey() { return document.querySelector('input[name="land"]:checked').value; }
+function resetBirds(t) {
+  const L = LANDS[landKey()];
+  birds = {}; met = []; particles = [];
+  L.birds.forEach((id, i) => {
+    birds[id] = { depth: i < 2 ? 1 : 0, dwell: 0, met: false, next: t + 0.5 + Math.random() * 2,
+      base: [2.0, 2.5, 3.1, 2.3][i], hop: null, flip: false, flipAt: t + 3 + Math.random() * 5, nearAt: 0, noteAt: 0,
+      visit: null, visitAt: t + 4 + i * 5 + Math.random() * 6, bubble: -9 };
+  });
+  lastLand = landKey();
+  sq.x = FEEDER_X() - 40; sq.away = 0; sq.face = 1;
+  renderRuler();
+}
+// One scale, -10..35 °C. The current temperature is the app's own (land average + month offset, engine.dart
+// currentTemperature); the bars are each plant's and bird's temp_fit. A faded bar means "too cold/warm now".
+function renderRuler() {
+  const R = REL[landKey()], box = document.getElementById("ruler"); if (!box) return;
+  const lo = -10, hi = 35, X = v => 120 + (v - lo) / (hi - lo) * 232;
+  const rows = [
+    ...R.plants.map(p => ({ label: `${p.icon} ${p.name}`, fit: p.fit, kind: "plant" })),
+    ...Object.keys(R.birds).map(id => ({ label: NAMES[id], fit: R.birds[id].fit, kind: "bird" })),
+    ...R.extra.map(e => ({ label: `${e.name}(いまは来ない)`, fit: e.fit, kind: "away" })),
+  ];
+  const rh = 17, top = 24, Hs = top + rows.length * rh + 20;
+  let s = `<svg viewBox="0 0 360 ${Hs}" role="img" aria-label="気温のものさし">`;
+  for (let v = lo; v <= hi; v += 5) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${top - 4}" y2="${Hs - 16}" class="grid"/><text x="${X(v)}" y="${Hs - 4}" class="tick">${v}</text>`;
+  rows.forEach((r, i) => {
+    const y = top + i * rh, inside = R.temp >= r.fit[0] && R.temp <= r.fit[1];
+    const label = r.label.length > 13 ? r.label.slice(0, 12) + "…" : r.label;
+    s += `<text x="114" y="${y + 11}" class="lab2" text-anchor="end">${label}</text>`;
+    s += `<rect x="${X(r.fit[0])}" y="${y + 3}" width="${X(r.fit[1]) - X(r.fit[0])}" height="10" rx="5" class="${r.kind}${inside ? "" : " out"}"/>`;
+  });
+  s += `<line x1="${X(R.temp)}" x2="${X(R.temp)}" y1="${top - 8}" y2="${Hs - 16}" class="now"/><text x="${X(R.temp)}" y="${top - 11}" class="nowlab">いま ${R.temp}°C(11月)</text></svg>`;
+  box.innerHTML = s;
+}
+const BENCH = () => ({ x: W * 0.27, y: 228, w: 46 });
+function plantSpots(n) {
+  const xs = [0.49, 0.64, 0.79, 0.92].slice(0, n), ids = REL[landKey()].plants;
+  return xs.map((f, i) => {
+    const im = ids[i] && PLI[ids[i].id], h = im && im.naturalHeight ? im.naturalHeight * 2 : 52;
+    return { x: W * f, base: i % 2 === 0 ? 236 : 256, stem: h - 30, h };
+  });
+}
+function seats() {   // like the app: one global row, so a hop moves only that bird
+  const ids = Object.keys(birds).sort(), out = {}, chibi = artMode() === "chibi";
+  for (const id of ids) {
+    const s = SPECS[birds[id].depth], size = chibi ? chW(id) * CH_S : 34 * (s.op * 0.5 + 0.6);
+    const trunk = TRUNK_X * W, reach = s.halfPx, half = s.trunkW / 2;   // both lands now use the pixel tree
+    const seg = [[trunk - reach, trunk - half], [trunk + half, trunk + reach]];
+    const usable = (seg[0][1] - seg[0][0]) + (seg[1][1] - seg[1][0]) - size;
+    const seat = usable / ids.length, slot = ids.indexOf(id), room = clamp(seat - size, 0, seat);
+    const off = clamp(seat * slot + (room > 0 ? 0.5 * room : 0), 0, Math.max(usable, 0));
+    const leftRoom = seg[0][1] - seg[0][0];
+    const x = off < leftRoom ? seg[0][0] + off : seg[1][0] + (off - leftRoom);
+    const y = chibi ? s.top / 100 * H - chH(id) * CH_S + 4 : s.top / 100 * H - size + s.branchH;
+    out[id] = { s, size, x: clamp(x, 0, W - size), y };
+  }
+  return out;
+}
+function moveBird(id, to, t) {
+  const b = birds[id]; if (b.depth === to) return;
+  const before = seats()[id];
+  b.depth = to; b.hop = { from: before, t0: t };
+  if (to !== 2) b.dwell = 0;
+}
+
+// ---------- behaviour ----------
+function setStatus(text, isMet = false) { statusText = text; statusMet = isMet; }
+function update(t, dt) {
+  // the person
+  if (av.state === "walk") {
+    const dx = av.tx - av.x, step = 46 * dt;
+    if (Math.abs(dx) <= step) {
+      av.x = av.tx;
+      if (av.then === "sit") { av.state = "sit"; av.t0 = t; av.face = 1; setStatus("ベンチに座って、耳を澄ましている"); for (const b of Object.values(birds)) b.next = t + 0.6 + Math.random() * b.base; }
+      else if (av.then === "water") { av.state = "water"; av.t0 = t; setStatus("水やり。何も増えないし、しなくても何も減らない"); }
+      else { av.state = "stand"; av.idleAt = t; setStatus(""); }
+      av.then = null;
+    } else { av.x += Math.sign(dx) * step; av.face = Math.sign(dx); }
+  }
+  if (av.state === "water") {
+    const p = plantSpots(LANDS[landKey()].plants.length)[av.plant];
+    if (p && Math.random() < dt * 22) particles.push({ k: "drop", x: av.x + av.face * 17, y: LANE - 34, vx: av.face * (14 + Math.random() * 16), vy: -10 + Math.random() * 8, life: 1.1 });
+    if (t - av.t0 > 1.6) { wiggle[av.plant] = t; av.state = "stand"; av.idleAt = t;
+      if (p) for (let i = 0; i < 6; i++) particles.push({ k: "spark", x: p.x + (Math.random() - .5) * 24, y: p.base - p.stem - 18 + (Math.random() - .5) * 16, vx: (Math.random() - .5) * 20, vy: -14 - Math.random() * 10, life: 0.9 });
+    }
+  }
+  // the squirrel: nibbles under the feeder, runs off when the person comes close, comes back later
+  if (pixelYard()) {
+    const home = FEEDER_X() - 40;
+    if (sq.away > 0) { sq.away -= dt; if (sq.away <= 0) { sq.x = -40; sq.face = 1; } }
+    else if (av.state === "walk" && Math.abs(av.x - (sq.x + 16)) < 70) { sq.face = -1; sq.x -= 160 * dt; if (sq.x < -40) sq.away = 8; }
+    else if (sq.x < home - 1) { sq.face = 1; sq.x = Math.min(home, sq.x + 40 * dt); }
+  }
+  // birds
+  const S = seats();
+  for (const [id, b] of Object.entries(birds)) {
+    const p = S[id], bx = p.x + p.size / 2;
+    const near = Math.abs(av.x - bx) < 78;
+    if (av.state === "walk" && near && b.depth > 0 && t - b.nearAt > 0.9) {
+      b.nearAt = t;
+      if (Math.random() < clamp(WARY[id] * 1.6, 0, 0.9)) {
+        moveBird(id, b.depth - 1, t);
+        // the fleeting part: a feather or two drifts down where it was and fades
+        for (let k = 0; k < 2; k++) particles.push({ k: "feather", x: p.x + p.size / 2 + (Math.random() - .5) * 12, y: p.y + p.size * 0.6, vx: (Math.random() - .5) * 6, vy: 7 + Math.random() * 5, life: 2.8, ph: Math.random() * 6 });
+      }
+    }
+    if (av.state === "sit" && t >= b.next && !b.met) {
+      const fwd = Math.random() < (b.depth === 2 ? 0.45 : 0.55);
+      moveBird(id, clamp(b.depth + (fwd ? 1 : -1), 0, 2), t);
+      if (b.depth === 2) {
+        b.dwell += 1;
+        if (b.dwell >= 2 && !b.met) {
+          b.met = true; met.push(id); b.miracleAt = t;
+          setStatus(`${NAMES[id]}が、すぐそばまで来てくれた`, true);
+          const ck = +document.getElementById("clock").value;
+          miracles.unshift({ id, when: `${Math.floor(ck / 60)}:${String(ck % 60).padStart(2, "0")}`, wait: Math.round(t - av.t0) });
+          const q = seats()[id];
+          for (let i = 0; i < 10; i++) particles.push({ k: "spark", x: q.x + q.size / 2, y: q.y + q.size / 2, vx: (Math.random() - .5) * 60, vy: -20 - Math.random() * 40, life: 1.1 });
+        }
+      }
+      b.next = t + b.base * (0.8 + Math.random() * 0.5) + (Math.random() < 0.15 ? 1.5 : 0);
+    }
+    if (av.state === "stand" && t - av.idleAt > 3 && t >= b.next && b.depth < 1 && Math.random() < 0.3) {
+      moveBird(id, b.depth + 1, t); b.next = t + b.base * 2;
+    } else if (av.state === "stand" && t >= b.next) b.next = t + b.base * 2;
+    // a bird that eats one of the planted plants sometimes drops down to it and pecks, then goes back.
+    // Only plants in its eats_plants are used, so what you see is what the food web says.
+    const food = reasonOf(id).plants, spots = plantSpots(LANDS[landKey()].plants.length);
+    const spotX = i => i < 0 ? FEEDER_X() : spots[i].x;
+    if (b.visit && t - b.visit.t0 > 5.4) { b.visit = null; b.visitAt = t + 10 + Math.random() * 12; }
+    if (b.visit && av.state === "walk" && Math.abs(av.x - spotX(b.visit.i)) < 40 && t - b.visit.t0 < 4.6) b.visit.t0 = t - 4.6;   // startled: fly back
+    // seed and fruit eaters also drop to the feeder (in the model the feeder only helps birds that eat plants);
+    // one bird down at a time
+    const targets = pixelYard() && food.length ? [...food, -1, -1] : food;
+    if (!b.visit && targets.length && av.state !== "sit" && !b.hop && t > b.visitAt && !Object.values(birds).some(o => o.visit)) {
+      const i = targets[Math.floor(Math.random() * targets.length)], px = spotX(i);
+      if (Math.abs(av.x - px) > 50 + WARY[id] * 60) { b.visit = { i, t0: t }; b.flip = px < p.x + p.size / 2; }
+      else b.visitAt = t + 4;
+    }
+    // voices: closer birds sing more often
+    const every = [0, 3.2, 1.3][b.depth];
+    if (every && t - b.noteAt > every * (0.7 + Math.random() * 0.6)) {
+      b.noteAt = t;
+      particles.push({ k: "note", x: p.x + p.size * (b.flip ? 0.2 : 0.8), y: p.y + 4, vx: (Math.random() - .5) * 6, vy: -16, life: 1.6, ch: Math.random() < .5 ? "♪" : "♫", a: [0, .55, .95][b.depth] });
+    }
+    // look at the person when it is close, otherwise look around now and then
+    if (t - (b.miracleAt || -9) < 2.6) b.flip = av.x < bx;   // the bird that came close looks at you
+    else if (b.visit) { /* keeps facing its plant */ }
+    else if (Math.abs(av.x - bx) < 120) b.flip = av.x < bx;
+    else if (!reduce.matches && t > b.flipAt) { b.flip = !b.flip; b.flipAt = t + 5 + Math.random() * 8; }
+  }
+  for (const q of particles) { q.life -= dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.k === "drop") q.vy += 120 * dt; }
+  particles = particles.filter(q => q.life > 0);
+}
+
+// ---------- drawing ----------
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); }
+function draw(t) {
+  const w = W, ground = GROUND * H, tx = TRUNK_X * w, land = LANDS[landKey()];
+  const clock = +document.getElementById("clock").value;
+  const sun = sunAt(land, clock), el = sun.el;
+  const [skyT, skyB] = keyed(SKY, el).map(c => c.map(Math.round));
+  const [tint] = keyed(TINT, el);
+  const night = clamp((-el - 1) / 6, 0, 1), sunSide = sun.hra < 0 ? -1 : 1, sunLit = clamp((el - 0.5) / 8, 0, 1);
+  const sx = w * (0.5 + 0.44 * clamp(sun.hra / sun.h0, -1.1, 1.1)), sy = ground - clamp(el / 60, -0.2, 1) * ground * 0.9;
+  const windOn = !reduce.matches;
+
+  const dot = dotMode(), dio = viewMode() === "diorama", g = dio ? gfctx : (dot ? lctx : ctx);
+  g.setTransform(RS, 0, 0, RS, 0, 0); g.clearRect(0, 0, w, H);
+  if (!dio) {
+  const sky = g.createLinearGradient(0, 0, 0, ground); sky.addColorStop(0, rgba(skyT)); sky.addColorStop(1, rgba(skyB));
+  g.fillStyle = sky; g.fillRect(0, 0, w, ground);
+  if (night > 0) {
+    for (let i = 0; i < 40; i++) {
+      const u = (i * 0.6180339 + 0.13) % 1, v = ((i * 0.7548777 + 0.31) % 1) * 0.62;
+      g.fillStyle = `rgba(255,250,230,${(night * (0.55 + 0.45 * Math.sin(t * (0.6 + (i % 5) * 0.3) + i))).toFixed(3)})`;
+      g.fillRect(Math.round(u * w), Math.round(v * ground), i % 4 ? 1 : 2, i % 4 ? 1 : 2);
+    }
+    g.fillStyle = `rgba(244,241,222,${night})`; g.beginPath(); g.arc(w * 0.80, H * 0.15, 7, 0, 7); g.fill();
+    g.fillStyle = rgba(skyT); g.beginPath(); g.arc(w * 0.80 + 3.2, H * 0.15 - 1.5, 6.4, 0, 7); g.fill();
+  }
+  if (el > -6) {
+    const a = clamp((el + 6) / 10, 0, 1) * 0.55, glow = g.createRadialGradient(sx, sy, 0, sx, sy, 80);
+    glow.addColorStop(0, `rgba(255,238,185,${a})`); glow.addColorStop(1, "rgba(255,238,185,0)");
+    g.fillStyle = glow; g.fillRect(0, 0, w, ground);
+    if (el > -0.5) { g.fillStyle = "#FFF4D2"; g.beginPath(); g.arc(sx, sy, 8, 0, 7); g.fill(); }
+  }
+  drawClouds(g, w, t, el, skyT, night, sunSide);
+  }
+
+  // world: everything fixed to the ground
+  const v = wctx; v.setTransform(RS, 0, 0, RS, 0, 0); v.clearRect(0, 0, w, H);
+  const houseW = w * 0.15, eaves = H * 0.08;
+  const win = [houseW * 0.24, eaves + H * 0.09, houseW * 0.52, H * 0.12];
+  if (!dio) {   // the land's far view, then the house at the left edge (Charlotte: farmhouse, Kyoto: engawa house)
+    v.imageSmoothingEnabled = false; const L0 = LANDBG();
+    const f = L0.far; if (f.complete) v.drawImage(f, snap((w - f.naturalWidth * 2) / 2), snap(ground - f.naturalHeight * 2 + 6), f.naturalWidth * 2, f.naturalHeight * 2);
+    const hs = L0.house; if (hs.complete) v.drawImage(hs, 0, snap(ground - hs.naturalHeight * 2 + 2), hs.naturalWidth * 2, hs.naturalHeight * 2);
+  } else if (!dio) {   // the far tree line and the corner of the house belong to the close-up only
+    v.fillStyle = rgba(mix(skyB, [79, 107, 69], 0.42)); v.beginPath(); v.moveTo(0, ground + 1);
+    for (let x = 0; x <= w + 6; x += 6) v.lineTo(x, ground - (17 + 7 * Math.sin(x * .045) + 5 * Math.sin(x * .11 + 1.3) + 3 * Math.sin(x * .23 + .5)));
+    v.lineTo(w, ground + 1); v.closePath(); v.fill();
+    v.fillStyle = "#ECE3D2"; v.fillRect(0, eaves, houseW, ground - eaves);
+    v.fillStyle = "#9A7F6A"; v.fillRect(0, eaves, houseW, H * 0.035);
+    v.fillStyle = "#C6D6DA"; rrect(v, win[0], win[1], win[2], win[3], 2);
+  }
+  const lawn = v.createLinearGradient(0, ground, 0, H);
+  lawn.addColorStop(0, rgba(mix([150, 190, 112], skyB, 0.18))); lawn.addColorStop(1, "#77A158");
+  v.fillStyle = lawn; v.fillRect(0, ground, w, H - ground);
+  v.fillStyle = "rgba(70,110,50,0.13)";
+  for (let i = 0; i < 3; i++) v.fillRect(0, ground + (H - ground) * (i * 2 + 1) / 6, w, (H - ground) / 12);
+  {   // a mown lawn: dotted grass, two-pixel dots like everything else
+    let sd = 99;
+    const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 700; i++) {
+      v.fillStyle = rnd() < 0.5 ? "rgba(60,100,40,0.35)" : "rgba(200,230,150,0.25)";
+      v.fillRect(snap(rnd() * w), snap(ground + 2 + rnd() * (H - ground - 2)), 2, 2);
+    }
+  }
+  // shadows on the ground
+  const L = clamp(1 / Math.tan(Math.max(el, 3) * Math.PI / 180), 0.3, 6), dir = -sunSide;
+  const pool = { x: tx + dir * Math.min(L * 26, 110), y: ground + (H - ground) * 0.34, rx: 92 + Math.min(L * 16, 60), ry: 15 };
+  const si = 0.32 * sunLit;
+  const blob = (x, y, rx, ry, a) => { v.save(); v.translate(x, y); v.scale(1, ry / rx); v.fillStyle = `rgba(28,48,22,${a})`; v.beginPath(); v.arc(0, 0, rx, 0, 7); v.fill(); v.restore(); };
+  if (si > 0) {
+    v.save(); v.translate(pool.x, pool.y); v.scale(1, pool.ry / pool.rx);
+    const pg = v.createRadialGradient(0, 0, 0, 0, 0, pool.rx);
+    pg.addColorStop(0, `rgba(28,48,22,${si})`); pg.addColorStop(0.7, `rgba(28,48,22,${si * 0.75})`); pg.addColorStop(1, "rgba(28,48,22,0)");
+    v.fillStyle = pg; v.beginPath(); v.arc(0, 0, pool.rx, 0, 7); v.fill(); v.restore();
+    const len = clamp(L * 55, 18, 210), tw = SPECS[2].trunkW;
+    v.fillStyle = `rgba(28,48,22,${si * 0.9})`; v.beginPath(); v.moveTo(tx - tw / 2, ground + 2); v.lineTo(tx + tw / 2, ground + 2);
+    v.lineTo(tx + dir * len + tw * 0.3, ground + 8); v.lineTo(tx + dir * len - tw * 0.3, ground + 8); v.closePath(); v.fill();
+  }
+  const plants = plantSpots(land.plants.length), bench = BENCH();
+  for (const p of plants) blob(p.x + dir * Math.min(L * 9, 34), p.base, 9 + Math.min(L * 7, 26), 2.6, si * 0.9 + 0.04);
+  blob(bench.x + dir * Math.min(L * 10, 36), bench.y + 4, 26 + Math.min(L * 8, 30), 3.2, si * 0.9 + 0.06);
+  const avFeet = av.state === "sit" || av.state === "listen" ? bench.y + 4 : LANE;
+  blob(av.x + dir * Math.min(L * 9, 34), avFeet, 11 + Math.min(L * 8, 30), 2.8, si * 0.9 + 0.08);
+  if (pixelYard()) {
+    blob(FEEDER_X() + dir * Math.min(L * 14, 50), ground + 14, 10 + Math.min(L * 10, 40), 2.4, si * 0.9 + 0.06);
+    if (sq.away <= 0) blob(sq.x + 16, ground + 30, 12, 2.2, 0.22);
+  }
+  // tree
+  if (true) { v.imageSmoothingEnabled = false; const o = LANDBG().tree; if (o.complete) v.drawImage(o, snap(tx - o.naturalWidth), 0, o.naturalWidth * 2, o.naturalHeight * 2); }
+  else SPECS.forEach((s, ti) => {
+    const top = s.top / 100 * H, cy = top - s.canopy * 0.30, Rr = s.canopy / 2, atm = (1 - s.op) * 0.9;
+    const base = mix(LEAF, skyB, atm), dark = mix(LEAF_D, skyB, atm), lite = mix(LEAF_L, skyB, atm), hl = el < 0 ? 0 : sunSide;
+    BLOBS.forEach(([ox, oy, rr], i) => {
+      const wind = windOn ? Math.sin(t * 0.9 + i * 1.3 + ti) * (1.2 + ti * 0.3) : 0;
+      const bx = tx + ox * Rr + wind, by = cy + oy * Rr, r = rr * Rr;
+      v.fillStyle = rgba(dark); v.beginPath(); v.arc(bx, by, r, 0, 7); v.fill();
+      v.save(); v.beginPath(); v.arc(bx, by, r, 0, 7); v.clip();
+      v.fillStyle = rgba(base); v.beginPath(); v.arc(bx + hl * r * 0.28, by - r * 0.3, r * 0.86, 0, 7); v.fill();
+      v.fillStyle = rgba(lite, 0.55 + 0.45 * sunLit); v.beginPath(); v.arc(bx + hl * r * 0.46, by - r * 0.48, r * 0.42, 0, 7); v.fill();
+      v.restore();
+    });
+    const bark = mix(BARK, skyB, atm), barkL = mix(BARK_L, skyB, atm);
+    for (const [a, b] of [[tx - s.half / 100 * w, tx - s.trunkW / 2], [tx + s.trunkW / 2, tx + s.half / 100 * w]]) {
+      v.fillStyle = rgba(bark); rrect(v, a, top, b - a, s.branchH, s.branchH / 2);
+      v.fillStyle = rgba(barkL, 0.9); v.fillRect(a + s.branchH / 2, top, b - a - s.branchH, Math.max(1.5, s.branchH * 0.22));
+    }
+    const tg = v.createLinearGradient(tx - s.trunkW / 2, 0, tx + s.trunkW / 2, 0);
+    tg.addColorStop(0, rgba(sunSide < 0 ? barkL : bark)); tg.addColorStop(1, rgba(sunSide < 0 ? bark : barkL));
+    v.fillStyle = tg; v.fillRect(tx - s.trunkW / 2, top, s.trunkW, ground - top);
+  });
+  if (sunLit > 0) {
+    const k = clamp((el - 3) / 10, 0, 1);
+    v.save(); v.globalCompositeOperation = "source-atop";
+    for (let i = 0; i < 18; i++) {
+      const a = i * 2.39996, m = Math.sqrt((i + 0.5) / 18), r = 3.5 + (i * 7 % 5);
+      const x = pool.x + Math.cos(a) * m * pool.rx * 0.82 + (windOn ? Math.sin(t * 0.55 + i) * 2.5 : 0), y = pool.y + Math.sin(a) * m * pool.ry * 0.85;
+      v.save(); v.translate(x, y); v.scale(1, 0.42);
+      const sg = v.createRadialGradient(0, 0, 0, 0, 0, r);
+      sg.addColorStop(0, `rgba(255,246,205,${0.62 * k})`); sg.addColorStop(1, "rgba(255,246,205,0)");
+      v.fillStyle = sg; v.beginPath(); v.arc(0, 0, r, 0, 7); v.fill(); v.restore();
+    }
+    v.restore();
+  }
+  if (tint[3] > 0) { v.save(); v.globalCompositeOperation = "source-atop"; v.fillStyle = rgba(tint, tint[3]); v.fillRect(0, 0, w, H); v.restore(); }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(world, 0, 0); g.restore();
+
+  // props: bench, plants and the person, sorted by where they stand
+  const pr = pctx; pr.setTransform(RS, 0, 0, RS, 0, 0); pr.clearRect(0, 0, w, H); pr.imageSmoothingEnabled = false;
+  const items = [{ y: bench.y, f: () => drawBench(pr, bench) }];
+  plants.forEach((p, i) => items.push({ y: p.base, f: () => {
+    // pixel plants: never rotated or scaled by a fraction. Watering shakes them by whole dots.
+    const wg = wiggle[i] != null ? Math.max(0, 1 - (t - wiggle[i]) / 1.4) : 0;
+    const im = PLI[REL[landKey()].plants[i].id]; if (!im || !im.complete) return;
+    const dx = wg > 0.15 ? (Math.floor(t * 14) % 2 ? 2 : -2) : 0;
+    pr.drawImage(im, snap(p.x - im.naturalWidth + dx), snap(p.base - im.naturalHeight * 2), im.naturalWidth * 2, im.naturalHeight * 2);
+  } }));
+  if (!pixelYard()) {   // Kyoto: a stone lantern by the engawa (scenery only)
+    const ln = KYI.lantern, lx = Math.round(W * 0.40);
+    items.push({ y: ground + 22, f: () => { if (ln.complete) pr.drawImage(ln, snap(lx - ln.naturalWidth), snap(ground + 22 - ln.naturalHeight * 2), ln.naturalWidth * 2, ln.naturalHeight * 2); } });
+  }
+  if (pixelYard()) {   // the feeder on its pole, and the squirrel eating the seed that falls under it
+    const fd = BYI.feeder, fx = FEEDER_X();
+    items.push({ y: ground + 14, f: () => { if (fd.complete) pr.drawImage(fd, snap(fx - fd.naturalWidth), snap(ground + 14 - fd.naturalHeight * 2), fd.naturalWidth * 2, fd.naturalHeight * 2); } });
+    if (sq.away <= 0) {
+      const im = (Math.floor(t * 1.7) % 3 === 0) ? BYI.squirrel_b : BYI.squirrel_a;
+      items.push({ y: ground + 30, f: () => { if (!im.complete) return; pr.save();
+        if (sq.face < 0) { pr.translate(snap(sq.x) + 32, 0); pr.scale(-1, 1); pr.drawImage(im, 0, snap(ground + 30 - 28), 32, 28); }
+        else pr.drawImage(im, snap(sq.x), snap(ground + 30 - 28), 32, 28);
+        pr.restore(); } });
+    }
+  }
+  items.push({ y: avFeet + 0.5, f: () => drawPerson(pr, t, avFeet) });
+  items.sort((a, b) => a.y - b.y).forEach(it => it.f());
+  for (const q of particles) if (q.k === "drop") { pr.fillStyle = `rgba(120,170,215,${clamp(q.life, 0, 1)})`; pr.fillRect(q.x, q.y, 2, 3); }
+  if (tint[3] > 0) { pr.save(); pr.globalCompositeOperation = "source-atop"; pr.fillStyle = rgba(tint, tint[3] * 0.8); pr.fillRect(0, 0, w, H); pr.restore(); }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(props, 0, 0); g.restore();
+
+  // birds
+  const b = bctx; b.setTransform(RS, 0, 0, RS, 0, 0); b.clearRect(0, 0, w, H); b.imageSmoothingEnabled = false;
+  const S = seats(), chibi = artMode() === "chibi", bubbles = [];
+  for (const [id, st] of Object.entries(birds)) {
+    const im = chibi ? CIMG[id] : IMG[id]; if (!im || !im.complete) continue;
+    let p = S[id];
+    let hopY = 0;
+    if (st.hop) {
+      const k = clamp((t - st.hop.t0) / 0.45, 0, 1), f = st.hop.from;
+      if (k >= 1) st.hop = null;
+      else { p = { ...p, x: lerp(f.x, p.x, k), y: lerp(f.y, p.y, k), size: lerp(f.size, p.size, k) }; hopY = -Math.sin(Math.PI * k) * 14; }
+    }
+    const dw = chibi ? chW(id) * CH_S : p.size, dh = chibi ? chH(id) * CH_S : p.size;
+    if (st.visit) {   // on its way to, on, or back from the plant it eats
+      const pl = st.visit.i < 0 ? null : plantSpots(LANDS[landKey()].plants.length)[st.visit.i];
+      // on the feeder's tray, or on top of the plant it eats
+      const perch = pl ? { x: pl.x - dw / 2, y: pl.base - pl.h + 6 - dh } : { x: FEEDER_X() - dw / 2, y: ground + 14 - 92 + 24 - dh + 2 };
+      const k = t - st.visit.t0, seat = S[id];
+      let q;
+      if (k < 0.8) { q = k / 0.8; p = { ...p, x: lerp(seat.x, perch.x, q), y: lerp(seat.y, perch.y, q) }; hopY = -Math.sin(Math.PI * q) * 18; }
+      else if (k < 4.6) { p = { ...p, x: perch.x, y: perch.y }; hopY = (Math.floor((k - 0.8) / 0.35) % 2) ? 2 : 0; }
+      else { q = Math.min(1, (k - 4.6) / 0.8); p = { ...p, x: lerp(perch.x, seat.x, q), y: lerp(perch.y, seat.y, q) }; hopY = -Math.sin(Math.PI * q) * 18; }
+    }
+    const x = snap(p.x), y = snap(p.y + hopY);
+    if (t - st.bubble < 3) bubbles.push({ id, x: x + dw / 2, y });
+    const mk = (t - (st.miracleAt || -9)) / 2.6;
+    if (mk >= 0 && mk < 1) {   // a soft glow behind the bird that came close
+      const gx = x + dw / 2, gy = y + dh / 2, rg = b.createRadialGradient(gx, gy, 2, gx, gy, 34);
+      rg.addColorStop(0, `rgba(255,244,210,${0.75 * (1 - mk)})`); rg.addColorStop(1, "rgba(255,244,210,0)");
+      b.fillStyle = rg; b.beginPath(); b.arc(gx, gy, 34, 0, 7); b.fill();
+    }
+    const footY = chibi ? S[id].y + dh - 1 : S[id].y + S[id].size - S[id].s.branchH * 0.4 + 1;
+    if (!st.visit) {
+      b.fillStyle = `rgba(40,30,20,${hopY ? 0.12 : 0.28})`;
+      b.beginPath(); b.ellipse(x + dw / 2, footY, dw * 0.26, 2.2, 0, 0, 7); b.fill();
+    }
+    b.save();
+    if (st.flip) { b.translate(x + dw, y); b.scale(-1, 1); b.drawImage(im, 0, 0, dw, dh); } else b.drawImage(im, x, y, dw, dh);
+    b.restore();
+    const atm = st.visit ? 0 : (1 - SPECS[st.depth].op) * 0.9;
+    if (atm > 0) { b.save(); b.globalCompositeOperation = "source-atop"; b.fillStyle = rgba(skyB, atm); b.fillRect(x - 2, y - 2, dw + 4, dh + 4); b.restore(); }
+  }
+  if (tint[3] > 0) { b.save(); b.globalCompositeOperation = "source-atop"; b.fillStyle = rgba(tint, tint[3] * 0.55); b.fillRect(0, 0, w, H); b.restore(); }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(birdsL, 0, 0); g.restore();
+  // a tapped bird shows why it is here: the planted plants it eats (dotted lines to them), or an insect if it came for insects
+  for (const bb of bubbles) {
+    const R = REL[landKey()], r = reasonOf(bb.id), spots = plantSpots(LANDS[landKey()].plants.length);
+    g.save(); g.setLineDash([2, 3]); g.strokeStyle = "rgba(255,255,255,0.9)"; g.lineWidth = 1.5;
+    for (const i of r.plants) { const s = spots[i]; g.beginPath(); g.moveTo(bb.x, bb.y + 10); g.lineTo(s.x, s.base - s.stem - 18); g.stroke(); }
+    g.restore();
+    const icons = r.plants.length ? r.plants.map(i => R.plants[i].icon) : ["🐛"];
+    const bw = 10 + icons.length * 18, bh = 22, bx0 = clamp(bb.x - bw / 2, 2, w - bw - 2), by0 = Math.max(2, bb.y - bh - 6);
+    g.fillStyle = "rgba(255,255,255,0.94)"; rrect(g, bx0, by0, bw, bh, 8);
+    g.font = '14px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = "left"; g.textBaseline = "middle";
+    icons.forEach((ic, k) => g.fillText(ic, bx0 + 6 + k * 18, by0 + bh / 2 + 1));
+  }
+
+  // window light, then notes and sparkles on top
+  if (!dio && el < -2) {   // the pixel house's windows light up warm
+    const on = clamp((-el - 2) / 4, 0, 1), hs = LANDBG().house, oy = snap(ground - (hs.naturalHeight || 100) * 2 + 2);
+    g.save(); g.globalCompositeOperation = "screen";
+    for (const [x0, y0, ww, hh] of WINDOWS()) {
+      g.fillStyle = `rgba(255,196,110,${0.6 * on})`; g.fillRect(x0, oy + y0, ww, hh);
+      const cx = x0 + ww / 2, cy = oy + y0 + hh / 2, wg = g.createRadialGradient(cx, cy, 2, cx, cy, 40);
+      wg.addColorStop(0, `rgba(255,200,110,${0.3 * on})`); wg.addColorStop(1, "rgba(255,200,110,0)"); g.fillStyle = wg; g.fillRect(cx - 40, cy - 40, 80, 80);
+    }
+    g.restore();
+  }
+  if (false) {
+    const on = clamp((-el - 2) / 4, 0, 1);
+    g.fillStyle = `rgba(255,214,130,${on})`; rrect(g, win[0], win[1], win[2], win[3], 2);
+    const cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2, wg = g.createRadialGradient(cx, cy, 2, cx, cy, 46);
+    wg.addColorStop(0, `rgba(255,200,110,${0.35 * on})`); wg.addColorStop(1, "rgba(255,200,110,0)");
+    g.save(); g.globalCompositeOperation = "screen"; g.fillStyle = wg; g.fillRect(0, 0, w * 0.4, H); g.restore();
+  }
+  g.textAlign = "center"; g.textBaseline = "middle";
+  for (const q of particles) {
+    if (q.k === "note") { g.font = "700 12px system-ui, sans-serif"; g.fillStyle = night > 0.5 ? `rgba(255,244,210,${q.a * clamp(q.life / 1.6, 0, 1)})` : `rgba(47,74,42,${q.a * clamp(q.life / 1.6, 0, 1)})`; g.fillText(q.ch, q.x, q.y); }
+    if (q.k === "spark") { g.fillStyle = `rgba(255,236,150,${clamp(q.life, 0, 1)})`; g.fillRect(q.x - 1, q.y - 1, 2, 2); g.fillRect(q.x - 3, q.y, 6, 1); g.fillRect(q.x, q.y - 3, 1, 6); }
+    if (q.k === "feather") { g.fillStyle = `rgba(250,248,240,${clamp(q.life / 2.8, 0, 1) * 0.9})`; g.fillRect(snap(q.x + Math.sin(t * 2.6 + q.ph) * 4), snap(q.y), 2, 4); }
+  }
+  if (dot && !dio) {   // blow the half-size frame up with no smoothing: every dot becomes 2x2
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(low, 0, 0, cv.width, cv.height);
+  }
+  document.getElementById("readout").textContent = `${fmt(clock)}  日の出 ${fmt(sun.rise)} ・ 日の入 ${fmt(sun.set)}`;
+}
+// Cumulus clouds. The look taken from the references is the light, not the place:
+// tops lit by the sun (warm when it is low), shaded bases, soft edges, slow drift.
+const CLOUDS = [[0.08, 24, 1.0, 1.0], [0.52, 16, 1.25, 0.7], [0.86, 40, 0.8, 1.2], [0.34, 52, 0.65, 0.9]];
+const PUFFS = [[0, 0, 1], [0.9, 0.15, 0.8], [-0.85, 0.2, 0.75], [0.35, -0.45, 0.8], [-0.3, -0.35, 0.7], [1.6, 0.35, 0.55], [-1.5, 0.4, 0.5]];
+function drawClouds(g, w, t, el, skyT, night, sunSide) {
+  const low = clamp(1 - el / 14, 0, 1);
+  const lit = el > -1 ? mix([255, 255, 252], [255, 206, 160], low) : mix([236, 170, 160], [64, 72, 108], clamp(-el / 7, 0, 1));
+  const shade = mix(mix(skyT, [132, 140, 160], 0.55), [26, 32, 56], night * 0.85);
+  const alpha = 0.92 - night * 0.6;
+  for (const [x0, y, sc, sp] of CLOUDS) {
+    const r = 13 * sc, cx = ((x0 + t * 0.004 * sp) % 1.3 - 0.15) * w, cy = y;
+    for (const [dx, dy, rr] of PUFFS) {   // shaded base first
+      const px = cx + dx * r, py = cy + dy * r + r * 0.28, R = rr * r * 1.05;
+      const gr = g.createRadialGradient(px, py, R * 0.15, px, py, R);
+      gr.addColorStop(0, rgba(shade, alpha)); gr.addColorStop(1, rgba(shade, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(px, py, R, 0, 7); g.fill();
+    }
+    for (const [dx, dy, rr] of PUFFS) {   // then the sunlit tops, nudged toward the sun
+      const px = cx + dx * r + sunSide * r * 0.08, py = cy + dy * r - r * 0.12, R = rr * r;
+      const gr = g.createRadialGradient(px + sunSide * R * 0.25, py - R * 0.35, R * 0.1, px, py, R);
+      gr.addColorStop(0, rgba(lit, alpha)); gr.addColorStop(0.65, rgba(lit, alpha * 0.8)); gr.addColorStop(1, rgba(lit, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(px, py, R, 0, 7); g.fill();
+    }
+  }
+}
+function drawBench(g, bn) {
+  const x0 = bn.x - bn.w / 2;
+  g.fillStyle = "#5E4630"; g.fillRect(x0 + 4, bn.y - 2, 3, 10); g.fillRect(x0 + bn.w - 7, bn.y - 2, 3, 10);
+  g.fillStyle = "#6D5137"; g.fillRect(x0 + 4, bn.y - 22, 3, 20); g.fillRect(x0 + bn.w - 7, bn.y - 22, 3, 20);
+  g.fillStyle = "#A07A55"; g.fillRect(x0, bn.y - 22, bn.w, 4); g.fillRect(x0, bn.y - 15, bn.w, 4);
+  g.fillStyle = "#B88D62"; g.fillRect(x0 - 2, bn.y - 5, bn.w + 4, 5);
+  g.fillStyle = "#8A6646"; g.fillRect(x0 - 2, bn.y - 1, bn.w + 4, 1);
+}
+function drawPerson(g, t, feet) {
+  let kind = av.state;
+  if (kind === "walk") kind = Math.floor(t / 0.2) % 2 ? "walkA" : "walkB";
+  if (kind === "sit") kind = "listen";
+  const img = AV[kind], w = img.width * AV_S, h = img.height * AV_S;
+  const x = snap(av.x - w / 2), y = snap(feet - h + AV_S * (kind === "listen" ? 3 : 2));
+  g.save();
+  if (av.face < 0) { g.translate(x + w, y); g.scale(-1, 1); g.drawImage(img, 0, 0, w, h); } else g.drawImage(img, x, y, w, h);
+  g.restore();
+}
+
+// ---------- input ----------
+function fmt(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; }
+cv.addEventListener("pointerdown", e => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = performance.now() / 1000;
+  const S = seats();
+  for (const [id, p] of Object.entries(S)) {   // a bird: it just hops, the person does not move
+    if (x >= p.x - 4 && x <= p.x + p.size + 4 && y >= p.y - 4 && y <= p.y + p.size + 4) {
+      if (!birds[id].visit) birds[id].hop = { from: { ...p, y: p.y }, t0: t };
+      birds[id].bubble = t; setStatus(reasonText(id)); return;
+    }
+  }
+  const bench = BENCH(), personTop = (av.state === "sit" ? bench.y : LANE) - 52;
+  if (av.state === "sit") {
+    if (Math.abs(x - av.x) < 22 && y > personTop) { av.state = "stand"; av.idleAt = t; setStatus("立ち上がった"); return; }
+    av.state = "stand";
+  }
+  if (Math.abs(x - bench.x) < bench.w / 2 + 4 && y > bench.y - 30 && y < bench.y + 10) {
+    av.tx = bench.x; av.then = "sit"; av.state = "walk"; setStatus("ベンチへ"); return;
+  }
+  const plants = plantSpots(LANDS[landKey()].plants.length);
+  for (let i = 0; i < plants.length; i++) {
+    const p = plants[i];
+    if (Math.abs(x - p.x) < 20 && y > p.base - p.stem - 36 && y < p.base + 4) {
+      const side = av.x < p.x ? -1 : 1;
+      av.tx = clamp(p.x + side * 24, 24, W - 24); av.plant = i; av.then = "water"; av.state = "walk"; setStatus("水やりへ"); return;
+    }
+  }
+  av.tx = clamp(x, 24, W - 24); av.then = null; av.state = "walk"; setStatus("");
+});
+document.querySelectorAll('input[name="land"]').forEach(el => el.addEventListener("input", () => resetBirds(performance.now() / 1000)));
+document.querySelectorAll('input[name="px"]').forEach(el => el.addEventListener("input", resize));
+
+// ---------- loop ----------
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+let lastT = 0, lastDraw = 0;
+function renderBirdsList() {
+  const box = document.getElementById("birds"); box.innerHTML = "";
+  for (const [id, b] of Object.entries(birds)) {
+    const d = document.createElement("div");
+    const r = reasonOf(id), why = r.plants.length ? r.plants.map(i => REL[landKey()].plants[i].icon).join("") : "🐛";
+    d.innerHTML = `<b>${why} ${NAMES[id]}</b><span>${b.met ? '<span class="m">出会えた</span>' : (b.visit ? (b.visit.i < 0 ? "餌台に来ている" : "植物に来ている") : DEPTH_NAME[b.depth])} ・ 警戒心 ${WARY[id].toFixed(2)}</span>`;
+    box.appendChild(d);
+  }
+  const st = document.getElementById("status"); st.textContent = statusText || "地面をタップすると歩く。ベンチに座ると耳を澄ます。"; st.classList.toggle("met", statusMet);
+  const mb = document.getElementById("miracles");
+  mb.innerHTML = miracles.length ? `<b>奇跡のノート</b>` + miracles.map(m => `<div>${m.when} ${NAMES[m.id]}が、すぐそばまで来てくれた(${m.wait}秒 待った)</div>`).join("") : "";
+}
+let listAt = 0;
+function loop(now) {
+  const t = now / 1000, dt = clamp(t - (lastT || t), 0, 0.1); lastT = t;
+  if (lastLand !== landKey()) resetBirds(t);
+  update(t, dt);
+  if (now - lastDraw >= 33) { lastDraw = now; draw(t); }
+  if (now - listAt > 250) { listAt = now; renderBirdsList(); }
+  requestAnimationFrame(loop);
+}
+// gallery of every species, grouped by land
+(function () {
+  const box = document.getElementById("gallery");
+  for (const [land, label] of [["kyoto", "京都"], ["charlotte", "シャーロット"]]) {
+    const h = document.createElement("div"); h.className = "land"; h.textContent = label; box.appendChild(h);
+    for (const id of Object.keys(CHIBI).filter(i => LANDOF[i] === land)) {
+      const f = document.createElement("figure"), im = new Image();
+      im.alt = NAMES[id]; im.src = CHIBI[id];
+      im.onload = () => { im.width = im.naturalWidth * 3; im.height = im.naturalHeight * 3; };
+      const cap = document.createElement("figcaption"); cap.textContent = NAMES[id];
+      f.append(im, cap); box.appendChild(f);
+    }
+  }
+})();
+
+window.addEventListener("resize", resize);
+resize();
+resetBirds(performance.now() / 1000);
+requestAnimationFrame(loop);
+</script>
