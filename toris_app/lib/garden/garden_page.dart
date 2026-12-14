@@ -48,8 +48,17 @@ class GardenPage extends StatefulWidget {
 
   /// 乱数(耳を澄ます・留守のぶん)。試験で同じ流れを2回たどるときだけ渡す。無ければ毎回ちがう。
   final Random? random;
+
+  /// 会えた板を、鳥が絵の上で手前に着くまで待つ上限(製品は [kMetRevealMaxWait] = 6秒のまま)。
+  /// 試験で「上限で出る」道を、庭の画面そのもので確かめるときだけ短くする(`met_reveal_test.dart` M4)。
+  final Duration metRevealMaxWait;
   const GardenPage(
-      {super.key, this.onChanged, this.onOpenAlarm, this.onOpenRadio, this.random});
+      {super.key,
+      this.onChanged,
+      this.onOpenAlarm,
+      this.onOpenRadio,
+      this.random,
+      this.metRevealMaxWait = kMetRevealMaxWait});
 
   @override
   State<GardenPage> createState() => _GardenPageState();
@@ -103,7 +112,7 @@ class _GardenPageState extends State<GardenPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _reveal = MetRevealer(_sceneWatch, _onMetReady);
+    _reveal = MetRevealer(_sceneWatch, _onMetReady, maxWait: widget.metRevealMaxWait);
     _boot();
   }
 

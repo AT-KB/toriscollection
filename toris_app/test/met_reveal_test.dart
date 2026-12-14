@@ -16,7 +16,8 @@
 ///     「動きを減らす」・絵が見えていない(別のタブ)なら、すぐ出る(今どおり)。
 ///  M4 庭の画面そのもので、固定の乱数で耳を澄ます: 会えた板に出るのは、見せてよくなった鳥だけ。
 ///     **記録は、すぐ見せる場合(動きを減らす = 今どおり)と1ビットも変わらない**(刻みごとに比べる)。
-///     乱数の中に、待ってから出た回と、上限で出た回の両方がある(どちらの道も通っている)。
+///     庭の画面で、待ってから(手前に着いて)出る道と、上限で出る道の両方を通る。上限の道は、上限を
+///     試験の刻み(100ms)にした回で通す(製品の上限は6秒のまま。6秒そのものは M2 が見る)。
 ///  M5 耳を澄ますのを止めたら、まだ手前に着いていなかった鳥も、待たずにすぐ会えた板に出る(今どおり)。
 library;
 
@@ -39,6 +40,14 @@ import 'package:toris_core/toris_core.dart' as core;
 import 'garden_scene_fixture.dart';
 
 const _frame = Duration(microseconds: 33334);
+
+/// M4 の刻み([_listenRun] が庭の画面を進める幅)。
+const _kStepMs = 100;
+
+/// M4 の短い上限 = 刻み1つ。刻みで見えるほど待つ鳥は、どれも上限で出る(上限の道を、絵の作りに頼らずに通す)。
+/// 1回の跳び(700ms)より短くするだけでは足りない: 跳んでいる途中で会えた鳥は、残りの跳び(数百ms)で着く
+/// (2026-12-14 に 500ms で回すと、サクラ+ヤブツバキの庭で上限の回が0だった)。
+const _kShortCap = Duration(milliseconds: _kStepMs);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -248,6 +257,15 @@ void main() {
   });
 
   // ── M4: 庭の画面そのもので ──
+  //
+  // 「上限(6秒)で出る」道は、庭の画面では**鳥が手前に着けないとき**だけ通る。絵の止まれる場所が増えて
+  // 回り道ができるほど、鳥は6秒より前に着く(端から端まで最大8跳び = 5.6秒。2026-12-14 京都の絵)。
+  // 前はこの道を、たまたま混んだ乱数で通していた。絵が直るたびに通らなくなった(12/13 ヤブツバキ、12/14 はしご)。
+  // 乱数や庭を探し直しても、絵が良くなるほどまた通らなくなる。そこで上限の道は、**上限を試験の刻み(100ms)に
+  // した回**で、同じ乱数・同じ庭を回して通す。刻みで見えるほど待つ鳥は、どれも上限で出るので、待つ鳥がいる限り
+  // (会えた記録は先に変わり、絵の上の鳥はあとから跳んで追いつく — この画面の作りそのもの)、絵がどう変わっても通る。
+  // どちらの上限でも、見せてよい鳥だけを出す・記録は1ビットも変わらない、の約束は同じに確かめる。
+  // 待ってから(手前に着いて)出る道は、製品と同じ6秒の上限で見る。6秒という値と、6秒で出ることは M2 が見る。
   group('M4: 庭の画面で耳を澄ます', () {
     setUp(_mockChannels);
     tearDown(() {
@@ -255,37 +273,56 @@ void main() {
       TreeScene.debugRandom = null;
       MetRevealer.debugLog = null;
     });
-    var waitedReveals = 0, dueReveals = 0;
+    // 製品の上限(6秒)で: 待ってから手前に着いて出た回 / 上限で出た回(数えるだけ)。
+    var arrivedAfterWait = 0, dueAtSixSeconds = 0;
+    // 短い上限で: 上限で出た回。
+    var dueAtShortCap = 0;
+
+    /// 同じ乱数で、動きのある場合と、すぐ見せる場合(動きを減らす)を比べる。どちらの上限でも同じ約束。
+    Future<_Run> check(WidgetTester tester, int seed, Duration cap) async {
+      final moving = await _listenRun(tester, seed, reduce: false, maxWait: cap);
+      final still = await _listenRun(tester, seed, reduce: true, maxWait: cap);
+      expect(moving.records, isNotEmpty, reason: '会えずに終わった(試験になっていない)');
+      expect(jsonEncode(moving.records), jsonEncode(still.records),
+          reason: '見せる時を変えたら、記録が変わった');
+      expect(jsonEncode(moving.saved), jsonEncode(still.saved), reason: '保存した中身が変わった');
+      // すぐ見せる場合は、どれも待たない(今どおり)。
+      expect(still.log.every((e) => e.immediate), isTrue);
+      // 動きのある場合: 手前に降りて止まっていた・待たない場面・上限、のどれか。
+      for (final e in moving.log) {
+        expect(e.atFront || e.immediate || e.due, isTrue, reason: '${e.id} を着く前に見せた');
+      }
+      expect(moving.shownBeforeReveal, isEmpty,
+          reason: '見せてよくなる前に会えた板に出た: ${moving.shownBeforeReveal}');
+      expect(moving.lateReveal, isEmpty, reason: '手前に着いたのに出ていない: ${moving.lateReveal}');
+      expect(moving.earlyDue, isEmpty, reason: '上限より前に「上限で」出た: ${moving.earlyDue}');
+      expect(moving.shown, moving.met, reason: '会えた鳥がみな、会えた板に出た');
+      expect(still.shown, still.met);
+      return moving;
+    }
 
     for (final seed in [11, 12, 13]) {
       testWidgets('会えた板に出るのは見せてよくなった鳥だけ。記録は今どおり(すぐ見せる場合と同じ。乱数 $seed)',
           (tester) async {
-        final moving = await _listenRun(tester, seed, reduce: false);
-        final still = await _listenRun(tester, seed, reduce: true);
-        expect(moving.records, isNotEmpty, reason: '会えずに終わった(試験になっていない)');
-        expect(jsonEncode(moving.records), jsonEncode(still.records),
-            reason: '見せる時を変えたら、記録が変わった');
-        expect(jsonEncode(moving.saved), jsonEncode(still.saved), reason: '保存した中身が変わった');
-        // すぐ見せる場合は、どれも待たない(今どおり)。
-        expect(still.log.every((e) => e.immediate), isTrue);
-        // 動きのある場合: 手前に降りて止まっていた・待たない場面・上限、のどれか。
-        for (final e in moving.log) {
-          expect(e.atFront || e.immediate || e.due, isTrue, reason: '${e.id} を着く前に見せた');
-        }
-        expect(moving.shownBeforeReveal, isEmpty,
-            reason: '見せてよくなる前に会えた板に出た: ${moving.shownBeforeReveal}');
-        expect(moving.lateReveal, isEmpty, reason: '手前に着いたのに出ていない: ${moving.lateReveal}');
-        expect(moving.earlyDue, isEmpty, reason: '上限より前に「上限で」出た: ${moving.earlyDue}');
-        expect(moving.shown, moving.met, reason: '会えた鳥がみな、会えた板に出た');
-        expect(still.shown, still.met);
-        waitedReveals += moving.waited;
-        dueReveals += moving.log.where((e) => e.due).length;
+        final moving = await check(tester, seed, kMetRevealMaxWait);
+        arrivedAfterWait += moving.arrivedAfterWait;
+        dueAtSixSeconds += moving.log.where((e) => e.due).length;
+      });
+      testWidgets('上限を試験の刻みにしても、同じ約束(上限で出る道。乱数 $seed)', (tester) async {
+        final moving = await check(tester, seed, _kShortCap);
+        dueAtShortCap += moving.log.where((e) => e.due).length;
       });
     }
 
-    test('M4: 3つの乱数の中に、待ってから出た回と、上限で出た回の両方がある', () {
-      expect(waitedReveals, greaterThan(0), reason: '待つ道を通っていない(試験になっていない)');
-      expect(dueReveals, greaterThan(0), reason: '上限の道を通っていない(試験になっていない)');
+    test('M4: 庭の画面で、待ってから出る道と、上限で出る道の両方を通る(製品の上限は6秒)', () {
+      expect(const GardenPage().metRevealMaxWait, kMetRevealMaxWait, reason: '製品の上限が6秒でない');
+      expect(_kShortCap, const Duration(milliseconds: _kStepMs), reason: '短い上限は試験の刻み1つ');
+      expect(arrivedAfterWait, greaterThan(0),
+          reason: '6秒の上限で、待ってから手前に着いて出た回が無い(試験になっていない)');
+      expect(dueAtShortCap, greaterThan(0), reason: '上限の道を通っていない(試験になっていない)');
+      // ignore: avoid_print
+      print('M4: arrived after waiting (6 s) $arrivedAfterWait, due at 6 s $dueAtSixSeconds, '
+          'due at ${_kShortCap.inMilliseconds} ms $dueAtShortCap');
     });
   });
 
@@ -344,9 +381,9 @@ void _unmockChannels() {
 /// 京都の庭。3羽が来ていて、案内は済み。会った回数は0(名前の枠は開かない)。
 ///
 /// 植えるのはサクラとウメ(どちらも木なので、奥の植える場所③・①に立つ)。2026-12-14 から植えた物が
-/// 庭の絵に出て、食べる鳥はその植物の上を先に選ぶ。前のサクラ+ヤブツバキだと、ヤブツバキが手前の④に立ち、
-/// それを食べるメジロとヒヨドリがいつも手前の茂みへまっすぐ来るので、6秒の上限で出る回が10通りの乱数で
-/// 1回も無くなった(M4 の「両方の道」が通らない)。奥の木2本なら、待つ回と上限の回の両方が出る。
+/// 庭の絵に出て、食べる鳥はその植物の上を先に選ぶ。サクラ+ヤブツバキだと、ヤブツバキが手前の④に立ち、
+/// それを食べるメジロとヒヨドリが手前の茂みへまっすぐ来て、会えたときにはもう着いていることが多い
+/// (M4 の3つの乱数で、待ってから着いて出た回 2。奥の木2本なら 4)。待つ道を通りやすい庭にしておく。
 Future<void> _seedGarden() async {
   SharedPreferences.setMockInitialValues({});
   final g = Garden(_data());
@@ -367,6 +404,7 @@ typedef _Run = ({
   Set<String> met,
   Set<String> shown,
   int waited,
+  int arrivedAfterWait,
   String? stoppedWith,
   Set<String> shownAfterStop,
   List<Object> records,
@@ -381,7 +419,9 @@ typedef _Run = ({
 /// 記録(会った回数・図鑑・この回に会えた鳥)を刻みごとに書き取る。
 /// [stopWhenPending] なら、会えた(記録した)のにまだ見せていない鳥がいる刻みで「もういい」を押す。
 Future<_Run> _listenRun(WidgetTester tester, int seed,
-    {required bool reduce, bool stopWhenPending = false}) async {
+    {required bool reduce,
+    bool stopWhenPending = false,
+    Duration maxWait = kMetRevealMaxWait}) async {
   await _seedGarden();
   tester.view.devicePixelRatio = 2.625;
   tester.view.physicalSize = const Size(1080, 5250);
@@ -396,7 +436,8 @@ Future<_Run> _listenRun(WidgetTester tester, int seed,
       home: Builder(
         builder: (context) => MediaQuery(
           data: MediaQuery.of(context).copyWith(disableAnimations: reduce),
-          child: GardenPage(random: Random(seed), onChanged: (g) => garden = g),
+          child: GardenPage(
+              random: Random(seed), onChanged: (g) => garden = g, metRevealMaxWait: maxWait),
         ),
       ),
     ));
@@ -422,17 +463,20 @@ Future<_Run> _listenRun(WidgetTester tester, int seed,
   final shownAfterStop = <String>{};
   String? stoppedWith;
   var waited = 0;
+  var arrivedAfterWait = 0;
   var logged = 0;
-  const stepMs = 100;
+  const stepMs = _kStepMs;
   for (var step = 0; step < 750; step++) {
     await tester.pump(const Duration(milliseconds: stepMs));
-    // 上限で見せた鳥は、会えた(記録した)刻みから 6秒たっている。
+    // 上限で見せた鳥は、会えた(記録した)刻みから上限([maxWait]。製品は6秒)たっている。
     for (final e in log.skip(logged)) {
       final at = recordedAt[e.id] ?? step;
-      if (e.due && (step - at) * stepMs < kMetRevealMaxWait.inMilliseconds - stepMs) {
+      if (e.due && (step - at) * stepMs < maxWait.inMilliseconds - stepMs) {
         earlyDue.add('${e.id}@$step');
       }
       if (step > at) waited++;
+      // 待ってから、手前に着いて出た(上限ではなく)。
+      if (step > at && e.atFront && !e.due) arrivedAfterWait++;
     }
     logged = log.length;
     // 記録を書き取る(変わったときだけ、刻みの番号つきで)。
@@ -512,6 +556,7 @@ Future<_Run> _listenRun(WidgetTester tester, int seed,
     met: metBeforeStop,
     shown: shown,
     waited: waited,
+    arrivedAfterWait: arrivedAfterWait,
     stoppedWith: stoppedWith,
     shownAfterStop: shownAfterStop,
     records: records,

@@ -310,7 +310,7 @@ if (APP) {
   // 案B (bigtrees=0): ground added so that a bird can hop everywhere whatever is planted where (12/13: without the big tree the stones
   // beyond the pond were an island, and some plants cut the far ground off). Chosen by a tool from the 0.3 m grid of gridcands, against
   // every plant's mask on every spot (cutouts.py), by the app's own rules (2.2 m hops, the four largest birds on every tier). [x, z] in metres.
-  const BRIDGES = [[-0.5, -6.2], [-1.4, -5.3], [-1.7, -4.1], [1, -2.6]];
+  const BRIDGES = [[-0.5, -6.2], [-1.4, -5.3], [-0.8, -4.4], [-1.7, -4.1], [-0.5, -4.1], [0.4, -3.2], [0.7, -3.2], [0.4, -2.6], [1, -2.6], [-0.5, -0.2]];
   if (!BIG) for (const [x, z] of BRIDGES) cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "ground" });
   // for tuning only (12/13): gridcands=<step> adds ground on a grid over the whole meadow, marked `cand`, for a tool to choose from
   if (Q.get("gridcands")) { const st = +Q.get("gridcands");
