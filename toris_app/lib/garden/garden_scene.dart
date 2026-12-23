@@ -769,6 +769,8 @@ Map<String, int> placeBirds({
     // 鳥がまだいない所も見る: 幹の根元に大きい鳥が止まると、木の中が丸ごと手前とつながらなくなり、
     // あとから木に来た鳥が閉じ込められる(同じ日の試験)。その土地のいちばん大きい鳥([bound])で、
     // どこかの段へ行けない場所の数([_strandedCount])が増えない場所を先に選ぶ。
+    // ただし、その鳥が食べる植物の上の場所では、この「鳥がまだいない所」の数は見ない(CEO 2026-12-14「1で進めて」。
+    // 下の trap)。鳥がいる所を閉じ込めないことは、どの場所でも今までどおり見る。
     final hard = [
       for (final e in named.entries)
         if (animalsAt.contains(e.key)) e.value
@@ -810,6 +812,14 @@ Map<String, int> placeBirds({
     // どれだけ閉じ込めるか(0 なら閉じ込めない)。この鳥自身が行けない段がある → 1000、
     // ほかの鳥の行ける段が減る → 1羽・1か所ごとに 100、どこかの段へ行けない場所が増える → その数(99 まで)。
     // 閉じ込めない場所が無いとき(手前の段が混んでいるとき)は、いちばん小さい所を選ぶ。
+    //
+    // **その鳥が食べる植物の上の場所([isLikedPerch])では、3つめ(行けない場所が増える)を数えない**
+    // (CEO 2026-12-14「1で進めて」)。京都の①の低い植物(ヤブツバキ・ムラサキシキブ・ノイバラ)の上に、
+    // それを食べる大きめの鳥(ヒヨドリ・シロハラ・イソヒヨドリ)がとまると、その鳥の絵が奥の段の真ん中の地面を
+    // ふさぎ、左奥の石5か所が手前の段へ行けなくなる。3つめを数えると、食べる鳥はいつも自分の植物を飛ばして
+    // ほかへとまっていた(4本植えの約6%)。**空いている場所が、その鳥がいるあいだ通れなくなるのは許す**
+    // (そこにはまだ鳥がいない。鳥がどけば通れる)。**鳥を閉じ込めるのは、今までどおり許さない**
+    // (1つめ・2つめはそのまま数える。左奥の石に先に鳥がいれば、食べる鳥は①の上を選ばない)。
     final trapMemo = <int, int>{};
     int trap(int i) => trapMemo[i] ??= () {
           var score = 0;
@@ -823,6 +833,7 @@ Map<String, int> placeBirds({
                 scene, c.bird.id, c.start, boxesOf(c.bird), [...c.walls, mine]);
             if (!after.containsAll(c.before)) score += 100;
           }
+          if (isLikedPerch(b.likes, perches[i])) return score;
           strandedBefore ??= _strandedCount(scene, roomBox, parked);
           final more = _strandedCount(scene, roomBox, [...parked, mine]) - strandedBefore!;
           return score + more.clamp(0, 99);

@@ -11,7 +11,11 @@
 ///     - 隣から隣へ(2.2m)どの場所へも行ける(池の浅瀬を除いても)。シャーロットはリス・タカがいる所を除いても。
 ///     - どの段にも、その土地のいちばん大きい4羽が重ならずに止まれる(幅 320・371・411・480、倍率 2.625・3.0)。
 ///  A4 その植物を食べる鳥は、その植物の上の場所を先に選ぶ(本物のデータの `eats_plants`)。外れるのは、
-///     そこに止まると閉じ込める・余地を潰す場所だけ(今までの決まりが好みより先。ここで数え直す)。
+///     そこに止まるとその鳥自身が全部の段へ行けない場所か、余地を潰す場所だけ(ここで数え直す)。
+///     空いている場所が一時的に通れなくなるだけなら、食べる鳥は植物の上にとまる(CEO 2026-12-14「1で進めて」)。
+///  A8 京都の①の低い植物と、それを食べる大きめの鳥(前は決まりで植物にとまれなかった3組)が、植物の上にとまる。
+///  A9 ほかの鳥を閉じ込める場面では、食べる鳥でも植物の上を選ばない(左奥に大きい鳥がいるとき)。
+///     閉じ込めない場面(左奥に小さい鳥)では、植物の上にとまる。
 ///  A5 画面の上で、切り抜きは本物のアセットで、絵と同じ位置合わせ・奥から。
 ///
 /// A3 が落ちたら、**アプリの側で直さない**(絵の側で直す。PJ管理部長に報告する)。
@@ -88,16 +92,22 @@ bool _fit(GardenSceneData s, double scale, List<(String, ChibiSize)> birds, Stri
   return dfs(0);
 }
 
-/// [id] の鳥(大きさ [size])が、ほかに誰もいない庭の [i] に止まると閉じ込めになるか(実装の (a) と同じ見方を、ここで数え直す)。
-/// その鳥がそこから全部の段へ行けない、または、その土地のいちばん大きい鳥([bound])で、どこかの段へ行けない場所が増える。
-bool _trapsAlone(GardenSceneData s, String id, ChibiSize size, ChibiSize bound, double scale, int i) {
+/// [id] の鳥が、ほかに誰もいない庭の [i] に止まると、その鳥自身がそこから全部の段へ行けないか
+/// (実装の閉じ込めの1つめ。食べる植物の上で数えるのは、ほかに鳥がいなければこれだけ。CEO 2026-12-14「1で進めて」)。
+bool _selfTrappedAlone(GardenSceneData s, String id, int i) {
   final tiers = {for (final p in s.perches) p.tier};
   final t = hopTree(s, i, ok: (v) => canPerch(id, s.perches[v]));
   final reach = {
     for (var v = 0; v < s.perches.length; v++)
       if (t.reaches(v)) s.perches[v].tier
   };
-  if (reach.length < tiers.length) return true;
+  return reach.length < tiers.length;
+}
+
+/// 大きさ [size] の鳥が [i] に止まると、その土地のいちばん大きい鳥([bound])で、どこかの段へ行けない
+/// (鳥がまだいない)場所が増えるか(実装の閉じ込めの3つめ。食べる植物の上では数えない)。
+bool _strandsEmptyPlaces(GardenSceneData s, ChibiSize size, ChibiSize bound, double scale, int i) {
+  final tiers = {for (final p in s.perches) p.tier};
   int stranded(List<BirdBox> walls) {
     final n = s.perches.length;
     final free = [
@@ -426,11 +436,13 @@ void main() {
 
   // ── A4: その植物を食べる鳥は、その植物の上を先に ──
   // 好みは見た目だけの決まりで、今までの2つの決まりのあとに効く(設計 §4。開発部の決まり (a) と先読み):
-  //  (a) 止まると、ほかの場所が隣から隣へ行けなくなる(閉じ込める)場所は、閉じ込めない場所があれば選ばない。
+  //  (a) 止まると閉じ込める場所は、閉じ込めない場所があれば選ばない。ただし、食べる植物の上では、
+  //      「鳥がまだいない場所が、どこかの段へ行けなくなる」は数えない(CEO 2026-12-14「1で進めて」)。
+  //      ほかに鳥がいないこの試験では、残るのは「その鳥自身が、そこから全部の段へ行けない」だけ。
   //  先読み: 止まったあとも、どの段にも大きい鳥の余地が残る場所を先に選ぶ。
   // そこで「外れた回は、その段の植物の場所が、どれも (a) か先読みで後回しになる場所だったか」を、
   // 実装とは別にここで数え直して確かめる(外れた割合は数えるだけ)。
-  test('A4: その植物を食べる鳥は、植えたその植物の上の場所を先に選ぶ。外れるのは、閉じ込めるか余地を潰す場所だけ(本物の eats_plants)', () {
+  test('A4: その植物を食べる鳥は、植えたその植物の上の場所を先に選ぶ。外れるのは、その鳥自身が閉じ込められるか余地を潰す場所だけ(本物の eats_plants)', () {
     var checked = 0, liked = 0;
     final unjust = <String>[];
     final missBy = <String, int>{};
@@ -469,7 +481,7 @@ void main() {
                 ].any((q) => _roomyAlone(s, sizes[id]!, bound, scale, q, tier));
                 for (final i in mine.where((i) => s.perches[i].tier == tier)) {
                   final room = !anyRoomy || _roomyAlone(s, sizes[id]!, bound, scale, i, tier);
-                  if (!_trapsAlone(s, id, sizes[id]!, bound, scale, i) && room) {
+                  if (!_selfTrappedAlone(s, id, i) && room) {
                     unjust.add('$land $id ${k}_$spot $tier ゆらぎ$j: 植物の場所 ${s.perchKey(i)} は空いていて閉じ込めない');
                   }
                 }
@@ -484,7 +496,148 @@ void main() {
         reason: '食べる鳥が、選べるのに植物の上を選ばない ${unjust.length} 回(先頭 ${unjust.take(6).toList()})');
     // ignore: avoid_print
     print('A4: liked $liked / $checked (${(100 * liked / checked).toStringAsFixed(1)}%); '
-        'misses (all where the plant traps or blocks room) $missBy');
+        'misses (all where the bird itself would be cut off, or room is blocked) $missBy');
+  });
+
+  // ── A8・A9: 京都の①の低い植物と、それを食べる大きめの鳥(CEO 2026-12-14「1で進めて」)──
+  // 前の決まりでは、この鳥が①の植物の上にとまると、その鳥の絵が奥の段の真ん中の地面をふさぎ、
+  // 左奥の石が手前の段へ行けなくなる(鳥がまだいない場所が行けなくなる)ので、植物の上を飛ばしていた。
+  // いまは、食べる植物の上ではそれを数えない。鳥を閉じ込めることは、今までどおり数える。
+  const eatersOnSpot1 = [
+    ('camellia', 'hiyodori'),
+    ('murasaki_shikibu', 'shirohara'),
+    ('noibara', 'isohiyodori'),
+    ('noibara', 'shirohara'),
+  ];
+
+  test('A8: 京都①のヤブツバキ×ヒヨドリ・ムラサキシキブ×シロハラ・ノイバラ×イソヒヨドリ/シロハラ。'
+      'ほかに鳥がいない庭に来た食べる鳥は、その植物の上にとまる', () {
+    final base = sceneOf('kyoto');
+    final cat = loadCatalog('kyoto');
+    final bound = landBound(landIds('kyoto'), sizes);
+    var emptyPlacesCut = 0, checked = 0;
+    for (final (plant, id) in eatersOnSpot1) {
+      final likes = eatsPlantsOf((birdsJson[id] as Map).cast<String, dynamic>());
+      expect(likes, contains(plant), reason: '$id は $plant を食べる(種データ)');
+      final s = plantedScene(base, cat, {plant: 1});
+      final mine = [for (var i = 0; i < s.perches.length; i++) if (s.perches[i].plant == plant) i];
+      expect(mine, isNotEmpty, reason: '$plant@1 の上の場所が無い');
+      final tier = s.perches[mine.first].tier;
+      for (final (width, dpr) in [
+        (s.w / 2.625, 2.625),
+        for (final w in _widths) for (final d in _dprs) (w, d),
+      ]) {
+        final scale = sceneScale(s, width, dpr);
+        // 前の決まりなら飛ばしていた場面か(植物の場所にとまると、鳥がまだいない場所が行けなくなる)。
+        if (mine.any((i) => _strandsEmptyPlaces(s, sizes[id]!, bound, scale, i))) emptyPlacesCut++;
+        for (final j in [0.0, 0.25, 0.5, 0.75, 0.99]) {
+          checked++;
+          final m = placeBirds(
+              scene: s,
+              scale: scale,
+              bound: bound,
+              birds: [SceneBird(id, tier, sizes[id]!, j, likes: likes)]);
+          expect(s.perches[m[id]!].plant, plant,
+              reason: '$id が $plant@1 にとまらない(幅$width 倍率$dpr ゆらぎ$j → ${s.perches[m[id]!].what})');
+        }
+      }
+    }
+    expect(checked, 4 * 9 * 5);
+    expect(emptyPlacesCut, greaterThan(0),
+        reason: '鳥がまだいない場所が行けなくなる場面が1つも無い(この組の試験になっていない)');
+  });
+
+  test('A9: 左奥の場所に先に大きい鳥がいて、①の植物の上にとまるとその鳥を閉じ込めるなら、食べる鳥はそこを選ばない。'
+      '小さい鳥なら閉じ込めないので、植物の上にとまる', () {
+    final base = sceneOf('kyoto');
+    final cat = loadCatalog('kyoto');
+    final bound = landBound(landIds('kyoto'), sizes);
+    // 閉じ込められうるのは大きい鳥(アオサギ 25×28・ハシブトガラス 25×22)。カワセミのような小さい鳥は、
+    // 食べる鳥の絵の横をすり抜けられる(閉じ込めない)。
+    const big = ['aosagi', 'hashibuto'];
+    const small = 'kawasemi';
+    var cases = 0, offPlant = 0, smallOnPlant = 0, smallCases = 0;
+    for (final (plant, id) in eatersOnSpot1) {
+      final likes = eatsPlantsOf((birdsJson[id] as Map).cast<String, dynamic>());
+      final s = plantedScene(base, cat, {plant: 1});
+      final tiers = {for (final p in s.perches) p.tier};
+      final mine = [for (var i = 0; i < s.perches.length; i++) if (s.perches[i].plant == plant) i];
+      final tier = s.perches[mine.first].tier;
+      // 左奥の場所(奥の段で、庭の左側。池の向こうの石と地面)。
+      final left = [
+        for (var i = 0; i < s.perches.length; i++)
+          if (s.perches[i].tier == 'b3' && s.perches[i].g!.x < -2.5) i
+      ];
+      expect(left, isNotEmpty, reason: '左奥の場所が無い');
+      for (final (width, dpr) in [(411.43, 2.625), (320.0, 2.625), (480.0, 3.0)]) {
+        final scale = sceneScale(s, width, dpr);
+        // 食べる鳥が [at] にとまったとき、[st] の鳥 [o] が手前の段まで行けなくなるか。
+        bool cuts(String o, int st, int at) {
+          final wall = birdBox(s.perches[at], sizes[id]!, scale);
+          final t = hopTree(s, st,
+              ok: (v) =>
+                  canPerch(o, s.perches[v]) &&
+                  !birdBox(s.perches[v], sizes[o]!, scale).hits(wall));
+          return {
+                for (var v = 0; v < s.perches.length; v++)
+                  if (t.reaches(v)) s.perches[v].tier
+              }.length <
+              tiers.length;
+        }
+
+        Map<String, int> place(String o, int st, double j) => placeBirds(
+              scene: s,
+              scale: scale,
+              bound: bound,
+              previous: {o: st},
+              birds: [
+                SceneBird(o, 'b3', sizes[o]!, 0.5),
+                SceneBird(id, tier, sizes[id]!, j, likes: likes),
+              ],
+            );
+
+        for (final st in left) {
+          for (final o in big) {
+            // 先にいる鳥と食べる鳥の絵が重なる組は、閉じ込め以前に置けないので見ない。
+            final mineFree = [
+              for (final i in mine)
+                if (!birdBox(s.perches[i], sizes[id]!, scale)
+                    .hits(birdBox(s.perches[st], sizes[o]!, scale)))
+                  i
+            ];
+            final blocking = [for (final i in mineFree) if (cuts(o, st, i)) i];
+            if (blocking.isEmpty) continue;
+            cases++;
+            for (final j in [0.0, 0.5, 0.99]) {
+              final m = place(o, st, j);
+              final why = '$plant@1 × $id、$o が ${s.perchKey(st)} 幅$width 倍率$dpr ゆらぎ$j';
+              expect(m[o], st, reason: '$why: 先にいた鳥が動いた');
+              expect(blocking, isNot(contains(m[id])), reason: '$why: 先にいた鳥を閉じ込める場所にとまった');
+              expect(cuts(o, st, m[id]!), isFalse, reason: '$why: 先にいた鳥が手前の段へ行けなくなった');
+              if (s.perches[m[id]!].plant != plant) offPlant++;
+            }
+          }
+          // 小さい鳥なら閉じ込めない → 食べる鳥は植物の上にとまる(空いた場所が通れなくなるのは許す)。
+          final freeForSmall = [
+            for (final i in mine)
+              if (!cuts(small, st, i) &&
+                  !birdBox(s.perches[i], sizes[id]!, scale)
+                      .hits(birdBox(s.perches[st], sizes[small]!, scale)))
+                i
+          ];
+          if (freeForSmall.isEmpty) continue;
+          smallCases++;
+          final m = place(small, st, 0.5);
+          if (s.perches[m[id]!].plant == plant) smallOnPlant++;
+        }
+      }
+    }
+    expect(cases, greaterThan(0), reason: '先にいた鳥を閉じ込める場面が作れない(試験になっていない)');
+    expect(smallCases, greaterThan(0));
+    expect(smallOnPlant, smallCases, reason: '小さい鳥しかいないのに、食べる鳥が植物の上にとまらない回がある');
+    // ignore: avoid_print
+    print('A9: big bird would be cut off in $cases cases (eater went elsewhere $offPlant times); '
+        'small bird on the left: eater on its plant $smallOnPlant / $smallCases');
   });
 
   // ── A6: 植えた物が増えたり消えたりしても(嵐・取り除く・植える)──
