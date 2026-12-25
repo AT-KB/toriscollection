@@ -1,0 +1,88 @@
+name: Claude Code
+
+# Issue や PR のコメントに「@claude」と書くと、GitHub の上で Claude Code が動く(CEO 2026-12-26)。
+# - 動かせるのは、このリポジトリに書き込みの権限がある人だけ(claude-code-action が確かめる)。いまは CEO だけ。
+# - 新しい作業は develop から枝を切り、develop へ向けて PR を出す。main(本番)には入れない。
+# - 進め方は CLAUDE.md の「GitHub の上で動くとき(@claude)」と
+#   toris_collection/docs/team/07_Muse_依頼の手引き.md に従う。
+# - 料金は CEO の Claude の契約(secrets.CLAUDE_CODE_OAUTH_TOKEN)。利用枠をローカルの Claude Code と分け合う。
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+  pull_request_review:
+    types: [submitted]
+
+concurrency:
+  # 同じ issue / PR への依頼は1本ずつ(続けて書いても、前の作業と混ざらない)
+  group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+      actions: read # Required for Claude to read CI results on PRs
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # issue からの依頼は develop(作業の枝)で始める。PR からの依頼は、その PR の枝(action が切り替える)。
+          ref: ${{ (github.event_name == 'issues' || (github.event_name == 'issue_comment' && !github.event.issue.pull_request)) && 'develop' || '' }}
+          fetch-depth: 0
+
+      # 壊さない検証(CLAUDE.md・docs/team/03_開発部.md)を GitHub の上でも回せるように、道具を入れておく。
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.9'
+          channel: stable
+          cache: true
+
+      - name: Set up Python (本番の Render と同じ 3.11)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: toris_collection/requirements.txt
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r toris_collection/requirements.txt pytest
+
+      - name: Get Flutter and Dart packages
+        run: |
+          (cd toris_app && flutter pub get)
+          (cd toris_core && dart pub get)
+
+      - name: Run Claude Code
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+          # 新しい枝は develop から切る(既定の枝 main は本番のため)
+          base_branch: develop
+
+          # This is an optional setting that allows Claude to read CI results on PRs
+          additional_permissions: |
+            actions: read
+
+          # 試験・確かめに使うコマンドだけを許す(ファイルの読み書きと、GitHub への書き込みは action の道具で行う)
+          claude_args: |
+            --allowed-tools "Bash(flutter *),Bash(dart *),Bash(python *),Bash(python3 *),Bash(pytest *),Bash(git status*),Bash(git diff*),Bash(git log*),Bash(git show*),Bash(ls *),Bash(wc *)"
