@@ -3,6 +3,19 @@
 引継ぎが11本・約170KB になったので、**大事なところだけ**をここに集めた。
 詳細は各文書へ。迷ったらこの1枚 →『2026-08-18 作業方針』→ 該当日付、の順。
 
+> 🔴🔴🔴🔴🔴 **2026-12-26 — 枝と GitHub が変わった**(CEO「作業枝とかは任せる」「無駄や不要なものは削除しよう」):
+> - **作業の枝は `develop`**(もとの `sns/2026-08-25-video-batches` を改名。古い文書の名前は読み替える)。`main` は本番のまま
+>   (GitHub Pages のプライバシーポリシー `docs/` と、ウェブ版 Streamlit の公開元)。`develop` は `main` をすべて含む。
+>   GitHub に残した枝は `main`・`develop`・`proto/approach-b`(案Bの試作)だけ。
+> - **不要な枝11本を消した**。中身がほかに残っていない4本は `archive/…` のタグで残してある。
+>   - タグで残した4本: `claude/admiring-gauss-xx5Gq`・`claude/community-atlas`・`claude/garden-disturbance-xx5Gq`・`claude/peaceful-bohr-ri4qiq`。
+>   - 戻すとき: `git push origin archive/<名前>:refs/heads/<名前>`。
+>   - 残りの7本は中身がすべて develop にある: `chore/android-versioncode-4`・`claude/community-atlas-v2`・`claude/disturbance-to-main`・`claude/docs-and-arch-plan`・`claude/radio-collection-flocks`・`claude/return-hook-daily`・`feat/dex-profile-predators`。
+> - **使っていないファイル 111件・12.9MB を木から外した**(`5271f0e`)。`flutter_spike/`・`android_app/`(Capacitor 版。Play の 2.0.0 以降は `toris_app`)・`landing/artifact.html`・`diagnose.py`。中身は履歴に残る。
+> - **GitHub の上の Claude(`@claude`)を入れた**(`main` の #38)。Muse(CEO が使う Meta の AI エージェント)が CEO のアカウントで issue に `@claude` と書くと、`develop` から枝を切って PR を出す。
+>   - 料金は CEO の Claude の契約(利用枠を分け合う)。
+>   - 頼み方と決まり → **`docs/team/07_Muse_依頼の手引き.md`**。GitHub の上で動くときの決まり → `CLAUDE.md`。
+>
 > 🔴🔴🔴🔴 **最新(2026-12-03)**: まず `HANDOFF_2026-12-03_庭の絵がアプリに入った.md` を読む。
 > 庭は「先に描いた1枚の絵+ちびドットの鳥」になってアプリに入った(`ecd0ae7`、push 済み)。CEO の決定の表・作業中のもの
 > (実機の確認・鳥と植物のつながりのデータ直し・近づくと逃げる案)・次の順番・今回の罠がそこにある。
@@ -159,7 +172,8 @@ Play の `com.toriscollection.app` は**端末に入っていない**。
 |---|---|
 | `toris_collection/`(Streamlit) | `migration_audit.py` が AST で読み、`logic_fixtures.py` が import する。**消すと監査と突き合わせが丸ごと死ぬ** |
 | `toris_collection/designbird/` | 動画ビルド4本と `xc_marketing_pull.py` が参照 |
-| `flutter_spike/README.md` | `toris_app/README.md` が参照(Gradle が落ちる理由) |
+| ~~`flutter_spike/README.md`~~ | 2026-12-26 に `flutter_spike/` ごと木から外した。Gradle が落ちる理由の説明は `toris_app/README.md` へ写した |
+| `main` の `docs/` | GitHub Pages のプライバシーポリシー(Play が指している)。`main` は本番として残す |
 | applicationId / 署名鍵 | 変えるとユーザーのデータが消え、Play 更新も通らない |
 | `app-ads.txt` / `CNAME`(公開リポジトリ側) | AdMob の確認とドメインが飛ぶ |
 
