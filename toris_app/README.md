@@ -21,6 +21,9 @@
 787行の native のうち **325行はそのまま**動いた。Capacitor にも WebView にも
 依存していなかったため。置き換えが要ったのは、Web から呼ぶための橋(138行)だけ。
 
+出所の `android_app/`(Capacitor 版。Play の 1.0.x)は、2026-12-26 の棚卸しで木から外した
+(Play の 2.0.0 以降はこの `toris_app` から作っている。中身は git の履歴 fcf0aea 以前に残る)。
+
 ## ⚠ パッケージ名
 
 いまは `com.toriscollection.toris_app`。製品版は `com.toriscollection.app`。
@@ -36,7 +39,23 @@ flutter test
 ```
 
 OneDrive 配下では `build` と `.dart_tool` を外へのジャンクションにしないと
-Gradle が落ちる(理由は `flutter_spike/README.md` と同じ)。
+Gradle が落ちる。同期がビルド中のファイルを掴むため、Gradle が中間ディレクトリを消せず、
+こう落ちる:
+
+```
+Unable to delete directory '...\build\app\intermediates\assets\debug\mergeDebugAssets'
+```
+
+`build` の場所を Gradle 側で変えると、今度は Flutter 本体が APK を見つけられない。
+そこで **`build` を OneDrive の外へのジャンクションにする**(管理者権限は不要。`.dart_tool` も同じ):
+
+```sh
+rmdir /s /q build
+mklink /J build "%LOCALAPPDATA%\toris_flutter_build"
+```
+
+(この説明は、もとは音のスパイク `flutter_spike/README.md` にあった。スパイクは 2026-12-26 の棚卸しで
+木から外したので、ここへ写した。)
 
 ## まだ無いもの
 

@@ -40,3 +40,11 @@ tools/.photo_cache/
 # garden render pipeline: downloaded CC0 assets (re-fetch with tools/garden_render/fetch_assets.py)
 tools/garden_render/assets/
 tools/garden_render/out/
+
+# LP の build.py が毎回書き出す本文だけの版(Artifact の下見用)。配信は index.html だけを向こうへ写すので追跡しない(2026-12-26 棚卸し)
+landing/artifact.html
+
+# 2026-12-26 の棚卸しで木から外した2つ(Capacitor 版と音のスパイク)。手元に残るビルドの残りや
+# 端末の設定(android_app/android/key.properties など)を git に載せない。中身は git の履歴に残る
+android_app/
+flutter_spike/
