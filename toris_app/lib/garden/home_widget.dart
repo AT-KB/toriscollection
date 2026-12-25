@@ -57,6 +57,9 @@ class HomeWidget {
     final guest = todayGuestFor(g);
     final args = <String, String?>{
       'birdId': guest.birdId,
+      'color': guest.birdId == null
+          ? null
+          : (g.data.birds[guest.birdId] as Map?)?['color'] as String?,
       'name': guest.name,
       'line': guest.line,
       'title': t("Today's visitor"),

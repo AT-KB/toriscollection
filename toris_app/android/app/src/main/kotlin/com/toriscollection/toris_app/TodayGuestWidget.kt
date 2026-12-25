@@ -8,6 +8,11 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
 import android.widget.RemoteViews
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
@@ -24,8 +29,8 @@ import java.util.Locale
  *   (2) 日付が変わったとき(DATE_CHANGED / TIME_SET / TIMEZONE_CHANGED)。
  *   `updatePeriodMillis=0`・Worker・常駐なし。日付が変わったら、保存してある文言のうち
  *   「きのうまでの来客」用の見出しに切り替えるだけ(来客そのものは変えない。罰しない)。
- * - 絵は APK の `flutter_assets/assets/sprites/<id>.png`(64px のちびドット)を読み、
- *   整数倍(補間なし)に拡大する。新しい絵は作らない。
+ * - 絵は APK の `flutter_assets/assets/sprites/chibi/<id>.png`(全43種)を先に読み、無ければ
+ *   `sprites/<id>.png`、それも無ければその鳥の色の小鳥を描く。整数倍(補間なし)。新しい絵は作らない。
  * - タップで MainActivity(庭)を開く。
  */
 class TodayGuestWidget : AppWidgetProvider() {
@@ -70,7 +75,11 @@ class TodayGuestWidget : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_name, if (bird == null) "" else p.getString("name", ""))
             views.setTextViewText(R.id.widget_line,
                 if (bird == null) p.getString("emptyLine", "") else p.getString("line", ""))
-            val bmp = if (bird == null) null else sprite(ctx, bird)
+            // 絵の順: ちびドット(chibi/)→ 64px のドット絵 → その鳥の色の小鳥(代役)。
+            // 鳥が決まっているのに絵が出ない種を作らない(ランチャーアイコンは出さない)。
+            val bmp = if (bird == null) null
+                else (chibi(ctx, bird) ?: sprite(ctx, bird)
+                    ?: fallbackBird(p.getString("color", null)))
             if (bmp != null) views.setImageViewBitmap(R.id.widget_bird, bmp)
             else views.setImageViewResource(R.id.widget_bird, R.mipmap.ic_launcher)
 
@@ -82,6 +91,59 @@ class TodayGuestWidget : AppWidgetProvider() {
                     ctx, 5501, open,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
             return views
+        }
+
+        /**
+         * ちびドット(`flutter_assets/assets/sprites/chibi/<id>.png`。18〜25 ドット幅)。
+         * 長辺が 256px に収まる最大の整数倍に拡大する(補間なし=ドットのまま)。
+         */
+        private fun chibi(ctx: Context, id: String): Bitmap? {
+            if (!Regex("^[a-z0-9_]+$").matches(id)) return null
+            return try {
+                ctx.assets.open("flutter_assets/assets/sprites/chibi/$id.png").use { s ->
+                    val src = BitmapFactory.decodeStream(s) ?: return null
+                    val k = maxOf(1, 256 / maxOf(src.width, src.height))
+                    Bitmap.createScaledBitmap(src, src.width * k, src.height * k, false)
+                }
+            } catch (e: Exception) {
+                null
+            }
+        }
+
+        /** 絵がどこにも無いときの代役。その鳥の色の小鳥(`lib/ui/bird_mark.dart` と同じかたち)。 */
+        private fun fallbackBird(hex: String?): Bitmap {
+            val c = try {
+                if (hex != null && hex.length == 7 && hex[0] == '#')
+                    Color.parseColor(hex) else Color.parseColor("#8A9A7B")
+            } catch (e: Exception) {
+                Color.parseColor("#8A9A7B")
+            }
+            val n = 256
+            val w = n.toFloat()
+            val bmp = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888)
+            val cv = Canvas(bmp)
+            val body = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = c }
+            cv.drawOval(RectF(w * 0.14f, w * 0.34f, w * 0.74f, w * 0.80f), body)
+            cv.drawCircle(w * 0.66f, w * 0.34f, w * 0.20f, body)
+            cv.drawPath(Path().apply {
+                moveTo(w * 0.20f, w * 0.52f); lineTo(w * 0.02f, w * 0.44f)
+                lineTo(w * 0.18f, w * 0.70f); close()
+            }, body)
+            cv.drawPath(Path().apply {
+                moveTo(w * 0.84f, w * 0.32f); lineTo(w * 0.99f, w * 0.37f)
+                lineTo(w * 0.84f, w * 0.42f); close()
+            }, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#C98A3C") })
+            cv.drawCircle(w * 0.72f, w * 0.30f, w * 0.045f,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
+            cv.drawCircle(w * 0.73f, w * 0.30f, w * 0.025f,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#2A2A2A") })
+            val leg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.parseColor("#7A6A50"); strokeWidth = w * 0.05f
+                strokeCap = Paint.Cap.ROUND
+            }
+            cv.drawLine(w * 0.38f, w * 0.78f, w * 0.38f, w * 0.93f, leg)
+            cv.drawLine(w * 0.52f, w * 0.78f, w * 0.52f, w * 0.93f, leg)
+            return bmp
         }
 
         /** 英数字と _ だけの鍵だけ受ける(パス操作を防ぐ)。 */
@@ -104,7 +166,7 @@ class TodayGuestWidget : AppWidgetProvider() {
                     val e = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                     val bird = call.argument<String>("birdId")
                     if (bird == null) e.remove("birdId") else e.putString("birdId", bird)
-                    for (k in listOf("name", "line", "title", "titleEarlier",
+                    for (k in listOf("color", "name", "line", "title", "titleEarlier",
                         "titleEmpty", "emptyLine")) {
                         e.putString(k, call.argument<String>(k) ?: "")
                     }
