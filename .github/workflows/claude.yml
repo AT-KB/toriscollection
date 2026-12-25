@@ -85,4 +85,4 @@ jobs:
 
           # 試験・確かめに使うコマンドだけを許す(ファイルの読み書きと、GitHub への書き込みは action の道具で行う)
           claude_args: |
-            --allowed-tools "Bash(flutter *),Bash(dart *),Bash(python *),Bash(python3 *),Bash(pytest *),Bash(git status*),Bash(git diff*),Bash(git log*),Bash(git show*),Bash(ls *),Bash(wc *)"
+            --allowed-tools "Bash(cd *),Bash(flutter *),Bash(dart *),Bash(python *),Bash(python3 *),Bash(pytest *),Bash(git status*),Bash(git diff*),Bash(git log*),Bash(git show*),Bash(ls *),Bash(wc *)"
