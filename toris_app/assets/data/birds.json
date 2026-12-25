@@ -9,7 +9,8 @@
   "eats_insects": [],
   "eats_plants": [
    "sunflower",
-   "redbud"
+   "redbud",
+   "red_maple"
   ],
   "english": "American Goldfinch",
   "name": "オウゴンヒワ",
@@ -199,7 +200,8 @@
    "red_cedar",
    "service_berry",
    "dogwood",
-   "beautyberry"
+   "beautyberry",
+   "red_maple"
   ],
   "english": "Cedar Waxwing",
   "name": "ヒメレンジャク",
@@ -696,7 +698,8 @@
   "eats_plants": [
    "dogwood",
    "redbud",
-   "tulip_tree"
+   "tulip_tree",
+   "red_maple"
   ],
   "english": "Northern Cardinal",
   "name": "ショウジョウコウカンチョウ",
@@ -744,7 +747,8 @@
   ],
   "eats_plants": [
    "white_oak",
-   "sunflower"
+   "sunflower",
+   "red_maple"
   ],
   "english": "Red-bellied Woodpecker",
   "name": "ズアカアメリカコゲラ",

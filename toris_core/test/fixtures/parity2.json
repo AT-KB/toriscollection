@@ -406,6 +406,10 @@
      "tulip_tree"
     ],
     [
+     "plant",
+     "red_maple"
+    ],
+    [
      "insect",
      "tent_caterpillar"
     ]
@@ -644,6 +648,10 @@
     [
      "plant",
      "redbud"
+    ],
+    [
+     "plant",
+     "red_maple"
     ]
    ]
   },
@@ -748,6 +756,10 @@
      "sunflower"
     ],
     [
+     "plant",
+     "red_maple"
+    ],
+    [
      "insect",
      "katydid"
     ],
@@ -848,6 +860,10 @@
     [
      "plant",
      "beautyberry"
+    ],
+    [
+     "plant",
+     "red_maple"
     ]
    ]
   },
@@ -2335,7 +2351,7 @@
   }
  ],
  "encode_current_state": {
-  "code": "eNpNjkEKwjAURO8y6whpBdGcw51I-W2-GqON5KeFUnp3E9uFu2HmzTAzRphKwVIimBmtC2-GgZ9CClD4vKhPbGEuEPJDpOx58g5XhRuz5SglW2XT0Z1LElmc5T79sjc_XQzFtk66MHJc9zZfQR7uOXjK25lpXbSNpUnKmw3JanVqhRdJyv9qXR92VbXTJyyLQmiF41h2_0tdGPoM7wshlOOG_ruVPuuj2WujNZblC39pVQY=",
+  "code": "eNpNjkEKwjAURO8y6whpBdGcw51I-W2-mkYbyU8LIr27ie2iu2HmzTBfTDCVgqVEMF-0LrwYBv4TUoDC-0lDYgtzgZAfI2XPk3e4KtyYLUcp2SKbju5cksjiLA_pn724dzEU2zrpwsRx2Vt9BXm4fvSUtzPTumgbSx8pb1Ykq8WpFZ4kKf-rdX3YVdVOnzDPCqEVjlPZ3Za6MA4Z3hdCKMcNbbuVPuuj2WujdR75AX9pVQY=",
   "now": "2026-11-10T08:30:00",
   "state": {
    "biome": "kyoto",
