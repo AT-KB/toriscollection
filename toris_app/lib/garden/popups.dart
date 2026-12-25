@@ -17,6 +17,8 @@
 /// 文言は出荷済みの英語(`i18n.py` の TRANSLATIONS)をそのまま使う。
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
@@ -24,7 +26,9 @@ import '../credits.dart';
 import '../i18n.dart';
 import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
+import 'arrival_beats.dart';
 import 'garden_state.dart';
+import 'silhouette.dart';
 
 /// 出会えた鳥1件。
 class MetBird {
@@ -59,7 +63,19 @@ class AwayReport {
     this.disturbanceStories = const [],
     this.summary = '',
     this.heard = 0,
+    this.beat = ArrivalBeat.none,
+    this.familiar,
+    this.quietVisit = false,
   });
+
+  /// 声→着地の2コマにする1羽(`planArrivalBeat`)。none なら今までどおりの行。
+  final ArrivalBeat beat;
+
+  /// 知っている顔の一文(`familiarLine`)。実際に起きた来訪・庭にいる顔だけから組む。
+  final String? familiar;
+
+  /// 新種も来訪も無い日に、その日はじめて開いて、しばらく留守だったとき、知っている顔の一文だけで出す板。
+  final bool quietVisit;
 
   /// 留守のあいだに声が聞こえた鳥の数(名前は明かさない)。**この板を出すかには効かない**(出すときに一行だけ添える)。
   final int heard;
@@ -69,7 +85,8 @@ class AwayReport {
       arrivals.isNotEmpty ||
       departures.isNotEmpty ||
       lostPlants.isNotEmpty ||
-      disturbanceStories.isNotEmpty;
+      disturbanceStories.isNotEmpty ||
+      (quietVisit && familiar != null);
 }
 
 Widget _plate(Garden g, String birdId, double size) {
@@ -265,6 +282,114 @@ Widget _metRow(Garden g, MetBird m) => Padding(
       ),
     );
 
+/// 来た鳥の1行(着地したあとの姿)。2コマの2コマ目も、2コマにしない鳥もこれ。
+Widget _arrivalRow(Garden g, MetBird a) => Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          _plate(g, a.id, 44),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              // 来た瞬間に図鑑へ載る(出会いの再設計 2026-12-27。「耳を澄ます」は登録の条件ではない)。
+              a.first
+                  ? (L10n.lang.value == Lang.ja
+                      ? '✨ ${_name(g, a.id)}が来てくれた! ${t('Newly added to your guide')}'
+                      : '✨ ${_name(g, a.id)} came to visit! ${t('Newly added to your guide')}')
+                  : (L10n.lang.value == Lang.ja
+                      ? '${_name(g, a.id)}が来てくれていました'
+                      : '${_name(g, a.id)} had come by'),
+              style: const TextStyle(fontSize: 14, height: 1.4, color: kInk),
+            ),
+          ),
+        ],
+      ),
+    );
+
+/// 声→着地の2コマ(issue #51)。1コマ目は「♪ 声が聞こえます…」(シルエット+♪+文言。消音でも伝わる)、
+/// 2コマ目は着地した姿([landed])。**もう起きた来訪の見せ方**で、到来の仕組みには触れない。
+/// タップで2コマ目へ飛ばせる。動きを減らす設定のときは1コマ目を出さない。
+class _ArrivalReveal extends StatefulWidget {
+  final Garden g;
+  final MetBird bird;
+  final ArrivalBeat beat;
+  final Widget landed;
+  const _ArrivalReveal(
+      {super.key,
+      required this.g,
+      required this.bird,
+      required this.beat,
+      required this.landed});
+
+  @override
+  State<_ArrivalReveal> createState() => _ArrivalRevealState();
+}
+
+class _ArrivalRevealState extends State<_ArrivalReveal> {
+  Timer? _timer;
+  bool _landed = false;
+  bool _started = false;
+
+  void _land() {
+    _timer?.cancel();
+    if (mounted && !_landed) setState(() => _landed = true);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) {
+      _landed = true;
+      return;
+    }
+    _timer = Timer(Duration(milliseconds: widget.beat.firstFrameMs), _land);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ja = L10n.lang.value == Lang.ja;
+    final voice = Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Row(
+        key: const ValueKey('arrival_voice_frame'),
+        children: [
+          BirdChip(widget.g, widget.bird.id, seen: false, size: 44),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              ja
+                  ? '♪ 声が聞こえます…(タップで姿を見る)'
+                  : '♪ A voice drifts in… (tap to see)',
+              style: const TextStyle(fontSize: 14, height: 1.4, color: kSub),
+            ),
+          ),
+        ],
+      ),
+    );
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _land,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 260),
+        child: _landed
+            ? KeyedSubtree(
+                key: const ValueKey('arrival_landed_frame'),
+                child: widget.landed)
+            : voice,
+      ),
+    );
+  }
+}
+
 /// 🌿 おかえりなさい。留守のあいだの出来事。
 ///
 /// **「Lost」「Left」はここにだけ出す**(CEO 2026-08-16「ガーデンの lost left
@@ -310,29 +435,23 @@ Future<void> showWelcomeBackPopup(
             ],
             // 来た鳥は6件まで
             for (final a in r.arrivals.take(6))
+              if (r.beat.birdId == a.id)
+                _ArrivalReveal(
+                  key: ValueKey('arrival_reveal_${a.id}'),
+                  g: g,
+                  bird: a,
+                  beat: r.beat,
+                  landed: _arrivalRow(g, a),
+                )
+              else
+                _arrivalRow(g, a),
+            // 知っている顔の一文(実際に起きた来訪・いまの庭だけから)。
+            if (r.familiar != null)
               Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    _plate(g, a.id, 44),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        // 来た瞬間に図鑑へ載る(出会いの再設計 2026-12-27。「耳を澄ます」は登録の条件ではない)。
-                        a.first
-                            ? (L10n.lang.value == Lang.ja
-                                ? '✨ ${_name(g, a.id)}が来てくれた! ${t('Newly added to your guide')}'
-                                : '✨ ${_name(g, a.id)} came to visit! ${t('Newly added to your guide')}')
-                            : (L10n.lang.value == Lang.ja
-                                ? '${_name(g, a.id)}が来てくれていました'
-                                : '${_name(g, a.id)} had come by'),
-                        style: const TextStyle(
-                            fontSize: 14, height: 1.4, color: kInk),
-                      ),
-                    ),
-                  ],
-                ),
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(r.familiar!,
+                    key: const ValueKey('familiar_line'),
+                    style: const TextStyle(fontSize: 13, height: 1.45, color: kInk)),
               ),
             // 声が聞こえた(まだ姿は見ていない)。名前は明かさず、図鑑に痕跡が残ったことだけ。
             if (r.heard > 0)

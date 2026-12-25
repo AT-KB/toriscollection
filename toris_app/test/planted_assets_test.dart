@@ -888,7 +888,10 @@ void main() {
             w.key is ValueKey &&
             '${(w.key as ValueKey).value}'.startsWith('scene_') &&
             !'${(w.key as ValueKey).value}'.startsWith('scene_plant_img_') &&
-            !'${(w.key as ValueKey).value}'.startsWith('scene_img_')))
+            !'${(w.key as ValueKey).value}'.startsWith('scene_img_') &&
+            // 案B(既定オン。issue #51)の包み・前景の葉は「層の順番」の対象外(鳥の上に重なるだけ)。
+            !'${(w.key as ValueKey).value}'.startsWith('scene_watercolor') &&
+            !'${(w.key as ValueKey).value}'.startsWith('scene_leaves')))
         .map((w) => '${(w.key as ValueKey).value}')
         .toList();
     expect(order.first, 'scene_backdrop');

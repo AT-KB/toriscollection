@@ -6,8 +6,11 @@ import 'package:toris_app/garden/scene_layers.dart';
 
 void main() {
   _watercolorTests();
-  test('試作のスイッチは既定ですべてオフ(--dart-define が無ければ)', () {
-    expect(SceneLayerFlags.dev.any, isFalse);
+  test('接地・時間帯・視差は既定オフ。案B(水彩)だけ既定オン(--dart-define が無ければ。issue #51)', () {
+    expect(SceneLayerFlags.dev.ground, isFalse);
+    expect(SceneLayerFlags.dev.timeTint, isFalse);
+    expect(SceneLayerFlags.dev.parallax, isFalse);
+    expect(SceneLayerFlags.dev.watercolor, isTrue);
     expect(SceneLayerFlags.off.any, isFalse);
   });
 
@@ -41,8 +44,9 @@ void main() {
 
 
 void _watercolorTests() {
-  test('W1 案B: 既定オフ。行列は彩度を落とし、明度の幅を詰める(黒→明るい側へ・白は少し下げる)', () {
-    expect(SceneLayerFlags.dev.watercolor, isFalse);
+  test('W1 案B: 既定オン(オフに戻せる)。行列は彩度を落とし、明度の幅を詰める(黒→明るい側へ・白は少し下げる)', () {
+    expect(SceneLayerFlags.dev.watercolor, isTrue);
+    expect(const SceneLayerFlags(watercolor: false).watercolor, isFalse);
     final m = watercolorMatrix();
     List<double> apply(double r, double g, double b) => [
           for (var i = 0; i < 3; i++)

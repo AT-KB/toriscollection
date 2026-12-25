@@ -24,6 +24,7 @@ import '../radio/radio_engine.dart' show radioIsPlaying;
 import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
+import 'arrival_beats.dart';
 import 'daily_bird_card.dart';
 import 'first_bird.dart';
 import 'silhouette.dart';
@@ -247,6 +248,7 @@ class _GardenPageState extends State<GardenPage>
     // 開いたら、予約していた知らせは取り消す(もう見ているので要らない)。
     await NewBirdNotifier.cancel();
     final before = g.lastSeenAt;
+    final openDaysBefore = g.openDays;
     // 開いた時点で、留守のあいだのぶんを進める。押させない。
     g.catchUp(_rng);
     final hoursAway = before == null
@@ -258,13 +260,23 @@ class _GardenPageState extends State<GardenPage>
     setState(() => _g = g);
 
     // **一度に開くのは1つだけ。** 起動時は「おかえり」だけ(出会いは儀式のあと)。
+    final arrivals = [
+      for (final b in g.lastArrivals) MetBird(b, g.lastFirstTimers.contains(b)),
+    ];
+    // 声→着地の2コマ(issue #51)。来訪はもう決まっている。見せ方だけを決める。
+    final beat = planArrivalBeat(arrivals);
+    // 新種も来訪も無い日の「知っている顔」の板: その日はじめて開き、6時間以上あいたときだけ(毎回は出さない)。
+    final quiet = arrivals.isEmpty &&
+        g.openDays > openDaysBefore &&
+        hoursAway >= 6 &&
+        g.visiting.isNotEmpty;
     final report = AwayReport(
       hoursAway: hoursAway,
       heard: g.lastHeard.length,
-      arrivals: [
-        for (final b in g.lastArrivals)
-          MetBird(b, g.lastFirstTimers.contains(b)),
-      ],
+      arrivals: arrivals,
+      beat: beat,
+      familiar: familiarLine(g, arrivals),
+      quietVisit: quiet,
       departures: <String>{
         for (final b in g.lastDepartures) g.labelFor(b),
       }.toList(),
@@ -290,6 +302,11 @@ class _GardenPageState extends State<GardenPage>
     );
     final hint = _welcomeHint(g, report);
     if (report.worthShowing && mounted) {
+      // 新種の声は1コマ目といっしょに鳴らす(ラジオが鳴っているときは鳴らさない。録音が無くても板は出る)。
+      final vb = report.beat.birdId;
+      if (vb != null && report.beat.withVoice && !radioIsPlaying.value) {
+        playPreview(vb, seconds: kBeatVoiceSeconds).ignore();
+      }
       await showWelcomeBackPopup(context, g, report, hint: hint);
     } else if (hint != null && mounted) {
       ScaffoldMessenger.of(context)

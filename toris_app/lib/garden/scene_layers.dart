@@ -1,7 +1,8 @@
 /// 庭の絵に重ねる軽い層の試作(issue #45、設計
 /// `docs/team/proposals/2026-12-26_ちびドットを正とする_レイヤー化と動く声物語_設計.md`)。
 ///
-/// **3つとも既定オフの開発用フラグの裏**(`--dart-define=SCENE_GROUND=true` など)。
+/// **接地・時間帯・視差の3つは既定オフの開発用フラグの裏**(`--dart-define=SCENE_GROUND=true` など)。
+/// 案B(水彩)だけは既定オン(issue #51)。
 /// 庭の絵そのものは描き直さない。今の絵・切り抜き・鳥の上に重ねるだけ。
 /// 電池は [MotionGate] の約束のまま(動くのは前面・庭のタブ・絵が見えているときだけ。毎秒30回まで)。
 library;
@@ -22,8 +23,9 @@ class SceneLayerFlags {
   /// わずかな視差: 近いもの(植えた物・鳥)が、ゆっくり数pxだけずれる。
   final bool parallax;
 
-  /// フィールド案B「水彩ボケ絵本庭」(issue #49): 背景だけ一段引く(彩度を落とす・明度を圧縮・
-  /// 静止の軽いぼかし)+ 前景の葉の遮蔽1層。**鳥には何も掛けない。**
+  /// フィールド案B「水彩ボケ絵本庭」(issue #49 で試作、**issue #51 で既定オン**): 背景だけ一段引く
+  /// (彩度を落とす・明度を圧縮・静止の軽いぼかし)+ 前景の葉の遮蔽1層。**鳥には何も掛けない。**
+  /// オフに戻す開発用フラグ: `--dart-define=SCENE_WATERCOLOR=false`。
   final bool watercolor;
 
   const SceneLayerFlags(
@@ -38,7 +40,7 @@ class SceneLayerFlags {
     ground: bool.fromEnvironment('SCENE_GROUND'),
     timeTint: bool.fromEnvironment('SCENE_TIME'),
     parallax: bool.fromEnvironment('SCENE_PARALLAX'),
-    watercolor: bool.fromEnvironment('SCENE_WATERCOLOR'),
+    watercolor: bool.fromEnvironment('SCENE_WATERCOLOR', defaultValue: true),
   );
 
   bool get any => ground || timeTint || parallax || watercolor;
