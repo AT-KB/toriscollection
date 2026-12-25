@@ -141,6 +141,12 @@ class L10n {
     'Feeder': '餌台',
     'No one yet.': 'まだ誰も来ていません。',
     'Watch quietly': 'そっと見守る',
+    'May bring': '来るかも',
+    '♪ Heard its voice. Not seen yet.': '♪ 声が聞こえました。まだ姿は見ていません。',
+    '♪ A voice you do not know came from nearby. A trace is kept in your guide.':
+        '♪ 知らない鳥の声が近くから聞こえました。図鑑に痕跡が残りました。',
+    'No birds in this garden come for these yet. Try planting something else too.':
+        'この庭には、これを目当てに来る鳥がまだいないようです。ほかのものも植えてみてください。',
     'Enough': 'おしまい',
     "🌙 You've watched quietly enough for today. When a new bird comes, you can go and see it again.":
         '🌙 きょうはもう十分にそっと見守りました。新しい鳥が来たら、また会いに行けます。',
