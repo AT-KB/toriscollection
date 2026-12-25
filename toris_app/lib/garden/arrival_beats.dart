@@ -71,6 +71,9 @@ String? _charm(Garden g, String id) {
   return s.substring(0, cut + 1);
 }
 
+/// 鳥のデータの魅力の一文(ホームウィジェットでも使う)。無ければ null。
+String? birdCharm(Garden g, String id) => _charm(g, id);
+
 /// 「おかえり」の板に出す、**知っている顔の一文**。出せる事実が無ければ null。
 ///
 /// 使う事実(どれも実際に起きたこと):

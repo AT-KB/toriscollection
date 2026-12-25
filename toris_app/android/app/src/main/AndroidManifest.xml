@@ -94,6 +94,21 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+        <!-- ホームの「今日の来客」ウィジェット(issue #55)。updatePeriodMillis=0。
+             描き換えは、アプリが来訪を反映したときと、日付が変わったときだけ。 -->
+        <receiver
+            android:name="com.toriscollection.toris_app.TodayGuestWidget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/today_guest_widget_info" />
+        </receiver>
         <service
             android:name="com.toriscollection.toris_app.BirdAlarmService"
             android:exported="false"

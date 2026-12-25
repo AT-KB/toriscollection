@@ -1,6 +1,6 @@
 /// 庭のラジオの画面。現行版(Streamlit)の `radio.py` が描いているものに当たる。
 ///
-/// 表示は**英語のみ**。文字は少なく、押すものは大きく(`ui/theme.dart`)。
+/// 日本語・英語の切替は `lib/i18n.dart`(2026-10-19〜)。文字は少なく、押すものは大きく(`ui/theme.dart`)。
 /// 説明を足したくなったら、まず作りを疑う。
 library;
 
@@ -271,6 +271,14 @@ class _RadioPageState extends State<RadioPage>
 
           // ── 睡眠モード ──
           _SectionLabel(t('Sleep')),
+          // 夜の儀式の一言(issue #55)。庭の声で眠り、時間が来たら静かに沈む。
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+                t('Nights: fall asleep to your garden. It fades out softly '
+                    'when the time is up.'),
+                style: const TextStyle(fontSize: 13, height: 1.5, color: kSub)),
+          ),
           Wrap(
             spacing: 10,
             runSpacing: 10,

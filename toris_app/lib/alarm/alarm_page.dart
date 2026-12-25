@@ -1,8 +1,8 @@
 /// 目覚ましの画面。設計の根拠は
 /// `toris_collection/docs/team/proposals/2026-08-11_目覚まし設計_研究に基づく仕様.md`。
 ///
-/// 表示は**英語のみ**(製品版は 2026-08-09 に日本語表示を落としている)。
-/// 文言は i18n.py の出荷済みの英語をそのまま使っている。
+/// 文言の鍵は i18n.py の出荷済みの英語。**日本語表示は `lib/i18n.dart` の辞書で出る**
+/// (2026-10-19 に日本語切替が入った。以前この行は「英語のみ」だった)。
 library;
 
 import 'dart:async';
@@ -237,6 +237,14 @@ class _AlarmPageState extends State<AlarmPage> {
             const SizedBox(height: 20),
           ],
           PageTitle(t('Starts almost too quiet to hear, then grows.')),
+          // 朝の儀式の一言(issue #55)。庭に来てくれた鳥の声で起きる。急かさない。
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+                t('Mornings: wake to the callers from your garden. '
+                    'Set it once, or not at all.'),
+                style: const TextStyle(fontSize: 13, height: 1.5, color: kSub)),
+          ),
 
           // ── 時刻 ──
           Card(
@@ -367,9 +375,9 @@ class _AlarmPageState extends State<AlarmPage> {
               child: ListTile(
                 leading: const Icon(Icons.notifications_off,
                     color: Colors.orange),
-                title: Text(t('Notifications are turned off')),
+                title: Text(t('Notifications are off (optional)')),
                 subtitle:
-                    Text(t('You will not see a way to stop the alarm')),
+                    Text(t('Without them, stop the alarm from this screen')),
                 trailing: TextButton(
                   onPressed: () async {
                     await Alarm.requestNotificationPermission();
@@ -385,8 +393,8 @@ class _AlarmPageState extends State<AlarmPage> {
               color: const Color(0xFFFFF3E0),
               child: ListTile(
                 leading: const Icon(Icons.warning_amber, color: Colors.orange),
-                title: Text(t('Exact timing is not allowed')),
-                subtitle: Text(t('The alarm may drift from the time you set')),
+                title: Text(t('Exact timing is off (optional)')),
+                subtitle: Text(t('It still rings, maybe a little off the set time')),
                 trailing: TextButton(
                   onPressed: () async {
                     await Alarm.openExactAlarmSettings();
@@ -417,7 +425,7 @@ class _AlarmPageState extends State<AlarmPage> {
 
 /// 鳥の姿。ドット絵があればそれ、無ければ `BirdMark`。
 ///
-/// 目覚ましの4種は4種とも絵がある。将来ここを増やしたときに、絵の無い種で
+/// 目覚ましに選べる鳥(`alarmBirds` の23種)は、どれも絵がある。将来ここを増やしたときに、絵の無い種で
 /// **Flutter のマスコットが出ないように**代役を通す(2026-08-15 の指摘)。
 class _BirdIcon extends StatelessWidget {
   final String birdId;

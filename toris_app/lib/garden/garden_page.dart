@@ -36,7 +36,9 @@ import '../alarm/alarm.dart' show Alarm;
 import 'planted_scene.dart';
 import 'popups.dart';
 import 'postcard.dart';
+import 'home_widget.dart';
 import 'ritual.dart';
+import 'ritual_door.dart';
 import 'transfer_sheet.dart';
 import 'tree_scene.dart';
 import 'tutorial_overlay.dart';
@@ -410,6 +412,9 @@ class _GardenPageState extends State<GardenPage>
     final g = _g;
     if (g == null) return;
     await g.save();
+    // ホームウィジェットは、内容が変わったときだけ渡る(`HomeWidget.sync`)。
+    // 保存と画面の更新を待たせない(ネイティブの返事を待たない)。
+    HomeWidget.sync(g).ignore();
     widget.onChanged?.call(g);
   }
 
@@ -863,6 +868,12 @@ class _GardenPageState extends State<GardenPage>
                   await _save();
                   if (mounted) setState(() {});
                 }),
+                const SizedBox(height: 12),
+                // 朝の目覚まし・夜の寝落ちへの、いつもそこにある入口(issue #55)。
+                RitualDoor(
+                    g: g,
+                    onOpenAlarm: widget.onOpenAlarm,
+                    onOpenRadio: widget.onOpenRadio),
                 const SizedBox(height: 20),
               ],
 

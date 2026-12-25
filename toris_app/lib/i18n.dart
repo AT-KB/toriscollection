@@ -86,6 +86,25 @@ class L10n {
     'Wake': '目覚まし',
     'Sounds': '音',
 
+    // ── 朝と夜の儀式の導線(issue #55) ──
+    'Mornings: wake to the callers from your garden. Set it once, or not at all.':
+        '朝は、庭に来てくれた鳥の声で。いちどセットしてもいいし、しなくてもかまいません。',
+    'Nights: fall asleep to your garden. It fades out softly when the time is up.':
+        '夜は、庭の声で。時間が来たら、静かに小さくなって止まります。',
+    '🌅 Mornings, with your visitors': '🌅 朝は、庭の来客の声で',
+    'Wake to the birds that came by. Whenever you like.':
+        '来てくれた鳥の声で、そっと起きられます。気が向いたときに。',
+    '🌙 Nights, with your garden': '🌙 夜は、庭の声で',
+    'Play the birds you met, with a soft sleep timer.':
+        '会えた鳥の声を、やさしい寝落ちタイマーつきで。',
+    '🌅 Wake to this bird': '🌅 この子の声で起きる',
+
+    // ── ホームウィジェット(home_widget.dart) ──
+    "Today's visitor": '今日の来客',
+    'Last to visit': 'さいごに来た子',
+    'Your garden': 'あなたの庭',
+    'Open to see who has come by.': '開くと、だれか来ているかもしれません。',
+
     // ── 目覚まし(alarm_page.dart) ──
     'Wake with the birds': '鳥の声で起きる',
     'Starts almost too quiet to hear, then grows.':
@@ -97,13 +116,13 @@ class L10n {
     'Stop the birds': '鳥を止める',
     'Your morning callers': '今朝きてくれた鳥',
     'Not set right now': 'いまはセットされていません',
-    'Notifications are turned off': '通知が切れています',
-    'You will not see a way to stop the alarm':
-        '鳴っているときに、止める方法が画面に出ません',
+    'Notifications are off (optional)': '通知はオフです(なくても使えます)',
+    'Without them, stop the alarm from this screen':
+        '通知がなくても、この画面から止められます',
     'Allow': '許可する',
-    'Exact timing is not allowed': '正確な時刻で鳴らす許可がありません',
-    'The alarm may drift from the time you set':
-        'セットした時刻から少しずれることがあります',
+    'Exact timing is off (optional)': '正確な時刻の許可はオフです(なくても使えます)',
+    'It still rings, maybe a little off the set time':
+        '鳴ります。セットした時刻から少しずれることがあります。',
     'Settings': '設定',
     'Permission needed for exact timing': '正確な時刻で鳴らすには許可が要ります',
     'Not now': 'いまはしない',
