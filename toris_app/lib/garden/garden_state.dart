@@ -18,6 +18,7 @@ import 'package:toris_core/toris_core.dart' as core;
 
 import '../credits.dart' show photoIds, recordingIds;
 import '../i18n.dart';
+import 'attachment.dart';
 import 'chibi.dart';
 import 'garden_scene.dart' show kSceneOfBiome, landBound;
 import 'first_bird.dart' show hearVoices;
@@ -110,6 +111,31 @@ class Garden {
 
   /// 最後に数えた日(yyyy-MM-dd)。1日1カウントのため。
   String? lastOpenDay;
+
+  /// **推し鳥**(issue #61)。図鑑に載っている鳥から1羽。**見せ方だけ**を変える —
+  /// 来訪の確率・到来の仕組みには効かない。いつでも変えられ、選ばなくても何も失わない。
+  /// 端末ローカル(セーブコードには入れない)。
+  String? favorite;
+
+  /// 庭の記録(来た日・そばに来てくれた日・見つけたつながり)。週の手紙と図鑑の「つながり」の元。
+  /// **起きたときに書くだけ**で、増える一方(減らさない)。端末ローカル。
+  GardenLog log = GardenLog();
+
+  /// 推しを選ぶ(null で外す)。図鑑に載っていない鳥は選べない。変えたら true。
+  bool setFavorite(String? birdId) {
+    if (birdId == null) {
+      final had = favorite != null;
+      favorite = null;
+      return had;
+    }
+    if (!canFavorite(this, birdId) || favorite == birdId) return false;
+    favorite = birdId;
+    return true;
+  }
+
+  /// 近くで会えた(儀式で手前の枝まで来た)ことを記録する。回数(`observed`)は呼び出し側が増やす。
+  void noteClose(String birdId, {DateTime? at}) =>
+      log.addClose(birdId, dayKeyOf(at ?? DateTime.now()));
 
   /// **鳥につけた名前**。種ごとに最大3羽(`core.nicknameSlots`)。
   ///
@@ -494,6 +520,12 @@ class Garden {
       visitingName.removeWhere((b, _) => !visiting.contains(b));
       lastArrivals = r.arrivals;
       lastDepartures = r.departures;
+      // 来てくれた記録(週の手紙の元)。core が決めた来訪だけ — 空の庭に置く1羽(`keepOneBird`)は
+      // 来訪ではないので書かない。
+      final dayStamp = dayKeyOf(now);
+      for (final b in r.arrivals) {
+        log.addVisit(b, dayStamp);
+      }
       // 撹乱で倒れた植物を反映する。庭は痩せるが、記録は減らさない。
       lastLostPlants = r.lostPlants;
       lastDisturbances = r.disturbances;
@@ -516,6 +548,8 @@ class Garden {
       keepOneBird();
       // 声が聞こえた(到来には効かない痕跡。来訪の乱数には触れないので、来訪の結果は変わらない)。
       lastHeard = hearVoices(this, lastTicks, Random());
+      // いま庭にいる鳥の、実際につながっているもの(食物網の辺)を記録する。
+      recordLinks(this, visiting, dayStamp);
     } else {
       lastHeard = [];
     }
@@ -875,6 +909,8 @@ class Garden {
   static const _staleKey = 'toris_stale_visits';
   static const _noticeKey = 'toris_new_bird_notice';
   static const _noticeOptKey = 'toris_new_bird_notice_on';
+  static const _favoriteKey = 'toris_favorite';
+  static const _logKey = 'toris_garden_log';
   static const _quizDayKey = 'toris_quiz_day';
   static const _quizPickKey = 'toris_quiz_pick';
   static const _quizCorrectKey = 'toris_quiz_correct';
@@ -969,6 +1005,13 @@ class Garden {
     final qp = quizPick;
     if (qp != null) await p.setString(_quizPickKey, qp);
     await p.setInt(_quizCorrectKey, quizCorrect);
+    final fav = favorite;
+    if (fav == null) {
+      await p.remove(_favoriteKey);
+    } else {
+      await p.setString(_favoriteKey, fav);
+    }
+    await p.setString(_logKey, log.toJsonString());
     final on = noticeOptIn;
     if (on == null) {
       await p.remove(_noticeOptKey);
@@ -993,6 +1036,8 @@ class Garden {
     quizDay = p.getString(_quizDayKey);
     quizPick = p.getString(_quizPickKey);
     quizCorrect = p.getInt(_quizCorrectKey) ?? 0;
+    favorite = p.getString(_favoriteKey);
+    log = GardenLog.fromJsonString(p.getString(_logKey));
     try {
       final raw = p.getString(_noticeKey);
       notice = raw == null
@@ -1070,6 +1115,8 @@ class Garden {
     final code = p.getString(_key);
     if (code == null) {
       settleFeeders();
+      // 推しは、図鑑に載っている鳥だけ(外れるだけ。何も失わない)。
+      if (favorite != null && !canFavorite(this, favorite!)) favorite = null;
       return;
     }
     final s = core.decodeSave(code);
@@ -1091,6 +1138,9 @@ class Garden {
     if (planted.isNotEmpty || discovered.isNotEmpty) {
       tutorialStep = core.kTutorialSteps;
     }
+    // 推しは、図鑑に載っている鳥だけ(読めない・載っていない記録は外すだけ。何も失わない)。
+    final fav = favorite;
+    if (fav != null && !canFavorite(this, fav)) favorite = null;
   }
 }
 

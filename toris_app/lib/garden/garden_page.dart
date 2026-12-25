@@ -25,6 +25,8 @@ import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
 import 'arrival_beats.dart';
+import 'attachment.dart';
+import 'week_letter_door.dart';
 import 'daily_bird_card.dart';
 import 'first_bird.dart';
 import 'silhouette.dart';
@@ -279,6 +281,7 @@ class _GardenPageState extends State<GardenPage>
       arrivals: arrivals,
       beat: beat,
       familiar: familiarLine(g, arrivals),
+      favorite: favoriteArrivalLine(g, g.lastArrivals),
       quietVisit: quiet,
       departures: <String>{
         for (final b in g.lastDepartures) g.labelFor(b),
@@ -602,6 +605,7 @@ class _GardenPageState extends State<GardenPage>
           final isFirst = !g.discovered.contains(b);
           g.metThisRitual.add(b);
           g.observed[b] = (g.observed[b] ?? 0) + 1;
+          g.noteClose(b); // 週の手紙の元(あった日だけ書く)
           // 近くで観察できた鳥は、当然「来た鳥」でもある。
           g.discovered.add(b);
           // 記録はここまで(会えた瞬間)。会えた板は、鳥が絵の上で手前の場所に
@@ -809,7 +813,9 @@ class _GardenPageState extends State<GardenPage>
                       // 聞こえるのは自然。図鑑にも慣れにも**数えない**。
                       ActionChip(
                         avatar: _birdAvatar(g, b),
-                        label: Text(g.labelFor(b)),
+                        label: Text(g.favorite == b
+                            ? '♥ ${g.labelFor(b)}'
+                            : g.labelFor(b)),
                         onPressed: () => _chirp(b),
                       ),
                   ],
@@ -874,6 +880,8 @@ class _GardenPageState extends State<GardenPage>
                     g: g,
                     onOpenAlarm: widget.onOpenAlarm,
                     onOpenRadio: widget.onOpenRadio),
+                // 先週の庭のお手紙(issue #61)。記録がある週だけ。赤い印・未読は無い。
+                WeekLetterDoor(g: g),
                 const SizedBox(height: 20),
               ],
 

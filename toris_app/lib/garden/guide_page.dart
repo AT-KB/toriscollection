@@ -25,6 +25,7 @@ import '../ui/open_link.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
 import 'silhouette.dart';
+import 'attachment.dart';
 import 'garden_state.dart';
 import 'popups.dart';
 import 'postcard.dart';
@@ -112,6 +113,17 @@ class _GuidePageState extends State<GuidePage> {
             onSelectionChanged: (s) => setState(() => _sort = s.first),
           ),
         ),
+        // 見つけたつながり(issue #61)。**数だけ**。全体の何%かは言わない・未達の表示は無い。
+        if (linkCount(g) > 0)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(linkTotalLine(linkCount(g)),
+                  key: const ValueKey('dex_link_total'),
+                  style: const TextStyle(fontSize: 12, color: kSub)),
+            ),
+          ),
         // 庭のなじみ(Lv と日数)は表に出さない(2026-11-17 シンプル化)。
         // 仕組みは `core.pacing` で効き続け、上がったときに庭で一言だけ伝える。
         Expanded(
@@ -194,6 +206,7 @@ class _Entry extends StatelessWidget {
     final home = <String>[
       for (final x in prof.home) nameOf(g.data.biomes[x], x, enKey: 'name_en'),
     ];
+    final foundLinks = discovered ? foundLinkNames(g, id) : const <String>[];
     final fears = [for (final f in core.predatorLabels(id, g.data.predators)) t(f)];
     // 属レベル(同属の近縁種の記録から採ったもの)は、**黙って種の事実にしない**。
     // Python 側は同じ場所で「(from records of close relatives)」と断っていたのに、
@@ -208,7 +221,7 @@ class _Entry extends StatelessWidget {
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 12),
         leading: Text(icon, style: const TextStyle(fontSize: 22)),
-        title: Text(title,
+        title: Text(g.favorite == id && discovered ? '♥ $title' : title,
             style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -312,7 +325,30 @@ class _Entry extends StatelessWidget {
                         _Row(t('Likes'), likes),
                         _Row(t('Home'), home),
                         _Row(t('Fears'), fears, note: fearsNote),
+                        // あなたの庭で実際に見つかったつながり(あれば)。無ければ何も出さない。
+                        if (foundLinks.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(linkBirdLine(foundLinks),
+                                key: ValueKey('dex_links_$id'),
+                                style: const TextStyle(
+                                    fontSize: 13, height: 1.45, color: kInk)),
+                          ),
                         _OutLinks(b),
+                        // 推し(issue #61)。いつでも変えられる。選ばなくても何も変わらない。
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton(
+                            key: ValueKey('dex_favorite_$id'),
+                            onPressed: () async {
+                              g.setFavorite(g.favorite == id ? null : id);
+                              await onChanged();
+                            },
+                            child: Text(g.favorite == id
+                                ? t('♥ Your favorite · tap to unset')
+                                : t('♡ Make it my favorite')),
+                          ),
+                        ),
                         // 近くで会えた鳥で、目覚ましに鳴らせる種なら、そっと入口を(押さなくてよい)。
                         if (observed &&
                             onOpenAlarm != null &&
