@@ -35,13 +35,14 @@ library;
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show ValueNotifier, setEquals;
+import 'package:flutter/foundation.dart' show ValueNotifier, mapEquals, setEquals;
 import 'package:flutter/material.dart';
 
 import '../ui/bird_mark.dart';
 import 'chibi.dart';
 import 'garden_scene.dart';
 import 'scene_layers.dart';
+import 'scene_life.dart';
 import 'scene_motion.dart';
 
 /// 来ている鳥。
@@ -168,6 +169,14 @@ class TreeScene extends StatefulWidget {
   /// **絵の選び方は時刻を見ない**(§6-1 の試験)。時刻に触れるのは色味の層だけ。
   final double Function()? hourClock;
 
+  /// 鳥のそぶり(呼吸・つつく・羽づくろい・見まわす・歌う・飛び立つ)を出すか(`scene_life.dart`)。
+  /// 既定は出す。動くのは [MotionGate] が「動いてよい」ときだけ。
+  final bool life;
+
+  /// いま声が鳴っていて、近くにいる鳥(「そっと見守る」のあいだ)。**鳴いている鳥だけ**、
+  /// 声に合わせて体をはずませる(同時に鳴くとき、動きもそろう)。
+  final Set<String> singing;
+
   const TreeScene({
     super.key,
     required this.birds,
@@ -179,6 +188,8 @@ class TreeScene extends StatefulWidget {
     this.watch,
     this.layers = SceneLayerFlags.dev,
     this.hourClock,
+    this.life = true,
+    this.singing = const {},
   });
 
   /// 試験用: 画面が始めた跳び(鳥ID・前の場所・後の場所)を書き足す先。null なら書かない。
@@ -224,6 +235,19 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   Timer? _parTimer;
   final Stopwatch _parClock = Stopwatch();
 
+  /// 鳥のそぶり(`scene_life.dart`)。時計は [MotionGate] が「動いてよい」ときだけ回す。
+  final _LifeNotifier _life = _LifeNotifier();
+  Timer? _lifeTimer;
+  /// そぶりの時計(秒)。刻みごとに 0.125 足す(試験で時間を進められる)。
+  double _lifeT = 0;
+  Map<String, LifePose> _poses = const {};
+
+  /// 驚いて飛び立った鳥の、飛び立った時刻(_lifeT の秒)。戻ったら外す。
+  final Map<String, double> _flushAt = {};
+
+  /// 試験用: そぶりで描き直した回数。
+  static int debugLifeRedraws = 0;
+
   /// 庭の絵が入っているスクロール(画面から外れたら止めるため)。
   ScrollPosition? _scroll;
 
@@ -263,6 +287,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       reduceMotion: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
     ));
     _syncParallax();
+    _syncLife();
     _precache();
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkOnScreen());
   }
@@ -270,6 +295,14 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   @override
   void didUpdateWidget(TreeScene old) {
     super.didUpdateWidget(old);
+    // 驚かされた(リス・タカ)。いる鳥は飛び立ち、数秒で戻る(罰ではない。記録は何も変わらない)。
+    if (old.scare == null && widget.scare != null && _lifeTimer != null) {
+      final t = _lifeT;
+      for (final b in widget.birds) {
+        _flushAt[b.id] = t;
+      }
+    }
+    _syncLife();
     final was = old.scene, now = widget.scene;
     if (was?.name == now?.name) return;
     final hops = _hops;
@@ -316,9 +349,58 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     }
   }
 
+  /// 鳥のそぶりの刻み。[MotionGate] が「動いてよい」ときだけ、約8回/秒。
+  /// 姿勢が変わった鳥がいたときだけ描き直す(多くの刻みで何も描き直さない)。
+  void _syncLife() {
+    final want = widget.life && _motion.gate.animate && widget.birds.isNotEmpty;
+    if (want && _lifeTimer == null) {
+      _lifeTimer =
+          Timer.periodic(const Duration(milliseconds: 125), (_) => _lifeTick());
+    } else if (!want && _lifeTimer != null) {
+      _lifeTimer!.cancel();
+      _lifeTimer = null;
+      _flushAt.clear();
+      if (_poses.isNotEmpty) {
+        _poses = const {}; // 止まったら元の位置(途中の形で凍らせない)
+        if (mounted) _life.bump();
+      }
+    }
+  }
+
+  void _lifeTick() {
+    if (!mounted) return;
+    _lifeT += 0.125;
+    final t = _lifeT;
+    final next = <String, LifePose>{};
+    for (final b in widget.birds) {
+      final params = lifeParamsFor(b.id, b.data);
+      final fl = _flushAt[b.id];
+      if (fl != null) {
+        final since = t - fl;
+        if (flushDone(since, params.flushSeconds)) {
+          _flushAt.remove(b.id);
+        } else {
+          final f = flushPose(since, params.flushSeconds);
+          next[b.id] = f.hidden ? _hiddenPose : f.pose;
+          continue;
+        }
+      }
+      next[b.id] =
+          lifePose(b.id, params, t, singing: widget.singing.contains(b.id));
+    }
+    if (mapEquals(next, _poses)) return;
+    _poses = next;
+    debugLifeRedraws++;
+    _life.bump();
+  }
+
+  /// 飛び立って見えない間の目印(この値のとき鳥は描かない)。
+  static const LifePose _hiddenPose = LifePose(dx: 9999);
+
   void _setGate(MotionGate g) {
     final redraw = _motion.updateGate(g);
     _syncParallax();
+    _syncLife();
     // 動けなくなった(裏・画面の外): 跳んでいる途中の鳥も、その場で行き先に置く(D7)。
     if (!_motion.gate.animate) _settleHops();
     _publish();
@@ -427,6 +509,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _scroll?.removeListener(_checkOnScreen);
     _parTimer?.cancel();
+    _lifeTimer?.cancel();
+    _life.dispose();
     _par.dispose();
     _motion.dispose();
     // 絵が無くなった。待っている側が、着くのを待ち続けないように。
@@ -606,8 +690,19 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
     // 鳥・リス・タカは、移る間だけ毎秒30回まで描き直す(絵は描き直さない)。
     return ListenableBuilder(
-      listenable: _motion,
+      listenable: Listenable.merge([_motion, _life]),
       builder: (context, _) {
+        // 横に着地した近くの鳥は向きをそろえる(**居る場所の近さ**だけを見る。関係は作らない)。
+        final aligned = alignedFlips({
+          for (final b in widget.birds)
+            if (hops.at[b.id] != null && perches[hops.at[b.id]!].g != null)
+              b.id: (
+                x: perches[hops.at[b.id]!].g!.x,
+                y: perches[hops.at[b.id]!].g!.y,
+                z: perches[hops.at[b.id]!].g!.z,
+                tier: perches[hops.at[b.id]!].tier,
+              )
+        }, _flip);
         final layers = <({double d, List<Widget> ws})>[];
         for (final a in animals) {
           final foot = _motion.shown(a.key)!;
@@ -646,6 +741,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           if (foot == null) continue;
           final p = _motion.progress(key);
           final moving = _motion.isMoving(key);
+          // そぶり(跳んでいる間は無し)。飛び立っている間は描かない。
+          final pose = moving ? LifePose.zero : (_poses[b.id] ?? LifePose.zero);
+          if (pose == _hiddenPose) continue;
           // 半分を過ぎたら行き先のドットの大きさ。
           final hopFrom = hops.from[b.id];
           final shownAt = (p < 0.5 && moving && hopFrom != null) ? hopFrom : at;
@@ -691,7 +789,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
             ));
           }
           // 空気の色は、絵の上でいま居る場所の段で(追いつく途中も、見えている場所どおり)。
-          ws.add(_bird(b, bx, dpr, scene, perch.tier));
+          ws.add(_bird(b, bx, dpr, scene, perch.tier,
+              pose: pose, flipBase: aligned[b.id] ?? (_flip[b.id] ?? false)));
           layers.add((d: perch.d, ws: ws));
         }
         // 遠い鳥から描く(手前の鳥が上に来る)。
@@ -705,7 +804,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   }
 
   /// 鳥1羽。[tier] は絵の上でいま居る場所の段(空気の色に使う)。
-  Widget _bird(PerchedBird b, BirdBox bx, double dpr, GardenSceneData scene, String tier) {
+  Widget _bird(PerchedBird b, BirdBox bx, double dpr, GardenSceneData scene, String tier,
+      {LifePose pose = LifePose.zero, bool flipBase = false}) {
     final dot = bx.dot / dpr;
     final size = b.dots ?? kChibiFallback;
     // 奥行きは空気の色で(半透明にしない。B10)。
@@ -729,8 +829,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
             ),
           );
     return Positioned(
-      left: bx.left / dpr,
-      top: bx.top / dpr,
+      // そぶりのずれは**ドットの整数倍**(格子から外れない)。
+      left: (bx.left + pose.dx * bx.dot) / dpr,
+      top: (bx.top + pose.dy * bx.dot) / dpr,
       child: GestureDetector(
         // 試験から1羽ずつ拾えるようにする(重なっていないことを見るため)
         key: ValueKey('perch_${b.id}'),
@@ -748,12 +849,22 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         }),
         child: Transform.flip(
           key: ValueKey('perch_flip_${b.id}'),
-          flipX: _flip[b.id] ?? false,
+          flipX: flipBase != pose.flip,
           child: art,
         ),
       ),
     );
   }
+}
+
+/// そぶりの描き直しを頼む(値は [_TreeSceneState._poses] にある)。
+class _LifeNotifier extends ChangeNotifier {
+  void bump() => notifyListeners();
+}
+
+/// 試験用: そぶりで描き直した回数。
+class TreeSceneLifeProbe {
+  static int get redraws => _TreeSceneState.debugLifeRedraws;
 }
 
 /// 足元の影。ぼかした暗い楕円(絵には描き込まない。設計 §4)。

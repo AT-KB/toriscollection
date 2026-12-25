@@ -74,6 +74,9 @@ Future<void> _pump(
   bool hasRaptor = false,
   String? scare,
   ChibiSize bound = kChibiFallback,
+  // 置き場所を見る試験は、鳥のそぶり(1ドットのずれ)を止めて測る。そぶりは scene_life_test.dart で見る。
+  bool life = false,
+  Set<String> singing = const {},
 }) async {
   if (dpr != null) {
     tester.view.devicePixelRatio = dpr;
@@ -98,6 +101,8 @@ Future<void> _pump(
                   hasSquirrel: hasSquirrel,
                   hasRaptor: hasRaptor,
                   scare: scare,
+                  life: life,
+                  singing: singing,
                 ),
               ),
             ),

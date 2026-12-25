@@ -118,14 +118,16 @@ class L10n {
     'Home': '好きな場所',
     'Fears': '苦手なもの',
     'Not yet in your garden.': 'まだ庭に来ていません。',
-    'Listen closely in the garden to see it up close.':
-        '庭で耳を澄ますと、近くで見られます。',
+    'Watch quietly in the garden, and it may come close.':
+        '庭でそっと見守ると、そばに来てくれることがあります。',
     '(from records of close relatives)': '(近縁のなかまの記録から)',
     '🖼️ See a real photo': '🖼️ 実物の画像を見る',
     '📖 Wikipedia (EN)': '📖 Wikipedia(英)',
 
     // ── 出会い・おかえり(popups.dart) ──
-    '🪶 You met a bird': '🪶 鳥に出会えました',
+    '🪶 It came close': '🪶 そばに来てくれました',
+    '🪶 Came close to you': '🪶 そばに来てくれた',
+    '🐦 Seen in your garden': '🐦 姿を見た',
     '🌿 Welcome back': '🌿 おかえりなさい',
     'Newly added to your guide': '図鑑に加わりました',
     'Close': 'とじる',
@@ -138,10 +140,10 @@ class L10n {
     'Add': '足す',
     'Feeder': '餌台',
     'No one yet.': 'まだ誰も来ていません。',
-    'Listen closely': '耳を澄ます',
+    'Watch quietly': 'そっと見守る',
     'Enough': 'おしまい',
-    "🌙 You've listened closely enough for today. When a new bird comes, you can go and meet it again.":
-        '🌙 きょうはもう十分に耳を澄ましました。新しい鳥が来たら、また会いに行けます。',
+    "🌙 You've watched quietly enough for today. When a new bird comes, you can go and see it again.":
+        '🌙 きょうはもう十分にそっと見守りました。新しい鳥が来たら、また会いに行けます。',
     'Your land': 'あなたの土地',
     'Planted': '植えたもの',
     'Nothing planted yet.': 'まだ何も植えていません。',
@@ -249,8 +251,8 @@ class L10n {
     // ── 2026-11-03 に見つけた取り残し ──
     'It kept its distance today.': 'きょうは、距離をとられました。',
     'They kept their distance today.': 'きょうは、距離をとられました。',
-    "Met again. Another mark in your guide's log.":
-        'また会えました。図鑑の記録がひとつ増えました。',
+    "It came right up to you. A special mark in your guide.":
+        'そばに来てくれました。図鑑に特別な記録が残りました。',
     "🎙 A new voice has joined the radio's cast. Come have a listen.":
         '🎙 ラジオに新しい声が加わりました。よかったら聴いてみてください。',
     'Allow "Alarms & reminders" in Android settings. '
@@ -295,8 +297,8 @@ class L10n {
         '数時間ごとに、だれかが立ち寄ります。明日の朝、鳥の声で起きてみませんか?',
     'Set a birdsong alarm': '鳥の声の目覚ましをセット',
     'Later': 'あとで',
-    '👂 Listen closely, and they may come right up to you.':
-        '👂 耳を澄ますと、近くまで来てくれます。',
+    '👂 Watch quietly, and they may come right up to you.':
+        '👂 そっと見守ると、そばまで来てくれることがあります。',
     '🌿 Your garden is settling in. Rare birds come a little more often now.':
         '🌿 庭がなじんできました。珍しい鳥が、少し来やすくなります。',
     '🌱 Plant something different, and different birds will come. '

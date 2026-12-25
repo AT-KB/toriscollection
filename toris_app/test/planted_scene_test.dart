@@ -489,7 +489,7 @@ void main() {
                 alignment: Alignment.topLeft,
                 child: SizedBox(
                     width: 411.43,
-                    child: TreeScene(scene: scene, birds: birds, bound: _small)),
+                    child: TreeScene(scene: scene, birds: birds, bound: _small, life: false)),
               ),
             ),
           ),
