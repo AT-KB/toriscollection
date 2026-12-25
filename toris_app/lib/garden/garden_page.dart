@@ -35,6 +35,7 @@ import 'new_bird_notifier.dart';
 import '../alarm/alarm.dart' show Alarm;
 import 'planted_scene.dart';
 import 'popups.dart';
+import 'postcard.dart';
 import 'ritual.dart';
 import 'transfer_sheet.dart';
 import 'tree_scene.dart';
@@ -836,6 +837,20 @@ class _GardenPageState extends State<GardenPage>
                       t("🌙 You've listened closely enough for today. "
                       'When a new bird comes, you can go and meet it again.'),
                       style: TextStyle(fontSize: 12, height: 1.4, color: kSub),
+                    ),
+                  ),
+                // 今日の庭ポストカード(issue #53)。共有は任意。静かな文字ボタン1つだけ。
+                // 引っ越しコードの共有アイコン(右上)とは別の絵・別の名前・別の場所。
+                if (!g.tutorialRunning && postcardBirds(g).isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: TextButton.icon(
+                      key: const ValueKey('postcard_entry'),
+                      onPressed: () => showPostcardSheet(context, g),
+                      icon: const Icon(Icons.photo_camera_outlined, size: 18),
+                      label: Text(L10n.lang.value == Lang.ja
+                          ? '今日の庭をポストカードに'
+                          : "Make today's garden a postcard"),
                     ),
                   ),
               ],

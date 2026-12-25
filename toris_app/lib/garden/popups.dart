@@ -28,6 +28,7 @@ import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import 'arrival_beats.dart';
 import 'garden_state.dart';
+import 'postcard.dart';
 import 'silhouette.dart';
 
 /// 出会えた鳥1件。
@@ -185,6 +186,17 @@ Future<void> showMetBirdPopup(
         ),
       ),
       actions: [
+        // 出会えた1羽は、ポストカードにできる(任意。閉じても何も失わない)。
+        if (met.length == 1)
+          TextButton.icon(
+            key: const ValueKey('met_postcard'),
+            onPressed: () {
+              Navigator.pop(ctx);
+              showPostcardSheet(context, g, birdId: met.single.id);
+            },
+            icon: const Icon(Icons.photo_camera_outlined, size: 18),
+            label: Text(L10n.lang.value == Lang.ja ? 'ポストカード' : 'Postcard'),
+          ),
         FilledButton(
             onPressed: () => Navigator.pop(ctx), child: Text(t('Close'))),
       ],

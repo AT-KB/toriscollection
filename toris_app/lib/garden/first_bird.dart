@@ -106,6 +106,7 @@ extension FirstBirdGarden on Garden {
     if (lastMetDay[pick] != today) {
       lastMetDay[pick] = today;
       birdDays[pick] = (birdDays[pick] ?? 0) + 1;
+      if (birdDays[pick] == 1) firstMetDay.putIfAbsent(pick, () => today);
     }
     return FirstBird(pick, viaPlant: via, viaInsect: viaInsect);
   }
