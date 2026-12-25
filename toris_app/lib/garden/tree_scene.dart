@@ -534,23 +534,31 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
               key: const ValueKey('scene_backdrop'),
               color: scene?.bg ?? const Color(0xFF7D836E)),
         ),
+        // 案B(試作・既定オフ): 背景(絵と植えた物)にだけ、彩度を落とし明度を詰める色の行列を掛け、
+        // 絵は小さく読み込んで引き伸ばす(静止の柔らかさ。毎コマのぼかしではない)。**鳥には掛けない**(下の鳥の層)。
         if (scene != null)
           Positioned.fill(
-            child: Image.asset(
-              scene.imageAsset,
-              key: const ValueKey('scene_image'),
-              fit: BoxFit.fill,
-              filterQuality: FilterQuality.medium,
-              gaplessPlayback: true,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-            ),
-          ),
-        // 植えた物の切り抜き(CEO 2026-12-13「植える植物わどこだ」)。遠いものから、絵と同じ
-        // 拡大縮小・位置合わせ(絵の画素 × 幅 / 絵の幅)で。鳥・リス・タカより下。
-        if (scene != null)
-          Positioned.fill(
-            child: _nearLayer(Stack(children: [
-              for (final p in scene.plants) _plantLayer(p, w / scene.w),
+            child: _backdrop(Stack(children: [
+              Positioned.fill(
+                child: Image.asset(
+                  scene.imageAsset,
+                  key: const ValueKey('scene_image'),
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.medium,
+                  gaplessPlayback: true,
+                  cacheWidth: widget.layers.watercolor
+                      ? (scene.w / kWatercolorSoft).round()
+                      : null,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+              // 植えた物の切り抜き(CEO 2026-12-13「植える植物わどこだ」)。遠いものから、絵と同じ
+              // 拡大縮小・位置合わせ(絵の画素 × 幅 / 絵の幅)で。鳥・リス・タカより下。
+              Positioned.fill(
+                child: _nearLayer(Stack(children: [
+                  for (final p in scene.plants) _plantLayer(p, w / scene.w),
+                ])),
+              ),
             ])),
           ),
       ];
@@ -571,6 +579,15 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       if (scene != null) {
         children.add(Positioned.fill(child: _nearLayer(_creatures(scene, w, dpr))));
       }
+      // 案B: 前景の葉(1層)。四隅と下の縁だけ。動かない1枚(鳥の止まれる場所には掛けない)。
+      if (scene != null && widget.layers.watercolor) {
+        children.add(const Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(
+                key: ValueKey('scene_leaves'), painter: _LeafPainter()),
+          ),
+        ));
+      }
       // 横は真ん中(タブレットで幅が 560 を超えるとき)。縦は絵の高さちょうど(広がらない)。
       return Align(
         alignment: Alignment.topCenter,
@@ -585,6 +602,16 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         ),
       );
     });
+  }
+
+  /// 案B(試作): 背景だけ一段引く。フラグがオフなら何もしない。
+  Widget _backdrop(Widget child) {
+    if (!widget.layers.watercolor) return child;
+    return ColorFiltered(
+      key: const ValueKey('scene_watercolor'),
+      colorFilter: ColorFilter.matrix(watercolorMatrix()),
+      child: child,
+    );
   }
 
   /// 視差(試作): 近いもの(植えた物・鳥)だけ、ゆっくり数pxずれる。フラグがオフなら何もしない。
@@ -911,4 +938,34 @@ class _TintPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TintPainter old) => old.color != color;
+}
+
+/// 案B: 前景の葉(1層)。濃い緑のかたまりを、1ドット(論理 4px)の格子にそろえて塗る。
+/// 動かない・ぼかさない。四隅と下の縁だけ([kForegroundLeaves])。
+class _LeafPainter extends CustomPainter {
+  const _LeafPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const cell = 4.0;
+    final paint = Paint()..color = const Color(0xFF2F4A2B).withValues(alpha: 0.78);
+    for (final l in kForegroundLeaves) {
+      final cx = l.cx * size.width, cy = l.cy * size.height;
+      final rx = l.rx * size.width, ry = l.ry * size.height;
+      for (var y = (cy - ry); y <= cy + ry; y += cell) {
+        final dy = (y + cell / 2 - cy) / ry;
+        if (dy.abs() > 1) continue;
+        final half = rx * sqrt(1 - dy * dy);
+        final x0 = ((cx - half) / cell).floor() * cell;
+        final x1 = ((cx + half) / cell).ceil() * cell;
+        canvas.drawRect(
+            Rect.fromLTRB(x0, (y / cell).floor() * cell, x1,
+                (y / cell).floor() * cell + cell),
+            paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_LeafPainter old) => false;
 }

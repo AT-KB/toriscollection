@@ -20,6 +20,7 @@ import '../credits.dart' show photoIds, recordingIds;
 import '../i18n.dart';
 import 'chibi.dart';
 import 'garden_scene.dart' show kSceneOfBiome, landBound;
+import 'first_bird.dart' show hearVoices;
 import 'planted_scene.dart' show PlantCatalog, assignPlantSpots;
 
 class GardenData {
@@ -81,6 +82,14 @@ class Garden {
 
   /// **来訪済みの鳥**。図鑑に名前が載る(絵はまだ出ない)。
   final Set<String> discovered = {};
+
+  /// **声が聞こえた鳥**(まだ姿は見ていない)。図鑑に「♪ 声が聞こえた」の痕跡が残り、
+  /// 姿を見た(=来た)ら外れて、カラーの登録になる。**来訪の確率・図鑑の登録には効かない**
+  /// (到来の仕組みは変えない。`first_bird.dart` の [GardenHeard])。端末ローカル。
+  final Set<String> heard = {};
+
+  /// 直近の `catchUp` で新しく声が聞こえた鳥(おかえりの板に一行だけ出す)。
+  List<String> lastHeard = [];
 
   /// **会った日数**(1日1カウントの累計)。節目でバッジが付く。
   final Map<String, int> birdDays = {};
@@ -497,7 +506,13 @@ class Garden {
         staleVisits = lastFirstTimers.isEmpty ? staleVisits + 1 : 0;
       }
       discovered.addAll(r.arrivals);
+      // 姿を見た鳥は、「声だけ」の痕跡から外れる(カラー登録に進む)。
+      heard.removeAll(r.arrivals);
       keepOneBird();
+      // 声が聞こえた(到来には効かない痕跡。来訪の乱数には触れないので、来訪の結果は変わらない)。
+      lastHeard = hearVoices(this, lastTicks, Random());
+    } else {
+      lastHeard = [];
     }
     // 会った日数は**鳥ごとに**1日1カウント。いま庭にいる鳥ぶんだけ増える。
     final today = '${now.year}-${now.month.toString().padLeft(2, '0')}-'
@@ -838,6 +853,7 @@ class Garden {
   static const _nicknamesKey = 'toris_nicknames';
   static const _visitingNameKey = 'toris_visiting_name';
   static const _hintsKey = 'toris_hints';
+  static const _heardKey = 'toris_heard';
   static const _plantedByLandKey = 'toris_planted_by_land';
   static const _plantSpotsKey = 'toris_plant_spots';
   static const _feedersByLandKey = 'toris_feeders_by_land';
@@ -922,6 +938,7 @@ class Garden {
     await p.setString(_nicknamesKey, jsonEncode(nicknames));
     await p.setString(_visitingNameKey, jsonEncode(visitingName));
     await p.setStringList(_hintsKey, shownHints.toList());
+    await p.setStringList(_heardKey, heard.toList());
     await p.setInt(_staleKey, staleVisits);
     await p.setString(_plantedByLandKey, jsonEncode(plantedByLand));
     await p.setString(_plantSpotsKey, jsonEncode(plantSpotsByLand));
@@ -953,6 +970,9 @@ class Garden {
     shownHints
       ..clear()
       ..addAll(p.getStringList(_hintsKey) ?? const []);
+    heard
+      ..clear()
+      ..addAll(p.getStringList(_heardKey) ?? const []);
     staleVisits = p.getInt(_staleKey) ?? 0;
     noticeOptIn = p.getBool(_noticeOptKey);
     quizDay = p.getString(_quizDayKey);

@@ -10,6 +10,7 @@ import 'dart:math' show pi, sin;
 import 'dart:ui' show Color;
 
 
+
 /// 試作のスイッチ。[dev] は `--dart-define` から(既定はすべてオフ)。
 class SceneLayerFlags {
   /// 鳥の接地: 足元の影の芯と、跳ぶ鳥の着地点の予告。
@@ -21,8 +22,15 @@ class SceneLayerFlags {
   /// わずかな視差: 近いもの(植えた物・鳥)が、ゆっくり数pxだけずれる。
   final bool parallax;
 
+  /// フィールド案B「水彩ボケ絵本庭」(issue #49): 背景だけ一段引く(彩度を落とす・明度を圧縮・
+  /// 静止の軽いぼかし)+ 前景の葉の遮蔽1層。**鳥には何も掛けない。**
+  final bool watercolor;
+
   const SceneLayerFlags(
-      {this.ground = false, this.timeTint = false, this.parallax = false});
+      {this.ground = false,
+      this.timeTint = false,
+      this.parallax = false,
+      this.watercolor = false});
 
   static const SceneLayerFlags off = SceneLayerFlags();
 
@@ -30,9 +38,10 @@ class SceneLayerFlags {
     ground: bool.fromEnvironment('SCENE_GROUND'),
     timeTint: bool.fromEnvironment('SCENE_TIME'),
     parallax: bool.fromEnvironment('SCENE_PARALLAX'),
+    watercolor: bool.fromEnvironment('SCENE_WATERCOLOR'),
   );
 
-  bool get any => ground || timeTint || parallax;
+  bool get any => ground || timeTint || parallax || watercolor;
 }
 
 /// 時刻(時。小数)→ 絵に重ねる色。昼は null(何も重ねない)。
@@ -86,3 +95,62 @@ double parallaxOffset(double seconds,
   return (v / step).roundToDouble() * step;
 }
 
+
+// ───────────── 案B「水彩ボケ絵本庭」(issue #49。既定オフ) ─────────────
+
+/// 背景の彩度の残し方(1 = そのまま)。一段だけ落とす。
+const double kWatercolorSat = 0.74;
+
+/// 背景の明度の圧縮(1 = そのまま)。真ん中の明るさに寄せる(暗い所は少し明るく、明るい所は少し暗く)。
+const double kWatercolorSqueeze = 0.84;
+
+/// 明度を寄せる先(0〜255)。真ん中(128)でなく**明るい紙の色**へ寄せる。128 だと背景が暗い鳥の色に
+/// 近づいて鳥が読みにくくなった(`tool/watercolor_check.py` で測った。文書 §4-3)。
+const double kWatercolorLift = 190;
+
+/// 背景を静止で柔らかくする縮み方。絵を 1/[kWatercolorSoft] の大きさで読み込み、引き伸ばして描く
+/// (**読み込むときの1回だけの処理**。毎コマ のぼかし=blur は使わない)。
+const int kWatercolorSoft = 3;
+
+/// 彩度を [sat]・明度の圧縮を [squeeze] にする色の行列(`ColorFilter.matrix` の 4×5)。
+/// 輝度の重みは Rec.601。**背景の絵と植えた物にだけ掛け、鳥には掛けない。**
+List<double> watercolorMatrix(
+    {double sat = kWatercolorSat, double squeeze = kWatercolorSqueeze}) {
+  const lr = 0.299, lg = 0.587, lb = 0.114;
+  final a = (1 - sat);
+  // 彩度: 色 = 輝度 + sat × (色 − 輝度)。続けて、明るさを [kWatercolorLift] のほうへ寄せる。
+  double m(double lum, bool diag) => squeeze * (a * lum + (diag ? sat : 0));
+  final off = (1 - squeeze) * kWatercolorLift;
+  return [
+    m(lr, true), m(lg, false), m(lb, false), 0, off,
+    m(lr, false), m(lg, true), m(lb, false), 0, off,
+    m(lr, false), m(lg, false), m(lb, true), 0, off,
+    0, 0, 0, 1, 0,
+  ];
+}
+
+/// 前景の葉の1かたまり。位置・大きさは絵の幅・高さに対する割合(0〜1)。
+class LeafBlob {
+  final double cx, cy, rx, ry;
+  const LeafBlob(this.cx, this.cy, this.rx, this.ry);
+}
+
+/// 前景の葉(1層)。**四隅と下の縁だけ**。鳥の止まれる場所には掛けない(試験 W4 が全部の場所で確かめる)。
+const List<LeafBlob> kForegroundLeaves = [
+  LeafBlob(0.00, 1.00, 0.10, 0.045),
+  LeafBlob(0.08, 1.00, 0.06, 0.020),
+  LeafBlob(1.00, 1.00, 0.10, 0.045),
+  LeafBlob(0.92, 1.00, 0.06, 0.020),
+  LeafBlob(0.00, 0.00, 0.12, 0.035),
+  LeafBlob(1.00, 0.00, 0.12, 0.035),
+];
+
+/// 葉が掛かる範囲に、点 ([fx],[fy]) = (横, 縦の割合) が入るか。
+bool inForegroundLeaves(double fx, double fy, {double margin = 0}) {
+  for (final l in kForegroundLeaves) {
+    final dx = (fx - l.cx) / (l.rx + margin);
+    final dy = (fy - l.cy) / (l.ry + margin);
+    if (dx * dx + dy * dy <= 1) return true;
+  }
+  return false;
+}

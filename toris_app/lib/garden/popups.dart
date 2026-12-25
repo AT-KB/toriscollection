@@ -58,7 +58,11 @@ class AwayReport {
     required this.lostPlants,
     this.disturbanceStories = const [],
     this.summary = '',
+    this.heard = 0,
   });
+
+  /// 留守のあいだに声が聞こえた鳥の数(名前は明かさない)。**この板を出すかには効かない**(出すときに一行だけ添える)。
+  final int heard;
 
   /// **何かあった時だけ出す。** 毎回は出さない(Python と同じ条件)。
   bool get worthShowing =>
@@ -330,6 +334,14 @@ Future<void> showWelcomeBackPopup(
                   ],
                 ),
               ),
+            // 声が聞こえた(まだ姿は見ていない)。名前は明かさず、図鑑に痕跡が残ったことだけ。
+            if (r.heard > 0)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                    t('♪ A voice you do not know came from nearby. A trace is kept in your guide.'),
+                    style: const TextStyle(fontSize: 13, height: 1.4, color: kSub)),
+              ),
             // 去った鳥は5件まで
             if (r.departures.isNotEmpty)
               Padding(
@@ -364,6 +376,51 @@ Future<void> showWelcomeBackPopup(
         FilledButton(
             onPressed: () => Navigator.pop(ctx),
             child: Text(t('View the garden'))),
+      ],
+    ),
+  );
+}
+
+/// ✨ 最初の1羽が、植えた直後にその場で来てくれた(issue #49)。
+/// 「なぜ来たか」は食物網の辺だけ(植物を食べる / 植物につく虫を食べる)。声は呼び出し側が鳴らす。
+Future<void> showFirstBirdPopup(BuildContext context, Garden g, String birdId,
+    {String? plant, bool viaInsect = false}) {
+  final ja = L10n.lang.value == Lang.ja;
+  final name = _name(g, birdId);
+  final why = plant == null
+      ? null
+      : (ja
+          ? (viaInsect
+              ? '$plantにつく虫を目当てに、来てくれました。'
+              : '$plantを食べに、来てくれました。')
+          : (viaInsect
+              ? 'It came for the insects on your $plant.'
+              : 'It came to eat your $plant.'));
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      key: const ValueKey('first_bird_popup'),
+      title: Text(ja ? '✨ $nameが来てくれた!' : '✨ $name came to visit!'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _momentPlate(g, birdId, 160),
+            const SizedBox(height: 10),
+            if (why != null)
+              Text(why,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 14, height: 1.45, color: kInk)),
+            const SizedBox(height: 6),
+            Text(t('Newly added to your guide'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 13, color: kSub)),
+          ],
+        ),
+      ),
+      actions: [
+        FilledButton(
+            onPressed: () => Navigator.pop(ctx), child: Text(t('View the garden'))),
       ],
     ),
   );

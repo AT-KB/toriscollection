@@ -23,6 +23,7 @@ import '../ui/bird_mark.dart';
 import '../ui/open_link.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
+import 'silhouette.dart';
 import 'garden_state.dart';
 import 'popups.dart';
 
@@ -154,7 +155,9 @@ class _Entry extends StatelessWidget {
     final stars = '★' * (1 + (rarity * 5).toInt());
     final days = g.birdDays[id] ?? 0;
 
-    final icon = observed ? '🪶' : (discovered ? '🐦' : '❓');
+    // 声だけ聞こえた鳥(姿はまだ): ♪ と影。名前は明かさない。
+    final heardOnly = !discovered && g.heard.contains(id);
+    final icon = observed ? '🪶' : (discovered ? '🐦' : (heardOnly ? '♪' : '❓'));
     final title = discovered ? nameOf(b, id) : '???';
     final hint = discovered ? null : _hint();
     // 本物の写真は、**近くで会った鳥だけ**(大きいドット絵が出るのと同じ時)。
@@ -221,8 +224,18 @@ class _Entry extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(t('Not yet in your garden.'),
-                              style: const TextStyle(color: kSub)),
+                          if (heardOnly)
+                            Row(children: [
+                              BirdChip(g, id, seen: false, size: 40),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                  child: Text(
+                                      t('♪ Heard its voice. Not seen yet.'),
+                                      style: const TextStyle(color: kInk))),
+                            ])
+                          else
+                            Text(t('Not yet in your garden.'),
+                                style: const TextStyle(color: kSub)),
                           if (hint != null) ...[
                             const SizedBox(height: 6),
                             Text(hint.line,

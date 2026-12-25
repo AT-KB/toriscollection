@@ -25,6 +25,8 @@ import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
 import 'daily_bird_card.dart';
+import 'first_bird.dart';
+import 'silhouette.dart';
 import 'garden_scene.dart';
 import 'garden_state.dart';
 import 'listening.dart';
@@ -258,6 +260,7 @@ class _GardenPageState extends State<GardenPage>
     // **一度に開くのは1つだけ。** 起動時は「おかえり」だけ(出会いは儀式のあと)。
     final report = AwayReport(
       hoursAway: hoursAway,
+      heard: g.lastHeard.length,
       arrivals: [
         for (final b in g.lastArrivals)
           MetBird(b, g.lastFirstTimers.contains(b)),
@@ -455,6 +458,8 @@ class _GardenPageState extends State<GardenPage>
                     _name(g.data.plants, p),
                     style: const TextStyle(fontSize: 16, color: kInk),
                   ),
+                  // 植える前に、つながる鳥が分かる(見たことのある鳥はカラー、まだは影)。
+                  subtitle: _birdPreview(g, p),
                   trailing: g.planted.contains(p)
                       ? const Icon(Icons.check_circle, color: kGreen)
                       : (g.planted.length >= g.maxPlants
@@ -476,7 +481,67 @@ class _GardenPageState extends State<GardenPage>
         ),
       ),
     );
+    // 植え終えた直後。初回だけ、つながる鳥を1羽その場で迎える。
+    await _afterPlanting(g);
   }
+
+  bool _noteNoLinkShown = false;
+
+  /// 植栽シートの1行: この植物を植えると来られる鳥(確率の高い順に最大5羽)。
+  /// つながる鳥が居ない植物は何も出さない(でっち上げない)。
+  Widget? _birdPreview(Garden g, String plantId) {
+    final ids = birdsForPlant(g, plantId);
+    if (ids.isEmpty) return null;
+    final shown = ids.take(5).toList();
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Wrap(
+        key: ValueKey('plant_preview_$plantId'),
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 4,
+        children: [
+          Text(t('May bring'),
+              style: const TextStyle(fontSize: 12, color: kSub)),
+          for (final b in shown)
+            BirdChip(g, b,
+                seen: g.discovered.contains(b) || (g.observed[b] ?? 0) > 0,
+                size: 26),
+          if (ids.length > shown.length)
+            Text('+${ids.length - shown.length}',
+                style: const TextStyle(fontSize: 12, color: kSub)),
+        ],
+      ),
+    );
+  }
+
+  /// 植え終えたあと。最初の1羽(初回だけ)を、声とともに迎える。
+  /// つながる鳥が居ない植え方なら、来させずに一言だけ案内する(責めない)。
+  Future<void> _afterPlanting(Garden g) async {
+    if (!mounted || !g.firstBirdDue) return;
+    final r = g.welcomeFirstBird(_rng);
+    final b = r.birdId;
+    if (b == null) {
+      if (!_noteNoLinkShown) {
+        _noteNoLinkShown = true;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(t('No birds in this garden come for these yet. '
+                'Try planting something else too.'))));
+      }
+      return;
+    }
+    await _save();
+    if (!mounted) return;
+    widget.onChanged?.call(g);
+    setState(() {});
+    if (!radioIsPlaying.value) {
+      // 声(4秒)。録音が無い・鳴らせない端末でも、板はそのまま出る。
+      playPreview(b, seconds: 4).ignore();
+    }
+    await showFirstBirdPopup(context, g, b,
+        plant: r.viaPlant == null ? null : _name(g.data.plants, r.viaPlant!),
+        viaInsect: r.viaInsect);
+  }
+
 
   Future<void> _listen() async {
     final g = _g;
