@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- updatePeriodMillis=0: OS による定期更新はしない(電池)。
+     描き換えるのは (1) アプリが来訪を反映したとき (2) 日付が変わったとき だけ。 -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:initialLayout="@layout/widget_today_guest"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ホームウィジェットの地。アプリの背景(kBg #F7FAF2)と同じ色のやわらかい角丸。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#F7FAF2" />
+    <corners android:radius="20dp" />
+</shape>

@@ -19,5 +19,10 @@ class MainActivity : FlutterActivity() {
         val radio = RadioChannel(this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, RadioChannel.CHANNEL)
             .setMethodCallHandler { call, result -> radio.handle(call, result) }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, TodayGuestWidget.CHANNEL)
+            .setMethodCallHandler { call, result ->
+                TodayGuestWidget.handle(applicationContext, call, result)
+            }
     }
 }

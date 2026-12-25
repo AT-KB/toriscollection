@@ -163,7 +163,15 @@ class _HomeShellState extends State<HomeShell> {
         ),
       ),
       IndexedStack(index: _guideSub, children: [
-        GuidePage(garden: _garden, switcher: guideSwitch),
+        GuidePage(
+          garden: _garden,
+          switcher: guideSwitch,
+          // 図鑑の「この子の声で起きる」から目覚ましへ(issue #55)。
+          onOpenAlarm: () => setState(() {
+            _index = _sounds;
+            _soundSub = 1;
+          }),
+        ),
         NetworkPage(garden: _garden, switcher: guideSwitch),
       ]),
       IndexedStack(index: _soundSub, children: [

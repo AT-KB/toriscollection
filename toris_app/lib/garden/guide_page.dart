@@ -1,6 +1,6 @@
 /// 図鑑。現行(Streamlit)の「📖 図鑑」に当たる。
 ///
-/// **全37種が折りたたみ(プルダウン)で並ぶ。** 開くと図鑑の1ページが出る。
+/// **全43種(`assets/data/birds.json`)が折りたたみ(プルダウン)で並ぶ。** 開くと図鑑の1ページが出る。
 /// 見出しの印は3段階で、儀式を経て近くで会うまで正体は分からない:
 ///   ❓ まだ来ていない  → 名前も「???」、中身も明かさない
 ///   🐦 来訪済み        → 名前と中身が出る。図版は**小さなアイコン**
@@ -17,6 +17,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:toris_core/toris_core.dart' as core;
 
+import '../alarm/alarm.dart' show alarmBirds;
 import '../credits.dart';
 import '../i18n.dart';
 import '../ui/bird_mark.dart';
@@ -38,7 +39,10 @@ class GuidePage extends StatefulWidget {
   final Garden? garden;
   /// 同じタブのもう1画面との切り替え(`PairSwitch`)。見出しの下に出す。
   final PreferredSizeWidget? switcher;
-  const GuidePage({super.key, this.garden, this.switcher});
+
+  /// 「この子の声で起きる」から目覚ましの画面へ(issue #55)。無ければリンクは出ない。
+  final VoidCallback? onOpenAlarm;
+  const GuidePage({super.key, this.garden, this.switcher, this.onOpenAlarm});
 
   @override
   State<GuidePage> createState() => _GuidePageState();
@@ -120,7 +124,7 @@ class _GuidePageState extends State<GuidePage> {
                 : _Entry(g, ids[i], () async {
                     setState(() {});
                     await g.save();
-                  }),
+                  }, onOpenAlarm: widget.onOpenAlarm),
           ),
         ),
       ]),
@@ -135,7 +139,10 @@ class _Entry extends StatelessWidget {
 
   /// 名前をつけたあと、図鑑を建て直して保存する。
   final Future<void> Function() onChanged;
-  const _Entry(this.g, this.id, this.onChanged);
+
+  /// 目覚ましの画面へ(issue #55)。
+  final VoidCallback? onOpenAlarm;
+  const _Entry(this.g, this.id, this.onChanged, {this.onOpenAlarm});
 
   String _name(Map<String, dynamic> m, String key) => nameOf(m[key], key);
 
@@ -306,6 +313,18 @@ class _Entry extends StatelessWidget {
                         _Row(t('Home'), home),
                         _Row(t('Fears'), fears, note: fearsNote),
                         _OutLinks(b),
+                        // 近くで会えた鳥で、目覚ましに鳴らせる種なら、そっと入口を(押さなくてよい)。
+                        if (observed &&
+                            onOpenAlarm != null &&
+                            alarmBirds.any((a) => a.key == id))
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton(
+                              key: const ValueKey('dex_wake_link'),
+                              onPressed: onOpenAlarm,
+                              child: Text(t('🌅 Wake to this bird')),
+                            ),
+                          ),
                         // 説明文は**種データに両方入っている**(`export_data.py` の
                         // FIELDS)。和文が欠けている種は英文に落とす。
                         if (b['description_en'] != null) ...[
