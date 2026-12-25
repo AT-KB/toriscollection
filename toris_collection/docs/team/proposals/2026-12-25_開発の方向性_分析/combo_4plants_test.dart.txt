@@ -1,0 +1,35 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:toris_app/garden/garden_state.dart';
+import 'package:toris_core/toris_core.dart' as core;
+
+Map<String, dynamic> _j(String n) =>
+    (jsonDecode(File('assets/data/$n.json').readAsStringSync()) as Map).cast<String, dynamic>();
+
+void main() {
+  final data = GardenData(_j('birds'), _j('plants'), _j('insects'), _j('biomes'), _j('season_offset'), _j('predators'));
+  test('4本の組合せ', () {
+    for (final land in ['kyoto', 'charlotte']) {
+      final pl = [for (final e in data.plants.entries) if ('${(e.value as Map)['biome']}'.contains(land)) e.key];
+      final birds = [for (final e in data.birds.entries) if (((e.value as Map)['biome_pref'] as List).contains(land)) e.key];
+      for (final month in [1, 7]) {
+        final counts = <int>[];
+        final sums = <double>[];
+        final raptors = (Garden(data, biomeId: land)..settleFeeders()).chain.raptors;
+        for (var a = 0; a < pl.length; a++) for (var b = a + 1; b < pl.length; b++) for (var c = b + 1; c < pl.length; c++) for (var d = c + 1; d < pl.length; d++) {
+          final web = core.buildFoodWeb(plantedPlants: [pl[a], pl[b], pl[c], pl[d]], biomeId: land, month: month,
+            plantsData: data.plants, insectsData: data.insects, birdsData: data.birds, biomes: data.biomes, seasonOffset: data.seasonOffset);
+          var n = 0; var s = 0.0;
+          for (final id in birds) {
+            final p = core.arrivalProbability(birdId: id, web: web, biomeId: land, birdsData: data.birds, raptors: raptors).probability;
+            if (p > 0) { n++; s += p; }
+          }
+          counts.add(n); sums.add(s);
+        }
+        counts.sort(); sums.sort();
+        print('[$land ${month}月] 鳥${birds.length}種 / 植物${pl.length} / 4本の組合せ${counts.length}通り: 来うる種 最小${counts.first} 中央${counts[counts.length~/2]} 最大${counts.last} | 確率の和 最小${sums.first.toStringAsFixed(2)} 中央${sums[sums.length~/2].toStringAsFixed(2)} 最大${sums.last.toStringAsFixed(2)}');
+      }
+    }
+  });
+}

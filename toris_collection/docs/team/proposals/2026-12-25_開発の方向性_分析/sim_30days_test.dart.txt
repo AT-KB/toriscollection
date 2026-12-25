@@ -1,0 +1,157 @@
+// 一時の分析(コミットしない)。30日・開き方の型・月・留守明けを数える。
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:toris_app/garden/garden_state.dart';
+import 'package:toris_core/toris_core.dart' as core;
+
+Map<String, dynamic> _j(String n) =>
+    (jsonDecode(File('assets/data/$n.json').readAsStringSync()) as Map)
+        .cast<String, dynamic>();
+
+class Res {
+  List<String> arr = [], dep = [], lost = [], firsts = [];
+  int ticks = 0;
+}
+
+Res sim(Garden g, DateTime now, Random rng) {
+  final res = Res();
+  final last = g.lastSeenAt;
+  final todayKey = '${now.year}-${now.month}-${now.day}';
+  if (g.lastOpenDay != todayKey) {
+    g.lastOpenDay = todayKey;
+    g.openDays += 1;
+  }
+  g.lastFirstTimers.clear();
+  if (last != null && g.planted.isNotEmpty) {
+    final r = core.evolveWhileAway(
+      plantedPlants: g.planted, biomeId: g.biomeId, month: now.month,
+      residents: g.visiting.toSet(), lastSeenAt: last, now: now, rng: rng,
+      plantsData: g.data.plants, insectsData: g.data.insects,
+      birdsData: g.data.birds, biomes: g.data.biomes,
+      seasonOffset: g.data.seasonOffset, placedFeatures: g.feeders,
+      arrivalBonusFn:
+          core.makeArrivalBonusFn(g.itemPlacement, g.biomeId, g.data.birds),
+      departureBonus: core.itemDepartureBonus(g.itemPlacement),
+      baffled: core.isBaffleActive(g.itemPlacement),
+      tickCountFn: core.pacedTickCount,
+      arrivalScaleFn: core.makeArrivalScaleFn(g.data.birds,
+          openDays: g.openDays, meets: g.observed),
+    );
+    res.ticks = r.ticks;
+    res.arr = r.arrivals;
+    res.dep = r.departures;
+    res.lost = r.lostPlants;
+    g.visiting..clear()..addAll(r.residents);
+    g.planted..clear()..addAll(r.plantedFinal);
+    res.firsts = [for (final b in r.arrivals) if (!g.discovered.contains(b)) b];
+    g.discovered.addAll(r.arrivals);
+    g.keepOneBird();
+  }
+  if (last == null) {
+    g.lastSeenAt = now;
+  } else if (res.ticks > 0) {
+    g.lastSeenAt = core.pacedLastSeen(last, now, res.ticks);
+  }
+  return res;
+}
+
+void listen(Garden g) {
+  if (g.visiting.isEmpty || !g.ritualCounts) return;
+  for (final b in g.visiting) {
+    g.observed[b] = (g.observed[b] ?? 0) + 1;
+    g.discovered.add(b);
+  }
+  g.ritualDoneFor = g.visiting.toSet();
+}
+
+void main() {
+  final data = GardenData(_j('birds'), _j('plants'), _j('insects'),
+      _j('biomes'), _j('season_offset'), _j('predators'));
+  List<String> plantsOf(String land) => [
+        for (final e in data.plants.entries)
+          if ('${(e.value as Map)['biome']}'.contains(land)) e.key
+      ];
+
+  // pattern: day -> list of hours
+  void run(String label, String land, int month, List<int> Function(int) hours,
+      int startPlants, int plantsByDay3, {int days = 30, int runs = 200}) {
+    final pl = plantsOf(land);
+    final cumAt = {7: 0.0, 14: 0.0, 30: 0.0};
+    var opens = 0, showOpens = 0, arrOpens = 0, lostOpens = 0, emptyOpens = 0, newOpens = 0;
+    var arrTotal = 0, visitSum = 0;
+    final gaps = <int>[]; // 新種が出ない連続日数の最大
+    final firstDayOf = <int>[]; // 名前解禁(3回)の日
+    var noNewAfter14 = 0;
+    for (var s = 0; s < runs; s++) {
+      final rng = Random(s);
+      final g = Garden(data, biomeId: land)..settleFeeders();
+      final sh = [...pl]..shuffle(rng);
+      var pi = 0;
+      for (var i = 0; i < startPlants; i++) { g.plant(sh[pi++]); }
+      var t = DateTime(2026, month, 5, 20);
+      sim(g, t, rng);
+      var lastNewDay = 0, maxGap = 0, named = 0;
+      var newAfter14 = 0;
+      for (var d = 1; d <= days; d++) {
+        if (d == 3) {
+          while (g.planted.length < plantsByDay3 && pi < sh.length) { g.plant(sh[pi++]); }
+        }
+        var newToday = 0;
+        for (final h in hours(d)) {
+          t = DateTime(2026, month, 5 + d, h);
+          final r = sim(g, t, rng);
+          opens++;
+          if (r.arr.isNotEmpty || r.dep.isNotEmpty || r.lost.isNotEmpty) showOpens++;
+          if (r.arr.isNotEmpty) arrOpens++;
+          if (r.lost.isNotEmpty) lostOpens++;
+          if (g.visiting.isEmpty) emptyOpens++;
+          if (r.firsts.isNotEmpty) newOpens++;
+          arrTotal += r.arr.length;
+          visitSum += g.visiting.length;
+          newToday += r.firsts.length;
+          listen(g);
+        }
+        if (newToday > 0) { maxGap = max(maxGap, d - lastNewDay - 1); lastNewDay = d; if (d > 14) newAfter14++; }
+        if (named == 0 && g.observed.values.any((v) => v >= 3)) { named = d; }
+        if (cumAt.containsKey(d)) cumAt[d] = cumAt[d]! + g.discovered.length;
+      }
+      maxGap = max(maxGap, days - lastNewDay);
+      gaps.add(maxGap);
+      firstDayOf.add(named == 0 ? 99 : named);
+      if (newAfter14 == 0) noNewAfter14++;
+    }
+    gaps.sort(); firstDayOf.sort();
+    String f(double x) => x.toStringAsFixed(1);
+    // ignore: avoid_print
+    print('[$label] 種(7/14/30日)=${f(cumAt[7]!/runs)}/${f(cumAt[14]!/runs)}/${f(cumAt[30]!/runs)}'
+        ' | 開いた回で: 何か起きた=${(100*showOpens/opens).round()}% 来た=${(100*arrOpens/opens).round()}%'
+        ' 新種=${(100*newOpens/opens).round()}% 倒れた=${(100*lostOpens/opens).toStringAsFixed(1)}% 空=${(100*emptyOpens/opens).round()}%'
+        ' 平均滞在=${f(visitSum/opens)}羽 | 新種ゼロが続いた最長日数 中央=${gaps[runs~/2]} 90%点=${gaps[(runs*0.9).floor()]}'
+        ' | 15日目以降に新種が1回も無い=${(100*noNewAfter14/runs).round()}%'
+        ' | 名前解禁(3回会う)中央日=${firstDayOf[runs~/2]}');
+  }
+
+  test('30日', () {
+    List<int> twice(int d) => [8, 21];
+    List<int> once(int d) => [21];
+    List<int> everyThird(int d) => d % 3 == 0 ? [20] : [];
+    List<int> weekend(int d) => (d % 7 == 6 || d % 7 == 0) ? [10] : [];
+    for (final land in ['kyoto', 'charlotte']) {
+      print('--- $land 11月開始 ---');
+      run('$land 朝晩2回/2→4本', land, 11, twice, 2, 4);
+      run('$land 夜1回/2→4本', land, 11, once, 2, 4);
+      run('$land 夜1回/1本のまま', land, 11, once, 1, 1);
+      run('$land 3日に1回/2→4本', land, 11, everyThird, 2, 4);
+      run('$land 週末だけ/2→4本', land, 11, weekend, 2, 4);
+    }
+    for (final land in ['kyoto', 'charlotte']) {
+      print('--- $land 月の違い(夜1回/2→4本) ---');
+      for (final m in [1, 4, 7, 10]) {
+        run('$land ${m}月開始', land, m, once, 2, 4, days: 30);
+      }
+    }
+  });
+}
