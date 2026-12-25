@@ -66,8 +66,9 @@ def test_counts_match_the_decision():
     grades = {}
     for ln in DOC["links"]:
         grades[ln["grade"]] = grades.get(ln["grade"], 0) + 1
-    assert len(DOC["links"]) == 85
-    assert grades == {"1": 24, "2": 27, "A": 34}, grades
+    # 2026-12-26: アメリカハナノキに4種(段階 2)を足した(85 → 89。案 §11、CEO 承認)
+    assert len(DOC["links"]) == 89
+    assert grades == {"1": 24, "2": 31, "A": 34}, grades
     assert sum(1 for ln in DOC["links"] if ln.get("from_grade") == "B") == 2
     assert len(DOC["removed"]) == 15
     assert sum(1 for r in DOC["removed"] if r["grade"] == "C") == 14

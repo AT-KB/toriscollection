@@ -335,7 +335,7 @@ BIRDS = {
     "northern_cardinal": {
         "name": "ショウジョウコウカンチョウ", "scientific": "Cardinalis cardinalis", "english": "Northern Cardinal",
         "color": "#c83020",
-        "eats_plants": ["dogwood", "redbud", "tulip_tree"],
+        "eats_plants": ["dogwood", "redbud", "tulip_tree", "red_maple"],
         "eats_insects": ["tent_caterpillar"],
         "temp_fit": (-5, 30), "biome_pref": ["charlotte"],
         "rarity": 0.3,
@@ -427,7 +427,7 @@ BIRDS = {
     "american_goldfinch": {
         "name": "オウゴンヒワ", "scientific": "Spinus tristis", "english": "American Goldfinch",
         "color": "#f0d040",
-        "eats_plants": ["sunflower", "redbud"],
+        "eats_plants": ["sunflower", "redbud", "red_maple"],
         "eats_insects": [],
         "temp_fit": (-5, 28), "biome_pref": ["charlotte"],
         "rarity": 0.5,
@@ -470,7 +470,7 @@ BIRDS = {
     "red_bellied_woodpecker": {
         "name": "ズアカアメリカコゲラ", "scientific": "Melanerpes carolinus", "english": "Red-bellied Woodpecker",
         "color": "#c04a3a",
-        "eats_plants": ["white_oak", "sunflower"],
+        "eats_plants": ["white_oak", "sunflower", "red_maple"],
         "eats_insects": ["katydid", "carpenter_bee", "june_beetle"],
         "temp_fit": (-6, 32), "biome_pref": ["charlotte"],
         "rarity": 0.45,
@@ -502,7 +502,7 @@ BIRDS = {
     "cedar_waxwing": {
         "name": "ヒメレンジャク", "scientific": "Bombycilla cedrorum", "english": "Cedar Waxwing",
         "color": "#b9a06a",
-        "eats_plants": ["red_cedar", "service_berry", "dogwood", "beautyberry"],
+        "eats_plants": ["red_cedar", "service_berry", "dogwood", "beautyberry", "red_maple"],
         "eats_insects": [],
         "temp_fit": (-8, 28), "biome_pref": ["charlotte"],
         "rarity": 0.6,

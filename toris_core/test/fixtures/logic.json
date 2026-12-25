@@ -1892,7 +1892,7 @@
    "b": "blue_jay",
    "co": 0.45,
    "clim": 1.0,
-   "diet": 0.25
+   "diet": 0.2
   },
   {
    "a": "american_goldfinch",
@@ -1906,7 +1906,7 @@
    "b": "carolina_chickadee",
    "co": 0.390789473684,
    "clim": 0.868421052632,
-   "diet": 0.25
+   "diet": 0.2
   },
   {
    "a": "american_goldfinch",
@@ -1920,7 +1920,7 @@
    "b": "cedar_waxwing",
    "co": 0.916666666667,
    "clim": 0.916666666667,
-   "diet": 0.0
+   "diet": 0.142857142857
   },
   {
    "a": "american_goldfinch",
@@ -1976,7 +1976,7 @@
    "b": "house_finch",
    "co": 0.820512820513,
    "clim": 0.820512820513,
-   "diet": 0.25
+   "diet": 0.2
   },
   {
    "a": "american_goldfinch",
@@ -2067,7 +2067,7 @@
    "b": "northern_cardinal",
    "co": 0.424285714286,
    "clim": 0.942857142857,
-   "diet": 0.2
+   "diet": 0.333333333333
   },
   {
    "a": "american_goldfinch",
@@ -2081,14 +2081,14 @@
    "b": "red_bellied_woodpecker",
    "co": 0.390789473684,
    "clim": 0.868421052632,
-   "diet": 0.166666666667
+   "diet": 0.285714285714
   },
   {
    "a": "american_goldfinch",
    "b": "ruby_throated_hummingbird",
    "co": 0.484848484848,
    "clim": 0.484848484848,
-   "diet": 0.25
+   "diet": 0.2
   },
   {
    "a": "american_goldfinch",
@@ -2116,7 +2116,7 @@
    "b": "song_sparrow",
    "co": 0.390789473684,
    "clim": 0.868421052632,
-   "diet": 0.333333333333
+   "diet": 0.25
   },
   {
    "a": "american_goldfinch",
@@ -2137,7 +2137,7 @@
    "b": "tufted_titmouse",
    "co": 0.45,
    "clim": 1.0,
-   "diet": 0.2
+   "diet": 0.166666666667
   },
   {
    "a": "american_goldfinch",
@@ -2207,7 +2207,7 @@
    "b": "cedar_waxwing",
    "co": 0.4125,
    "clim": 0.916666666667,
-   "diet": 0.285714285714
+   "diet": 0.25
   },
   {
    "a": "american_robin",
@@ -2354,7 +2354,7 @@
    "b": "northern_cardinal",
    "co": 0.942857142857,
    "clim": 0.942857142857,
-   "diet": 0.285714285714
+   "diet": 0.25
   },
   {
    "a": "american_robin",
@@ -2368,7 +2368,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.868421052632,
    "clim": 0.868421052632,
-   "diet": 0.111111111111
+   "diet": 0.1
   },
   {
    "a": "american_robin",
@@ -3173,7 +3173,7 @@
    "b": "northern_cardinal",
    "co": 0.942857142857,
    "clim": 0.942857142857,
-   "diet": 0.166666666667
+   "diet": 0.142857142857
   },
   {
    "a": "blue_jay",
@@ -3187,7 +3187,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.868421052632,
    "clim": 0.868421052632,
-   "diet": 0.333333333333
+   "diet": 0.285714285714
   },
   {
    "a": "blue_jay",
@@ -3285,7 +3285,7 @@
    "b": "cedar_waxwing",
    "co": 0.351219512195,
    "clim": 0.780487804878,
-   "diet": 0.285714285714
+   "diet": 0.25
   },
   {
    "a": "brown_thrasher",
@@ -3446,7 +3446,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.923076923077,
    "clim": 0.923076923077,
-   "diet": 0.25
+   "diet": 0.222222222222
   },
   {
    "a": "brown_thrasher",
@@ -3684,7 +3684,7 @@
    "b": "northern_cardinal",
    "co": 0.921052631579,
    "clim": 0.921052631579,
-   "diet": 0.166666666667
+   "diet": 0.142857142857
   },
   {
    "a": "carolina_chickadee",
@@ -3698,7 +3698,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.9,
    "clim": 0.9,
-   "diet": 0.333333333333
+   "diet": 0.285714285714
   },
   {
    "a": "carolina_chickadee",
@@ -3929,7 +3929,7 @@
    "b": "northern_cardinal",
    "co": 0.385714285714,
    "clim": 0.857142857143,
-   "diet": 0.166666666667
+   "diet": 0.142857142857
   },
   {
    "a": "carolina_wren",
@@ -3943,7 +3943,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.355263157895,
    "clim": 0.789473684211,
-   "diet": 0.142857142857
+   "diet": 0.125
   },
   {
    "a": "carolina_wren",
@@ -4034,7 +4034,7 @@
    "b": "eastern_bluebird",
    "co": 0.35,
    "clim": 0.777777777778,
-   "diet": 0.142857142857
+   "diet": 0.125
   },
   {
    "a": "cedar_waxwing",
@@ -4076,7 +4076,7 @@
    "b": "house_finch",
    "co": 0.761904761905,
    "clim": 0.761904761905,
-   "diet": 0.4
+   "diet": 0.333333333333
   },
   {
    "a": "cedar_waxwing",
@@ -4167,7 +4167,7 @@
    "b": "northern_cardinal",
    "co": 0.390789473684,
    "clim": 0.868421052632,
-   "diet": 0.142857142857
+   "diet": 0.25
   },
   {
    "a": "cedar_waxwing",
@@ -4181,7 +4181,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.3825,
    "clim": 0.85,
-   "diet": 0.0
+   "diet": 0.1
   },
   {
    "a": "cedar_waxwing",
@@ -4398,7 +4398,7 @@
    "b": "northern_cardinal",
    "co": 0.390789473684,
    "clim": 0.868421052632,
-   "diet": 0.166666666667
+   "diet": 0.142857142857
   },
   {
    "a": "downy_woodpecker",
@@ -4412,7 +4412,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.3825,
    "clim": 0.85,
-   "diet": 0.333333333333
+   "diet": 0.285714285714
   },
   {
    "a": "downy_woodpecker",
@@ -4622,7 +4622,7 @@
    "b": "northern_cardinal",
    "co": 0.8,
    "clim": 0.8,
-   "diet": 0.333333333333
+   "diet": 0.285714285714
   },
   {
    "a": "eastern_bluebird",
@@ -4636,7 +4636,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.736842105263,
    "clim": 0.736842105263,
-   "diet": 0.125
+   "diet": 0.111111111111
   },
   {
    "a": "eastern_bluebird",
@@ -5833,7 +5833,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.405,
    "clim": 0.9,
-   "diet": 0.142857142857
+   "diet": 0.125
   },
   {
    "a": "house_finch",
@@ -7562,14 +7562,14 @@
    "b": "red_bellied_woodpecker",
    "co": 0.921052631579,
    "clim": 0.921052631579,
-   "diet": 0.0
+   "diet": 0.1
   },
   {
    "a": "northern_cardinal",
    "b": "ruby_throated_hummingbird",
    "co": 0.205714285714,
    "clim": 0.457142857143,
-   "diet": 0.4
+   "diet": 0.333333333333
   },
   {
    "a": "northern_cardinal",
@@ -7618,7 +7618,7 @@
    "b": "tufted_titmouse",
    "co": 0.942857142857,
    "clim": 0.942857142857,
-   "diet": 0.333333333333
+   "diet": 0.285714285714
   },
   {
    "a": "northern_cardinal",
@@ -7646,7 +7646,7 @@
    "b": "red_bellied_woodpecker",
    "co": 0.367105263158,
    "clim": 0.815789473684,
-   "diet": 0.4
+   "diet": 0.333333333333
   },
   {
    "a": "pileated_woodpecker",
@@ -7758,7 +7758,7 @@
    "b": "song_sparrow",
    "co": 0.9,
    "clim": 0.9,
-   "diet": 0.166666666667
+   "diet": 0.142857142857
   },
   {
    "a": "red_bellied_woodpecker",
@@ -7779,7 +7779,7 @@
    "b": "tufted_titmouse",
    "co": 0.868421052632,
    "clim": 0.868421052632,
-   "diet": 0.285714285714
+   "diet": 0.25
   },
   {
    "a": "red_bellied_woodpecker",
@@ -40285,7 +40285,8 @@
     "eats_plants": [
      "dogwood",
      "redbud",
-     "tulip_tree"
+     "tulip_tree",
+     "red_maple"
     ],
     "biome_pref": [
      "charlotte"
@@ -40361,7 +40362,8 @@
    "american_goldfinch": {
     "eats_plants": [
      "sunflower",
-     "redbud"
+     "redbud",
+     "red_maple"
     ],
     "biome_pref": [
      "charlotte"
@@ -40394,7 +40396,8 @@
    "red_bellied_woodpecker": {
     "eats_plants": [
      "white_oak",
-     "sunflower"
+     "sunflower",
+     "red_maple"
     ],
     "biome_pref": [
      "charlotte"
@@ -40423,7 +40426,8 @@
      "red_cedar",
      "service_berry",
      "dogwood",
-     "beautyberry"
+     "beautyberry",
+     "red_maple"
     ],
     "biome_pref": [
      "charlotte"
@@ -48263,6 +48267,11 @@
        "redbud",
        "direct",
        null
+      ],
+      [
+       "red_maple",
+       "direct",
+       null
       ]
      ]
     },
@@ -48422,6 +48431,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -48612,8 +48626,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -48648,6 +48662,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -48656,11 +48675,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -48794,6 +48808,11 @@
        "redbud",
        "direct",
        null
+      ],
+      [
+       "red_maple",
+       "direct",
+       null
       ]
      ]
     },
@@ -48953,6 +48972,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -49143,8 +49167,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -49179,6 +49203,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -49187,11 +49216,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -49325,6 +49349,11 @@
        "redbud",
        "direct",
        null
+      ],
+      [
+       "red_maple",
+       "direct",
+       null
       ]
      ]
     },
@@ -49484,6 +49513,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -49674,8 +49708,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -49710,6 +49744,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -49718,11 +49757,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -49856,6 +49890,11 @@
        "redbud",
        "direct",
        null
+      ],
+      [
+       "red_maple",
+       "direct",
+       null
       ]
      ]
     },
@@ -50015,6 +50054,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -50205,8 +50249,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -50241,6 +50285,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -50249,11 +50298,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -50393,6 +50437,11 @@
        "redbud",
        "direct",
        null
+      ],
+      [
+       "red_maple",
+       "direct",
+       null
       ]
      ]
     },
@@ -50552,6 +50601,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -50742,8 +50796,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -50778,6 +50832,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -50786,11 +50845,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -50928,6 +50982,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -51089,6 +51148,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -51279,8 +51343,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -51315,6 +51379,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -51323,11 +51392,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -51465,6 +51529,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -51626,6 +51695,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -51816,8 +51890,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -51852,6 +51926,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -51860,11 +51939,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -52002,6 +52076,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -52163,6 +52242,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -52353,8 +52437,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -52389,6 +52473,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -52397,11 +52486,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -52540,6 +52624,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -52701,6 +52790,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -52891,8 +52985,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -52927,6 +53021,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -52935,11 +53034,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -53078,6 +53172,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -53239,6 +53338,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -53429,8 +53533,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -53465,6 +53569,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -53473,11 +53582,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -53616,6 +53720,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -53777,6 +53886,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -53967,8 +54081,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -54003,6 +54117,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -54011,11 +54130,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -54154,6 +54268,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -54315,6 +54434,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -54505,8 +54629,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -54541,6 +54665,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -54549,11 +54678,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -54694,6 +54818,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -54855,6 +54984,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -55045,8 +55179,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -55081,6 +55215,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -55089,11 +55228,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -55234,6 +55368,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -55395,6 +55534,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -55585,8 +55729,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -55621,6 +55765,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -55629,11 +55778,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -55774,6 +55918,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -55935,6 +56084,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -56125,8 +56279,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -56161,6 +56315,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -56169,11 +56328,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -56314,6 +56468,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -56475,6 +56634,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -56665,8 +56829,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -56701,6 +56865,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -56709,11 +56878,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -56852,6 +57016,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -57013,6 +57182,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -57203,8 +57377,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -57239,6 +57413,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -57247,11 +57426,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -57390,6 +57564,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -57551,6 +57730,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -57741,8 +57925,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -57777,6 +57961,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -57785,11 +57974,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -57928,6 +58112,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -58089,6 +58278,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -58279,8 +58473,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -58315,6 +58509,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -58323,11 +58522,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -58466,6 +58660,11 @@
       ],
       [
        "redbud",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -58627,6 +58826,11 @@
       ],
       [
        "beautyberry",
+       "direct",
+       null
+      ],
+      [
+       "red_maple",
        "direct",
        null
       ]
@@ -58817,8 +59021,8 @@
       ],
       [
        "red_maple",
-       "indirect",
-       "tent_caterpillar"
+       "direct",
+       null
       ]
      ]
     },
@@ -58853,6 +59057,11 @@
        null
       ],
       [
+       "red_maple",
+       "direct",
+       null
+      ],
+      [
        "tulip_tree",
        "indirect",
        "katydid"
@@ -58861,11 +59070,6 @@
        "redbud",
        "indirect",
        "carpenter_bee"
-      ],
-      [
-       "red_maple",
-       "indirect",
-       "june_beetle"
       ]
      ]
     },
@@ -70616,6 +70820,10 @@
     [
      "plant",
      "redbud"
+    ],
+    [
+     "plant",
+     "red_maple"
     ]
    ],
    "home": [
@@ -70860,6 +71068,10 @@
     [
      "plant",
      "beautyberry"
+    ],
+    [
+     "plant",
+     "red_maple"
     ]
    ],
    "home": [
@@ -71480,6 +71692,10 @@
      "tulip_tree"
     ],
     [
+     "plant",
+     "red_maple"
+    ],
+    [
      "insect",
      "tent_caterpillar"
     ]
@@ -71530,6 +71746,10 @@
     [
      "plant",
      "sunflower"
+    ],
+    [
+     "plant",
+     "red_maple"
     ],
     [
      "insect",

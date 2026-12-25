@@ -4622,6 +4622,239 @@
     }
    ],
    "checked": "2026-11-30"
+  },
+  {
+   "bird": "northern_cardinal",
+   "plant": "red_maple",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer",
+     "n": 2,
+     "citations": {
+      "McAtee, W. L. 1908. Food habits of the grosbeaks. U.S. Depar": 1,
+      "Jordon Tourville (Expert)": 1
+     },
+     "parts": {
+      "flower": 1,
+      "null": 1
+     },
+     "localities": [
+      "North America",
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs1385+agg523)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "研究のデータ: AvianDietDB、Hale2024(元の出典: Jordon Tourville (Expert)/McAtee, W. L. 1908. Food habits of the grosbeaks. U.S. Depar) / 強さ: 中(独立した出典が3つ。AvianDietDB=McAtee 1908・Hale2024・iNaturalist)。案 §11.2・§11.6。段階 2(属 Acer まで一致の「食べる」。種 Acer rubrum の記録は無い)。 / McAtee 1908 の元の記録の部位は flower(花)。部位は null にして、元の値をここに書く(案 §6 の9)"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer saccharum",
+     "n": 1,
+     "citations": {
+      "Billerman, S. M., Keeney, B., K., Rodewald, P. G., Schulenbe": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs1385+agg523)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "研究のデータ: Hale2024(元の出典: Billerman, S. M., Keeney, B., K., Rodewald, P. G., Schulenbe)"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer negundo",
+     "n": 2,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 2
+     },
+     "parts": {
+      "null": 2
+     },
+     "localities": [
+      "43.6728084173,-79.5122611525",
+      "43.6527798758,-79.4981689773"
+     ],
+     "whole": false,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs1385+agg523)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "whole の補足(段階の根拠にしない)。iNaturalist: 2022-09-01 obs 139511538、2023-11-03 obs 190936791"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "bird": "american_goldfinch",
+   "plant": "red_maple",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer saccharum",
+     "n": 1,
+     "citations": {
+      "Billerman, S. M., Keeney, B., K., Rodewald, P. G., Schulenbe": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs1166+agg313)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "研究のデータ: Hale2024(元の出典: Billerman, S. M., Keeney, B., K., Rodewald, P. G., Schulenbe) / 強さ: 中(Hale2024 の Acer saccharum と、別々の iNaturalist 観察2件)。案 §11.2・§11.6。段階 2(属 Acer まで。種 Acer rubrum の記録は無い)。"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer negundo",
+     "n": 1,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "43.590015659,-79.5124306223"
+     ],
+     "whole": false,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs1166+agg313)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "whole の補足(段階の根拠にしない)。iNaturalist: 2022-12-29 obs 145501500"
+    },
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer saccharinum",
+     "n": 1,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "43.6385441776,-79.3230769733"
+     ],
+     "whole": false,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs1166+agg313)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "whole の補足(段階の根拠にしない)。iNaturalist: 2022-10-21 obs 141957006"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "bird": "cedar_waxwing",
+   "plant": "red_maple",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer",
+     "n": 1,
+     "citations": {
+      "Billerman, S. M., Keeney, B., K., Rodewald, P. G., Schulenbe": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs1329+agg384)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "研究のデータ: Hale2024(元の出典: Billerman, S. M., Keeney, B., K., Rodewald, P. G., Schulenbe) / 強さ: 中(Hale2024 の Acer。研究のデータで属まで一致)。案 §11.2・§11.6。種 Acer rubrum の iNaturalist 1観察(ジョージア州)は弱で、段階の根拠にしない。"
+    },
+    {
+     "kind": "globi",
+     "level": "species",
+     "interaction": "eats",
+     "target": "Acer rubrum",
+     "n": 1,
+     "citations": {
+      "http://iNaturalist.org is a place where you can record what ": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "33.9429544519,-83.3756243437"
+     ],
+     "whole": false,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs1329+agg384)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "whole の補足(段階の根拠にしない)。iNaturalist: 2024-03-06 obs 201509782 / 種まで一致だが1観察だけなので、弱。段階の根拠にしない"
+    }
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "bird": "red_bellied_woodpecker",
+   "plant": "red_maple",
+   "grade": "2",
+   "relation": "eats",
+   "part": null,
+   "sources": [
+    {
+     "kind": "globi",
+     "level": "genus",
+     "interaction": "eats",
+     "target": "Acer saccharum",
+     "n": 1,
+     "citations": {
+      "Billerman, S. M., Keeney, B., K., Rodewald, P. G., Schulenbe": 1
+     },
+     "parts": {
+      "null": 1
+     },
+     "localities": [
+      "null"
+     ],
+     "whole": true,
+     "retrieval": "全件の写し(interactions.tsv.gz、2026-12-24 版)から手元で照合(obs765+agg226)",
+     "snapshot": "docs/team/audit/2026-12-14_食べる鳥のいない植物4種/classified.json",
+     "checked": "2026-12-26",
+     "note": "研究のデータ: Hale2024(元の出典: Billerman, S. M., Keeney, B., K., Rodewald, P. G., Schulenbe) / 強さ: 中だが、研究のデータ1件(Hale2024 の Acer saccharum)だけで、4組でいちばん薄い。案 §11.2・§11.6。ほかに1地点(44.2542491,-73.1240077)の「花を訪れる」34件があるが、§6 の4どおり数えない。"
+    }
+   ],
+   "checked": "2026-12-26"
   }
  ],
  "removed": [
