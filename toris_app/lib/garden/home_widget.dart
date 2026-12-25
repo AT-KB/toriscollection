@@ -29,6 +29,14 @@ class TodayGuest {
 /// 今日の来客を選ぶ。図鑑に載っている鳥のうち、今回来た鳥(最後に来た順の最後)→
 /// いま庭にいる鳥(最後)の順。どちらも無ければ null。
 String? pickTodayGuest(Garden g) {
+  // 推し(issue #61)が今回来た・いま庭にいるなら、その子を。来訪の中身は変えない(見せる子を選ぶだけ)。
+  final fav = g.favorite;
+  if (fav != null &&
+      g.discovered.contains(fav) &&
+      g.data.birds.containsKey(fav) &&
+      (g.lastArrivals.contains(fav) || g.visiting.contains(fav))) {
+    return fav;
+  }
   for (final list in [g.lastArrivals, g.visiting]) {
     for (final id in list.reversed) {
       if (g.discovered.contains(id) && g.data.birds.containsKey(id)) return id;
@@ -55,6 +63,7 @@ class HomeWidget {
   /// 内容が変わったときだけネイティブに渡す。ウィジェットが無い端末・テストでは何もしない。
   static Future<void> sync(Garden g) async {
     final guest = todayGuestFor(g);
+    final isFav = guest.birdId != null && guest.birdId == g.favorite;
     final args = <String, String?>{
       'birdId': guest.birdId,
       'color': guest.birdId == null
@@ -62,8 +71,9 @@ class HomeWidget {
           : (g.data.birds[guest.birdId] as Map?)?['color'] as String?,
       'name': guest.name,
       'line': guest.line,
-      'title': t("Today's visitor"),
-      'titleEarlier': t('Last to visit'),
+      // 見出し: 推しが出ているときだけ、推しの言い方に(ネイティブは鍵を選ぶだけ)。
+      'title': isFav ? t('Your favorite is here') : t("Today's visitor"),
+      'titleEarlier': isFav ? t('Your favorite, last to visit') : t('Last to visit'),
       'titleEmpty': t('Your garden'),
       'emptyLine': t('Open to see who has come by.'),
     };

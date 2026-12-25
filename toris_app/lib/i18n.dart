@@ -99,6 +99,16 @@ class L10n {
         '会えた鳥の声を、やさしい寝落ちタイマーつきで。',
     '🌅 Wake to this bird': '🌅 この子の声で起きる',
 
+    // ── 30日以降の愛着(issue #61): 推し鳥・週の手紙 ──
+    '♡ Make it my favorite': '♡ 推しにする',
+    '♥ Your favorite · tap to unset': '♥ 推し · 押すと外れます',
+    '📮 A letter from your garden': '📮 庭からのお手紙',
+    'About last week. Read it whenever you like.':
+        '先週のことです。気が向いたときに読んでください。',
+    '📮 Last week in your garden': '📮 先週の庭',
+    'Your favorite is here': '推しが来ています',
+    'Your favorite, last to visit': '推し・さいごに来た子',
+
     // ── ホームウィジェット(home_widget.dart) ──
     "Today's visitor": '今日の来客',
     'Last to visit': 'さいごに来た子',
@@ -600,3 +610,72 @@ String familiarityLine(int level, int days, int? next) {
 String awayLeadJa(double hoursAway) => hoursAway >= 48
     ? '${(hoursAway / 24).floor()}日ぶりですね。留守のあいだに —'
     : 'しばらくぶりですね。留守のあいだに —';
+
+// ── 30日以降の愛着(issue #61): 推し鳥・週の手紙・見つけたつながり ──────────
+// 責めない・急かさない・読まなくても何も失わない。事実(記録にあること)だけを言う。
+
+/// 手紙の日付。「12月21日」/「Dec 21」。
+String letterDay(DateTime d) => L10n.lang.value == Lang.ja
+    ? '${d.month}月${d.day}日'
+    : '${const ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.month - 1]} ${d.day}';
+
+String _joinNames(List<String> names) =>
+    L10n.lang.value == Lang.ja ? names.join('、') : names.join(', ');
+
+String letterOpening(String from, String to) => L10n.lang.value == Lang.ja
+    ? '$fromから$toまでの、庭のようすです。'
+    : 'Here is your garden, $from to $to.';
+
+String letterVisited(List<String> names) => L10n.lang.value == Lang.ja
+    ? '庭に来てくれた鳥: ${_joinNames(names)}(${names.length}種)'
+    : 'Birds that visited: ${_joinNames(names)} (${names.length} ${names.length == 1 ? 'kind' : 'kinds'})';
+
+String letterClose(List<(String, int)> birds) {
+  final ja = L10n.lang.value == Lang.ja;
+  final parts = [
+    for (final b in birds) ja ? '${b.$1}(${b.$2}回)' : '${b.$1} (${b.$2}×)'
+  ];
+  return ja
+      ? 'そばに来てくれた鳥: ${parts.join('、')}'
+      : 'Birds that came close: ${parts.join(', ')}';
+}
+
+String letterFavorite(String name) => L10n.lang.value == Lang.ja
+    ? '♥ 推しの$nameにも、会えた週でした。'
+    : '♥ You saw your favorite, $name, this week.';
+
+String letterLinksHead() => L10n.lang.value == Lang.ja
+    ? 'あなたの庭で、新しく見つかったつながり:'
+    : 'New connections found in your garden:';
+
+String letterMore(int n) => L10n.lang.value == Lang.ja
+    ? '• ほか$n件'
+    : '• and $n more';
+
+String letterClosing() => L10n.lang.value == Lang.ja
+    ? 'ここに書いたのは、庭であったことだけです。読まなくても、庭はそのままです。'
+    : 'This is only what happened in your garden. Nothing is lost if you do not read it.';
+
+/// 見つかったつながり1件。「ルリツグミとナンテン(植物)」。
+String linkFoundText(String bird, String food, {required bool insect}) =>
+    L10n.lang.value == Lang.ja
+        ? '$birdと$food(${insect ? '虫' : '植物'})'
+        : '$bird and $food (${insect ? 'insect' : 'plant'})';
+
+/// 推しが来てくれたとき。[days] は会えた日数(2日以上なら添える)。
+String favoriteArrivalText(String name, int days) {
+  if (L10n.lang.value == Lang.ja) {
+    return '♥ 推しの$nameが、来てくれました。${days >= 2 ? '(会えた日 $days日目)' : ''}';
+  }
+  return '♥ Your favorite, $name, came by.${days >= 2 ? ' (day $days of meeting)' : ''}';
+}
+
+/// 図鑑の「つながり」の合計。**数だけ**(全体の何%かは言わない)。
+String linkTotalLine(int n) => L10n.lang.value == Lang.ja
+    ? '🔗 見つけたつながり: $n(まだ知らないつながりも、きっとあります)'
+    : '🔗 Connections found: $n (there are surely more to find)';
+
+/// 1羽ぶん。見つかったものだけ並べる。
+String linkBirdLine(List<String> names) => L10n.lang.value == Lang.ja
+    ? 'あなたの庭で見つけたつながり: ${names.join('、')}'
+    : 'Connections found in your garden: ${names.join(', ')}';

@@ -66,8 +66,12 @@ class AwayReport {
     this.heard = 0,
     this.beat = ArrivalBeat.none,
     this.familiar,
+    this.favorite,
     this.quietVisit = false,
   });
+
+  /// 推し(issue #61)が実際に来てくれたときの一文(`favoriteArrivalLine`)。来訪の仕組みは変えない。
+  final String? favorite;
 
   /// 声→着地の2コマにする1羽(`planArrivalBeat`)。none なら今までどおりの行。
   final ArrivalBeat beat;
@@ -457,6 +461,15 @@ Future<void> showWelcomeBackPopup(
                 )
               else
                 _arrivalRow(g, a),
+            // 推しが来てくれたとき(実際の来訪だけ)。
+            if (r.favorite != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(r.favorite!,
+                    key: const ValueKey('favorite_line'),
+                    style: const TextStyle(
+                        fontSize: 13, height: 1.45, fontWeight: FontWeight.w600, color: kInk)),
+              ),
             // 知っている顔の一文(実際に起きた来訪・いまの庭だけから)。
             if (r.familiar != null)
               Padding(
