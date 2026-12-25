@@ -199,6 +199,9 @@ class SceneMotion extends ChangeNotifier {
     return now;
   }
 
+  /// 行き先(まだ置いていない物は null)。
+  Offset? target(String key) => _target[key];
+
   /// いまの位置(まだ置いていない物は null)。
   Offset? shown(String key) => _shown[key];
 

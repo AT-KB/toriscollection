@@ -35,12 +35,13 @@ library;
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show setEquals;
+import 'package:flutter/foundation.dart' show ValueNotifier, setEquals;
 import 'package:flutter/material.dart';
 
 import '../ui/bird_mark.dart';
 import 'chibi.dart';
 import 'garden_scene.dart';
+import 'scene_layers.dart';
 import 'scene_motion.dart';
 
 /// 来ている鳥。
@@ -160,6 +161,13 @@ class TreeScene extends StatefulWidget {
   /// ずれる(絵では逃げているのに数字は近づいたまま、になりうる)。
   final String? scare;
 
+  /// 軽い層の試作(`scene_layers.dart`)。既定は開発用フラグ(すべてオフ)。
+  final SceneLayerFlags layers;
+
+  /// 時間帯の色味に使う「いまの時(小数)」(試験用。null なら端末の時計。`scene_layers.dart` が読む)。
+  /// **絵の選び方は時刻を見ない**(§6-1 の試験)。時刻に触れるのは色味の層だけ。
+  final double Function()? hourClock;
+
   const TreeScene({
     super.key,
     required this.birds,
@@ -169,6 +177,8 @@ class TreeScene extends StatefulWidget {
     this.hasRaptor = false,
     this.bound = kChibiFallback,
     this.watch,
+    this.layers = SceneLayerFlags.dev,
+    this.hourClock,
   });
 
   /// 試験用: 画面が始めた跳び(鳥ID・前の場所・後の場所)を書き足す先。null なら書かない。
@@ -209,6 +219,11 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   /// 前に描いたときの縮尺(幅が変わったら、動かさずに置き直す)。
   double? _lastScale;
 
+  /// 視差の横ずれ(論理px)。値が変わったときだけ、層が描き直される。
+  final ValueNotifier<double> _par = ValueNotifier<double>(0);
+  Timer? _parTimer;
+  final Stopwatch _parClock = Stopwatch();
+
   /// 庭の絵が入っているスクロール(画面から外れたら止めるため)。
   ScrollPosition? _scroll;
 
@@ -247,6 +262,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       tabVisible: TickerMode.valuesOf(context).enabled,
       reduceMotion: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
     ));
+    _syncParallax();
     _precache();
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkOnScreen());
   }
@@ -283,8 +299,26 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     }
   }
 
+  /// 視差の刻み。[MotionGate] が「動いてよい」のときだけ、毎秒30回まで。
+  /// 値は 0.5px 刻みなので、実際に描き直されるのは1秒に数回。
+  void _syncParallax() {
+    final want = widget.layers.parallax && _motion.gate.animate;
+    if (want && _parTimer == null) {
+      _parClock.start();
+      _parTimer = Timer.periodic(SceneMotion.tick, (_) {
+        _par.value = parallaxOffset(_parClock.elapsedMicroseconds / 1e6);
+      });
+    } else if (!want && _parTimer != null) {
+      _parTimer!.cancel();
+      _parTimer = null;
+      _parClock.stop();
+      _par.value = 0; // 止まったら元の位置(途中で凍らせない)
+    }
+  }
+
   void _setGate(MotionGate g) {
     final redraw = _motion.updateGate(g);
+    _syncParallax();
     // 動けなくなった(裏・画面の外): 跳んでいる途中の鳥も、その場で行き先に置く(D7)。
     if (!_motion.gate.animate) _settleHops();
     _publish();
@@ -392,6 +426,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _scroll?.removeListener(_checkOnScreen);
+    _parTimer?.cancel();
+    _par.dispose();
     _motion.dispose();
     // 絵が無くなった。待っている側が、着くのを待ち続けないように。
     widget.watch?.update(animating: false, drawn: const {}, atFront: const {});
@@ -428,10 +464,28 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         // 植えた物の切り抜き(CEO 2026-12-13「植える植物わどこだ」)。遠いものから、絵と同じ
         // 拡大縮小・位置合わせ(絵の画素 × 幅 / 絵の幅)で。鳥・リス・タカより下。
         if (scene != null)
-          for (final p in scene.plants) _plantLayer(p, w / scene.w),
+          Positioned.fill(
+            child: _nearLayer(Stack(children: [
+              for (final p in scene.plants) _plantLayer(p, w / scene.w),
+            ])),
+          ),
       ];
+      // 時間帯の色味(試作)。絵と切り抜きの上、鳥の下。鳥は色を変えない(かわいさ最優先)。
+      final tint = widget.layers.timeTint
+          ? timeTintAt((widget.hourClock ?? hourNow)())
+          : null;
+      if (scene != null && tint != null) {
+        children.add(Positioned.fill(
+          child: IgnorePointer(
+            // 乗算(暗く・色を寄せる)。止まった1枚で、動かない(描き直しは時刻の帯が変わるときだけ)。
+            child: CustomPaint(
+                key: const ValueKey('scene_time_tint'),
+                painter: _TintPainter(tint)),
+          ),
+        ));
+      }
       if (scene != null) {
-        children.add(Positioned.fill(child: _creatures(scene, w, dpr)));
+        children.add(Positioned.fill(child: _nearLayer(_creatures(scene, w, dpr))));
       }
       // 横は真ん中(タブレットで幅が 560 を超えるとき)。縦は絵の高さちょうど(広がらない)。
       return Align(
@@ -447,6 +501,17 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         ),
       );
     });
+  }
+
+  /// 視差(試作): 近いもの(植えた物・鳥)だけ、ゆっくり数pxずれる。フラグがオフなら何もしない。
+  Widget _nearLayer(Widget child) {
+    if (!widget.layers.parallax) return child;
+    return ValueListenableBuilder<double>(
+      valueListenable: _par,
+      child: child,
+      builder: (_, dx, c) => Transform.translate(
+          key: const ValueKey('scene_near'), offset: Offset(dx, 0), child: c),
+    );
   }
 
   /// 植えた物の切り抜き1枚。[k] は絵の1画素あたりの論理px(情景の幅 / 絵の幅。絵の [BoxFit.fill] と同じ)。
@@ -591,6 +656,24 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           final ws = <Widget>[];
           // 影: 平らな面の上にとまっているときだけ(枝の上・跳んでいる間は描かない)。
           final rest = perches[at];
+          if (widget.layers.ground && moving && rest.surface) {
+            // 接地(試作): 跳んでいる間、着地点にうすい影を出し、近づくほど濃くする(影が落ちる場所の予告)。
+            final tgt = _motion.target(key);
+            if (tgt != null) {
+              final sw = bx.width * 0.68, sh = bx.width * 0.18;
+              ws.add(Positioned(
+                key: ValueKey('shadow_land_${b.id}'),
+                left: (tgt.dx + rest.shadowX * scale / 2 - sw / 2) / dpr,
+                top: (tgt.dy + rest.shadowY * scale / 2 - sh / 2) / dpr,
+                width: sw / dpr,
+                height: sh / dpr,
+                child: IgnorePointer(
+                    child: Opacity(
+                        opacity: (p * 0.8).clamp(0.0, 1.0),
+                        child: const CustomPaint(painter: _ShadowPainter()))),
+              ));
+            }
+          }
           if (!moving && rest.surface) {
             // 幅 = 鳥の絵の幅 × 0.68、高さ = × 0.18。影の向きの半分だけずらす(設計 §4)。
             final sw = bx.width * 0.68, sh = bx.width * 0.18;
@@ -602,8 +685,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
               top: (cy - sh / 2) / dpr,
               width: sw / dpr,
               height: sh / dpr,
-              child: const IgnorePointer(
-                  child: CustomPaint(painter: _ShadowPainter())),
+              child: IgnorePointer(
+                  child: CustomPaint(
+                      painter: _ShadowPainter(core: widget.layers.ground))),
             ));
           }
           // 空気の色は、絵の上でいま居る場所の段で(追いつく途中も、見えている場所どおり)。
@@ -674,10 +758,23 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
 /// 足元の影。ぼかした暗い楕円(絵には描き込まない。設計 §4)。
 class _ShadowPainter extends CustomPainter {
-  const _ShadowPainter();
+  /// 接地の試作: 足の真下に、小さくて濃い芯を1つ足す(鳥が「そこに乗っている」見え方)。
+  final bool core;
+  const _ShadowPainter({this.core = false});
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (core) {
+      final r = Rect.fromCenter(
+          center: size.center(Offset.zero),
+          width: size.width * 0.45,
+          height: size.height * 0.55);
+      canvas.drawOval(
+          r,
+          Paint()
+            ..color = const Color(0x66141A12)
+            ..maskFilter = MaskFilter.blur(BlurStyle.normal, size.height * 0.12));
+    }
     canvas.drawOval(
         Offset.zero & size,
         Paint()
@@ -686,5 +783,21 @@ class _ShadowPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ShadowPainter old) => false;
+  bool shouldRepaint(_ShadowPainter old) => old.core != core;
+}
+
+
+/// 時間帯の色味。絵の上に**乗算**で1枚(半透明の板ではなく、色を掛ける)。
+class _TintPainter extends CustomPainter {
+  final Color color;
+  const _TintPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size,
+        Paint()..color = color..blendMode = BlendMode.multiply);
+  }
+
+  @override
+  bool shouldRepaint(_TintPainter old) => old.color != color;
 }
