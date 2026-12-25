@@ -41,6 +41,7 @@ import 'package:flutter/material.dart';
 import '../ui/bird_mark.dart';
 import 'chibi.dart';
 import 'garden_scene.dart';
+import 'scene_layers.dart';
 import 'scene_motion.dart';
 
 /// 来ている鳥。
@@ -160,11 +161,20 @@ class TreeScene extends StatefulWidget {
   /// ずれる(絵では逃げているのに数字は近づいたまま、になりうる)。
   final String? scare;
 
+  /// 層の試作(接地・時間帯・視差)。null なら [sceneLayerFlags](作ったときの指定。既定はすべてオフ)。
+  final SceneLayerFlags? layers;
+
+  /// 時間帯を決める時(0〜23)。null なら今([currentHour])。試験用。
+  /// ※ このファイルは時刻を直接見ない(試験 §6-1)。時計は `scene_layers.dart` にある。
+  final int? hour;
+
   const TreeScene({
     super.key,
     required this.birds,
     this.scene,
     this.scare,
+    this.layers,
+    this.hour,
     this.hasSquirrel = false,
     this.hasRaptor = false,
     this.bound = kChibiFallback,
@@ -206,6 +216,14 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   /// 鳥・リス・タカの移動(毎秒30回まで。見えていない間は動かさない)。
   final SceneMotion _motion = SceneMotion();
 
+  /// 視差のゆれの時計(フラグが無ければ動かさない)。
+  final SceneSway _sway = SceneSway();
+
+  SceneLayerFlags get _flags => widget.layers ?? sceneLayerFlags;
+
+  /// ゆれを動かしてよいか = フラグがあって、庭が「動いてよい」(MotionGate)。
+  void _syncSway() => _sway.setRunning(_flags.parallax && _motion.gate.animate);
+
   /// 前に描いたときの縮尺(幅が変わったら、動かさずに置き直す)。
   double? _lastScale;
 
@@ -220,6 +238,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     _motion.onArrive = _arrived;
     _motion.updateGate(_motion.gate.copyWith(
         foreground: isForeground(WidgetsBinding.instance.lifecycleState)));
+    _syncSway();
   }
 
   /// 「アプリが前面」か。`inactive`(通知を引き下ろしている等)は、まだ画面に見えているので前面。
@@ -247,6 +266,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       tabVisible: TickerMode.valuesOf(context).enabled,
       reduceMotion: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
     ));
+    _sway.dpr = MediaQuery.devicePixelRatioOf(context);
+    _syncSway();
     _precache();
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkOnScreen());
   }
@@ -254,6 +275,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   @override
   void didUpdateWidget(TreeScene old) {
     super.didUpdateWidget(old);
+    _syncSway();
     final was = old.scene, now = widget.scene;
     if (was?.name == now?.name) return;
     final hops = _hops;
@@ -285,6 +307,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
   void _setGate(MotionGate g) {
     final redraw = _motion.updateGate(g);
+    _syncSway();
     // 動けなくなった(裏・画面の外): 跳んでいる途中の鳥も、その場で行き先に置く(D7)。
     if (!_motion.gate.animate) _settleHops();
     _publish();
@@ -393,6 +416,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _scroll?.removeListener(_checkOnScreen);
     _motion.dispose();
+    _sway.dispose();
     // 絵が無くなった。待っている側が、着くのを待ち続けないように。
     widget.watch?.update(animating: false, drawn: const {}, atFront: const {});
     super.dispose();
@@ -406,6 +430,11 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       final scene = widget.scene;
       final h = scene == null ? w * 1350 / 1080 : w * scene.h / scene.w;
       final dpr = MediaQuery.devicePixelRatioOf(context);
+      // 時間帯の色味(試作・既定オフ)。絵と植えた物の切り抜きに、同じ色を掛ける。
+      final part = _flags.daypart
+          ? dayPartOf(widget.hour ?? currentHour())
+          : DayPart.day;
+      final modulate = _flags.daypart ? sceneModulate(part) : null;
 
       final children = <Widget>[
         // 読み込み中は絵の平均色(白く抜けない)。
@@ -422,16 +451,18 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
               fit: BoxFit.fill,
               filterQuality: FilterQuality.medium,
               gaplessPlayback: true,
+              color: modulate,
+              colorBlendMode: modulate == null ? null : BlendMode.modulate,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
         // 植えた物の切り抜き(CEO 2026-12-13「植える植物わどこだ」)。遠いものから、絵と同じ
         // 拡大縮小・位置合わせ(絵の画素 × 幅 / 絵の幅)で。鳥・リス・タカより下。
         if (scene != null)
-          for (final p in scene.plants) _plantLayer(p, w / scene.w),
+          for (final p in scene.plants) _plantLayer(p, w / scene.w, modulate),
       ];
       if (scene != null) {
-        children.add(Positioned.fill(child: _creatures(scene, w, dpr)));
+        children.add(Positioned.fill(child: _creatures(scene, w, dpr, part)));
       }
       // 横は真ん中(タブレットで幅が 560 を超えるとき)。縦は絵の高さちょうど(広がらない)。
       return Align(
@@ -451,7 +482,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
   /// 植えた物の切り抜き1枚。[k] は絵の1画素あたりの論理px(情景の幅 / 絵の幅。絵の [BoxFit.fill] と同じ)。
   /// 絵と同じく `FilterQuality.medium`。押しても何も起きない(鳥をつつく邪魔をしない)。
-  Widget _plantLayer(ScenePlant p, double k) => Positioned(
+  Widget _plantLayer(ScenePlant p, double k, [Color? modulate]) => Positioned(
         key: ValueKey('scene_plant_${p.kind}'),
         left: p.x0 * k,
         top: p.y0 * k,
@@ -464,13 +495,15 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
             fit: BoxFit.fill,
             filterQuality: FilterQuality.medium,
             gaplessPlayback: true,
+            color: modulate,
+            colorBlendMode: modulate == null ? null : BlendMode.modulate,
             errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
         ),
       );
 
   /// 鳥・リス・タカ。置き場所を決め(動いた鳥だけ)、移る動きは [SceneMotion] で刻む。
-  Widget _creatures(GardenSceneData scene, double w, double dpr) {
+  Widget _creatures(GardenSceneData scene, double w, double dpr, DayPart part) {
     final scale = sceneScale(scene, w, dpr);
     final rescaled = _lastScale != null && _lastScale != scale;
     _lastScale = scale;
@@ -541,8 +574,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
     // 鳥・リス・タカは、移る間だけ毎秒30回まで描き直す(絵は描き直さない)。
     return ListenableBuilder(
-      listenable: _motion,
+      listenable: Listenable.merge([_motion, _sway]),
       builder: (context, _) {
+        final flags = _flags;
         final layers = <({double d, List<Widget> ws})>[];
         for (final a in animals) {
           final foot = _motion.shown(a.key)!;
@@ -589,12 +623,14 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           final dotPx = perchDotPhysical(perch.dot, scale);
           final bx = boxAt(foot.dx.round(), foot.dy.round(), size, dotPx);
           final ws = <Widget>[];
+          // 視差(試作): 手前の段ほど、ゆっくり横にゆれる(物理pxの整数。影も鳥と一緒に)。
+          final swayPx = flags.parallax ? _sway.offsetPx(perch.tier) : 0;
           // 影: 平らな面の上にとまっているときだけ(枝の上・跳んでいる間は描かない)。
           final rest = perches[at];
           if (!moving && rest.surface) {
             // 幅 = 鳥の絵の幅 × 0.68、高さ = × 0.18。影の向きの半分だけずらす(設計 §4)。
             final sw = bx.width * 0.68, sh = bx.width * 0.18;
-            final cx = foot.dx + rest.shadowX * scale / 2;
+            final cx = foot.dx + rest.shadowX * scale / 2 + swayPx;
             final cy = foot.dy + rest.shadowY * scale / 2;
             ws.add(Positioned(
               key: ValueKey('shadow_${b.id}'),
@@ -602,12 +638,33 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
               top: (cy - sh / 2) / dpr,
               width: sw / dpr,
               height: sh / dpr,
-              child: const IgnorePointer(
-                  child: CustomPaint(painter: _ShadowPainter())),
+              child: IgnorePointer(
+                  child: CustomPaint(
+                      painter: _ShadowPainter(flags.daypart
+                          ? shadowStrength(part)
+                          : 1.0))),
+            ));
+          } else if (!moving && flags.grounding) {
+            // 接地(試作): 枝・低木の上にも、足の真下にごく薄く小さな影(絵の枝に貼りつく)。
+            final sw = bx.width * kContactShadowW, sh = bx.width * kContactShadowH;
+            final cx = foot.dx + swayPx;
+            final cy = foot.dy;
+            ws.add(Positioned(
+              key: ValueKey('contact_${b.id}'),
+              left: (cx - sw / 2) / dpr,
+              top: (cy - sh / 2) / dpr,
+              width: sw / dpr,
+              height: sh / dpr,
+              child: IgnorePointer(
+                  child: CustomPaint(
+                      painter: _ShadowPainter(
+                          flags.daypart ? shadowStrength(part) : 1.0,
+                          kPerchContactShadow))),
             ));
           }
           // 空気の色は、絵の上でいま居る場所の段で(追いつく途中も、見えている場所どおり)。
-          ws.add(_bird(b, bx, dpr, scene, perch.tier));
+          ws.add(_bird(b, bx, dpr, scene, perch.tier,
+              swayPx: swayPx, dayTint: flags.daypart ? birdDaypartTint(part) : null));
           layers.add((d: perch.d, ws: ws));
         }
         // 遠い鳥から描く(手前の鳥が上に来る)。
@@ -621,12 +678,17 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
   }
 
   /// 鳥1羽。[tier] は絵の上でいま居る場所の段(空気の色に使う)。
-  Widget _bird(PerchedBird b, BirdBox bx, double dpr, GardenSceneData scene, String tier) {
+  Widget _bird(PerchedBird b, BirdBox bx, double dpr, GardenSceneData scene, String tier,
+      {int swayPx = 0, Color? dayTint}) {
     final dot = bx.dot / dpr;
     final size = b.dots ?? kChibiFallback;
     // 奥行きは空気の色で(半透明にしない。B10)。
     final air = airTintStrength(tier);
-    final tint = air > 0 ? scene.air.withValues(alpha: air) : null;
+    final airTint = air > 0 ? scene.air.withValues(alpha: air) : null;
+    // 時間帯の薄い色(試作)。空気の色と重ねる。
+    final tint = dayTint == null
+        ? airTint
+        : (airTint == null ? dayTint : Color.alphaBlend(dayTint, airTint));
     final art = b.chibi != null
         ? ChibiImage(b.chibi!,
             key: ValueKey('perch_img_${b.id}'),
@@ -645,7 +707,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
             ),
           );
     return Positioned(
-      left: bx.left / dpr,
+      left: (bx.left + swayPx) / dpr,
       top: bx.top / dpr,
       child: GestureDetector(
         // 試験から1羽ずつ拾えるようにする(重なっていないことを見るため)
@@ -674,17 +736,23 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
 /// 足元の影。ぼかした暗い楕円(絵には描き込まない。設計 §4)。
 class _ShadowPainter extends CustomPainter {
-  const _ShadowPainter();
+  /// [strength] は濃さの倍率(時間帯の試作。1 = 今のまま)。
+  const _ShadowPainter([this.strength = 1.0, Color? color]) : color = color ?? kSceneShadow;
+  final double strength;
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawOval(
         Offset.zero & size,
         Paint()
-          ..color = kSceneShadow
+          ..color = strength == 1.0
+              ? color
+              : color.withValues(alpha: color.a * strength)
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, size.height * 0.25));
   }
 
   @override
-  bool shouldRepaint(_ShadowPainter old) => false;
+  bool shouldRepaint(_ShadowPainter old) =>
+      old.strength != strength || old.color != color;
 }
