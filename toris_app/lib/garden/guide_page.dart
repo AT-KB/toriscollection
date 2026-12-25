@@ -26,6 +26,8 @@ import '../ui/lang_button.dart';
 import 'silhouette.dart';
 import 'garden_state.dart';
 import 'popups.dart';
+import 'postcard.dart';
+import 'why_came.dart';
 
 /// 図鑑の版面の色。紙・図版の枠・罫線。
 const Color kPage = Color(0xFFFBFAF3);
@@ -160,6 +162,7 @@ class _Entry extends StatelessWidget {
     final icon = observed ? '🪶' : (discovered ? '🐦' : (heardOnly ? '♪' : '❓'));
     final title = discovered ? nameOf(b, id) : '???';
     final hint = discovered ? null : _hint();
+    final why = discovered ? whyDexLine(g, id) : null;
     // 本物の写真は、**近くで会った鳥だけ**(大きいドット絵が出るのと同じ時)。
     final photo = showGuidePhoto(id, observed: observed);
 
@@ -203,14 +206,30 @@ class _Entry extends StatelessWidget {
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: discovered ? kInk : kSub)),
-        subtitle: Text(
-          discovered && days > 0
-              ? '$stars  ·  ${_badge(days)}'
-              // たたんだままでも、次に何を植えればいいかが見える(F2)。
-              : (hint?.plantShort != null
-                  ? '$stars  ·  ${hint!.plantShort}'
-                  : stars),
-          style: const TextStyle(fontSize: 12, color: kSub),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              discovered && days > 0
+                  ? '$stars  ·  ${_badge(days)}'
+                  // たたんだままでも、次に何を植えればいいかが見える(F2)。
+                  : (hint?.plantShort != null
+                      ? '$stars  ·  ${hint!.plantShort}'
+                      : stars),
+              style: const TextStyle(fontSize: 12, color: kSub),
+            ),
+            // 「なぜ来たか」を1行で(issue #53)。**来た鳥だけ**。まだの鳥は何も明かさない。
+            // 食物網でつながるときだけ言い、つながりが無ければ種の好みを「好きなもの」として言う。
+            if (discovered && why != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(why,
+                    key: ValueKey('dex_why_$id'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12, color: kInk)),
+              ),
+          ],
         ),
         children: [
           Padding(
@@ -350,6 +369,7 @@ class _Entry extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 12, fontWeight: FontWeight.w600, color: kInk)),
           ),
+          _guestBook(),
           if (!observed)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -362,6 +382,42 @@ class _Entry extends StatelessWidget {
             _tame(context),
         ],
       );
+
+  /// 来客簿(issue #53): 初めて会った日・会った日数・そばに来てくれた回数。
+  /// **あった記録だけ**。日付を持たない古い記録は、日付の行を出さない(でっち上げない)。
+  /// 増える一方の記録で、休んでも減らない。
+  Widget _guestBook() {
+    final ja = L10n.lang.value == Lang.ja;
+    final first = g.firstMetDay[id];
+    final days = g.birdDays[id] ?? 0;
+    final near = g.observed[id] ?? 0;
+    final rows = <String>[
+      if (first != null) ja ? '初めて会った日: ${_dayLabel(first, ja)}' : 'First met: ${_dayLabel(first, ja)}',
+      if (days > 0) ja ? '会った日数: $days日' : 'Days met: $days',
+      if (near > 0) ja ? 'そばに来てくれた: $near回' : 'Came close: $near ${near == 1 ? 'time' : 'times'}',
+    ];
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      key: ValueKey('guest_book_$id'),
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final r in rows)
+            Text(r, style: const TextStyle(fontSize: 12, height: 1.5, color: kSub)),
+        ],
+      ),
+    );
+  }
+
+  /// `YYYY-MM-DD` → 「2026年12月25日」/「Dec 25, 2026」。読めなければそのまま。
+  String _dayLabel(String ymd, bool ja) {
+    final p = ymd.split('-');
+    if (p.length != 3) return ymd;
+    final y = int.tryParse(p[0]), m = int.tryParse(p[1]), d = int.tryParse(p[2]);
+    if (y == null || m == null || d == null || m < 1 || m > 12) return ymd;
+    return postcardDate(DateTime(y, m, d));
+  }
 
   /// 慣れ(`core.pacing`)。近くで会うほど警戒心が下がり、慣れきると名前をつけられる。
   Widget _tame(BuildContext context) {

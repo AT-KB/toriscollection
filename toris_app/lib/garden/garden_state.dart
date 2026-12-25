@@ -99,6 +99,11 @@ class Garden {
   ///  同じ日に後から来た鳥が数えられない)。
   final Map<String, String> lastMetDay = {};
 
+  /// 鳥ごとの**初めて会った日**(`YYYY-MM-DD`)。来客簿(図鑑)に出す。
+  /// この記録を持つ前に出会った鳥は、日付が無い(**日付をでっち上げない**。図鑑は日付の行を出さない)。
+  /// セーブの `bird_days` の各エントリに `first` として足す(読めない古い版は、この欄を無視するだけ)。
+  final Map<String, String> firstMetDay = {};
+
   /// **アプリを開いた日数の合計**(庭のなじみ。`core.pacing`)。
   /// 連続ではなく合計 — 休んでも減らない(原則2「罰しない」)。
   int openDays = 0;
@@ -521,6 +526,7 @@ class Garden {
       if (lastMetDay[b] != today) {
         lastMetDay[b] = today;
         birdDays[b] = (birdDays[b] ?? 0) + 1;
+        if ((birdDays[b] ?? 0) == 1) firstMetDay.putIfAbsent(b, () => today);
       }
     }
     // **進んだときだけ時計を進める。**
@@ -789,7 +795,11 @@ class Garden {
         // last を持たないと、同じ日にアプリを開き直すたびに二重に数えてしまう。
         'bird_days': {
           for (final e in birdDays.entries)
-            e.key: {'days': e.value, 'last': lastMetDay[e.key] ?? ''}
+            e.key: {
+              'days': e.value,
+              'last': lastMetDay[e.key] ?? '',
+              if (firstMetDay[e.key] != null) 'first': firstMetDay[e.key],
+            }
         },
         'saved_at': core.isoSeconds(lastSeenAt ?? DateTime.now()),
       };
@@ -817,6 +827,7 @@ class Garden {
     // 単に使わないだけ。SAVE_KEYS を触ると Python 版との互換が崩れる。
     birdDays.clear();
     lastMetDay.clear();
+    firstMetDay.clear();
     final days = s['bird_days'];
     if (days is Map) {
       days.forEach((k, v) {
@@ -825,6 +836,10 @@ class Garden {
           birdDays['$k'] = (v['days'] as num?)?.toInt() ?? 0;
           final l = v['last'];
           if (l is String && l.isNotEmpty) lastMetDay['$k'] = l;
+          final f = v['first'];
+          if (f is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(f)) {
+            firstMetDay['$k'] = f;
+          }
         } else {
           birdDays['$k'] = (v as num?)?.toInt() ?? 0;
         }
