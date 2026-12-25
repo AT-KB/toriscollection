@@ -449,7 +449,7 @@ Future<_Run> _listenRun(WidgetTester tester, int seed,
   expect(garden, isNotNull, reason: '庭の画面が起動しなかった');
   final g = garden!;
   await tester.pump(const Duration(milliseconds: 100));
-  await tester.tap(find.text('Listen closely'));
+  await tester.tap(find.text('Watch quietly'));
   await tester.pump();
   final watch = tester.widget<TreeScene>(find.byType(TreeScene)).watch!;
 
@@ -499,7 +499,7 @@ Future<_Run> _listenRun(WidgetTester tester, int seed,
       if (!revealed.contains(id) && !watch.shouldWait(id)) lateReveal.add('$id@$step');
     }
     // 会えた板が出ていたら、そこに名前がある鳥は見せてよくなった鳥か。見たら閉じる。
-    if (find.text('🪶 You met a bird').evaluate().isNotEmpty) {
+    if (find.text('🪶 It came close').evaluate().isNotEmpty) {
       for (final id in g.metThisRitual) {
         final named = find.descendant(
             of: find.byType(AlertDialog), matching: find.text(g.labelFor(id)));
@@ -529,7 +529,7 @@ Future<_Run> _listenRun(WidgetTester tester, int seed,
   }
   for (var i = 0; i < 20; i++) {
     await tester.pump(const Duration(milliseconds: 200));
-    if (find.text('🪶 You met a bird').evaluate().isNotEmpty) {
+    if (find.text('🪶 It came close').evaluate().isNotEmpty) {
       for (final id in metBeforeStop) {
         if (find
             .descendant(of: find.byType(AlertDialog), matching: find.text(g.labelFor(id)))

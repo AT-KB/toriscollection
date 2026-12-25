@@ -326,11 +326,22 @@ class _Entry extends StatelessWidget {
           const SizedBox(height: 8),
           Text(days > 0 ? '$stars   ${_badge(days)}' : stars,
               style: const TextStyle(fontSize: 12, color: kSub)),
+          // 段階(出会いの再設計 2026-12-27): 姿を見た(来て、図鑑に載った)→ そばに来てくれた(特別な記録)。
+          // 「声が聞こえた(シルエット)」の段は、来る前の記録が無いので持たない(設計文書 §4)。
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+                observed
+                    ? t('🪶 Came close to you')
+                    : t('🐦 Seen in your garden'),
+                style: const TextStyle(
+                    fontSize: 12, fontWeight: FontWeight.w600, color: kInk)),
+          ),
           if (!observed)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                  t('Listen closely in the garden to see it up close.'),
+                  t('Watch quietly in the garden, and it may come close.'),
                   style: const TextStyle(
                       fontSize: 12, height: 1.45, color: kSub)),
             )

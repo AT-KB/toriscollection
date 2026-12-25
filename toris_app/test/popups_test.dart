@@ -136,7 +136,7 @@ void main() {
           ));
       expect(
           find.textContaining(
-              '✨ Nice to meet you, Aaa! Newly added to your guide'),
+              '✨ Aaa came to visit! Newly added to your guide'),
           findsOneWidget);
       expect(find.textContaining('Bbb had come by'), findsOneWidget);
     });
@@ -239,11 +239,11 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
 
-      expect(find.text('🪶 You met a bird'), findsOneWidget);
+      expect(find.text('🪶 It came close'), findsOneWidget);
       expect(find.text('Aaa'), findsOneWidget);
       expect(find.text('✨ Nice to meet you! Newly added to your guide'),
           findsOneWidget);
-      expect(find.text("Met again. Another mark in your guide's log."),
+      expect(find.text("It came right up to you. A special mark in your guide."),
           findsOneWidget);
       expect(find.text('Close'), findsOneWidget);
     });

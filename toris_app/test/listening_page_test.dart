@@ -91,12 +91,12 @@ Future<Garden> _open(WidgetTester tester) async {
   });
   expect(garden, isNotNull, reason: '庭の画面が起動しなかった');
   await tester.pump(const Duration(milliseconds: 100));
-  expect(find.text('Listen closely'), findsOneWidget);
+  expect(find.text('Watch quietly'), findsOneWidget);
   return garden!;
 }
 
 Future<void> _tapListen(WidgetTester tester) async {
-  await tester.tap(find.text('Listen closely'));
+  await tester.tap(find.text('Watch quietly'));
   await tester.pump(const Duration(milliseconds: 100));
 }
 
@@ -127,7 +127,7 @@ void main() {
         reason: '会えないまま離れた回は ritualDoneFor を置かない(やり直せば記録される)');
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Listen closely'), findsOneWidget);
+    expect(find.text('Watch quietly'), findsOneWidget);
 
     // ── 2. 「もういい」で止めた ──
     await _tapListen(tester);

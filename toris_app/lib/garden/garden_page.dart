@@ -672,6 +672,13 @@ class _GardenPageState extends State<GardenPage>
                 // 鳥がいまどこにいるか(会えた板を、手前に着いてから出すため)。
                 watch: _sceneWatch,
                 scare: _ritual?.scare,
+                // 「そっと見守る」あいだ、声が聞こえるほど近い鳥(中の枝・手前の枝)は、声に合わせて
+                // 体をはずませる。声は儀式が鳴らしているものだけ(鳴っていない鳥は歌うふりをしない)。
+                singing: {
+                  if (_ritual != null && _ritual!.running)
+                    for (final b in g.visiting)
+                      if ((_ritual!.branch[b] ?? 0) >= 1) b
+                },
                 // リスとタカは `feeder_chain` が「いる」と言うときだけ(`Garden.sceneAnimals`)。
                 hasSquirrel: g.sceneAnimals.squirrel,
                 hasRaptor: g.sceneAnimals.hawk,
@@ -737,7 +744,7 @@ class _GardenPageState extends State<GardenPage>
                     _ritual == null ? Icons.hearing : Icons.stop_rounded,
                     size: 26,
                   ),
-                  label: Text(_ritual == null ? t('Listen closely') : t('Enough')),
+                  label: Text(_ritual == null ? t('Watch quietly') : t('Enough')),
                 ),
                 // 眺めるのはいつでもできる。**記録にならない**時だけ、静かに断る。
                 if (!g.ritualCounts)
@@ -1139,7 +1146,7 @@ GardenSceneData? gardenSceneFor(Garden g) {
 /// 画面の外に出してあるのは、試験から呼ぶため。
 String? welcomeHintFor(Garden g, AwayReport r) {
   if (r.arrivals.isNotEmpty && g.takeHint('first_arrival')) {
-    return t('👂 Listen closely, and they may come right up to you.');
+    return t('👂 Watch quietly, and they may come right up to you.');
   }
   if (core.gardenFamiliarityLevel(g.openDays) >= 1 &&
       g.takeHint('familiar_lv1')) {

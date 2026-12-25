@@ -36,7 +36,7 @@ Widget _scene(List<PerchedBird> birds,
                   // 庭は京都の里山の絵(鳥はその上の場所に置かれる)。
                   SizedBox(
                       width: 400,
-                      child: TreeScene(scene: loadScene('satoyama'), birds: birds)),
+                      child: TreeScene(scene: loadScene('satoyama'), birds: birds, life: false)),
                   const SizedBox(height: 3000),
                 ]),
               ),

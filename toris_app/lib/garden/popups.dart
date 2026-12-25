@@ -145,7 +145,7 @@ Future<void> showMetBirdPopup(
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(t('🪶 You met a bird')),
+      title: Text(t('🪶 It came close')),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -173,7 +173,7 @@ Future<void> showMetBirdPopup(
 
 String _metLine(MetBird m) => m.first
     ? t('✨ Nice to meet you! Newly added to your guide')
-    : t("Met again. Another mark in your guide's log.");
+    : t("It came right up to you. A special mark in your guide.");
 
 String? _scientific(Garden g, String id) {
   final s = '${(g.data.birds[id] as Map?)?['scientific'] ?? ''}'.trim();
@@ -315,13 +315,13 @@ Future<void> showWelcomeBackPopup(
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
+                        // 来た瞬間に図鑑へ載る(出会いの再設計 2026-12-27。「耳を澄ます」は登録の条件ではない)。
                         a.first
-                            ? '✨ ${L10n.lang.value == Lang.ja ? "はじめまして、" : "Nice to meet you, "}'
-                                '${_name(g, a.id)}'
-                                '${L10n.lang.value == Lang.ja ? "。" : "! "}'
-                                '${t('Newly added to your guide')}'
+                            ? (L10n.lang.value == Lang.ja
+                                ? '✨ ${_name(g, a.id)}が来てくれた! ${t('Newly added to your guide')}'
+                                : '✨ ${_name(g, a.id)} came to visit! ${t('Newly added to your guide')}')
                             : (L10n.lang.value == Lang.ja
-                                ? '${_name(g, a.id)} が来ていました'
+                                ? '${_name(g, a.id)}が来てくれていました'
                                 : '${_name(g, a.id)} had come by'),
                         style: const TextStyle(
                             fontSize: 14, height: 1.4, color: kInk),

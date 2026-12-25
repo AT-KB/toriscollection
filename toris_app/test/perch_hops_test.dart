@@ -796,7 +796,7 @@ void main() {
               child: SizedBox(
                 width: 411.43,
                 child: TreeScene(
-                    scene: s, birds: birds, bound: landBound(landIds('kyoto'), sizes)),
+                    scene: s, birds: birds, bound: landBound(landIds('kyoto'), sizes), life: false),
               ),
             ),
           ),
