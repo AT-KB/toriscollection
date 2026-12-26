@@ -28,6 +28,7 @@ import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import 'arrival_beats.dart';
 import 'garden_state.dart';
+import 'why_came.dart';
 import 'postcard.dart';
 import 'silhouette.dart';
 
@@ -70,6 +71,7 @@ class AwayReport {
     this.quietVisit = false,
     this.seedGain = 0,
     this.milestones = const [],
+    this.bondLines = const [],
   });
 
   /// 開いたときに届いたたね(毎日ぶん・初めて会った鳥ぶん)。**この板を出すかには効かない**(出すときに一行添える)。
@@ -77,6 +79,9 @@ class AwayReport {
 
   /// 迎えた記念の日(累計の開いた日数。3/7/14/30)。
   final List<int> milestones;
+
+  /// なかよしの段が上がった・節目を迎えた一行(issue #74。**起きたことだけ**。この板を出すかには効かない)。
+  final List<String> bondLines;
 
   /// 推し(issue #61)が実際に来てくれたときの一文(`favoriteArrivalLine`)。来訪の仕組みは変えない。
   final String? favorite;
@@ -332,6 +337,26 @@ Widget _arrivalRow(Garden g, MetBird a) => Padding(
       ),
     );
 
+/// 来訪レシート(issue #73)。「ナンテンの実を食べに、ヒヨドリが来ました。」食物網でつながるときだけ。
+/// つながりが無ければ何も出さない(でっち上げない)。
+Widget _receiptLine(Garden g, MetBird a) {
+  final s = receiptSentence(g, a.id);
+  if (s == null) return const SizedBox.shrink();
+  return Padding(
+    padding: const EdgeInsets.only(left: 56, bottom: 10),
+    child: Text(s,
+        key: ValueKey('receipt_${a.id}'),
+        style: const TextStyle(fontSize: 12.5, height: 1.4, color: kSub)),
+  );
+}
+
+/// 来た鳥の1行 + 来訪レシート。名前を含むので、2コマのときは着地したあと(`landed`)にだけ出る。
+Widget _arrivalWithReceipt(Garden g, MetBird a) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [_arrivalRow(g, a), _receiptLine(g, a)],
+    );
+
 /// 声→着地の2コマ(issue #51)。1コマ目は「♪ 声が聞こえます…」(シルエット+♪+文言。消音でも伝わる)、
 /// 2コマ目は着地した姿([landed])。**もう起きた来訪の見せ方**で、到来の仕組みには触れない。
 /// タップで2コマ目へ飛ばせる。動きを減らす設定のときは1コマ目を出さない。
@@ -466,10 +491,10 @@ Future<void> showWelcomeBackPopup(
                   g: g,
                   bird: a,
                   beat: r.beat,
-                  landed: _arrivalRow(g, a),
+                  landed: _arrivalWithReceipt(g, a),
                 )
               else
-                _arrivalRow(g, a),
+                _arrivalWithReceipt(g, a),
             // 推しが来てくれたとき(実際の来訪だけ)。
             if (r.favorite != null)
               Padding(
@@ -501,6 +526,13 @@ Future<void> showWelcomeBackPopup(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(milestoneText(m),
                     key: ValueKey('milestone_$m'),
+                    style: const TextStyle(fontSize: 13, height: 1.45, color: kInk)),
+              ),
+            for (final l in r.bondLines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(l,
+                    key: const ValueKey('bond_line'),
                     style: const TextStyle(fontSize: 13, height: 1.45, color: kInk)),
               ),
             if (r.seedGain > 0)
@@ -541,6 +573,20 @@ Future<void> showWelcomeBackPopup(
         ),
       ),
       actions: [
+        // 来てくれた鳥を、ポストカードにできる(任意。閉じても何も失わない。issue #73 の導線)。
+        if (r.arrivals.isNotEmpty && postcardBirds(g).isNotEmpty)
+          TextButton.icon(
+            key: const ValueKey('away_postcard'),
+            onPressed: () {
+              Navigator.pop(ctx);
+              final pick = r.arrivals
+                  .map((a) => a.id)
+                  .firstWhere(postcardBirds(g).contains, orElse: () => postcardBirds(g).first);
+              showPostcardSheet(context, g, birdId: pick, onChanged: g.save);
+            },
+            icon: const Icon(Icons.photo_camera_outlined, size: 18),
+            label: Text(L10n.lang.value == Lang.ja ? 'ポストカード' : 'Postcard'),
+          ),
         FilledButton(
             onPressed: () => Navigator.pop(ctx),
             child: Text(t('View the garden'))),
@@ -555,7 +601,9 @@ Future<void> showFirstBirdPopup(BuildContext context, Garden g, String birdId,
     {String? plant, bool viaInsect = false}) {
   final ja = L10n.lang.value == Lang.ja;
   final name = _name(g, birdId);
-  final why = plant == null
+  // 来訪レシートと同じ言い方(部位つき)。つながりを引けなければ、いままでの言い方。
+  final why = receiptSentence(g, birdId) ??
+      (plant == null
       ? null
       : (ja
           ? (viaInsect
@@ -563,7 +611,7 @@ Future<void> showFirstBirdPopup(BuildContext context, Garden g, String birdId,
               : '$plantを食べに、来てくれました。')
           : (viaInsect
               ? 'It came for the insects on your $plant.'
-              : 'It came to eat your $plant.'));
+              : 'It came to eat your $plant.')));
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(

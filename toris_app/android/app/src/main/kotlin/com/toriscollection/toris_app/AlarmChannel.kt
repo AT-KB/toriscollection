@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
@@ -64,6 +65,12 @@ class AlarmChannel(private val activity: Activity) {
                 stopRinging()
                 result.success(true)
             }
+            // 鳴らない条件の点検(issue #73)。電池の最適化から外れているか。画面が「鳴らないかも」を出すのに使う。
+            "batteryUnrestricted" -> result.success(batteryUnrestricted())
+            "openBatterySettings" -> {
+                openBatterySettings()
+                result.success(null)
+            }
             "openExactAlarmSettings" -> {
                 openExactAlarmSettings()
                 result.success(null)
@@ -116,6 +123,35 @@ class AlarmChannel(private val activity: Activity) {
     }
 
     private fun canScheduleExact(): Boolean = AlarmScheduler.canScheduleExact(activity)
+
+    /**
+     * 電池の最適化の対象から外れているか(Android 6+)。
+     * 対象のままだと、端末によっては(特に省電力が強いメーカーの端末で)、
+     * アプリが長く使われていないときに予約が遅れる・消えることがある。
+     * 外れていなくても `setExactAndAllowWhileIdle` で鳴るのが普通なので、
+     * 画面では**「鳴らないかも」の目安**として言う(断言しない)。
+     */
+    private fun batteryUnrestricted(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
+        val pm = activity.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return true
+        return pm.isIgnoringBatteryOptimizations(activity.packageName)
+    }
+
+    /**
+     * 電池の最適化の一覧を開く。
+     * ⚠️ `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`(その場で許可を求める)は Play の規約で
+     * 使える用途が限られるので使わない。一覧を開いて、本人に選んでもらう。
+     */
+    private fun openBatterySettings() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        val i = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        try {
+            activity.startActivity(i)
+        } catch (_: Exception) {
+        }
+    }
 
     /** 「正確なアラーム」の許可設定画面を開く(Android 12+ で拒否されている場合)。 */
     private fun openExactAlarmSettings() {

@@ -24,7 +24,11 @@ class WhyLink {
 
   /// 植物そのものではなく、その植物につく虫を通してつながるときの虫のID。null = 植物を直接食べる。
   final String? insectId;
-  const WhyLink(this.plantId, {this.insectId});
+
+  /// 鳥がその植物の**どの部位**を食べるか(fruit / seed / nectar / bud)。分からない・虫を通すときは null
+  /// (null のときは部位を言わない)。出典は `GardenData.parts`(`bird_plant_links.json` の part)。
+  final String? part;
+  const WhyLink(this.plantId, {this.insectId, this.part});
 
   bool get viaInsect => insectId != null;
 }
@@ -53,7 +57,9 @@ WhyLink? whyLink(Garden g, String birdId) {
       }
     }
   }
-  if (bestPlant != null) return WhyLink(bestPlant.id);
+  if (bestPlant != null) {
+    return WhyLink(bestPlant.id, part: g.data.parts['$birdId|${bestPlant.id}']);
+  }
   if (bestInsect != null) {
     final eats = [...?w.insectLinks[bestInsect.id]]..sort();
     final plant = eats.firstWhere(g.planted.contains, orElse: () => eats.first);
@@ -66,6 +72,20 @@ WhyLink? whyLink(Garden g, String birdId) {
 String _plantName(Garden g, String id) => nameOf(g.data.plants[id], id);
 String _insectName(Garden g, String id) => nameOf(g.data.insects[id], id);
 
+/// 部位の言い方(「実」「種」「蜜」「芽」)。未知・null は null(言わない)。
+String? partWord(String? part, {bool? ja}) {
+  final isJa = ja ?? L10n.lang.value == Lang.ja;
+  final w = const {'fruit': ('実', 'fruit'), 'seed': ('種', 'seeds'), 'nectar': ('蜜', 'nectar'), 'bud': ('芽', 'buds')}[part];
+  return w == null ? null : (isJa ? w.$1 : w.$2);
+}
+
+/// 植物名に部位を足した言い方。日本語「ナンテンの実」/ 英語「fruit of your Nandina」。部位が無ければ植物名だけ。
+String _plantWithPart(String plant, String? part) {
+  final w = partWord(part);
+  if (w == null) return plant;
+  return L10n.lang.value == Lang.ja ? '$plantの$w' : '$w of your $plant';
+}
+
 /// ポストカードの「なぜ来たか」一文。[here] = いま庭にいる鳥か。
 /// つながりが無ければ null(**何も言わない**)。
 String? whySentence(Garden g, String birdId, {required bool here}) {
@@ -75,7 +95,7 @@ String? whySentence(Garden g, String birdId, {required bool here}) {
   final plant = _plantName(g, l.plantId);
   final insect = l.insectId == null ? null : _insectName(g, l.insectId!);
   if (ja) {
-    final target = insect == null ? plant : '$plantにつく$insect';
+    final target = insect == null ? _plantWithPart(plant, l.part) : '$plantにつく$insect';
     return here
         ? (insect == null ? '$targetを食べに、来てくれました。' : '$targetを目当てに、来てくれました。')
         : (insect == null
@@ -83,9 +103,10 @@ String? whySentence(Garden g, String birdId, {required bool here}) {
             : 'いまの庭では、$targetを通してつながっています。');
   }
   final target = insect == null ? plant : '$insect on your $plant';
+  final eaten = _plantWithPart(plant, l.part);
   return here
       ? (insect == null
-          ? 'It came to eat your $plant.'
+          ? (l.part == null ? 'It came to eat your $plant.' : 'It came to eat the $eaten.')
           : 'It came for the $target.')
       : (insect == null
           ? 'In your garden, it is linked to your $plant.'
@@ -117,4 +138,44 @@ String? whyDexLine(Garden g, String birdId) {
   return ja
       ? '好きなもの: ${names.join('・')}(いまの庭には無いもの)'
       : 'Likes: ${names.join(', ')} (not in your garden now)';
+}
+
+/// **来訪レシート**(issue #73)。「ナンテンの実を食べに、ヒヨドリが来ました。」のように、
+/// 植えたもの → 食べたもの → 来た鳥 を1文で言う。来訪の記録(おかえりの板・朝の1枚)と図鑑で使う。
+///
+/// 根拠は [whyLink] と同じ食物網だけ(根拠の無い因果は書かない)。つながりが無ければ null(黙る)。
+/// 来た理由の記録そのものは残していないので、「いまの庭で実際につながっているもの」から言う
+/// (植栽プレビュー `birdsForPlant` と同じ食物網なので、プレビューで「来るかも」と出た鳥がレシートで同じ植物を言う)。
+String? receiptSentence(Garden g, String birdId) {
+  final l = whyLink(g, birdId);
+  if (l == null) return null;
+  final bird = nameOf(g.data.birds[birdId], birdId);
+  final plant = _plantName(g, l.plantId);
+  if (l.insectId != null) {
+    final insect = _insectName(g, l.insectId!);
+    return L10n.lang.value == Lang.ja
+        ? '$plantにつく$insectを目当てに、$birdが来ました。'
+        : '$bird came for the $insect on your $plant.';
+  }
+  return L10n.lang.value == Lang.ja
+      ? '${_plantWithPart(plant, l.part)}を食べに、$birdが来ました。'
+      : '$bird came to eat the ${_plantWithPart(plant, l.part)}.';
+}
+
+/// 因果を一目で見せる短い形。「🌳 ナンテン → 実 → ヒヨドリ」。図鑑の1ページ用。無ければ null。
+String? receiptChain(Garden g, String birdId) {
+  final l = whyLink(g, birdId);
+  if (l == null) return null;
+  final ja = L10n.lang.value == Lang.ja;
+  final icon = '${g.data.plants[l.plantId]?['icon'] ?? '🌱'}';
+  final plant = _plantName(g, l.plantId);
+  final bird = nameOf(g.data.birds[birdId], birdId);
+  final mid = l.insectId != null
+      ? '🐛 ${_insectName(g, l.insectId!)}'
+      : partWord(l.part, ja: ja);
+  return [
+    '$icon $plant',
+    ?mid,
+    '🐦 $bird',
+  ].join(' → ');
 }

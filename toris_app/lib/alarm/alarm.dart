@@ -157,6 +157,25 @@ class Alarm {
   static Future<void> requestNotificationPermission() =>
       _ch.invokeMethod<void>('requestNotificationPermission');
 
+  /// 電池の最適化の対象から外れているか(issue #73。鳴らない条件の点検)。
+  /// 読めない端末(古い版・チャンネルなし)は true = 「問題を言わない」側に倒す。
+  static Future<bool> batteryUnrestricted() async {
+    try {
+      return await _ch.invokeMethod<bool>('batteryUnrestricted') ?? true;
+    } on MissingPluginException {
+      return true;
+    }
+  }
+
+  /// 電池の最適化の一覧を開く(本人に選んでもらう)。
+  static Future<void> openBatterySettings() async {
+    try {
+      await _ch.invokeMethod<void>('openBatterySettings');
+    } on MissingPluginException {
+      // 開けない端末では何もしない。
+    }
+  }
+
   /// いま鳴っているか。鳴っていれば画面に「止める」を出す。
   static Future<bool> isRinging() async =>
       await _ch.invokeMethod<bool>('isRinging') ?? false;

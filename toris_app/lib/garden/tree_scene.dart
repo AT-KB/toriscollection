@@ -46,6 +46,8 @@ import 'garden_scene.dart';
 import 'scene_layers.dart';
 import 'scene_life.dart';
 import 'plant_forms.dart' show PlantStage;
+import 'plant_season.dart' show SeasonState;
+import 'plant_season_overlay.dart';
 import 'scene_motion.dart';
 import 'scene_window.dart';
 
@@ -184,6 +186,9 @@ class TreeScene extends StatefulWidget {
   /// 植えた物ごとの成長の段階(案A「窓辺ドット庭園」だけが読む。無い植物は育った扱い。`plant_forms.dart`)。
   final Map<String, PlantStage> plantStages;
 
+  /// 植えた物ごとの季節の姿(issue #71。既定オフ。空なら今までと同じ。案A・案Bの両方が読む)。
+  final Map<String, SeasonState> plantSeasons;
+
   /// 迎えた庭のかざり(見た目だけ。issue #67)。
   final Set<String> decor;
 
@@ -201,6 +206,7 @@ class TreeScene extends StatefulWidget {
     this.life = true,
     this.singing = const {},
     this.plantStages = const {},
+    this.plantSeasons = const {},
     this.decor = const {},
   });
 
@@ -558,7 +564,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           Positioned.fill(
             child: _nearLayer(CustomPaint(
                 key: const ValueKey('scene_window_plants'),
-                painter: WindowPlantsPainter(scene, widget.plantStages))),
+                painter: WindowPlantsPainter(scene, widget.plantStages, widget.plantSeasons))),
           ),
         ],
         if (scene != null && !widget.layers.windowGarden)
@@ -581,6 +587,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
               // 拡大縮小・位置合わせ(絵の画素 × 幅 / 絵の幅)で。鳥・リス・タカより下。
               Positioned.fill(
                 child: _nearLayer(Stack(children: [
+                  for (final p in scene.plants) _plantShadow(p, w / scene.w),
                   for (final p in scene.plants) _plantLayer(p, w / scene.w),
                 ])),
               ),
@@ -679,6 +686,27 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     );
   }
 
+  /// 植えた物の足元の接地影(issue #72)。切り抜きの底に、背景の地面の暗さへなじむ薄い楕円を1枚。
+  /// 切り抜きは絵の中で焼き込まれた大きさ・位置のまま(描き直しは要らない)。押しても何も起きない。
+  Widget _plantShadow(ScenePlant p, double k) {
+    final sw = p.w * k * 0.62, sh = max(6.0, p.h * k * 0.045);
+    return Positioned(
+      key: ValueKey('scene_plant_shadow_${p.kind}'),
+      left: (p.x0 + p.w / 2) * k - sw / 2,
+      top: (p.y0 + p.h) * k - sh * 0.6,
+      width: sw,
+      height: sh,
+      child: IgnorePointer(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.elliptical(sw / 2, sh / 2)),
+            color: const Color(0xFF2A3A24).withValues(alpha: 0.28),
+          ),
+        ),
+      ),
+    );
+  }
+
   /// 植えた物の切り抜き1枚。[k] は絵の1画素あたりの論理px(情景の幅 / 絵の幅。絵の [BoxFit.fill] と同じ)。
   /// 絵と同じく `FilterQuality.medium`。押しても何も起きない(鳥をつつく邪魔をしない)。
   Widget _plantLayer(ScenePlant p, double k) => Positioned(
@@ -688,16 +716,33 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         width: p.w * k,
         height: p.h * k,
         child: IgnorePointer(
-          child: Image.asset(
-            p.asset,
-            key: ValueKey('scene_plant_img_${p.kind}'),
-            fit: BoxFit.fill,
-            filterQuality: FilterQuality.medium,
-            gaplessPlayback: true,
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          child: _seasoned(
+            p,
+            Image.asset(
+              p.asset,
+              key: ValueKey('scene_plant_img_${p.kind}'),
+              fit: BoxFit.fill,
+              filterQuality: FilterQuality.medium,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
           ),
         ),
       );
+
+  /// 案Bの植えた物に季節の姿(紅葉・休み・芽ぶきは色の行列、花・実は点)。`plantSeasons` が空なら何もしない。
+  Widget _seasoned(ScenePlant p, Widget img) {
+    final s = widget.plantSeasons[p.kind];
+    if (s == null) return img;
+    final f = seasonColorFilter(p.kind, s);
+    final tinted = f == null ? img : ColorFiltered(colorFilter: f, child: img);
+    return Stack(fit: StackFit.expand, children: [
+      tinted,
+      CustomPaint(
+          key: ValueKey('scene_plant_season_${p.kind}'),
+          painter: PlantSeasonDotsPainter(p.kind, s)),
+    ]);
+  }
 
   /// 鳥・リス・タカ。置き場所を決め(動いた鳥だけ)、移る動きは [SceneMotion] で刻む。
   Widget _creatures(GardenSceneData scene, double w, double dpr) {
@@ -994,6 +1039,9 @@ class _TintPainter extends CustomPainter {
   bool shouldRepaint(_TintPainter old) => old.color != color;
 }
 
+/// 案B の前景の葉の濃さ。案B で「別世界」に見えたため 0.78 → 0.40 に弱めた(issue #72)。案Aは別の絵(`WindowFrontPainter`)。
+const double kLeafAlphaB = 0.40;
+
 /// 案B: 前景の葉(1層)。濃い緑のかたまりを、1ドット(論理 4px)の格子にそろえて塗る。
 /// 動かない・ぼかさない。四隅と下の縁だけ([kForegroundLeaves])。
 class _LeafPainter extends CustomPainter {
@@ -1002,7 +1050,7 @@ class _LeafPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const cell = 4.0;
-    final paint = Paint()..color = const Color(0xFF2F4A2B).withValues(alpha: 0.78);
+    final paint = Paint()..color = const Color(0xFF2F4A2B).withValues(alpha: kLeafAlphaB);
     for (final l in kForegroundLeaves) {
       final cx = l.cx * size.width, cy = l.cy * size.height;
       final rx = l.rx * size.width, ry = l.ry * size.height;

@@ -24,8 +24,10 @@ import 'garden_scene.dart' show kSceneOfBiome, landBound;
 import 'long_record.dart';
 import 'first_bird.dart' show hearVoices;
 import 'planted_scene.dart' show PlantCatalog, assignPlantSpots;
+import 'regulars.dart';
 import 'seeds.dart';
 import 'plant_forms.dart' show plantStageFor, PlantStage;
+import 'plant_season.dart' show SeasonState, seasonStateOf;
 
 class GardenData {
   final Map<String, dynamic> birds;
@@ -37,15 +39,30 @@ class GardenData {
   /// 図鑑の「こわいもの」。GloBI の実際の捕食記録。
   final Map<String, dynamic> predators;
 
+  /// 鳥が植物の**どの部位**を食べるか。鍵は `鳥|植物`、値は fruit / seed / nectar / bud。
+  /// 出典は `bird_plant_links.json` の part(`tools/bird_plant_parts_to_app.py` が書く)。
+  /// **載っていない組は部位を言わない**(来訪レシートが「実」と決めつけない)。
+  final Map<String, String> parts;
+
   const GardenData(this.birds, this.plants, this.insects, this.biomes,
-      this.seasonOffset, this.predators);
+      this.seasonOffset, this.predators,
+      {this.parts = const {}});
 
   static Future<GardenData> load() async {
     Future<Map<String, dynamic>> j(String n) async =>
         (jsonDecode(await rootBundle.loadString('assets/data/$n.json')) as Map)
             .cast<String, dynamic>();
+    Map<String, String> parts = const {};
+    try {
+      parts = {
+        for (final e in (await j('bird_plant_parts')).entries) e.key: '${e.value}'
+      };
+    } catch (_) {
+      // 部位が読めなくても庭は動く(レシートが部位を言わないだけ)。
+    }
     return GardenData(await j('birds'), await j('plants'), await j('insects'),
-        await j('biomes'), await j('season_offset'), await j('predators'));
+        await j('biomes'), await j('season_offset'), await j('predators'),
+        parts: parts);
   }
 }
 
@@ -127,6 +144,12 @@ class Garden {
   /// 長期の記録(issue #75): 初鳴き・初花暦・回数クラブ・多様性の満開・タイムカプセル。
   /// **起きたときに書くだけ・減らさない**。来訪の確率・たねには触れない。端末ローカル。
   LongRecord longRec = LongRecord();
+  /// **庭の常連さんの台帳**(issue #74)。1種1羽・なかよしポイント・羽根・節目。**減らない**。
+  /// 来訪の確率・到来の仕組みには触れない。端末ローカル(セーブコードには入れない)。
+  RegularBook book = RegularBook();
+
+  /// 直近の `catchUp` で起きた、なかよしの出来事(おかえりの板に一行ずつ)。
+  List<BondEvent> lastBondEvents = [];
 
   /// **たねポケット**(issue #64)。新しい植物を迎えるときだけ使う。声・来訪・ラジオ・目覚ましには関係しない。
   /// 端末ローカル(セーブコードには入れない)。
@@ -151,8 +174,11 @@ class Garden {
   }
 
   /// 近くで会えた(儀式で手前の枝まで来た)ことを記録する。回数(`observed`)は呼び出し側が増やす。
-  void noteClose(String birdId, {DateTime? at}) =>
-      log.addClose(birdId, dayKeyOf(at ?? DateTime.now()));
+  void noteClose(String birdId, {DateTime? at}) {
+    final day = dayKeyOf(at ?? DateTime.now());
+    log.addClose(birdId, day);
+    book.noteClose(birdId, day);
+  }
 
   /// **鳥につけた名前**。種ごとに最大3羽(`core.nicknameSlots`)。
   ///
@@ -375,8 +401,10 @@ class Garden {
   /// 会った回数からの「近さ」。`radio.py` の _obs_to_depth と同じ区切り。
   String depthOf(String birdId) {
     final c = observed[birdId] ?? 0;
-    if (c >= 6) return 'b1';
-    if (c >= 3) return 'b2';
+    // なかよし(issue #74)の段で、もっと近くに来てくれる(見た目の近さだけ。来訪・滞在の確率は変えない)。
+    final bt = book.tierOf(birdId);
+    if (c >= 6 || bt >= 3) return 'b1';
+    if (c >= 3 || bt >= 2) return 'b2';
     return 'b3';
   }
 
@@ -475,6 +503,18 @@ class Garden {
         for (final id in planted) id: plantStageFor(id, daysPlanted(id, now)),
       };
 
+  /// 植えた物ごとの季節の姿(見た目だけ。issue #71。**到来・来訪・図鑑・食物網には効かない**)。
+  /// 季節の姿を付けない植物(根拠が無い・常緑で変わらない)は入らない。月は [month](既定は今月)。
+  Map<String, SeasonState> plantSeasons([int? month]) {
+    final m = month ?? this.month;
+    final out = <String, SeasonState>{};
+    for (final id in planted) {
+      final s = seasonStateOf(id, m);
+      if (s != null) out[id] = s;
+    }
+    return out;
+  }
+
   bool plant(String plantId) {
     if (planted.length >= maxPlants || planted.contains(plantId)) return false;
     // たねで迎える(一度芽吹いた植物は無料)。足りなければ植えない — 何も減らさない。
@@ -570,6 +610,8 @@ class Garden {
       final dayStamp = dayKeyOf(now);
       for (final b in r.arrivals) {
         log.addVisit(b, dayStamp);
+        // なかよし: その日はじめてなら +2、もう会えた日の2回目以降は +1(1日4点まで)。
+        book.noteRepeat(b, dayStamp);
       }
       // 撹乱で倒れた植物を反映する。庭は痩せるが、記録は減らさない。
       lastLostPlants = r.lostPlants;
@@ -608,10 +650,18 @@ class Garden {
         lastMetDay[b] = today;
         birdDays[b] = (birdDays[b] ?? 0) + 1;
         if ((birdDays[b] ?? 0) == 1) firstMetDay.putIfAbsent(b, () => today);
+        book.noteDay(b, today);
+        book.noteFirst(b, firstMetDay[b]);
+        book.checkMarks(b, birdDays[b] ?? 0, today);
       }
     }
     // 開いた日の植物の暦と、多様性の満開(書くだけ)。
     recordLongToday(now);
+    // 初めて会ってから1年(その日を迎えたとき一度だけ)。
+    for (final b in book.regs.keys.toList()) {
+      book.checkMarks(b, birdDays[b] ?? 0, today);
+    }
+    lastBondEvents = book.takeEvents();
     settleSeeds(now);
     // **進んだときだけ時計を進める。**
     // 無条件に now を書くと、5分未満で開き直すたびに経過時間が消え、
@@ -959,6 +1009,12 @@ class Garden {
         observed['$k'] = (n as num?)?.toInt() ?? 0;
       });
     }
+    // 常連さんを記録から起こす(前の版から来た人・引っ越しで戻した人。増やすだけで減らさない)。
+    book.reconcile(
+        birdDays: birdDays,
+        observed: observed,
+        firstMetDay: firstMetDay,
+        lastMetDay: lastMetDay);
   }
 
   static const _key = 'toris_save';
@@ -982,6 +1038,7 @@ class Garden {
   static const _seedsKey = 'toris_seeds';
   static const _logKey = 'toris_garden_log';
   static const _longKey = 'toris_long_record';
+  static const _bookKey = 'toris_regulars';
   static const _quizDayKey = 'toris_quiz_day';
   static const _quizPickKey = 'toris_quiz_pick';
   static const _quizCorrectKey = 'toris_quiz_correct';
@@ -1006,7 +1063,10 @@ class Garden {
   /// 画面に出す名前。名前のある子なら「ルリツグミのピョンタ」、なければ種名。
   String labelFor(String birdId) {
     final species = nameOf(data.birds[birdId], birdId);
-    final n = visitingName[birdId] ?? lastDepartedName[birdId];
+    // 名前のある子(旧「最大3羽」)が先。無ければ**常連さんの名前**(issue #74。その種の姿は一羽に託している)。
+    final n = visitingName[birdId] ??
+        lastDepartedName[birdId] ??
+        ((nicknames[birdId]?.isEmpty ?? true) ? book.nameOf(birdId) : null);
     return n == null ? species : individualLabel(species, n);
   }
 
@@ -1087,6 +1147,7 @@ class Garden {
     }
     await p.setString(_logKey, log.toJsonString());
     await p.setString(_longKey, longRec.toJsonString());
+    await p.setString(_bookKey, book.toJsonString());
     final on = noticeOptIn;
     if (on == null) {
       await p.remove(_noticeOptKey);
@@ -1118,6 +1179,8 @@ class Garden {
     _pocketIsNew = saved == null;
     log = GardenLog.fromJsonString(p.getString(_logKey));
     longRec = LongRecord.fromJsonString(p.getString(_longKey));
+    // 常連さんの台帳。無ければ(前の版から来た人)、applyState の最後で記録から起こす。
+    book = RegularBook.fromJsonString(p.getString(_bookKey)) ?? RegularBook();
     try {
       final raw = p.getString(_noticeKey);
       notice = raw == null

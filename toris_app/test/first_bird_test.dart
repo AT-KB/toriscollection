@@ -10,6 +10,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toris_app/garden/why_came.dart';
 import 'package:toris_app/garden/first_bird.dart';
 import 'package:toris_app/garden/garden_state.dart';
 import 'package:toris_app/garden/popups.dart';
@@ -209,7 +210,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('first_bird_popup')), findsOneWidget);
     expect(find.textContaining('came to visit'), findsOneWidget);
-    expect(find.textContaining('eat your エノキ'), findsOneWidget);
+    // 来訪レシート(issue #73)と同じ言い方(食物網で引いた、つながる植物・虫)。引数の植物名は使わない。
+    final receipt = receiptSentence(g, 'suzume')!;
+    expect(find.text(receipt), findsOneWidget);
+    expect(receipt, contains('Chinese Hackberry'));
   });
 
   testWidgets('F8 おかえりの板: 声が聞こえたことは一行だけ。出すかどうかは変えない', (tester) async {
