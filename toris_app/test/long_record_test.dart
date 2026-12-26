@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toris_app/garden/garden_state.dart';
 import 'package:toris_app/garden/guide_page.dart';
 import 'package:toris_app/garden/long_record.dart';
+import 'package:toris_app/garden/plant_season.dart';
 import 'package:toris_app/garden/long_record_page.dart';
 import 'package:toris_app/i18n.dart';
 import 'package:toris_core/toris_core.dart' as core;
@@ -223,6 +224,69 @@ void main() {
       g.longRec.seal('ひとこと', today, DateTime(2027, 3, 1), g.capsuleSnapNow());
       expect(g.pocket.toJsonString(), before);
     });
+  });
+
+  group('初花暦と季節表(#71)のつなぎ', () {
+    // 既定の窓(季節表を引く)に戻す。試験の既定は PLANT_SEASONS オフ。
+    final defaultLookup = plantMomentLookup;
+    PlantMoment? Function(String, int) fresh0() =>
+        (id, m) => plantMomentOf(id, m);
+    test('フラグがオフ(既定)では、咲く月に開いても何も記録されない', () {
+      expect(kPlantSeasons, isFalse, reason: '試験の既定はオフ');
+      plantMomentLookup = fresh0();
+      final g = fresh()..plant('sakura');
+      g.recordLongToday(DateTime(2027, 4, 2));
+      g.recordLongToday(DateTime(2027, 11, 20));
+      expect(g.longRec.bloomFirst, isEmpty);
+      expect(g.longRec.fruitFirst, isEmpty);
+      expect(plantMomentOf('sakura', 4), isNull);
+      expect(plantMomentOf('sakura', 4, enabled: true), PlantMoment.bloom);
+    });
+
+    test('オンのときは、表の花・実の月だけ。同じ年は初回だけ。年が変われば、また書く', () {
+      plantMomentLookup = (id, m) => plantMomentOf(id, m, enabled: true);
+      final g = fresh()
+        ..plant('sakura')
+        ..plant('kaki');
+      g.recordLongToday(DateTime(2027, 2, 1)); // 蕾にもならない月
+      expect(g.longRec.bloomFirst, isEmpty);
+      g.recordLongToday(DateTime(2027, 4, 2));
+      g.recordLongToday(DateTime(2027, 4, 20));
+      expect(g.longRec.bloomFirst[2027], {'sakura': '2027-04-02'});
+      g.recordLongToday(DateTime(2027, 10, 5));
+      g.recordLongToday(DateTime(2027, 11, 5));
+      expect(g.longRec.fruitFirst[2027], {'kaki': '2027-10-05'});
+      g.recordLongToday(DateTime(2028, 4, 1));
+      expect(g.longRec.bloomFirst[2028], {'sakura': '2028-04-01'});
+      expect(g.longRec.bloomFirst[2027], {
+        'sakura': '2027-04-02',
+      }, reason: '過去は書き換えない');
+    });
+
+    test('過去分は作らない: 初めて開いた日の分しか書かない。植えていない植物・表に無い植物も書かない', () {
+      plantMomentLookup = (id, m) => plantMomentOf(id, m, enabled: true);
+      final g = fresh()..plant('pine');
+      g.recordLongToday(DateTime(2027, 4, 2));
+      expect(g.longRec.bloomFirst, isEmpty, reason: '松は表に無い。植えていない桜も書かない');
+      g.plant('sakura');
+      g.recordLongToday(DateTime(2027, 4, 9));
+      expect(g.longRec.bloomFirst[2027], {
+        'sakura': '2027-04-09',
+      }, reason: '植えたあとに開いた日から。さかのぼって4/2にしない');
+    });
+
+    test('出典で確かめていない(sure: false)種は、暦に書かない', () {
+      final unsure = [
+        for (final e in kPlantPhenology.entries)
+          if (!e.value.sure) e.key,
+      ];
+      for (final id in unsure) {
+        for (var m = 1; m <= 12; m++) {
+          expect(plantMomentOf(id, m, enabled: true), isNull, reason: id);
+        }
+      }
+    });
+    tearDown(() => plantMomentLookup = defaultLookup);
   });
 
   group('保存', () {

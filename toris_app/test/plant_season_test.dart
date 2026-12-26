@@ -167,14 +167,14 @@ void main() {
     expect(g.plantSeasons(4)['sakura'], SeasonState.bloom);
     expect(g.plantSeasons(12)['kaki'], SeasonState.fruitBare);
     expect(g.toState().toString(), before);
-    // 来る鳥の確率は月の気温だけで決まる(季節の姿の表は読まない)。
+    // 来る鳥の確率は月の気温だけで決まる(季節の姿の表を読むのは、見た目と、初花暦 long_record の記録だけ)。
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
       if (!f.path.endsWith('.dart')) continue;
       final src = f.readAsStringSync();
       if (src.contains('plant_season.dart') || src.contains('plant_season_overlay.dart')) {
         expect(
             [
-              'garden_page', 'garden_state', 'plant_forms', 'plant_season', 'plant_season_overlay',
+              'garden_page', 'garden_state', 'long_record', 'plant_forms', 'plant_season', 'plant_season_overlay',
               'scene_window', 'tree_scene'
             ].any(f.path.contains),
             isTrue,

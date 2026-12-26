@@ -18,29 +18,43 @@ import 'package:toris_core/toris_core.dart' as core;
 
 import 'attachment.dart' show dayKeyOf;
 import 'garden_state.dart';
+import 'plant_season.dart';
 
 // ── 植物の季節(#71 とのつなぎ目)────────────────────────────────
 
 /// 植物のその月の姿のうち、暦に書くもの。
 enum PlantMoment { bloom, fruit }
 
-/// 植物のその月が「花」「実」かを返す窓。**つなぎ目はここ1か所だけ。**
+/// [plantId] の [month] の姿のうち、暦に書くもの(花・実)。**#71 の季節表(`kPlantPhenology`)を引くだけ。表は二重に持たない。**
 ///
-/// 季節の姿(蕾・花・実・紅葉・冬)は #71(`plant_season.dart`、`kPlantPhenology`)が持つ。
-/// #71 は既定オフで、まだ develop に入っていない。**表を二重に持つと食い違うので、ここでは持たない。**
-/// 既定は「何も言わない」(=初花は記録されない)。#71 を取り込むときは、次の1行に差し替える:
+/// 何も書かない場合(null):
+///  - [enabled] が false(= `PLANT_SEASONS` がオフ。季節の絵を見せていないので、咲いた姿も記録しない)。
+///  - 表に無い植物(松など)。
+///  - 月の根拠が「おおよそ」(`sure: false`)のもの。**出典で確かめていない月を、実際にあった日として暦に書かない。**
+///  - 蕾・緑・紅葉・休み(暦に書くのは花と実だけ)。
+PlantMoment? plantMomentOf(
+  String plantId,
+  int month, {
+  bool enabled = kPlantSeasons,
+}) {
+  if (!enabled) return null;
+  final p = kPlantPhenology[plantId];
+  if (p == null || !p.sure) return null;
+  return switch (p.at(month)) {
+    SeasonState.bloom => PlantMoment.bloom,
+    SeasonState.fruit || SeasonState.fruitBare => PlantMoment.fruit,
+    _ => null,
+  };
+}
+
+/// 植物のその月が「花」「実」かを返す窓。**つなぎ目はここ1か所だけ**(既定は [plantMomentOf] =
+/// #71 の季節表。試験は差し替える)。
 ///
-/// ```dart
-/// plantMomentLookup = (id, month) => !kPlantSeasons ? null : switch (kPlantPhenology[id]?.at(month)) {
-///   SeasonState.bloom => PlantMoment.bloom,
-///   SeasonState.fruit || SeasonState.fruitBare => PlantMoment.fruit,
-///   _ => null,
-/// };
-/// ```
-///
-/// 季節の絵を出していない(既定オフ)ときは、咲いた姿を見せていないので記録もしない。
+/// 記録は**実際の今日の月**([LongRecordGarden.recordLongToday] の `now.month`)で引く。開発用の月の固定
+/// (`PLANT_SEASON_MONTH`)は見た目を確かめるためのもので、暦には効かない(偽の日を書かない)。
+/// 過去の分は書かない(この関数が呼ばれるのは「いま開いた日」だけ)。
 PlantMoment? Function(String plantId, int month) plantMomentLookup =
-    (plantId, month) => null;
+    (plantId, month) => plantMomentOf(plantId, month);
 
 // ── 回数クラブの節目 ─────────────────────────────────────────────
 
