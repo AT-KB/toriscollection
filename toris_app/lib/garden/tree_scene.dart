@@ -71,6 +71,9 @@ class PerchedBird {
   /// その鳥が食べる植物。植えてあれば、その植物の上の場所を先に選ぶ(見た目だけ)。
   /// 無ければ [data] の `eats_plants`([eatsPlantsOf])。
   final Set<String>? likes;
+
+  /// 常連さんのなかよし段(0〜5。台帳の値。見た目のそぶりの落ち着きにだけ使う。issue #83)。
+  final int bondTier;
   const PerchedBird(
       {required this.id,
       required this.english,
@@ -78,7 +81,8 @@ class PerchedBird {
       this.data,
       this.chibi,
       this.dots,
-      this.likes});
+      this.likes,
+      this.bondTier = 0});
 }
 
 /// 影の色(#141A12 の35%)。
@@ -391,7 +395,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     final t = _lifeT;
     final next = <String, LifePose>{};
     for (final b in widget.birds) {
-      final params = lifeParamsFor(b.id, b.data);
+      final params = lifeParamsFor(b.id, b.data, bondTier: b.bondTier);
       final fl = _flushAt[b.id];
       if (fl != null) {
         final since = t - fl;

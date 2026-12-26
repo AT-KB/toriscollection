@@ -75,7 +75,34 @@ const Map<String, LifeArchetype> kArchetypeOf = {
 };
 
 /// その鳥のパラメータ。[data] は `birds.json` の1種(警戒心 `wariness` だけ読む)。
-LifeParams lifeParamsFor(String id, Map<String, dynamic>? data) {
+///
+/// [bondTier] は常連さんの**なかよし段**(0〜5。`regulars.dart` の台帳の値をそのまま。issue #83)。
+/// 段が高い常連さんは、**そぶりの割合だけ**落ち着く(休む・羽づくろいが増え、つつく・ホップ・歌うが
+/// 少し減る)。**来訪・滞在・退去の確率・置き場所には一切触れない**(core も `PerchHops` も読まない)。
+/// 0〜2段は今までと全く同じ(段の無い鳥・前の版の絵と同じ動き)。
+LifeParams lifeParamsFor(String id, Map<String, dynamic>? data, {int bondTier = 0}) {
+  final base = _baseParams(id, data);
+  final calm = calmOf(bondTier);
+  if (calm <= 0 ||
+      base.archetype == LifeArchetype.hover ||
+      base.archetype == LifeArchetype.water) {
+    return base; // 空中で止まる鳥・水辺の鳥は、もともと落ち着いている/休めない形なので変えない
+  }
+  return LifeParams(base.archetype,
+      slot: base.slot,
+      peck: base.peck * (1 - 0.3 * calm),
+      preen: base.preen * (1 + 1.0 * calm),
+      look: base.look,
+      sing: base.sing * (1 - 0.3 * calm),
+      move: base.move * (1 - 0.4 * calm),
+      rest: base.rest * (1 + 1.0 * calm),
+      flushSeconds: base.flushSeconds);
+}
+
+/// 「長くいる」の落ち着き(0〜1)。なかよし段 3→1/3、4→2/3、5→1。0〜2段は 0。
+double calmOf(int bondTier) => (bondTier - 2).clamp(0, 3) / 3.0;
+
+LifeParams _baseParams(String id, Map<String, dynamic>? data) {
   final a = kArchetypeOf[id] ?? LifeArchetype.perch;
   final w = ((data?['wariness'] as num?) ?? 0.45).toDouble().clamp(0.0, 1.0);
   // 警戒心が高い鳥ほど、見まわす・飛び立っている時間が長く、つつくのは少ない(数字は見た目だけ)。

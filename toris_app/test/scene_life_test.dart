@@ -10,6 +10,8 @@
 ///  L7 驚いた鳥は数秒見えなくなり、戻る(記録には触れない)
 library;
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/scene_life.dart';
@@ -195,5 +197,69 @@ void main() {
         reason: '数秒で戻る');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  // ── issue #83 「長くいる」の落ち着き(見た目だけ。確率・置き場所は変えない) ──
+  group('B1-B4 なかよし段の落ち着き', () {
+    // 10分ぶんの姿勢のうち「じっと(姿勢がずれない)」と「羽づくろい(横に震える)」の割合。
+    ({double still, double preen, double moving}) mix(String id, int tier) {
+      var still = 0, preen = 0, moving = 0, n = 0;
+      for (final bird in [id, '${id}_x', '${id}_y', '${id}_z']) {
+        final p = lifeParamsFor(id, {'wariness': 0.5}, bondTier: tier);
+        for (var i = 0; i < 6000; i++) {
+          final q = lifePose(bird, p, i * 0.1);
+          n++;
+          if (q.dx == 0 && q.dy == 0) still++;
+          if (q.dx.abs() == 1 && q.dy == 0) preen++;
+          if (q.dx.abs() == 2 || q.dy < -1) moving++;
+        }
+      }
+      return (still: still / n, preen: preen / n, moving: moving / n);
+    }
+
+    test('B1 0〜2段は段の無い鳥と全く同じ動き(今までを壊さない)', () {
+      for (final id in ['suzume', 'mejiro', 'kogera']) {
+        final base = lifeParamsFor(id, {'wariness': 0.5});
+        for (final tier in [0, 1, 2]) {
+          final p = lifeParamsFor(id, {'wariness': 0.5}, bondTier: tier);
+          for (var i = 0; i < 2000; i++) {
+            expect(lifePose(id, p, i * 0.1), lifePose(id, base, i * 0.1));
+          }
+        }
+      }
+    });
+
+    test('B2 段が高いほど、じっと・羽づくろいが増え、ホップ・のぼりが減る(単調)', () {
+      for (final id in ['suzume', 'mejiro', 'kogera']) {
+        final m = [for (var t = 2; t <= 5; t++) mix(id, t)];
+        for (var t = 1; t < m.length; t++) {
+          expect(m[t].still, greaterThanOrEqualTo(m[t - 1].still), reason: id);
+          expect(m[t].preen, greaterThanOrEqualTo(m[t - 1].preen), reason: id);
+          expect(m[t].moving, lessThanOrEqualTo(m[t - 1].moving), reason: id);
+        }
+        expect(m.last.still, greaterThan(m.first.still), reason: id);
+        expect(m.last.preen, greaterThan(m.first.preen), reason: id);
+      }
+    });
+
+    test('B3 空中で止まる鳥・水辺の鳥は段で変わらない / 飛び立ちの長さも変えない', () {
+      for (final id in ['ruby_throated_hummingbird', 'aosagi']) {
+        final a = lifeParamsFor(id, {'wariness': 0.5});
+        final b = lifeParamsFor(id, {'wariness': 0.5}, bondTier: 5);
+        expect(b.rest, a.rest);
+        expect(b.preen, a.preen);
+        expect(b.move, a.move);
+      }
+      expect(lifeParamsFor('suzume', {'wariness': 0.5}, bondTier: 5).flushSeconds,
+          lifeParamsFor('suzume', {'wariness': 0.5}).flushSeconds);
+    });
+
+    test('B4 落ち着きは見た目の層だけ: core・台帳・置き場所を読まない(確率に触れない)', () {
+      final src = File('lib/garden/scene_life.dart').readAsStringSync();
+      expect(RegExp(r"^import '(?!dart:)", multiLine: true).hasMatch(src), isFalse,
+          reason: 'scene_life.dart は dart:math 以外に何も読まない');
+      expect(calmOf(2), 0);
+      expect(calmOf(5), 1);
+    });
   });
 }
