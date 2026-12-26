@@ -42,7 +42,26 @@ const List<int> kMilestoneDays = [3, 7, 14, 30];
 const String kDecorBirdBath = 'bird_bath_basin';
 
 /// かざりの値段(買い切り。**一度置いたら無くならない**)。シミュレーションで決めた(issue #67 設計文書 §4)。
-const Map<String, int> kDecorCost = {kDecorBirdBath: 8};
+const Map<String, int> kDecorCost = {
+  kDecorPebbles: 4,
+  kDecorTuft: 5,
+  kDecorFence: 6,
+  kDecorBirdBath: 8,
+};
+
+/// 庭のかざり(issue #69)。どれも**見た目だけ**。庭の絵の下の縁(止まれる場所の無い帯)に、コードで描くドットで置く。
+/// 来訪・退去・確率・図鑑には一切触れない(根拠になるデータが無いので、効くとは言わない = 原則4)。
+const String kDecorPebbles = 'decor_pebbles';
+const String kDecorTuft = 'decor_tuft';
+const String kDecorFence = 'decor_fence';
+
+/// ポストカードの枠(issue #69)。見た目だけ。**付け替え・外しは無料**。無し(`null`)が既定で、いつでも戻れる。
+const String kFramePaper = 'frame_paper';
+const String kFrameLeaf = 'frame_leaf';
+const String kFrameDots = 'frame_dots';
+
+/// 枠の値段(買い切り)。シミュレーションで決めた(issue #69 設計文書 §4)。
+const Map<String, int> kFrameCost = {kFramePaper: 5, kFrameLeaf: 6, kFrameDots: 8};
 
 /// 植物の大きさ。たねの値段はこれだけで決まる。
 enum PlantSize { herb, shrub, tree }
@@ -134,12 +153,50 @@ class SeedPocket {
   /// 迎えた庭のかざり(`kDecorCost` の鍵。見た目だけ)。**買い切りで、減らない**。
   final Set<String> decor = {};
 
-  /// かざり [id] を迎える。足りない・知らない・もう持っている → 何も変えず false。
+  /// いま**しまってある**かざり(持っているが庭には出さない)。しまっても持ち物は減らない。
+  /// 保存は「しまったもの」だけ(前の版の保存 = 全部出ている、と読める)。
+  final Set<String> decorStowed = {};
+
+  /// 庭に出ているかざり(持っていて、しまっていないもの)。
+  Set<String> get decorShown => {for (final d in decor) if (!decorStowed.contains(d)) d};
+
+  /// かざり [id] を庭に出す/しまう。**無料・何度でも**。持っていないものは何も変えず false。
+  bool setDecorShown(String id, bool shown) {
+    if (!decor.contains(id)) return false;
+    shown ? decorStowed.remove(id) : decorStowed.add(id);
+    return true;
+  }
+
+  /// かざり [id] を迎える(迎えたら庭に出る)。足りない・知らない・もう持っている → 何も変えず false。
   bool buyDecor(String id) {
     final c = kDecorCost[id];
     if (c == null || decor.contains(id) || balance < c) return false;
     balance -= c;
     decor.add(id);
+    decorStowed.remove(id);
+    return true;
+  }
+
+  /// 迎えたポストカードの枠(`kFrameCost` の鍵)。**買い切りで、減らない**。
+  final Set<String> frames = {};
+
+  /// いま選んでいる枠。`null` = 枠なし(既定)。持っている枠か null のどちらかだけ。
+  String? frame;
+
+  /// 枠 [id] を迎える(迎えたら選ぶ。あとで無料で付け替えられる)。足りない・知らない・持っている → false。
+  bool buyFrame(String id) {
+    final c = kFrameCost[id];
+    if (c == null || frames.contains(id) || balance < c) return false;
+    balance -= c;
+    frames.add(id);
+    frame = id;
+    return true;
+  }
+
+  /// 枠を付け替える/外す([id] が null = 外す)。**無料・何度でも**。持っていない枠は何も変えず false。
+  bool selectFrame(String? id) {
+    if (id != null && !frames.contains(id)) return false;
+    frame = id;
     return true;
   }
 
@@ -227,6 +284,9 @@ class SeedPocket {
         if (morningDay != null) 'm': morningDay,
         'ms': milestones.toList()..sort(),
         if (decor.isNotEmpty) 'd': decor.toList()..sort(),
+        if (decorStowed.isNotEmpty) 'ds': decorStowed.toList()..sort(),
+        if (frames.isNotEmpty) 'fr': frames.toList()..sort(),
+        if (frame != null) 'fs': frame,
       });
 
   /// 読めないものは静かに既定へ(落ちない・たねは減らさない)。
@@ -253,6 +313,10 @@ class SeedPocket {
       fill(p.firstRewarded, m['f']);
       fill(p.letterWeeks, m['l'], _ymd.hasMatch);
       fill(p.decor, m['d'], kDecorCost.containsKey);
+      fill(p.decorStowed, m['ds'], p.decor.contains);
+      fill(p.frames, m['fr'], kFrameCost.containsKey);
+      final fs = m['fs'];
+      if (fs is String && p.frames.contains(fs)) p.frame = fs;
       final ms = m['ms'];
       if (ms is List) {
         for (final x in ms) {

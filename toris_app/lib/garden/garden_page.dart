@@ -41,7 +41,7 @@ import 'postcard.dart';
 import 'home_widget.dart';
 import 'ritual.dart';
 import 'ritual_door.dart';
-import 'seeds.dart' show kDecorBirdBath, kDecorCost;
+import 'seeds.dart' show kDecorBirdBath, kDecorCost, kDecorFence, kDecorPebbles, kDecorTuft;
 import 'transfer_sheet.dart';
 import 'tree_scene.dart';
 import 'tutorial_overlay.dart';
@@ -536,29 +536,55 @@ class _GardenPageState extends State<GardenPage>
     await _afterPlanting(g);
   }
 
-  /// 庭のかざり1行(水場)。買い切り・見た目だけ。足りなくても責めない。
+  /// 庭のかざり(水場・置き石・草むら・柵)。買い切り・見た目だけ。足りなくても責めない。
+  /// 持っているものは、**出す/しまう**が無料・何度でも(買ったものは減らない)。
   Widget _decorRow(Garden g) {
-    const id = kDecorBirdBath;
+    const items = <(String, String, String)>[
+      (kDecorBirdBath, '💧', 'Stone water basin'),
+      (kDecorPebbles, '🪨', 'Garden pebbles'),
+      (kDecorTuft, '🌿', 'Grass tuft'),
+      (kDecorFence, '🪵', 'Low fence'),
+    ];
+    return Column(
+      key: const ValueKey('decor_row'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (id, icon, name) in items) _decorItem(g, id, icon, name),
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Text(
+              t('Garden decorations are only for looks. They do not change which birds come. You can put them out or put them away any time, for free.'),
+              style: const TextStyle(fontSize: 12, height: 1.4, color: kSub)),
+        ),
+      ],
+    );
+  }
+
+  Widget _decorItem(Garden g, String id, String icon, String name) {
     final have = g.pocket.decor.contains(id);
+    final shown = g.pocket.decorShown.contains(id);
     final cost = kDecorCost[id]!;
     return Row(
-      key: const ValueKey('decor_row'),
+      key: ValueKey('decor_item_$id'),
       children: [
-        const Text('💧', style: TextStyle(fontSize: 22)),
+        Text(icon, style: const TextStyle(fontSize: 22)),
         const SizedBox(width: 10),
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(t('Stone water basin'),
-                style: const TextStyle(fontSize: 15, color: kInk)),
-            Text(t('A garden decoration. It does not change which birds come.'),
-                style: const TextStyle(fontSize: 12, height: 1.4, color: kSub)),
-          ]),
+          child: Text(t(name), style: const TextStyle(fontSize: 15, color: kInk)),
         ),
         if (have)
-          const Icon(Icons.check_circle, color: kGreen)
+          Switch(
+            key: ValueKey('decor_toggle_$id'),
+            value: shown,
+            onChanged: (v) async {
+              g.pocket.setDecorShown(id, v);
+              setState(() {});
+              await _save();
+            },
+          )
         else
           TextButton(
-            key: const ValueKey('decor_buy'),
+            key: ValueKey('decor_buy_$id'),
             onPressed: () async {
               if (!g.pocket.buyDecor(id)) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -841,7 +867,7 @@ class _GardenPageState extends State<GardenPage>
                 // 土地のいちばん大きい鳥の枠(4羽まで重ならずに置ける場所を残すため)。
                 bound: g.landBirdBound,
                 plantStages: g.plantStages(),
-                decor: g.pocket.decor,
+                decor: g.pocket.decorShown,
                 birds: [
                   for (final b in g.visiting)
                     PerchedBird(
@@ -923,7 +949,7 @@ class _GardenPageState extends State<GardenPage>
                     padding: const EdgeInsets.only(top: 4),
                     child: TextButton.icon(
                       key: const ValueKey('postcard_entry'),
-                      onPressed: () => showPostcardSheet(context, g),
+                      onPressed: () => showPostcardSheet(context, g, onChanged: _save),
                       icon: const Icon(Icons.photo_camera_outlined, size: 18),
                       label: Text(L10n.lang.value == Lang.ja
                           ? '今日の庭をポストカードに'
