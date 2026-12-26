@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import '../i18n.dart';
 import '../ui/theme.dart';
 import 'attachment.dart';
+import 'eco_report.dart';
+import 'postcard.dart';
 import 'garden_state.dart';
 import 'seeds.dart';
 
@@ -51,7 +53,16 @@ class WeekLetterDoor extends StatelessWidget {
 }
 
 Future<void> showWeekLetter(BuildContext context, Garden g, WeekLetter l) {
-  final lines = letterParagraphs(g, l);
+  // 本文のあと(おわりの一文の前)に、生態レポート(今週のつながり・次の一手)を添える。
+  final base = letterParagraphs(g, l);
+  final eco = ecoParagraphs(g, l);
+  final lines = [...base.take(base.length - 1), ...eco, base.last];
+  // ポストカードへの導線。今週来た鳥で、いま庭にいる鳥があればそれを(任意)。
+  final cardBirds = postcardBirds(g);
+  final cardBird = [
+    ...l.visited.where(cardBirds.contains),
+    ...cardBirds,
+  ].firstOrNull;
   // 読んだ週に1回だけ、たねが届く(読まなくても何も失わない。急かさない)。
   final gift = g.pocket.grantLetter(l.start);
   if (gift) g.save().ignore();
@@ -82,6 +93,16 @@ Future<void> showWeekLetter(BuildContext context, Garden g, WeekLetter l) {
         ),
       ),
       actions: [
+        if (cardBird != null)
+          TextButton.icon(
+            key: const ValueKey('letter_postcard'),
+            onPressed: () {
+              Navigator.pop(ctx);
+              showPostcardSheet(context, g, birdId: cardBird, onChanged: g.save);
+            },
+            icon: const Icon(Icons.photo_camera_outlined, size: 18),
+            label: Text(L10n.lang.value == Lang.ja ? 'ポストカード' : 'Postcard'),
+          ),
         TextButton(onPressed: () => Navigator.pop(ctx), child: Text(t('Close'))),
       ],
     ),

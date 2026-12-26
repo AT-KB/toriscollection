@@ -13,7 +13,9 @@ library;
 import 'package:flutter/material.dart';
 
 import '../credits.dart';
+import '../garden/attachment.dart' show dayKeyOf;
 import '../garden/first_bird.dart' show birdsForPlant;
+import '../garden/why_came.dart' show receiptSentence;
 import '../garden/garden_state.dart' show Garden;
 import '../garden/seeds.dart' show kSeedMorning;
 import '../garden/silhouette.dart' show BirdChip;
@@ -130,6 +132,28 @@ List<String> morningChoices(Garden g, {int max = 3}) {
   return [for (final e in scored.take(max)) e.id];
 }
 
+/// 朝レシート(issue #73): **きのうから今朝までに**庭に来てくれた鳥と、その因果の一文(最大 [max] 件)。
+///
+/// 来訪の記録(`GardenLog`)は**日付だけ**で時刻を持たないので、「昨夜〜今朝」は
+/// 「きのうと今日の記録」として言う(夜中の来訪だけを切り出すとは言わない)。
+/// 因果の一文は食物網でつながるときだけ(`receiptSentence`)。つながりが無い鳥は、一文なしで名前だけ。
+/// **採点しない**。来た鳥が1羽もいなければ空(何も言わない)。
+List<({String bird, String? sentence})> morningReceipts(Garden g, DateTime now,
+    {int max = 3}) {
+  final today = dayKeyOf(now);
+  final yesterday = dayKeyOf(DateTime(now.year, now.month, now.day - 1));
+  final seen = <String>[];
+  for (final e in g.log.events) {
+    if (e.close) continue;
+    if (e.day != today && e.day != yesterday) continue;
+    if (!g.data.birds.containsKey(e.bird) || seen.contains(e.bird)) continue;
+    seen.add(e.bird);
+  }
+  return [
+    for (final b in seen.take(max)) (bird: b, sentence: receiptSentence(g, b)),
+  ];
+}
+
 /// 目覚ましを止めたあとに出す。鳴いた鳥がいなければ何もしない。
 ///
 /// [garden] があれば、**朝露のたね**(1日1回)を庭に落とし、その場で植えるものを3つ見せる
@@ -152,6 +176,7 @@ Future<void> showMorningCard(BuildContext context, List<String> birds,
         content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
           MorningCard(birds: birds, date: date),
+          if (g != null) ..._receiptRows(g, date),
           if (g != null) ...[
             const SizedBox(height: 14),
             if (gained)
@@ -208,3 +233,30 @@ List<Widget> _pickRows(BuildContext ctx, Garden g, StateSetter setCard,
       ),
   ];
 }
+
+/// 朝レシートの行(きのうから今朝までの来訪)。無ければ空。
+List<Widget> _receiptRows(Garden g, DateTime date) {
+  final rs = morningReceipts(g, date);
+  if (rs.isEmpty) return const [];
+  return [
+    const SizedBox(height: 14),
+    Text(L10n.lang.value == Lang.ja ? 'きのうから、庭に来てくれた鳥' : 'Visitors since yesterday',
+        key: const ValueKey('morning_receipt_head'),
+        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: kInk)),
+    const SizedBox(height: 4),
+    for (final r in rs)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Text(
+            r.sentence ??
+                (L10n.lang.value == Lang.ja
+                    ? '${_gardenBirdName(g, r.bird)}が来てくれました。'
+                    : '${_gardenBirdName(g, r.bird)} visited.'),
+            key: ValueKey('morning_receipt_${r.bird}'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 13, height: 1.45, color: kSub)),
+      ),
+  ];
+}
+
+String _gardenBirdName(Garden g, String id) => nameOf(g.data.birds[id], id);

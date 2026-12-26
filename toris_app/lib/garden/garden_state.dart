@@ -38,15 +38,30 @@ class GardenData {
   /// 図鑑の「こわいもの」。GloBI の実際の捕食記録。
   final Map<String, dynamic> predators;
 
+  /// 鳥が植物の**どの部位**を食べるか。鍵は `鳥|植物`、値は fruit / seed / nectar / bud。
+  /// 出典は `bird_plant_links.json` の part(`tools/bird_plant_parts_to_app.py` が書く)。
+  /// **載っていない組は部位を言わない**(来訪レシートが「実」と決めつけない)。
+  final Map<String, String> parts;
+
   const GardenData(this.birds, this.plants, this.insects, this.biomes,
-      this.seasonOffset, this.predators);
+      this.seasonOffset, this.predators,
+      {this.parts = const {}});
 
   static Future<GardenData> load() async {
     Future<Map<String, dynamic>> j(String n) async =>
         (jsonDecode(await rootBundle.loadString('assets/data/$n.json')) as Map)
             .cast<String, dynamic>();
+    Map<String, String> parts = const {};
+    try {
+      parts = {
+        for (final e in (await j('bird_plant_parts')).entries) e.key: '${e.value}'
+      };
+    } catch (_) {
+      // 部位が読めなくても庭は動く(レシートが部位を言わないだけ)。
+    }
     return GardenData(await j('birds'), await j('plants'), await j('insects'),
-        await j('biomes'), await j('season_offset'), await j('predators'));
+        await j('biomes'), await j('season_offset'), await j('predators'),
+        parts: parts);
   }
 }
 
