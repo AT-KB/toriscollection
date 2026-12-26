@@ -12,13 +12,17 @@ import '../i18n.dart';
 import '../ui/theme.dart';
 import 'attachment.dart';
 import 'garden_state.dart';
+import 'seeds.dart';
 
 class WeekLetterDoor extends StatelessWidget {
   final Garden g;
 
   /// 試験で「今日」を差し替えるための窓。
   final DateTime? now;
-  const WeekLetterDoor({super.key, required this.g, this.now});
+
+  /// 手紙を読んでたねが届いたあと、庭の表示を更新してもらう。
+  final VoidCallback? onChanged;
+  const WeekLetterDoor({super.key, required this.g, this.now, this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,10 @@ class WeekLetterDoor extends StatelessWidget {
               style: const TextStyle(fontWeight: FontWeight.w700, color: kInk)),
           subtitle: Text(t('About last week. Read it whenever you like.'),
               style: const TextStyle(color: kSub, height: 1.4)),
-          onTap: () => showWeekLetter(context, g, letter),
+          onTap: () async {
+            await showWeekLetter(context, g, letter);
+            onChanged?.call();
+          },
         ),
       ),
     );
@@ -45,6 +52,9 @@ class WeekLetterDoor extends StatelessWidget {
 
 Future<void> showWeekLetter(BuildContext context, Garden g, WeekLetter l) {
   final lines = letterParagraphs(g, l);
+  // 読んだ週に1回だけ、たねが届く(読まなくても何も失わない。急かさない)。
+  final gift = g.pocket.grantLetter(l.start);
+  if (gift) g.save().ignore();
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -64,6 +74,10 @@ Future<void> showWeekLetter(BuildContext context, Garden g, WeekLetter l) {
                         height: 1.5,
                         color: i == lines.length - 1 ? kSub : kInk)),
               ),
+            if (gift)
+              Text(seedLetterText(kSeedLetter),
+                  key: const ValueKey('seed_letter_line'),
+                  style: const TextStyle(fontSize: 12, height: 1.5, color: kSub)),
           ],
         ),
       ),

@@ -99,6 +99,21 @@ class L10n {
         '会えた鳥の声を、やさしい寝落ちタイマーつきで。',
     '🌅 Wake to this bird': '🌅 この子の声で起きる',
 
+    // ── リワード設計(issue #64): たね ──
+    'Seeds': 'たね',
+    'One seed arrives every day, whether you open the garden or not. They never expire.':
+        'たねは、庭を開いても開かなくても、毎日1つ届きます。なくなることはありません。',
+    'Not enough seeds yet. One more arrives tomorrow.':
+        'たねがまだ足りません。あしたも1つ届きます。',
+    'Grown before, so planting it again is free.':
+        '一度芽吹いたことがあるので、また植えるのは無料です。',
+    'Morning dew': '朝露',
+    'A seed of morning dew': '朝露のたね',
+    'Plant something now?': 'いま、なにか植えますか?',
+    'Planted. Birds that may come:': '植えました。来るかもしれない鳥:',
+    'Your garden is full right now.': '庭はいまいっぱいです。',
+    'Days you have visited': '庭に通った日',
+    'Keepsakes': '記念',
     // ── 30日以降の愛着(issue #61): 推し鳥・週の手紙 ──
     '♡ Make it my favorite': '♡ 推しにする',
     '♥ Your favorite · tap to unset': '♥ 推し · 押すと外れます',
@@ -679,3 +694,35 @@ String linkTotalLine(int n) => L10n.lang.value == Lang.ja
 String linkBirdLine(List<String> names) => L10n.lang.value == Lang.ja
     ? 'あなたの庭で見つけたつながり: ${names.join('、')}'
     : 'Connections found in your garden: ${names.join(', ')}';
+
+
+// ── リワード設計(issue #64): たね ──
+
+/// 庭の「たね n」。
+String seedPocketText(int n) => L10n.lang.value == Lang.ja ? '🌱 たね $n' : '🌱 Seeds $n';
+
+/// 植物ごとの値段。0 は「また植えるのは無料」。
+String seedCostText(int c) {
+  if (c == 0) return L10n.lang.value == Lang.ja ? '無料' : 'Free';
+  return L10n.lang.value == Lang.ja ? '🌱 $c' : '🌱 $c';
+}
+
+/// 開いたときに届いたたね(おかえりの板に一行)。
+String seedGainText(int n) => L10n.lang.value == Lang.ja
+    ? '🌱 たねが $n つ届きました'
+    : '🌱 $n seed${n == 1 ? '' : 's'} arrived';
+
+/// 週の手紙を読んだときのたね。
+String seedLetterText(int n) => L10n.lang.value == Lang.ja
+    ? '🌱 お手紙のお礼に、たねが $n つ届きました'
+    : '🌱 $n seeds came with the letter';
+
+/// 目覚ましで起きた朝の「朝露のたね」。
+String seedMorningText(int n) => L10n.lang.value == Lang.ja
+    ? '🌱 朝露のたねが $n つ、庭に落ちました'
+    : '🌱 $n seed of morning dew fell into your garden';
+
+/// 記念の日。累計の開いた日数(連続ではない)。休んでも減らない。
+String milestoneText(int days) => L10n.lang.value == Lang.ja
+    ? '🪶 庭に通った日が $days 日になりました'
+    : '🪶 You have visited your garden on $days days';

@@ -109,7 +109,7 @@ void main() {
 
     test('植える・取り除く・嵐で、残った物の場所は動かない。閉じて開き直しても同じ', () async {
       SharedPreferences.setMockInitialValues({});
-      final g = Garden(realData()); // 京都
+      final g = Garden(realData())..pocket.gift(10); // 場所の試験。たねは足りる前提(たねの試験は seeds_test)
       expect(g.plant('kaki'), isTrue);
       expect(g.plantSpotsByLand['kyoto'], {'kaki': 3});
       g.plant('nanten');
