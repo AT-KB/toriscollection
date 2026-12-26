@@ -976,6 +976,8 @@ class _GardenPageState extends State<GardenPage>
                       chibi: g.chibiFor(b),
                       dots: g.chibiSizeOf(b),
                       data: g.data.birds[b] as Map<String, dynamic>?,
+                      // 長くいる常連さんの落ち着き(見た目のそぶりだけ。確率には触れない)。
+                      bondTier: g.book.tierOf(b),
                     ),
                 ],
               ),
