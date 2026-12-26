@@ -26,6 +26,7 @@ import 'planted_scene.dart' show PlantCatalog, assignPlantSpots;
 import 'regulars.dart';
 import 'seeds.dart';
 import 'plant_forms.dart' show plantStageFor, PlantStage;
+import 'plant_season.dart' show SeasonState, seasonStateOf;
 
 class GardenData {
   final Map<String, dynamic> birds;
@@ -482,6 +483,18 @@ class Garden {
   Map<String, PlantStage> plantStages([DateTime? now]) => {
         for (final id in planted) id: plantStageFor(id, daysPlanted(id, now)),
       };
+
+  /// 植えた物ごとの季節の姿(見た目だけ。issue #71。**到来・来訪・図鑑・食物網には効かない**)。
+  /// 季節の姿を付けない植物(根拠が無い・常緑で変わらない)は入らない。月は [month](既定は今月)。
+  Map<String, SeasonState> plantSeasons([int? month]) {
+    final m = month ?? this.month;
+    final out = <String, SeasonState>{};
+    for (final id in planted) {
+      final s = seasonStateOf(id, m);
+      if (s != null) out[id] = s;
+    }
+    return out;
+  }
 
   bool plant(String plantId) {
     if (planted.length >= maxPlants || planted.contains(plantId)) return false;
