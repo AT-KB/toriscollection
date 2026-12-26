@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 
 import '../ui/theme.dart';
 import '../ui/lang_button.dart';
+import 'chorus.dart';
 import 'radio_engine.dart';
 import 'sleep_mode.dart';
 
@@ -86,6 +87,23 @@ class _RadioPageState extends State<RadioPage>
     _watch?.cancel();
     _engine.dispose();
     super.dispose();
+  }
+
+  /// 「この土地で会った鳥 n/m 種」と「いま k 種・j 羽で鳴いている」。会った鳥が居るときだけ。
+  List<Widget> _chorus(RadioEngine e) {
+    final c = chorusInfo(
+        met: e.metInLand,
+        total: e.birdsInLand,
+        flocks: [for (final v in e.birds) v.flock]);
+    if (!e.ready || !c.show) return const [];
+    return [
+      const SizedBox(height: 10),
+      Text(chorusText(c.met, c.total, c.species, c.voices),
+          key: const ValueKey('radio_chorus'),
+          style: const TextStyle(fontSize: 14, height: 1.4, color: kInk)),
+      Text(t('Meet the same bird again and again, and more voices join it.'),
+          style: const TextStyle(fontSize: 12, height: 1.4, color: kSub)),
+    ];
   }
 
   @override
@@ -186,6 +204,8 @@ class _RadioPageState extends State<RadioPage>
           // ── いま鳴いている鳥 ──
           // 近さ(b1/b2/b3)と群れの数は、よく会うほど育つ。
           ...e.birds.map((v) => _BirdRow(v)),
+          // 合唱の見せ方(issue #67)。音は変えない。会った鳥の数と、いま重なっている声の数。
+          ..._chorus(e),
 
           // ── なぜこの顔ぶれか ──
           // **一行だけ。** ギルドごとの内訳は出さない — 鳥の名前は上に

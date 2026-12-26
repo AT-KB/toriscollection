@@ -101,6 +101,12 @@ class L10n {
 
     // ── リワード設計(issue #64): たね ──
     'Seeds': 'たね',
+    'Meet the same bird again and again, and more voices join it.':
+        '同じ鳥に何度も会うほど、その鳥の声が重なっていきます。',
+    // ── issue #67: 庭のかざり ──
+    'Stone water basin': '石の水場',
+    'A garden decoration. It does not change which birds come.':
+        '庭のかざりです。来る鳥は変わりません。',
     'One seed arrives every day, whether you open the garden or not. They never expire.':
         'たねは、庭を開いても開かなくても、毎日1つ届きます。なくなることはありません。',
     'Not enough seeds yet. One more arrives tomorrow.':
@@ -695,6 +701,12 @@ String linkBirdLine(List<String> names) => L10n.lang.value == Lang.ja
     ? 'あなたの庭で見つけたつながり: ${names.join('、')}'
     : 'Connections found in your garden: ${names.join(', ')}';
 
+
+/// ラジオの合唱の見せ方(issue #67)。会った鳥の数と、いま重なっている声の数。
+String chorusText(int met, int total, int species, int voices) =>
+    L10n.lang.value == Lang.ja
+        ? '🎶 この土地で会った鳥 $met/$total 種 ・ いま $species 種、$voices 羽ぶんの声'
+        : '🎶 Birds met here: $met of $total ・ now $species species, $voices voices';
 
 // ── リワード設計(issue #64): たね ──
 

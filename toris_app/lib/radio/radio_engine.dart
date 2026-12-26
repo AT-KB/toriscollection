@@ -469,6 +469,9 @@ class RadioEngine {
   /// 「なぜこの顔ぶれか」の一文。語れることが無ければ、共起の一般論を出す。
   String lineupStory = '';
 
+  /// この土地で会った鳥の種数と、この土地にいる鳥の種数(合唱の見せ方。`chorus.dart`)。
+  int metInLand = 0, birdsInLand = 0;
+
   /// 鳥ID → 英名(ギルドのまとまりを描くのに使う)。
   String englishOf(String id) => nameOf(_birdsData[id], id);
 
@@ -664,6 +667,8 @@ class RadioEngine {
             .contains(biomeId))
           id
     ];
+    metInLand = 0;
+    birdsInLand = ids.length;
     if (ids.isEmpty) return [];
 
     // ⚠️ **観察した鳥だけが鳴く。** `radio.py` の observed_in_biome と同じ。
@@ -676,6 +681,8 @@ class RadioEngine {
     // 移植でこの絞り込みが丸ごと落ちていた(観察回数は重みにしか効いておらず、
     // 未観察の鳥も weight 1.0 で選ばれていた)。
     final met = core.observedInBiome(ids, observed);
+    metInLand = met.length;
+    birdsInLand = ids.length;
     if (met.isEmpty) return [];
     final chosen = core.pickLineup(
       met, _birdsData, kMaxBirds, _rng.nextDouble,
