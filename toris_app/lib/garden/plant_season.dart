@@ -7,7 +7,8 @@
 /// ## 嘘の季節を作らない
 /// 各植物の12か月は「その月の、いちばん目立つ姿」の1つ。**根拠が無い・見た目が変わらない植物は表に入れない**
 /// (`kSeasonExcluded` と理由)。表の月は一般的な植物学の知見(北半球の温帯。京都・シャーロットとも)で、
-/// **出典での裏取りは未了**(`verified: false`)。裏取りの手順と費用は設計文書 §5。
+/// 月の裏取り(issue #81)は設計文書「§裏取り結果」。**2出典で花・実の月が合った種だけ `sure: true`**、
+/// 合わない・出典が足りない種は `sure: false` のまま(理由も設計文書)。
 library;
 
 import 'dart:ui' show Color;
@@ -112,7 +113,7 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     autumn: Color(0xFFC8553D),
   ),
   'momiji': PlantPhenology('ddbgggggggcc', autumn: Color(0xFFC8553D)),
-  'egonoki': PlantPhenology('dddbffgggggd', bloom: _white, sure: false),
+  'egonoki': PlantPhenology('dddbffgggggd', bloom: _white),
   'enoki': PlantPhenology(
     'dddbgggggrcd',
     fruit: Color(0xFFD9803C),
@@ -156,12 +157,15 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     fruit: Color(0xFFE8E4D4),
   ),
   // ── シャーロット ──
-  'beautyberry': PlantPhenology('dddbggggrrrR', fruit: Color(0xFF8E5BA8)),
+  'beautyberry': PlantPhenology(
+    'dddbgffrrrrR',
+    bloom: Color(0xFFC9B3D9),
+    fruit: Color(0xFF8E5BA8),
+  ),
   'buttonbush': PlantPhenology(
-    'dddbbfffrrdd',
+    'dddbbfffrrrR',
     bloom: _white,
     fruit: Color(0xFF8B5A3C),
-    sure: false,
   ),
   'dogwood': PlantPhenology(
     'ddbfggggrccd',
@@ -169,23 +173,14 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     fruit: _red,
     autumn: Color(0xFFB8473E),
   ),
-  'magnolia': PlantPhenology(
-    'ggggfffgrrgg',
-    bloom: _white,
-    fruit: _red,
-    sure: false,
-  ),
+  'magnolia': PlantPhenology('ggggffggrrrg', bloom: _white, fruit: _red),
   'pokeweed': PlantPhenology(
     'dddbgffrrrdd',
     bloom: Color(0xFFE8EAD8),
     fruit: Color(0xFF6E3A66),
     sure: false,
   ),
-  'red_cedar': PlantPhenology(
-    'rrgggggggrrr',
-    fruit: Color(0xFF5E7FA8),
-    sure: false,
-  ),
+  'red_cedar': PlantPhenology('rrggggggrrrr', fruit: Color(0xFF5E7FA8)),
   'red_maple': PlantPhenology(
     'dffrgggggccd',
     bloom: _red,
@@ -194,7 +189,7 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     bloomBeforeLeaves: true,
   ),
   'redbud': PlantPhenology(
-    'dbffggggrrcd',
+    'dbffggggrrcR',
     bloom: Color(0xFFB24E8C),
     fruit: Color(0xFF8A6A4A),
     autumn: Color(0xFFD9B84A),
@@ -207,12 +202,7 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     autumn: Color(0xFFD9783C),
     sure: false,
   ),
-  'sourwood': PlantPhenology(
-    'dddbgffggccd',
-    bloom: _white,
-    autumn: _red,
-    sure: false,
-  ),
+  'sourwood': PlantPhenology('dddbgffgrccd', bloom: _white, autumn: _red),
   'sunflower': PlantPhenology(
     'ddddbgffrrdd',
     bloom: Color(0xFFE9C23A),
@@ -234,7 +224,6 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     'dddbggggrrcd',
     fruit: Color(0xFF8A6A4A),
     autumn: Color(0xFFA8523A),
-    sure: false,
   ),
 };
 
