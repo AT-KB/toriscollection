@@ -800,6 +800,7 @@ class _GardenPageState extends State<GardenPage>
                 hasRaptor: g.sceneAnimals.hawk,
                 // 土地のいちばん大きい鳥の枠(4羽まで重ならずに置ける場所を残すため)。
                 bound: g.landBirdBound,
+                plantStages: g.plantStages(),
                 birds: [
                   for (final b in g.visiting)
                     PerchedBird(

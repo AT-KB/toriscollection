@@ -28,11 +28,17 @@ class SceneLayerFlags {
   /// オフに戻す開発用フラグ: `--dart-define=SCENE_WATERCOLOR=false`。
   final bool watercolor;
 
+  /// フィールド案A「窓辺ドット庭園」(issue #63 で試作。**既定オフ**): 庭の絵の代わりに、コードで描くドットの庭
+  /// (`scene_window.dart`)。案Bと見比べる用。**オンのときは案Bの色の行列・葉は掛けない**(Aが優先)。
+  /// オン: `--dart-define=SCENE_WINDOW=true`。
+  final bool windowGarden;
+
   const SceneLayerFlags(
       {this.ground = false,
       this.timeTint = false,
       this.parallax = false,
-      this.watercolor = false});
+      this.watercolor = false,
+      this.windowGarden = false});
 
   static const SceneLayerFlags off = SceneLayerFlags();
 
@@ -41,9 +47,10 @@ class SceneLayerFlags {
     timeTint: bool.fromEnvironment('SCENE_TIME'),
     parallax: bool.fromEnvironment('SCENE_PARALLAX'),
     watercolor: bool.fromEnvironment('SCENE_WATERCOLOR', defaultValue: true),
+    windowGarden: bool.fromEnvironment('SCENE_WINDOW'),
   );
 
-  bool get any => ground || timeTint || parallax || watercolor;
+  bool get any => ground || timeTint || parallax || watercolor || windowGarden;
 }
 
 /// 時刻(時。小数)→ 絵に重ねる色。昼は null(何も重ねない)。

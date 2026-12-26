@@ -43,7 +43,9 @@ import 'chibi.dart';
 import 'garden_scene.dart';
 import 'scene_layers.dart';
 import 'scene_life.dart';
+import 'plant_forms.dart' show PlantStage;
 import 'scene_motion.dart';
+import 'scene_window.dart';
 
 /// 来ている鳥。
 class PerchedBird {
@@ -177,6 +179,9 @@ class TreeScene extends StatefulWidget {
   /// 声に合わせて体をはずませる(同時に鳴くとき、動きもそろう)。
   final Set<String> singing;
 
+  /// 植えた物ごとの成長の段階(案A「窓辺ドット庭園」だけが読む。無い植物は育った扱い。`plant_forms.dart`)。
+  final Map<String, PlantStage> plantStages;
+
   const TreeScene({
     super.key,
     required this.birds,
@@ -190,6 +195,7 @@ class TreeScene extends StatefulWidget {
     this.hourClock,
     this.life = true,
     this.singing = const {},
+    this.plantStages = const {},
   });
 
   /// 試験用: 画面が始めた跳び(鳥ID・前の場所・後の場所)を書き足す先。null なら書かない。
@@ -536,7 +542,20 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         ),
         // 案B(試作・既定オフ): 背景(絵と植えた物)にだけ、彩度を落とし明度を詰める色の行列を掛け、
         // 絵は小さく読み込んで引き伸ばす(静止の柔らかさ。毎コマのぼかしではない)。**鳥には掛けない**(下の鳥の層)。
-        if (scene != null)
+        // 案A(試作・既定オフ): 絵の代わりに、コードで描くドットの庭(動かない1枚ずつ)。植えた物だけ近い層(視差)。
+        if (scene != null && widget.layers.windowGarden) ...[
+          Positioned.fill(
+            child: CustomPaint(
+                key: const ValueKey('scene_window_back'),
+                painter: WindowBackPainter(scene)),
+          ),
+          Positioned.fill(
+            child: _nearLayer(CustomPaint(
+                key: const ValueKey('scene_window_plants'),
+                painter: WindowPlantsPainter(scene, widget.plantStages))),
+          ),
+        ],
+        if (scene != null && !widget.layers.windowGarden)
           Positioned.fill(
             child: _backdrop(Stack(children: [
               Positioned.fill(
@@ -580,7 +599,15 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         children.add(Positioned.fill(child: _nearLayer(_creatures(scene, w, dpr))));
       }
       // 案B: 前景の葉(1層)。四隅と下の縁だけ。動かない1枚(鳥の止まれる場所には掛けない)。
-      if (scene != null && widget.layers.watercolor) {
+      if (scene != null && widget.layers.windowGarden) {
+        children.add(Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(
+                key: const ValueKey('scene_window_front'),
+                painter: WindowFrontPainter(scene.w, scene.h)),
+          ),
+        ));
+      } else if (scene != null && widget.layers.watercolor) {
         children.add(const Positioned.fill(
           child: IgnorePointer(
             child: CustomPaint(

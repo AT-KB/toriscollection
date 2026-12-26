@@ -391,7 +391,9 @@ void main() {
       expect(kindOf(kyotoTree, 'mejiro', 'b2', j), 'branch', reason: 'メジロは枝(植えた木)');
       // 奥の段に枝も茂みも無ければ、平ら(池の向こうの石。3番目の好み)。
       expect(kindOf(kyoto, 'mejiro', 'b3', j), 'flat', reason: 'メジロ: 奥の段に枝が無ければ平ら');
-      expect(kindOf(kyoto, 'suzume', 'b3', j), 'ground', reason: 'スズメは地面');
+      // 2026-12-26(issue #63): スズメは地上性ではないので、枝も茂みも無い奥の段では地面でなく平ら(石)。地面は最後。
+      expect(kindOf(kyoto, 'suzume', 'b3', j), 'flat', reason: 'スズメは地面でなく平ら(地面は最後)');
+      expect(kindOf(kyoto, 'hibari', 'b3', j), 'ground', reason: 'ヒバリ(地上性)は地面');
       expect(kindOf(kyoto, 'aosagi', 'b2', j), 'water', reason: 'アオサギは池');
       expect(kindOf(kyoto, 'kawasemi', 'b3', j), 'flat', reason: 'カワセミは池の石(平ら)');
       expect(kindOf(kyoto, 'isohiyodori', 'b1', j), 'flat');
