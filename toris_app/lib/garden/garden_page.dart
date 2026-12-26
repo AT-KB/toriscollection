@@ -38,6 +38,7 @@ import '../alarm/alarm.dart' show Alarm;
 import 'plant_niche.dart';
 import 'plant_season.dart';
 import 'planted_scene.dart';
+import 'milestone_card.dart';
 import 'popups.dart';
 import 'postcard.dart';
 import 'home_widget.dart';
@@ -291,6 +292,7 @@ class _GardenPageState extends State<GardenPage>
       seedGain: g.lastSeedGain,
       milestones: g.lastMilestones,
       bondLines: [for (final e in g.lastBondEvents) bondEventText(g.labelFor(e.bird), e)],
+      bondEvents: g.lastBondEvents,
       departures: <String>{
         for (final b in g.lastDepartures) g.labelFor(b),
       }.toList(),
@@ -419,11 +421,21 @@ class _GardenPageState extends State<GardenPage>
       }
     }
     // 出会いで起きたなかよしの出来事(段が上がった・節目)。静かに一行だけ。
-    final lines = [for (final e in g.book.takeEvents()) bondEventText(g.labelFor(e.bird), e)];
+    final events = g.book.takeEvents();
+    final lines = [for (final e in events) bondEventText(g.labelFor(e.bird), e)];
     if (lines.isNotEmpty && mounted) {
+      final up = events.where((e) => e.mark == null).toList();
+      final gg = g;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         key: const ValueKey('bond_snack'),
         content: Text(lines.join('\n')),
+        // 羽根のカードは任意。押さなくても何も変わらない。
+        action: up.isEmpty
+            ? null
+            : SnackBarAction(
+                label: milestoneCardEntryLabel(),
+                onPressed: () => showMilestoneCardSheet(context, gg, up.last.bird, tier: up.last.tier, live: true),
+              ),
       ));
       await _save();
     }

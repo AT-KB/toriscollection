@@ -28,6 +28,8 @@ import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import 'arrival_beats.dart';
 import 'garden_state.dart';
+import 'milestone_card.dart';
+import 'regulars.dart' show BondEvent;
 import 'why_came.dart';
 import 'postcard.dart';
 import 'silhouette.dart';
@@ -72,6 +74,7 @@ class AwayReport {
     this.seedGain = 0,
     this.milestones = const [],
     this.bondLines = const [],
+    this.bondEvents = const [],
   });
 
   /// 開いたときに届いたたね(毎日ぶん・初めて会った鳥ぶん)。**この板を出すかには効かない**(出すときに一行添える)。
@@ -82,6 +85,9 @@ class AwayReport {
 
   /// なかよしの段が上がった・節目を迎えた一行(issue #74。**起きたことだけ**。この板を出すかには効かない)。
   final List<String> bondLines;
+
+  /// 同じ出来事(羽根のカードの入口用。節目の mark は含まない)。
+  final List<BondEvent> bondEvents;
 
   /// 推し(issue #61)が実際に来てくれたときの一文(`favoriteArrivalLine`)。来訪の仕組みは変えない。
   final String? favorite;
@@ -535,6 +541,17 @@ Future<void> showWelcomeBackPopup(
                     key: const ValueKey('bond_line'),
                     style: const TextStyle(fontSize: 13, height: 1.45, color: kInk)),
               ),
+            for (final e in r.bondEvents)
+              if (e.mark == null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    key: ValueKey('bond_card_${e.bird}_${e.tier}'),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: kInk),
+                    onPressed: () => showMilestoneCardSheet(context, g, e.bird, tier: e.tier, live: true),
+                    child: Text(milestoneCardEntryLabel(), style: const TextStyle(fontSize: 13)),
+                  ),
+                ),
             if (r.seedGain > 0)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
