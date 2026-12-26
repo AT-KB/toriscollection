@@ -23,6 +23,7 @@ import 'chibi.dart';
 import 'garden_scene.dart' show kSceneOfBiome, landBound;
 import 'first_bird.dart' show hearVoices;
 import 'planted_scene.dart' show PlantCatalog, assignPlantSpots;
+import 'plant_forms.dart' show plantStageFor, PlantStage;
 
 class GardenData {
   final Map<String, dynamic> birds;
@@ -434,9 +435,31 @@ class Garden {
     } catch (_) {}
   }
 
+  /// 植えた日(`yyyy-MM-dd`。植物ID → 日)。庭の見た目の「成長の段階」(芽・わかば・育った)にだけ使う
+  /// (issue #63。到来・図鑑・食物網には効かない)。記録の無いもの(昔から植えてある)は育った扱い。
+  /// セーブコード(`toState`)には入れない端末ローカル。
+  final Map<String, String> plantedOn = {};
+
+  /// 植えてから何日か(植えた日が 0)。記録が無ければ null。
+  int? daysPlanted(String plantId, [DateTime? now]) {
+    final d = plantedOn[plantId];
+    if (d == null || !planted.contains(plantId)) return null;
+    final at = DateTime.tryParse(d);
+    if (at == null) return null;
+    final n = now ?? DateTime.now();
+    final days = DateTime(n.year, n.month, n.day).difference(at).inDays;
+    return days < 0 ? 0 : days;
+  }
+
+  /// 植えた物ごとの成長の段階(見た目だけ)。
+  Map<String, PlantStage> plantStages([DateTime? now]) => {
+        for (final id in planted) id: plantStageFor(id, daysPlanted(id, now)),
+      };
+
   bool plant(String plantId) {
     if (planted.length >= maxPlants || planted.contains(plantId)) return false;
     planted.add(plantId);
+    plantedOn[plantId] = dayKeyOf(DateTime.now());
     // 植えた時点で、庭の絵の植える場所を決める(空いている最初の場所。あとから動かさない)。
     syncPlantSpots();
     return true;
@@ -444,6 +467,7 @@ class Garden {
 
   void remove(String plantId) {
     planted.remove(plantId);
+    plantedOn.remove(plantId);
     // 取り除いた物の場所は空く。ほかの植物の場所は動かさない。
     syncPlantSpots();
   }
@@ -905,6 +929,7 @@ class Garden {
   static const _heardKey = 'toris_heard';
   static const _plantedByLandKey = 'toris_planted_by_land';
   static const _plantSpotsKey = 'toris_plant_spots';
+  static const _plantedOnKey = 'toris_planted_on';
   static const _feedersByLandKey = 'toris_feeders_by_land';
   static const _staleKey = 'toris_stale_visits';
   static const _noticeKey = 'toris_new_bird_notice';
@@ -993,6 +1018,7 @@ class Garden {
     await p.setInt(_staleKey, staleVisits);
     await p.setString(_plantedByLandKey, jsonEncode(plantedByLand));
     await p.setString(_plantSpotsKey, jsonEncode(plantSpotsByLand));
+    await p.setString(_plantedOnKey, jsonEncode(plantedOn));
     await p.setString(_feedersByLandKey, jsonEncode(feedersByLand));
     final nb = notice;
     if (nb == null) {
@@ -1053,6 +1079,15 @@ class Garden {
         plantedByLand.clear();
         (jsonDecode(raw) as Map).forEach((k, v) {
           if (v is List) plantedByLand['$k'] = [for (final x in v) '$x'];
+        });
+      }
+    } catch (_) {}
+    try {
+      final raw = p.getString(_plantedOnKey);
+      if (raw != null) {
+        plantedOn.clear();
+        (jsonDecode(raw) as Map).forEach((k, v) {
+          if (v is String) plantedOn['$k'] = v;
         });
       }
     } catch (_) {}

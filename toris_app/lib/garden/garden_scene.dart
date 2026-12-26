@@ -288,6 +288,7 @@ class GardenSceneData {
 
 const List<String> _kTreeFirst = ['branch', 'shrub', 'flat'];
 const List<String> _kGroundFirst = ['ground', 'flat'];
+const List<String> _kShrubFirst = ['shrub', 'branch', 'flat'];
 const List<String> _kFeederFirst = ['feeder', 'branch', 'shrub'];
 
 /// 京都の種を食べる鳥6種(シジュウカラ・ヤマガラ・カワラヒワ・イカル・シメ・カケス)。
@@ -301,7 +302,12 @@ const List<String> _kFeederFirst = ['feeder', 'branch', 'shrub'];
 /// (同じ記録で 0 通り)。餌台の場所が入ると、その段では餌台を先に選ぶ。
 const List<String> _kFeederThenTree = ['feeder', ..._kTreeFirst];
 
-/// 鳥 → 好む場所の大分けの順。ここに無い鳥は、その段のどこでも。
+/// 鳥 → 好む場所の大分けの順(ゾーン)。ここに無い鳥は、その段のどこでも。
+// 見直し(issue #63、CEO 12/26「地面にいすぎるのはなんかいまいち、基本木の上とか草の上」):
+// **地面を主にするのは地上性の鳥だけ**(ヒバリ・ハクセキレイ・シロハラ・コマドリ類のロビン・ブラウンスラッシャー)。
+// ほかの鳥は枝・茂み(草の上)・平らな物(石・丸太・切り株・テーブル)・餌台・水辺のどれかが先で、
+// 地面は**ほかに空きが無いときの最後**。種ごとの理由は `docs/team/proposals/2026-12-26_…` §3 の表。
+// **見た目の置き場所だけで、食物網・来訪・登録の数字は変えない。**
 const Map<String, List<String>> kPerchPrefs = {
   // 枝 → 茂み → 平ら
   'enaga': _kTreeFirst, 'hiyodori': _kTreeFirst, 'mejiro': _kTreeFirst,
@@ -309,15 +315,16 @@ const Map<String, List<String>> kPerchPrefs = {
   'kogera': _kTreeFirst, 'mozu': _kTreeFirst, 'jou_bitaki': _kTreeFirst,
   'cedar_waxwing': _kTreeFirst, 'eastern_bluebird': _kTreeFirst,
   'pileated_woodpecker': _kTreeFirst, 'ruby_throated_hummingbird': _kTreeFirst,
-  // 茂み → 枝 / 茂み → 地面
+  // ハト・カラス: 枝で休み、地面で採る。止まるのは枝 → 平ら(地面は最後)
+  'kijibato': _kTreeFirst, 'hashibuto': _kTreeFirst, 'mourning_dove': _kTreeFirst,
+  // 茂み(草の上)→ 枝 / 茂み → 平ら
   'uguisu': ['shrub', 'branch'],
-  'carolina_wren': ['shrub', 'ground'],
-  // 地面 → 平ら
-  'suzume': _kGroundFirst, 'hakusekirei': _kGroundFirst, 'kijibato': _kGroundFirst,
-  'hashibuto': _kGroundFirst, 'hibari': _kGroundFirst, 'aoji': _kGroundFirst,
+  'carolina_wren': ['shrub', 'branch'],
+  'suzume': _kShrubFirst, 'aoji': _kShrubFirst, 'song_sparrow': _kShrubFirst,
+  // 地面 → 平ら(地上性。地面で採って歩く)
+  'hakusekirei': _kGroundFirst, 'hibari': _kGroundFirst,
   'shirohara': _kGroundFirst, 'american_robin': _kGroundFirst,
-  'brown_thrasher': _kGroundFirst, 'song_sparrow': _kGroundFirst,
-  'mourning_dove': _kGroundFirst,
+  'brown_thrasher': _kGroundFirst,
   // 平ら → 地面 / 平ら → 枝(池の石)
   'isohiyodori': ['flat', 'ground'],
   'kawasemi': ['flat', 'branch'],
@@ -336,6 +343,20 @@ const Map<String, List<String>> kPerchPrefs = {
 
 /// その鳥が好む場所の順。
 List<String> perchPrefsOf(String birdId) => kPerchPrefs[birdId] ?? const [];
+
+/// その鳥が**地面を主にする**(地上性。好みの先頭が `ground`)か。
+bool isGroundBird(String birdId) {
+  final p = perchPrefsOf(birdId);
+  return p.isNotEmpty && p.first == 'ground';
+}
+
+/// [kind] の場所が、その鳥の**ゾーン**(好みの大分け)の中か。好みが無い鳥は、どこでも。
+/// 隣から隣へ跳ぶ途中でも、ゾーンの外(木の鳥が地面へ降りる)はできるだけ避ける
+/// (**ほかに道が無いときは通る**。`hopTree` の `avoid` の数え方)。
+bool inZone(String birdId, String kind) {
+  final p = perchPrefsOf(birdId);
+  return p.isEmpty || p.contains(kind);
+}
 
 /// その鳥が食べる植物(種データの `eats_plants`)。植えた物の上の場所を先に選ぶのに使う
 /// (CEO 2026-12-13 植えた物を絵に。**見た目の置き場所だけ**で、[kPerchPrefs] と同じ扱い。
@@ -1000,6 +1021,8 @@ int _jitterPick(List<ScenePerch> perches, List<int> free, SceneBird b,
   final filters = <bool Function(int)?>[
     if (b.likes.isNotEmpty) (i) => isLikedPerch(b.likes, perches[i]),
     for (final kind in perchPrefsOf(b.id)) (i) => perches[i].kind == kind,
+    // 好みの場所が空いていなくても、地上性でない鳥は**地面を最後に**(ほかのどこかが先)。
+    if (!isGroundBird(b.id)) (i) => perches[i].kind != 'ground',
     null,
   ];
   final tried = <int>[];
@@ -1051,7 +1074,9 @@ int _nearestPick(GardenSceneData scene, SceneBird b, int from, List<int> cands,
   final perches = scene.perches;
   HopTree tree(List<BirdBox> w) => hopTree(scene, from,
       ok: (i) => canPerch(b.id, perches[i]) && !w.any(boxOf(i).hits),
-      avoid: soft.isEmpty ? null : (i) => soft.any(boxOf(i).hits));
+      avoid: (i) =>
+          !inZone(b.id, perches[i].kind) ||
+          (soft.isNotEmpty && soft.any(boxOf(i).hits)));
   final now = tree(walls);
   HopTree? later;
   int cls(int i) {
@@ -1442,7 +1467,9 @@ class PerchHops {
     BirdBox boxOf(int i) => mine[i] ??= birdBox(perches[i], b.size, _scale);
     return hopTree(scene, start,
         ok: (i) => canPerch(id, perches[i]) && !walls.any(boxOf(i).hits),
-        avoid: soft.isEmpty ? null : (i) => soft.any(boxOf(i).hits));
+        avoid: (i) =>
+          !inZone(b.id, perches[i].kind) ||
+          (soft.isNotEmpty && soft.any(boxOf(i).hits)));
   }
 }
 
