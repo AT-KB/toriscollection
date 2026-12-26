@@ -271,11 +271,13 @@ void main() {
         // シジュウカラの好みは 餌台 → 枝 …。カキを食べるなら、カキの上が先。
         expect(s.perches[pick('shijukara', const {'kaki'})].plant, 'kaki', reason: 'ゆらぎ $j');
         expect(s.perches[pick('shijukara', const {})].kind, 'feeder', reason: 'ゆらぎ $j');
-        // スズメ(地面 → 平ら)でも、食べるなら植物の上が先(好みの表より前)。
-        expect(s.perches[pick('suzume', const {'kaki'})].plant, 'kaki');
-        expect(s.perches[pick('suzume', const {})].kind, 'ground');
+        // ヒバリ(地上性: 地面 → 平ら)でも、食べるなら植物の上が先(好みの表より前)。
+        expect(s.perches[pick('hibari', const {'kaki'})].plant, 'kaki');
+        expect(s.perches[pick('hibari', const {})].kind, 'ground');
         // 植えていない植物を食べても何も変わらない。
-        expect(s.perches[pick('suzume', const {'ume'})].kind, 'ground');
+        expect(s.perches[pick('hibari', const {'ume'})].kind, 'ground');
+        // 2026-12-26(issue #63): スズメ(茂み → 枝 → 平ら)は地面でなく、植えた木の枝が先。
+        expect(s.perches[pick('suzume', const {})].kind, 'branch', reason: 'ゆらぎ $j');
       }
     });
 
