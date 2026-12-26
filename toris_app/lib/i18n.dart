@@ -765,3 +765,131 @@ String seedMorningText(int n) => L10n.lang.value == Lang.ja
 String milestoneText(int days) => L10n.lang.value == Lang.ja
     ? '🪶 庭に通った日が $days 日になりました'
     : '🪶 You have visited your garden on $days days';
+
+// ── 長期の記録(issue #75): 庭のこよみ・多様性・回数クラブ・タイムカプセル ──────
+// 実際にあったことだけ。急かさない・責めない。期限切れも、残り日数も、「あと◯」も言わない。
+
+String _lj(String ja, String en) => L10n.lang.value == Lang.ja ? ja : en;
+
+String calEntryTitle() => _lj('🗓 庭のこよみと記録', '🗓 Your garden almanac');
+String calEntrySub() => _lj(
+  '初鳴き・初花・多様さ・来訪の節目・未来への手紙。見たいときだけ。',
+  'First songs, first blooms, variety, visit milestones, letters to the future. Only when you want to look.',
+);
+String calTitle() => _lj('庭のこよみ', 'Garden almanac');
+String calNote() => _lj(
+  'ここにあるのは、あなたの庭で実際にあったことだけです。この機能が入る前のことは書いてありません。減ったり、消えたりもしません。',
+  'Only what really happened in your garden is here. Nothing before this feature is written, and nothing ever shrinks or expires.',
+);
+String calSongHead() => _lj(
+  '🐦 初鳴き(その年はじめて声を聞いた日)',
+  '🐦 First songs (the first day of each year you heard a bird)',
+);
+String calSongNote() => _lj(
+  '庭に来てくれた日・声が聞こえた日を書いています(アプリを開いたときに分かった日です)。',
+  'Days a bird came or its voice was heard, as noticed when you opened the app.',
+);
+String calBloomHead() => _lj(
+  '🌸 初花・初実り(その年はじめて見た日)',
+  '🌸 First blooms and fruits (the first day of each year you saw them)',
+);
+String calBloomNote() => _lj(
+  '庭に植えたものが、咲いている・実っている月にアプリを開いた日です。季節の絵を出しているときだけ書かれます。',
+  'The day you opened the app in a month when a plant of yours was blooming or fruiting. Only recorded while seasonal plant forms are shown.',
+);
+String calNothing() => _lj(
+  'まだ記録はありません。ここは、庭で何かあったときに自然に増えます。',
+  'Nothing yet. This fills in by itself as things happen in the garden.',
+);
+String calYear(int y) => _lj('$y年', '$y');
+String calDay(String ymd) {
+  final p = ymd.split('-');
+  final m = int.parse(p[1]), d = int.parse(p[2]);
+  return L10n.lang.value == Lang.ja
+      ? '$m月$d日'
+      : '${const ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} $d';
+}
+
+String calDayFull(String ymd) {
+  final p = ymd.split('-');
+  return L10n.lang.value == Lang.ja
+      ? '${p[0]}年${int.parse(p[1])}月${int.parse(p[2])}日'
+      : '${calDay(ymd)}, ${p[0]}';
+}
+
+String calBloomLabel(String name) => _lj('$name(花)', '$name (bloom)');
+String calFruitLabel(String name) => _lj('$name(実)', '$name (fruit)');
+
+String divHead() => _lj('🌷 庭の多様さ', '🌷 Garden variety');
+String divBuilding(int percent, int met) => _lj(
+  '多様さ $percent%(これまでに会った鳥 $met種)',
+  'Variety $percent% ($met species met so far)',
+);
+String divFull(String land) => _lj(
+  '🌸 満開 — $landの庭は、多様な鳥でにぎわっています。ここから先を追いかけなくて大丈夫です。',
+  '🌸 Full bloom — your $land garden is alive with variety. There is nothing more to chase.',
+);
+String divFullOn(String ymd) => _lj(
+  '満開になった日: ${calDayFull(ymd)}',
+  'Full bloom reached: ${calDayFull(ymd)}',
+);
+String divWhy() => _lj(
+  'ふやすのは回数ではなく、種類です。同じ鳥が何度来ても数字は動きません。会った種は減らないので、数字も下がりません。',
+  'It grows with kinds of birds, not visits. The same bird coming again changes nothing, and since met species never go away, it never drops.',
+);
+
+String clubHead() => _lj('🎟 来訪の節目(回数クラブ)', '🎟 Visit milestones');
+String clubNote() => _lj(
+  '来てくれた回数の節目を、届いた日と一緒に残しています。この機能が入ってからの回数です。目標や残りの回数は出しません。',
+  'Milestones of visits, kept with the day they were reached. Counted since this feature arrived. No targets or counts-to-go are shown.',
+);
+String clubGarden(int n) => _lj('庭全体で $n回', '$n visits in the whole garden');
+String clubSpecies(String name, int n) =>
+    _lj('$name $n回クラブ', '$name · $n visits club');
+String clubOne(int n) => _lj('🎟 $n回クラブ', '🎟 $n-visit club');
+
+String capHead() =>
+    _lj('✉️ 未来の自分への手紙(種のタイムカプセル)', '✉️ Letter to the future (time capsule)');
+String capNote() => _lj(
+  '手紙に封をして、未来の日付まで待ちます。日が来てからは、いつ開いてもかまいません。逃しても何も起きません。いつでも取り消せます。',
+  'Seal a letter until a future date. Once the day comes, open it whenever you like; missing it costs nothing, and you can discard it any time.',
+);
+String capSealButton() => _lj('封をする', 'Seal a letter');
+String capHint() => _lj('未来の自分へ、ひとこと', 'A few words to your future self');
+String capPickDate() => _lj('開ける日を選ぶ', 'Pick the day to open');
+String capSealed(String ymd) =>
+    _lj('${calDayFull(ymd)}に開けます', 'Opens on ${calDayFull(ymd)}');
+String capReady(String ymd) => _lj(
+  '開けられます(${calDayFull(ymd)}から)',
+  'Ready to open (since ${calDayFull(ymd)})',
+);
+String capOpenedOn(String ymd) =>
+    _lj('${calDayFull(ymd)}に開けました', 'Opened on ${calDayFull(ymd)}');
+String capSealedOn(String ymd) =>
+    _lj('封をした日: ${calDayFull(ymd)}', 'Sealed on ${calDayFull(ymd)}');
+String capThen(int met, int visits, int div) => _lj(
+  '封をしたときの庭: 会った鳥 $met種・多様さ $div%・数えた来訪 $visits回',
+  'Your garden then: $met species met, variety $div%, $visits visits counted',
+);
+String capNow(int met, int visits, int div) => _lj(
+  'いまの庭: 会った鳥 $met種・多様さ $div%・数えた来訪 $visits回',
+  'Your garden now: $met species met, variety $div%, $visits visits counted',
+);
+String capDiscard() => _lj('取り消す', 'Discard');
+String capDiscardAsk() => _lj(
+  'この手紙を取り消しますか? 元には戻せません。',
+  'Discard this letter? It cannot be brought back.',
+);
+String capCancel() => _lj('やめる', 'Cancel');
+String capClose() => _lj('閉じる', 'Close');
+String capErr(String why) => switch (why) {
+  'empty' => _lj('手紙が空です。', 'The letter is empty.'),
+  'full' => _lj(
+    '封をできる手紙は$kCapsuleCapHintまでです。開いたものを取り消すと空きます。',
+    'You can keep up to $kCapsuleCapHint letters. Discard an opened one to make room.',
+  ),
+  'past' => _lj('開ける日は、明日以降にしてください。', 'Pick a day from tomorrow on.'),
+  'far' => _lj('開ける日は、3年先までです。', 'Pick a day within 3 years.'),
+  _ => _lj('封をできませんでした。', 'Could not seal it.'),
+};
+const int kCapsuleCapHint = 12;

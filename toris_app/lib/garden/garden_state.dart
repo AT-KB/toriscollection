@@ -21,6 +21,7 @@ import '../i18n.dart';
 import 'attachment.dart';
 import 'chibi.dart';
 import 'garden_scene.dart' show kSceneOfBiome, landBound;
+import 'long_record.dart';
 import 'first_bird.dart' show hearVoices;
 import 'planted_scene.dart' show PlantCatalog, assignPlantSpots;
 import 'regulars.dart';
@@ -140,6 +141,9 @@ class Garden {
   /// **起きたときに書くだけ**で、増える一方(減らさない)。端末ローカル。
   GardenLog log = GardenLog();
 
+  /// 長期の記録(issue #75): 初鳴き・初花暦・回数クラブ・多様性の満開・タイムカプセル。
+  /// **起きたときに書くだけ・減らさない**。来訪の確率・たねには触れない。端末ローカル。
+  LongRecord longRec = LongRecord();
   /// **庭の常連さんの台帳**(issue #74)。1種1羽・なかよしポイント・羽根・節目。**減らない**。
   /// 来訪の確率・到来の仕組みには触れない。端末ローカル(セーブコードには入れない)。
   RegularBook book = RegularBook();
@@ -631,6 +635,8 @@ class Garden {
       keepOneBird();
       // 声が聞こえた(到来には効かない痕跡。来訪の乱数には触れないので、来訪の結果は変わらない)。
       lastHeard = hearVoices(this, lastTicks, Random());
+      // 長期の記録(初鳴き・来訪回数)。来訪を決めたあとに書き写すだけ。
+      recordLongArrivals(r.arrivals, lastHeard, dayStamp);
       // いま庭にいる鳥の、実際につながっているもの(食物網の辺)を記録する。
       recordLinks(this, visiting, dayStamp);
     } else {
@@ -649,6 +655,8 @@ class Garden {
         book.checkMarks(b, birdDays[b] ?? 0, today);
       }
     }
+    // 開いた日の植物の暦と、多様性の満開(書くだけ)。
+    recordLongToday(now);
     // 初めて会ってから1年(その日を迎えたとき一度だけ)。
     for (final b in book.regs.keys.toList()) {
       book.checkMarks(b, birdDays[b] ?? 0, today);
@@ -1029,6 +1037,7 @@ class Garden {
   static const _favoriteKey = 'toris_favorite';
   static const _seedsKey = 'toris_seeds';
   static const _logKey = 'toris_garden_log';
+  static const _longKey = 'toris_long_record';
   static const _bookKey = 'toris_regulars';
   static const _quizDayKey = 'toris_quiz_day';
   static const _quizPickKey = 'toris_quiz_pick';
@@ -1137,6 +1146,7 @@ class Garden {
       await p.setString(_favoriteKey, fav);
     }
     await p.setString(_logKey, log.toJsonString());
+    await p.setString(_longKey, longRec.toJsonString());
     await p.setString(_bookKey, book.toJsonString());
     final on = noticeOptIn;
     if (on == null) {
@@ -1168,6 +1178,7 @@ class Garden {
     pocket = saved ?? SeedPocket();
     _pocketIsNew = saved == null;
     log = GardenLog.fromJsonString(p.getString(_logKey));
+    longRec = LongRecord.fromJsonString(p.getString(_longKey));
     // 常連さんの台帳。無ければ(前の版から来た人)、applyState の最後で記録から起こす。
     book = RegularBook.fromJsonString(p.getString(_bookKey)) ?? RegularBook();
     try {
