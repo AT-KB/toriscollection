@@ -40,6 +40,8 @@ import 'package:flutter/material.dart';
 
 import '../ui/bird_mark.dart';
 import 'chibi.dart';
+import 'decor.dart';
+import 'seeds.dart' show kDecorBirdBath;
 import 'garden_scene.dart';
 import 'scene_layers.dart';
 import 'scene_life.dart';
@@ -182,6 +184,9 @@ class TreeScene extends StatefulWidget {
   /// 植えた物ごとの成長の段階(案A「窓辺ドット庭園」だけが読む。無い植物は育った扱い。`plant_forms.dart`)。
   final Map<String, PlantStage> plantStages;
 
+  /// 迎えた庭のかざり(見た目だけ。issue #67)。
+  final Set<String> decor;
+
   const TreeScene({
     super.key,
     required this.birds,
@@ -196,6 +201,7 @@ class TreeScene extends StatefulWidget {
     this.life = true,
     this.singing = const {},
     this.plantStages = const {},
+    this.decor = const {},
   });
 
   /// 試験用: 画面が始めた跳び(鳥ID・前の場所・後の場所)を書き足す先。null なら書かない。
@@ -581,6 +587,16 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
             ])),
           ),
       ];
+      // 庭のかざり(見た目だけ。issue #67)。植えた物の上、鳥の下。止まれる場所の無い右下の隅。
+      if (scene != null && widget.decor.contains(kDecorBirdBath)) {
+        children.add(Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(
+                key: const ValueKey('decor_bird_bath'),
+                painter: BirdBathPainter(scene.w, scene.h)),
+          ),
+        ));
+      }
       // 時間帯の色味(試作)。絵と切り抜きの上、鳥の下。鳥は色を変えない(かわいさ最優先)。
       final tint = widget.layers.timeTint
           ? timeTintAt((widget.hourClock ?? hourNow)())

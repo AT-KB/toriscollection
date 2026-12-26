@@ -41,6 +41,7 @@ import 'postcard.dart';
 import 'home_widget.dart';
 import 'ritual.dart';
 import 'ritual_door.dart';
+import 'seeds.dart' show kDecorBirdBath, kDecorCost;
 import 'transfer_sheet.dart';
 import 'tree_scene.dart';
 import 'tutorial_overlay.dart';
@@ -535,6 +536,45 @@ class _GardenPageState extends State<GardenPage>
     await _afterPlanting(g);
   }
 
+  /// 庭のかざり1行(水場)。買い切り・見た目だけ。足りなくても責めない。
+  Widget _decorRow(Garden g) {
+    const id = kDecorBirdBath;
+    final have = g.pocket.decor.contains(id);
+    final cost = kDecorCost[id]!;
+    return Row(
+      key: const ValueKey('decor_row'),
+      children: [
+        const Text('💧', style: TextStyle(fontSize: 22)),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(t('Stone water basin'),
+                style: const TextStyle(fontSize: 15, color: kInk)),
+            Text(t('A garden decoration. It does not change which birds come.'),
+                style: const TextStyle(fontSize: 12, height: 1.4, color: kSub)),
+          ]),
+        ),
+        if (have)
+          const Icon(Icons.check_circle, color: kGreen)
+        else
+          TextButton(
+            key: const ValueKey('decor_buy'),
+            onPressed: () async {
+              if (!g.pocket.buyDecor(id)) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text(t('Not enough seeds yet. One more arrives tomorrow.'))));
+                return;
+              }
+              setState(() {});
+              await _save();
+            },
+            child: Text(seedCostText(cost),
+                style: TextStyle(color: g.pocket.balance >= cost ? kInk : kSub)),
+          ),
+      ],
+    );
+  }
+
   bool _noteNoLinkShown = false;
 
   /// 植栽シートの1行: この植物を植えると来られる鳥(確率の高い順に最大5羽)。
@@ -801,6 +841,7 @@ class _GardenPageState extends State<GardenPage>
                 // 土地のいちばん大きい鳥の枠(4羽まで重ならずに置ける場所を残すため)。
                 bound: g.landBirdBound,
                 plantStages: g.plantStages(),
+                decor: g.pocket.decor,
                 birds: [
                   for (final b in g.visiting)
                     PerchedBird(
@@ -996,6 +1037,10 @@ class _GardenPageState extends State<GardenPage>
                       ),
                   ],
                 ),
+
+              // ── 庭のかざり(issue #67)。たねで迎える**見た目だけ**のもの。鳥の来かたは変えない ──
+              const SizedBox(height: 14),
+              _decorRow(g),
 
               // ── 餌台は画面から外した(2026-11-17 シンプル化)──
               // 開放型/かご型の駆け引き(リス → タカ → 臆病な鳥が来にくい)は

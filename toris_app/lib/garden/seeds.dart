@@ -36,6 +36,14 @@ const int kSeedFirstVisit = 1;
 /// 記念の日(累計の開いた日数。連続ではない)。
 const List<int> kMilestoneDays = [3, 7, 14, 30];
 
+/// 庭のかざり「水場」(石の水盤)。**見た目だけ**で、鳥の来訪・退去・確率・登録には一切触れない(issue #67)。
+/// 実際の水浴び場は鳥を呼びうるが、このゲームの来訪の式にはその根拠(データ)が無い。
+/// 無いものを「呼べる」と言わない(原則4)。いまの「今日の庭アイテム」の bird_bath(6時間の加点)とは別物。
+const String kDecorBirdBath = 'bird_bath_basin';
+
+/// かざりの値段(買い切り。**一度置いたら無くならない**)。シミュレーションで決めた(issue #67 設計文書 §4)。
+const Map<String, int> kDecorCost = {kDecorBirdBath: 8};
+
 /// 植物の大きさ。たねの値段はこれだけで決まる。
 enum PlantSize { herb, shrub, tree }
 
@@ -123,6 +131,18 @@ class SeedPocket {
   /// 記念の日(`kMilestoneDays`)のうち、もう迎えたもの。
   final Set<int> milestones = {};
 
+  /// 迎えた庭のかざり(`kDecorCost` の鍵。見た目だけ)。**買い切りで、減らない**。
+  final Set<String> decor = {};
+
+  /// かざり [id] を迎える。足りない・知らない・もう持っている → 何も変えず false。
+  bool buyDecor(String id) {
+    final c = kDecorCost[id];
+    if (c == null || decor.contains(id) || balance < c) return false;
+    balance -= c;
+    decor.add(id);
+    return true;
+  }
+
   SeedPocket({this.balance = kSeedStart});
 
   /// 毎日のたまり。**日付の差だけ**足す(開いていなくても1日1個)。上限は [kSeedCap]
@@ -206,6 +226,7 @@ class SeedPocket {
         'l': letterWeeks.toList()..sort(),
         if (morningDay != null) 'm': morningDay,
         'ms': milestones.toList()..sort(),
+        if (decor.isNotEmpty) 'd': decor.toList()..sort(),
       });
 
   /// 読めないものは静かに既定へ(落ちない・たねは減らさない)。
@@ -231,6 +252,7 @@ class SeedPocket {
       fill(p.grown, m['g']);
       fill(p.firstRewarded, m['f']);
       fill(p.letterWeeks, m['l'], _ymd.hasMatch);
+      fill(p.decor, m['d'], kDecorCost.containsKey);
       final ms = m['ms'];
       if (ms is List) {
         for (final x in ms) {
