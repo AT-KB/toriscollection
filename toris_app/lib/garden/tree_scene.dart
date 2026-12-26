@@ -581,6 +581,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
               // 拡大縮小・位置合わせ(絵の画素 × 幅 / 絵の幅)で。鳥・リス・タカより下。
               Positioned.fill(
                 child: _nearLayer(Stack(children: [
+                  for (final p in scene.plants) _plantShadow(p, w / scene.w),
                   for (final p in scene.plants) _plantLayer(p, w / scene.w),
                 ])),
               ),
@@ -676,6 +677,27 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       child: child,
       builder: (_, dx, c) => Transform.translate(
           key: const ValueKey('scene_near'), offset: Offset(dx, 0), child: c),
+    );
+  }
+
+  /// 植えた物の足元の接地影(issue #72)。切り抜きの底に、背景の地面の暗さへなじむ薄い楕円を1枚。
+  /// 切り抜きは絵の中で焼き込まれた大きさ・位置のまま(描き直しは要らない)。押しても何も起きない。
+  Widget _plantShadow(ScenePlant p, double k) {
+    final sw = p.w * k * 0.62, sh = max(6.0, p.h * k * 0.045);
+    return Positioned(
+      key: ValueKey('scene_plant_shadow_${p.kind}'),
+      left: (p.x0 + p.w / 2) * k - sw / 2,
+      top: (p.y0 + p.h) * k - sh * 0.6,
+      width: sw,
+      height: sh,
+      child: IgnorePointer(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.elliptical(sw / 2, sh / 2)),
+            color: const Color(0xFF2A3A24).withValues(alpha: 0.28),
+          ),
+        ),
+      ),
     );
   }
 
@@ -994,6 +1016,9 @@ class _TintPainter extends CustomPainter {
   bool shouldRepaint(_TintPainter old) => old.color != color;
 }
 
+/// 案B の前景の葉の濃さ。案B で「別世界」に見えたため 0.78 → 0.40 に弱めた(issue #72)。案Aは別の絵(`WindowFrontPainter`)。
+const double kLeafAlphaB = 0.40;
+
 /// 案B: 前景の葉(1層)。濃い緑のかたまりを、1ドット(論理 4px)の格子にそろえて塗る。
 /// 動かない・ぼかさない。四隅と下の縁だけ([kForegroundLeaves])。
 class _LeafPainter extends CustomPainter {
@@ -1002,7 +1027,7 @@ class _LeafPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const cell = 4.0;
-    final paint = Paint()..color = const Color(0xFF2F4A2B).withValues(alpha: 0.78);
+    final paint = Paint()..color = const Color(0xFF2F4A2B).withValues(alpha: kLeafAlphaB);
     for (final l in kForegroundLeaves) {
       final cx = l.cx * size.width, cy = l.cy * size.height;
       final rx = l.rx * size.width, ry = l.ry * size.height;
