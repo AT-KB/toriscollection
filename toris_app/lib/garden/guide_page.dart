@@ -28,6 +28,7 @@ import 'silhouette.dart';
 import 'attachment.dart';
 import 'garden_state.dart';
 import 'popups.dart';
+import 'season_sets_card.dart';
 import 'postcard.dart';
 import 'why_came.dart';
 
@@ -130,13 +131,19 @@ class _GuidePageState extends State<GuidePage> {
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 32),
             // 最後の1行は写真のクレジットへの入口(副次的な操作は下に小さく)。
-            itemCount: ids.length + (hasPhotoCredits ? 1 : 0),
-            itemBuilder: (_, i) => i == ids.length
-                ? _PhotoCreditsLink(g)
-                : _Entry(g, ids[i], () async {
-                    setState(() {});
-                    await g.save();
-                  }, onOpenAlarm: widget.onOpenAlarm),
+            itemCount: 1 + ids.length + (hasPhotoCredits ? 1 : 0),
+            itemBuilder: (_, k) {
+              // 先頭は季節のセット(issue #73)。集め切れる小さな組。空欄と開始済みが見える。罰なし。
+              // 一覧の中に置く(開いても画面からはみ出さない)。
+              if (k == 0) return SeasonSetsCard(g: g);
+              final i = k - 1;
+              return i == ids.length
+                  ? _PhotoCreditsLink(g)
+                  : _Entry(g, ids[i], () async {
+                      setState(() {});
+                      await g.save();
+                    }, onOpenAlarm: widget.onOpenAlarm);
+            },
           ),
         ),
       ]),
@@ -322,6 +329,18 @@ class _Entry extends StatelessWidget {
                             child: PhotoCreditLine(id, size: 10.5),
                           ),
                         const _Rule(),
+                        // 来訪レシートの因果(植えたもの → 食べたもの → 来た鳥)。つながりがあるときだけ。
+                        if (receiptChain(g, id) != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Text(receiptChain(g, id)!,
+                                key: ValueKey('dex_chain_$id'),
+                                style: const TextStyle(
+                                    fontSize: 13.5,
+                                    height: 1.45,
+                                    fontWeight: FontWeight.w600,
+                                    color: kInk)),
+                          ),
                         _Row(t('Likes'), likes),
                         _Row(t('Home'), home),
                         _Row(t('Fears'), fears, note: fearsNote),

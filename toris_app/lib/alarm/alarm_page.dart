@@ -19,6 +19,7 @@ import '../ui/lang_button.dart';
 import '../radio/radio_engine.dart' show kAmbienceKeys, kAmbienceLabel;
 import 'alarm.dart';
 import 'morning_card.dart';
+import 'reliability.dart';
 
 class AlarmPage extends StatefulWidget {
   /// 近くで**出会った**鳥(儀式が成立した種)。
@@ -49,6 +50,7 @@ class _AlarmPageState extends State<AlarmPage> {
   AlarmSetting? _current;
   bool _exactAllowed = true;
   bool _notifyAllowed = true;
+  bool _batteryOk = true;
 
   /// 鳴っている最中かどうか。鳴っていれば画面のいちばん上に「止める」を出す。
   bool _ringing = false;
@@ -116,8 +118,10 @@ class _AlarmPageState extends State<AlarmPage> {
     final exact = await Alarm.canScheduleExact();
     final notify = await Alarm.hasNotificationPermission();
     final prelude = await Alarm.getPrelude();
+    final battery = await Alarm.batteryUnrestricted();
     if (!mounted) return;
     setState(() {
+      _batteryOk = battery;
       _prelude = prelude;
       _current = s;
       _exactAllowed = exact;
@@ -419,6 +423,19 @@ class _AlarmPageState extends State<AlarmPage> {
             ),
 
 
+          // 鳴らない条件の点検(issue #73)。鳴らないかもしれない条件を、先に分かるように。採点はしない。
+          _ReliabilityCard(
+            issues: alarmIssues(
+                exactAllowed: _exactAllowed,
+                notifyAllowed: _notifyAllowed,
+                batteryUnrestricted: _batteryOk),
+            onBattery: () async {
+              await Alarm.openBatterySettings();
+              await _refresh();
+            },
+          ),
+
+
           // ── いまの設定(ネイティブが持っているものをそのまま出す)──
           Center(
             child: Text(
@@ -540,4 +557,65 @@ class _SingingNameState extends State<_SingingName>
           ]);
         },
       );
+}
+
+/// 「鳴る準備はできているか」。問題が無ければ一行だけ、あれば条件ごとに。**叱らない**。
+class _ReliabilityCard extends StatelessWidget {
+  final List<AlarmIssue> issues;
+  final VoidCallback onBattery;
+  const _ReliabilityCard({required this.issues, required this.onBattery});
+
+  @override
+  Widget build(BuildContext context) {
+    final ok = issues.isEmpty;
+    return Card(
+      key: const ValueKey('alarm_reliability'),
+      elevation: 0,
+      color: Colors.white,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          leading: Icon(ok ? Icons.check_circle_outline : Icons.info_outline,
+              color: ok ? const Color(0xFF3F5C37) : Colors.orange),
+          title: Text(
+              ok
+                  ? (L10n.lang.value == Lang.ja ? '鳴る準備はできています' : 'Ready to ring')
+                  : (L10n.lang.value == Lang.ja
+                      ? '鳴らないかもしれない条件があります'
+                      : 'Something may stop it ringing'),
+              style: const TextStyle(fontWeight: FontWeight.w600, color: kInk)),
+          children: [
+            for (final i in issues)
+              ListTile(
+                key: ValueKey('alarm_issue_${i.name}'),
+                dense: true,
+                title: Text(issueTitle(i), style: const TextStyle(color: kInk)),
+                subtitle: Text(issueBody(i), style: const TextStyle(color: kSub)),
+                trailing: i == AlarmIssue.battery
+                    ? TextButton(onPressed: onBattery, child: Text(t('Settings')))
+                    : null,
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(L10n.lang.value == Lang.ja ? '知っておくと安心' : 'Good to know',
+                      style: const TextStyle(
+                          fontSize: 13, fontWeight: FontWeight.w600, color: kInk)),
+                  const SizedBox(height: 4),
+                  for (final n in reliabilityNotes())
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text('• $n',
+                          style: const TextStyle(fontSize: 12.5, height: 1.5, color: kSub)),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
