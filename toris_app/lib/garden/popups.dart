@@ -71,6 +71,7 @@ class AwayReport {
     this.quietVisit = false,
     this.seedGain = 0,
     this.milestones = const [],
+    this.bondLines = const [],
   });
 
   /// 開いたときに届いたたね(毎日ぶん・初めて会った鳥ぶん)。**この板を出すかには効かない**(出すときに一行添える)。
@@ -78,6 +79,9 @@ class AwayReport {
 
   /// 迎えた記念の日(累計の開いた日数。3/7/14/30)。
   final List<int> milestones;
+
+  /// なかよしの段が上がった・節目を迎えた一行(issue #74。**起きたことだけ**。この板を出すかには効かない)。
+  final List<String> bondLines;
 
   /// 推し(issue #61)が実際に来てくれたときの一文(`favoriteArrivalLine`)。来訪の仕組みは変えない。
   final String? favorite;
@@ -522,6 +526,13 @@ Future<void> showWelcomeBackPopup(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(milestoneText(m),
                     key: ValueKey('milestone_$m'),
+                    style: const TextStyle(fontSize: 13, height: 1.45, color: kInk)),
+              ),
+            for (final l in r.bondLines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(l,
+                    key: const ValueKey('bond_line'),
                     style: const TextStyle(fontSize: 13, height: 1.45, color: kInk)),
               ),
             if (r.seedGain > 0)

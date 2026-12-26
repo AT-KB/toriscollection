@@ -394,6 +394,8 @@ Future<void> _seedGarden() async {
     ..addAll(['mejiro', 'hiyodori', 'enaga']);
   g.tutorialStep = core.kTutorialSteps;
   g.noticeOptIn = false;
+  // 常連さんの名前の問い(issue #74)は regulars_test で見る。ここは出会いの板の出方だけを見るので、聞き終えた庭にする。
+  g.book.asked.addAll(['_1', '_2', '_3']);
   final now = DateTime.now();
   g.lastSeenAt = now;
   g.lastOpenDay = '${now.year}-${now.month}-${now.day}';

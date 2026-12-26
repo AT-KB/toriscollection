@@ -27,6 +27,7 @@ import '../ui/lang_button.dart';
 import 'silhouette.dart';
 import 'attachment.dart';
 import 'garden_state.dart';
+import 'regulars_ui.dart';
 import 'popups.dart';
 import 'season_sets_card.dart';
 import 'postcard.dart';
@@ -125,6 +126,8 @@ class _GuidePageState extends State<GuidePage> {
                   style: const TextStyle(fontSize: 12, color: kSub)),
             ),
           ),
+        // 庭守り(issue #74)。減らない合計と称号。次までの残りは言わない。
+        KeeperLine(g),
         // 庭のなじみ(Lv と日数)は表に出さない(2026-11-17 シンプル化)。
         // 仕組みは `core.pacing` で効き続け、上がったときに庭で一言だけ伝える。
         Expanded(
@@ -454,6 +457,8 @@ class _Entry extends StatelessWidget {
             )
           else
             _tame(context),
+          // 庭の常連さん(issue #74)。来客簿・慣れのあとに置く(上の入口の位置は動かさない)。
+          RegularCard(g, id, onChanged),
         ],
       );
 

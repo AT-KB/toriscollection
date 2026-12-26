@@ -35,11 +35,15 @@ import 'garden_state.dart';
 import 'listening.dart';
 import 'new_bird_notifier.dart';
 import '../alarm/alarm.dart' show Alarm;
+import 'plant_niche.dart';
+import 'plant_season.dart';
 import 'planted_scene.dart';
 import 'popups.dart';
 import 'postcard.dart';
 import 'home_widget.dart';
 import 'ritual.dart';
+import 'regulars.dart';
+import 'regulars_ui.dart';
 import 'ritual_door.dart';
 import 'seeds.dart' show kDecorBirdBath, kDecorCost, kDecorFence, kDecorPebbles, kDecorTuft;
 import 'transfer_sheet.dart';
@@ -286,6 +290,7 @@ class _GardenPageState extends State<GardenPage>
       quietVisit: quiet,
       seedGain: g.lastSeedGain,
       milestones: g.lastMilestones,
+      bondLines: [for (final e in g.lastBondEvents) bondEventText(g.labelFor(e.bird), e)],
       departures: <String>{
         for (final b in g.lastDepartures) g.labelFor(b),
       }.toList(),
@@ -392,8 +397,19 @@ class _GardenPageState extends State<GardenPage>
   /// 名前の枠がちょうど開いた鳥(3・12・18回目)には、**その場で**聞く。
   Future<void> _offerNames(Garden g, List<MetBird> met) async {
     for (final m in met) {
+      // 最初の3種だけ、常連さんの名前を候補1タップで聞く(新しく図鑑に載ったとき。断っても何も失わない)。
+      if (g.book.shouldAskName(m.id) && mounted) {
+        if (await showRegularNameDialog(context, g, m.id, quick: true)) {
+          await maybeAskReview(g, justNamed: true);
+          await _save();
+        }
+        if (mounted) setState(() {});
+        continue;
+      }
       final n = g.observed[m.id] ?? 0;
       if (core.opensNicknameSlot(n) && g.canNickname(m.id) &&
+          // 常連さんに名前をつけた種には、同じ問いを重ねない(名前は図鑑からいつでも足せる)。
+          g.book.nameOf(m.id) == null &&
           mounted) {
         if (await showNameDialog(context, g, m.id)) {
           await maybeAskReview(g, justNamed: true);
@@ -401,6 +417,15 @@ class _GardenPageState extends State<GardenPage>
         }
         if (mounted) setState(() {});
       }
+    }
+    // 出会いで起きたなかよしの出来事(段が上がった・節目)。静かに一行だけ。
+    final lines = [for (final e in g.book.takeEvents()) bondEventText(g.labelFor(e.bird), e)];
+    if (lines.isNotEmpty && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        key: const ValueKey('bond_snack'),
+        content: Text(lines.join('\n')),
+      ));
+      await _save();
     }
   }
 
@@ -496,7 +521,7 @@ class _GardenPageState extends State<GardenPage>
                     style: const TextStyle(fontSize: 16, color: kInk),
                   ),
                   // 植える前に、つながる鳥が分かる(見たことのある鳥はカラー、まだは影)。
-                  subtitle: _birdPreview(g, p),
+                  subtitle: _plantSubtitle(g, p),
                   trailing: g.planted.contains(p)
                       ? const Icon(Icons.check_circle, color: kGreen)
                       : (g.planted.length >= g.maxPlants
@@ -602,6 +627,73 @@ class _GardenPageState extends State<GardenPage>
   }
 
   bool _noteNoLinkShown = false;
+
+  /// 植栽シートの2行目以降。既定は今までどおり(来るかもの鳥だけ)。
+  /// 季節の試作(`PLANT_SEASONS`)のときだけ、ニッチ(層・資源)と季節の帯を足す(issue #71)。
+  Widget? _plantSubtitle(Garden g, String p) {
+    final birds = _birdPreview(g, p);
+    if (!kPlantSeasons) return birds;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ?birds,
+        _nicheLine(g, p),
+        ?_seasonStrip(p),
+      ],
+    );
+  }
+
+  /// 層 × 資源。**データがあるものだけ**(蜜・隠れ家・巣材・つるはデータが無いので出さない)。
+  Widget _nicheLine(Garden g, String p) {
+    final (layer, nb, ni) = nicheOfPlant(g, p);
+    final parts = <String>[
+      t(nicheLayerKey(layer)),
+      if (nb > 0) '${t('Food for birds')} $nb',
+      if (ni > 0) '${t('Host for insects')} $ni',
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Text(parts.join(' · '),
+          key: ValueKey('plant_niche_$p'),
+          style: const TextStyle(fontSize: 12, color: kSub)),
+    );
+  }
+
+  /// 1年の姿の帯(1月〜12月)と、いまの姿。常緑で変わらない植物は「一年じゅう同じ姿」。根拠の無い植物は何も出さない。
+  Widget? _seasonStrip(String p) {
+    final year = seasonYearOf(p);
+    if (year == null) {
+      return kSeasonExcluded.containsKey(p)
+          ? Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(t('Evergreen: looks the same all year'),
+                  style: const TextStyle(fontSize: 12, color: kSub)))
+          : null;
+    }
+    final now = seasonMonthNow();
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            key: ValueKey('plant_season_strip_$p'),
+            children: [
+              for (var m = 1; m <= 12; m++)
+                Container(
+                  width: 14,
+                  height: m == now ? 12 : 8,
+                  margin: const EdgeInsets.only(right: 2),
+                  color: seasonSwatch(year[m - 1]),
+                ),
+            ],
+          ),
+          Text('${t('Now')}: ${t(seasonLabelKey(year[now - 1]))}',
+              style: const TextStyle(fontSize: 12, color: kSub)),
+        ],
+      ),
+    );
+  }
 
   /// 植栽シートの1行: この植物を植えると来られる鳥(確率の高い順に最大5羽)。
   /// つながる鳥が居ない植物は何も出さない(でっち上げない)。
@@ -867,6 +959,8 @@ class _GardenPageState extends State<GardenPage>
                 // 土地のいちばん大きい鳥の枠(4羽まで重ならずに置ける場所を残すため)。
                 bound: g.landBirdBound,
                 plantStages: g.plantStages(),
+                // 季節の姿(issue #71。既定オフ。見た目だけ)。
+                plantSeasons: kPlantSeasons ? g.plantSeasons(seasonMonthNow()) : const {},
                 decor: g.pocket.decorShown,
                 birds: [
                   for (final b in g.visiting)
