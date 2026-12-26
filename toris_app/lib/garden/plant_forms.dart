@@ -12,7 +12,10 @@ library;
 
 import 'dart:ui' show Canvas, Color, Paint, Rect;
 
+import 'package:flutter/painting.dart' show HSLColor;
 import 'package:flutter/rendering.dart' show CustomPainter, Size;
+
+import 'plant_season.dart';
 
 /// 4つの形。
 enum PlantArchetype {
@@ -100,7 +103,12 @@ PlantStage plantStageFor(String plantId, int? daysPlanted) {
 typedef DotCell = ({int c, int r, PlantTone tone});
 
 /// 色の種類(実際の色は [PlantDotPainter] が決める)。
-enum PlantTone { trunk, dark, mid, light, accent }
+enum PlantTone {
+  trunk, dark, mid, light, accent,
+
+  /// 季節(issue #71): 花・実・枯れ草。
+  bloom, fruit, dry
+}
 
 /// 格子の大きさ(列×行)。形はこの中の下の真ん中に立つ。
 const int kPlantCols = 20;
@@ -108,7 +116,139 @@ const int kPlantRows = 24;
 
 /// 形 [a]・段階 [s] の点の一覧(**純粋**。同じ入力なら同じ並び・同じ内容)。
 /// [accent] が true で、育ったときだけ差し色の点が付く。
-List<DotCell> plantDotCells(PlantArchetype a, PlantStage s, {bool accent = false}) {
+List<DotCell> plantDotCells(PlantArchetype a, PlantStage s,
+    {bool accent = false,
+    SeasonState? season,
+    bool bloomBeforeLeaves = false,
+    bool hasBloomColour = false,
+    bool hasFruitColour = false}) {
+  final cells = _baseCells(a, s, accent: accent && season == null);
+  if (season == null || s == PlantStage.sprout) return cells;
+  return _applySeason(cells, a, s, season,
+      bloomBeforeLeaves: bloomBeforeLeaves,
+      hasBloomColour: hasBloomColour,
+      hasFruitColour: hasFruitColour);
+}
+
+/// 季節の姿を、もとの点の一覧に重ねる(**純粋**。位置から決まる擬似乱数なのでちらつかない)。
+/// 新しい絵は無い: 点を間引く・色の種類を替える・花/実の点に替える、だけ。
+List<DotCell> _applySeason(List<DotCell> base, PlantArchetype a, PlantStage s, SeasonState season,
+    {required bool bloomBeforeLeaves, required bool hasBloomColour, required bool hasFruitColour}) {
+  final grown = s == PlantStage.grown;
+  final out = <DotCell>[];
+  bool pick(DotCell d, int pct, [int salt = 0]) => _mix(d.c + salt, d.r) % 100 < pct;
+  bool leaf(DotCell d) =>
+      d.tone == PlantTone.light || d.tone == PlantTone.mid || d.tone == PlantTone.dark;
+  DotCell as(DotCell d, PlantTone t) => (c: d.c, r: d.r, tone: t);
+
+  if (a == PlantArchetype.conifer) {
+    // 常緑。実だけ(球果)を少し。それ以外は変えない。
+    for (final d in base) {
+      out.add(season == SeasonState.fruit && grown && hasFruitColour && leaf(d) && pick(d, 12, 7)
+          ? as(d, PlantTone.fruit)
+          : d);
+    }
+    return out;
+  }
+
+  if (a == PlantArchetype.herb) {
+    switch (season) {
+      case SeasonState.dormant:
+      case SeasonState.fruitBare:
+        // 地上部が枯れて、茎だけが立つ(乾いた色。穂・葉の点は無い)。
+        for (final d in base) {
+          if (d.tone == PlantTone.mid) out.add(as(d, PlantTone.dry));
+        }
+      case SeasonState.bud:
+        // 芽ぶき: 茎の下のほうだけ(低く、小さく)。
+        for (final d in base) {
+          if (d.r >= kPlantRows - 8 && (d.tone == PlantTone.mid || d.tone == PlantTone.light)) {
+            out.add(as(d, PlantTone.light));
+          }
+        }
+      case SeasonState.bloom:
+        for (final d in base) {
+          out.add(d.tone == PlantTone.light && grown && hasBloomColour && pick(d, 55)
+              ? as(d, PlantTone.bloom)
+              : d);
+        }
+      case SeasonState.fruit:
+        // 穂・花の頭(茎の先)を実の色に。
+        for (final d in base) {
+          out.add(d.tone == PlantTone.light && grown && hasFruitColour && _isHead(d, base)
+              ? as(d, PlantTone.fruit)
+              : d);
+        }
+      case SeasonState.colour:
+        for (final d in base) {
+          out.add(leaf(d) ? as(d, PlantTone.dry) : d);
+        }
+      case SeasonState.green:
+        out.addAll(base);
+    }
+    return out;
+  }
+
+  switch (season) {
+    case SeasonState.green:
+      return base;
+    case SeasonState.dormant:
+    case SeasonState.fruitBare:
+      // 葉が落ちる: 幹と、枝ぶりの点だけ(樹冠の点の一部を枝の色に)。
+      for (final d in base) {
+        if (d.tone == PlantTone.trunk) {
+          out.add(d);
+        } else if (leaf(d) && pick(d, 15)) {
+          out.add(as(d, PlantTone.trunk));
+        } else if (season == SeasonState.fruitBare && grown && hasFruitColour && leaf(d) && pick(d, 12, 5)) {
+          out.add(as(d, PlantTone.fruit));
+        }
+      }
+    case SeasonState.bud:
+      // 芽ぶき: 若い葉がまばらに(明るい緑)。
+      for (final d in base) {
+        if (d.tone == PlantTone.trunk) {
+          out.add(d);
+        } else if (leaf(d) && pick(d, 45)) {
+          out.add(as(d, PlantTone.light));
+        }
+      }
+    case SeasonState.bloom:
+      for (final d in base) {
+        if (d.tone == PlantTone.trunk) {
+          out.add(d);
+        } else if (!leaf(d)) {
+          out.add(d);
+        } else if (grown && hasBloomColour) {
+          if (bloomBeforeLeaves) {
+            // 葉より先に咲く: 樹冠の多くが花、残りは枝。
+            if (pick(d, 70)) out.add(as(d, pick(d, 62, 3) ? PlantTone.bloom : PlantTone.trunk));
+          } else {
+            out.add(pick(d, 28, 3) ? as(d, PlantTone.bloom) : d);
+          }
+        } else if (bloomBeforeLeaves) {
+          // 色の分からない・まだ小さいとき: 若い葉がまばらに。
+          if (pick(d, 55)) out.add(as(d, PlantTone.light));
+        } else {
+          out.add(d);
+        }
+      }
+    case SeasonState.fruit:
+      for (final d in base) {
+        out.add(leaf(d) && grown && hasFruitColour && pick(d, 14, 5) ? as(d, PlantTone.fruit) : d);
+      }
+    case SeasonState.colour:
+      // 紅葉: 点の位置はそのまま。色の種類を替えるだけ(painter が秋の色にする)。
+      return base;
+  }
+  return out;
+}
+
+/// 草の「頭」: 茎の先(2つ上に明るい点が続かない)。
+bool _isHead(DotCell d, List<DotCell> all) =>
+    !all.any((o) => o.c == d.c && o.r == d.r - 2 && o.tone == PlantTone.light);
+
+List<DotCell> _baseCells(PlantArchetype a, PlantStage s, {bool accent = false}) {
   final out = <int, DotCell>{}; // r*cols+c → 点(あとから描いたものが上)
   void put(int c, int r, PlantTone t) {
     if (c < 0 || c >= kPlantCols || r < 0 || r >= kPlantRows) return;
@@ -225,10 +365,13 @@ int _mix(int c, int r) {
 /// 形・段階を描く絵(動かない)。[rect] は絵の上の四角(植えた場所の枠)。
 /// 点の大きさは枠の高さと幅の小さいほうに合わせた正方形で、枠の下の真ん中に置く。
 class PlantDotPainter extends CustomPainter {
-  PlantDotPainter(this.plantId, this.stage);
+  PlantDotPainter(this.plantId, this.stage, {this.season});
 
   final String plantId;
   final PlantStage stage;
+
+  /// 季節の姿(issue #71。null なら今までの絵)。
+  final SeasonState? season;
 
   static const _green = {
     PlantTone.trunk: Color(0xFF7A604A),
@@ -252,10 +395,26 @@ class PlantDotPainter extends CustomPainter {
         : size.height / kPlantRows;
     final w = cell * kPlantCols, h = cell * kPlantRows;
     final x0 = (size.width - w) / 2, y0 = size.height - h;
-    final pal = a == PlantArchetype.conifer ? _coniferGreen : _green;
+    var pal = a == PlantArchetype.conifer ? _coniferGreen : _green;
+    final ph = season == null ? null : kPlantPhenology[plantId];
+    if (season == SeasonState.colour && ph?.autumn != null && a != PlantArchetype.conifer) {
+      pal = _autumnPalette(ph!.autumn!, pal[PlantTone.trunk]!);
+    }
     final paint = Paint()..isAntiAlias = false;
-    for (final d in plantDotCells(a, stage, accent: accent != null)) {
-      paint.color = d.tone == PlantTone.accent ? (accent ?? pal[PlantTone.light]!) : pal[d.tone]!;
+    final cells = plantDotCells(a, stage,
+        accent: accent != null,
+        season: ph == null ? null : season,
+        bloomBeforeLeaves: ph?.bloomBeforeLeaves ?? false,
+        hasBloomColour: ph?.bloom != null,
+        hasFruitColour: ph?.fruit != null);
+    for (final d in cells) {
+      paint.color = switch (d.tone) {
+        PlantTone.accent => accent ?? pal[PlantTone.light]!,
+        PlantTone.bloom => ph?.bloom ?? pal[PlantTone.light]!,
+        PlantTone.fruit => ph?.fruit ?? pal[PlantTone.light]!,
+        PlantTone.dry => const Color(0xFFC9B98C),
+        _ => pal[d.tone]!,
+      };
       canvas.drawRect(
           Rect.fromLTWH(x0 + d.c * cell, y0 + d.r * cell, cell + 0.5, cell + 0.5), paint);
     }
@@ -263,5 +422,20 @@ class PlantDotPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(PlantDotPainter old) =>
-      old.plantId != plantId || old.stage != stage;
+      old.plantId != plantId || old.stage != stage || old.season != season;
+
+  /// 紅葉の3色(明・中・暗)。中の色が実物の色、明暗はそこから。
+  static Map<PlantTone, Color> _autumnPalette(Color c, Color trunk) {
+    Color shade(double dl) {
+      final h = HSLColor.fromColor(c);
+      return h.withLightness((h.lightness + dl).clamp(0.0, 1.0)).toColor();
+    }
+
+    return {
+      PlantTone.trunk: trunk,
+      PlantTone.dark: shade(-0.12),
+      PlantTone.mid: c,
+      PlantTone.light: shade(0.10),
+    };
+  }
 }

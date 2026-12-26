@@ -46,6 +46,8 @@ import 'garden_scene.dart';
 import 'scene_layers.dart';
 import 'scene_life.dart';
 import 'plant_forms.dart' show PlantStage;
+import 'plant_season.dart' show SeasonState;
+import 'plant_season_overlay.dart';
 import 'scene_motion.dart';
 import 'scene_window.dart';
 
@@ -184,6 +186,9 @@ class TreeScene extends StatefulWidget {
   /// 植えた物ごとの成長の段階(案A「窓辺ドット庭園」だけが読む。無い植物は育った扱い。`plant_forms.dart`)。
   final Map<String, PlantStage> plantStages;
 
+  /// 植えた物ごとの季節の姿(issue #71。既定オフ。空なら今までと同じ。案A・案Bの両方が読む)。
+  final Map<String, SeasonState> plantSeasons;
+
   /// 迎えた庭のかざり(見た目だけ。issue #67)。
   final Set<String> decor;
 
@@ -201,6 +206,7 @@ class TreeScene extends StatefulWidget {
     this.life = true,
     this.singing = const {},
     this.plantStages = const {},
+    this.plantSeasons = const {},
     this.decor = const {},
   });
 
@@ -558,7 +564,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           Positioned.fill(
             child: _nearLayer(CustomPaint(
                 key: const ValueKey('scene_window_plants'),
-                painter: WindowPlantsPainter(scene, widget.plantStages))),
+                painter: WindowPlantsPainter(scene, widget.plantStages, widget.plantSeasons))),
           ),
         ],
         if (scene != null && !widget.layers.windowGarden)
@@ -688,16 +694,33 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         width: p.w * k,
         height: p.h * k,
         child: IgnorePointer(
-          child: Image.asset(
-            p.asset,
-            key: ValueKey('scene_plant_img_${p.kind}'),
-            fit: BoxFit.fill,
-            filterQuality: FilterQuality.medium,
-            gaplessPlayback: true,
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          child: _seasoned(
+            p,
+            Image.asset(
+              p.asset,
+              key: ValueKey('scene_plant_img_${p.kind}'),
+              fit: BoxFit.fill,
+              filterQuality: FilterQuality.medium,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
           ),
         ),
       );
+
+  /// 案Bの植えた物に季節の姿(紅葉・休み・芽ぶきは色の行列、花・実は点)。`plantSeasons` が空なら何もしない。
+  Widget _seasoned(ScenePlant p, Widget img) {
+    final s = widget.plantSeasons[p.kind];
+    if (s == null) return img;
+    final f = seasonColorFilter(p.kind, s);
+    final tinted = f == null ? img : ColorFiltered(colorFilter: f, child: img);
+    return Stack(fit: StackFit.expand, children: [
+      tinted,
+      CustomPaint(
+          key: ValueKey('scene_plant_season_${p.kind}'),
+          painter: PlantSeasonDotsPainter(p.kind, s)),
+    ]);
+  }
 
   /// 鳥・リス・タカ。置き場所を決め(動いた鳥だけ)、移る動きは [SceneMotion] で刻む。
   Widget _creatures(GardenSceneData scene, double w, double dpr) {
