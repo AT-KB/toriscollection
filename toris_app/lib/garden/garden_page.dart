@@ -40,6 +40,8 @@ import 'popups.dart';
 import 'postcard.dart';
 import 'home_widget.dart';
 import 'ritual.dart';
+import 'regulars.dart';
+import 'regulars_ui.dart';
 import 'ritual_door.dart';
 import 'seeds.dart' show kDecorBirdBath, kDecorCost, kDecorFence, kDecorPebbles, kDecorTuft;
 import 'transfer_sheet.dart';
@@ -286,6 +288,7 @@ class _GardenPageState extends State<GardenPage>
       quietVisit: quiet,
       seedGain: g.lastSeedGain,
       milestones: g.lastMilestones,
+      bondLines: [for (final e in g.lastBondEvents) bondEventText(g.labelFor(e.bird), e)],
       departures: <String>{
         for (final b in g.lastDepartures) g.labelFor(b),
       }.toList(),
@@ -392,8 +395,19 @@ class _GardenPageState extends State<GardenPage>
   /// 名前の枠がちょうど開いた鳥(3・12・18回目)には、**その場で**聞く。
   Future<void> _offerNames(Garden g, List<MetBird> met) async {
     for (final m in met) {
+      // 最初の3種だけ、常連さんの名前を候補1タップで聞く(新しく図鑑に載ったとき。断っても何も失わない)。
+      if (g.book.shouldAskName(m.id) && mounted) {
+        if (await showRegularNameDialog(context, g, m.id, quick: true)) {
+          await maybeAskReview(g, justNamed: true);
+          await _save();
+        }
+        if (mounted) setState(() {});
+        continue;
+      }
       final n = g.observed[m.id] ?? 0;
       if (core.opensNicknameSlot(n) && g.canNickname(m.id) &&
+          // 常連さんに名前をつけた種には、同じ問いを重ねない(名前は図鑑からいつでも足せる)。
+          g.book.nameOf(m.id) == null &&
           mounted) {
         if (await showNameDialog(context, g, m.id)) {
           await maybeAskReview(g, justNamed: true);
@@ -401,6 +415,15 @@ class _GardenPageState extends State<GardenPage>
         }
         if (mounted) setState(() {});
       }
+    }
+    // 出会いで起きたなかよしの出来事(段が上がった・節目)。静かに一行だけ。
+    final lines = [for (final e in g.book.takeEvents()) bondEventText(g.labelFor(e.bird), e)];
+    if (lines.isNotEmpty && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        key: const ValueKey('bond_snack'),
+        content: Text(lines.join('\n')),
+      ));
+      await _save();
     }
   }
 
