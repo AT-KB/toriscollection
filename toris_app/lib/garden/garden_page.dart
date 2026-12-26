@@ -283,6 +283,8 @@ class _GardenPageState extends State<GardenPage>
       familiar: familiarLine(g, arrivals),
       favorite: favoriteArrivalLine(g, g.lastArrivals),
       quietVisit: quiet,
+      seedGain: g.lastSeedGain,
+      milestones: g.lastMilestones,
       departures: <String>{
         for (final b in g.lastDepartures) g.labelFor(b),
       }.toList(),
@@ -472,6 +474,14 @@ class _GardenPageState extends State<GardenPage>
                   color: kInk,
                 ),
               ),
+              const SizedBox(height: 6),
+              // たねポケット(issue #64)。新しい植物を迎えるときだけ使う。
+              Text(seedPocketText(g.pocket.balance),
+                  key: const ValueKey('seed_balance'),
+                  style: const TextStyle(fontSize: 14, color: kInk)),
+              Text(
+                  t('One seed arrives every day, whether you open the garden or not. They never expire.'),
+                  style: const TextStyle(fontSize: 12, height: 1.4, color: kSub)),
               const SizedBox(height: 14),
               for (final p in g.availablePlants)
                 ListTile(
@@ -490,11 +500,25 @@ class _GardenPageState extends State<GardenPage>
                       ? const Icon(Icons.check_circle, color: kGreen)
                       : (g.planted.length >= g.maxPlants
                             ? null
-                            : const Icon(
-                                Icons.add_circle_outline,
-                                color: kSub,
-                              )),
+                            : Row(mainAxisSize: MainAxisSize.min, children: [
+                                Text(seedCostText(g.seedCost(p)),
+                                    key: ValueKey('seed_cost_$p'),
+                                    style: TextStyle(
+                                        fontSize: 13,
+                                        color: g.pocket.canAfford(p) ? kInk : kSub)),
+                                const SizedBox(width: 6),
+                                Icon(Icons.add_circle_outline,
+                                    color: g.pocket.canAfford(p) ? kInk : kSub),
+                              ])),
                   onTap: () async {
+                    // たねが足りないときは植えない(何も減らさない)。責めずに一言だけ。
+                    if (!g.planted.contains(p) &&
+                        g.planted.length < g.maxPlants &&
+                        !g.pocket.canAfford(p)) {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(t('Not enough seeds yet. One more arrives tomorrow.'))));
+                      return;
+                    }
                     setSheet(() {
                       g.planted.contains(p) ? g.remove(p) : g.plant(p);
                     });
@@ -881,7 +905,7 @@ class _GardenPageState extends State<GardenPage>
                     onOpenAlarm: widget.onOpenAlarm,
                     onOpenRadio: widget.onOpenRadio),
                 // 先週の庭のお手紙(issue #61)。記録がある週だけ。赤い印・未読は無い。
-                WeekLetterDoor(g: g),
+                WeekLetterDoor(g: g, onChanged: () => setState(() {})),
                 const SizedBox(height: 20),
               ],
 
@@ -932,6 +956,12 @@ class _GardenPageState extends State<GardenPage>
                 children: [
                   Expanded(
                     child: _Label('${t('Planted')}  ${g.planted.length}/${g.maxPlants}'),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Text(seedPocketText(g.pocket.balance),
+                        key: const ValueKey('seed_chip'),
+                        style: const TextStyle(fontSize: 13, color: kSub)),
                   ),
                   if (g.planted.length < g.maxPlants)
                     TextButton.icon(

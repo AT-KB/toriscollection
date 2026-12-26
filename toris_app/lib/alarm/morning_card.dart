@@ -13,7 +13,10 @@ library;
 import 'package:flutter/material.dart';
 
 import '../credits.dart';
+import '../garden/first_bird.dart' show birdsForPlant;
 import '../garden/garden_state.dart' show Garden;
+import '../garden/seeds.dart' show kSeedMorning;
+import '../garden/silhouette.dart' show BirdChip;
 import '../i18n.dart';
 import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
@@ -104,21 +107,104 @@ class MorningCard extends StatelessWidget {
   }
 }
 
+/// 朝の植栽3択(issue #64)。**採点しない・時刻で変えない**: 庭にまだ植わっていない植物のうち、
+/// いまのたねで迎えられるものから、**まだ会っていない鳥につながる数が多い順**に最大 [max] 件。
+/// 並べ方は「つながる鳥」という事実だけ(来訪の確率には触れない)。庭がいっぱいなら空。
+List<String> morningChoices(Garden g, {int max = 3}) {
+  if (g.planted.length >= g.maxPlants) return const [];
+  final scored = <({String id, int fresh, int cost})>[];
+  for (final p in g.availablePlants) {
+    if (g.planted.contains(p) || !g.pocket.canAfford(p)) continue;
+    final birds = birdsForPlant(g, p);
+    final fresh = birds
+        .where((b) => !(g.discovered.contains(b) || (g.observed[b] ?? 0) > 0))
+        .length;
+    scored.add((id: p, fresh: fresh, cost: g.seedCost(p)));
+  }
+  scored.sort((a, b) {
+    final c = b.fresh.compareTo(a.fresh);
+    if (c != 0) return c;
+    final d = a.cost.compareTo(b.cost);
+    return d != 0 ? d : a.id.compareTo(b.id);
+  });
+  return [for (final e in scored.take(max)) e.id];
+}
+
 /// 目覚ましを止めたあとに出す。鳴いた鳥がいなければ何もしない。
+///
+/// [garden] があれば、**朝露のたね**(1日1回)を庭に落とし、その場で植えるものを3つ見せる
+/// (関係プレビュー付き)。**起床時刻・スヌーズ・睡眠時間では変えない**。植えなくても何も失わない。
 Future<void> showMorningCard(BuildContext context, List<String> birds,
-    {DateTime? now}) async {
+    {DateTime? now, Garden? garden, VoidCallback? onChanged}) async {
   if (birds.isEmpty) return;
   final date = now ?? DateTime.now();
+  final g = garden;
+  final gained = g != null && g.pocket.grantMorning(date);
+  if (gained) {
+    g.save().ignore();
+    onChanged?.call();
+  }
   return showDialog<void>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(t('Your morning callers'), textAlign: TextAlign.center),
-      content: SingleChildScrollView(
-          child: MorningCard(birds: birds, date: date)),
-      actions: [
-        FilledButton(
-            onPressed: () => Navigator.pop(ctx), child: Text(t('Close'))),
-      ],
-    ),
+    builder: (ctx) => StatefulBuilder(builder: (ctx, setCard) {
+      return AlertDialog(
+        title: Text(t('Your morning callers'), textAlign: TextAlign.center),
+        content: SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+          MorningCard(birds: birds, date: date),
+          if (g != null) ...[
+            const SizedBox(height: 14),
+            if (gained)
+              Text(seedMorningText(kSeedMorning),
+                  key: const ValueKey('morning_seed_line'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 13, height: 1.45, color: kSub)),
+            ..._pickRows(ctx, g, setCard, onChanged),
+          ],
+        ])),
+        actions: [
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx), child: Text(t('Close'))),
+        ],
+      );
+    }),
   );
+}
+
+/// 植栽3択の行。植えたら、その行だけ「植えました」に変わる(閉じなくてよい)。
+List<Widget> _pickRows(BuildContext ctx, Garden g, StateSetter setCard,
+    VoidCallback? onChanged) {
+  final choices = morningChoices(g);
+  if (choices.isEmpty) return const [];
+  return [
+    const SizedBox(height: 10),
+    Text(t('Plant something now?'),
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+            fontSize: 14, fontWeight: FontWeight.w600, color: kInk)),
+    for (final p in choices)
+      ListTile(
+        key: ValueKey('morning_pick_$p'),
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        leading: Text('${g.data.plants[p]?['icon'] ?? '🌱'}',
+            style: const TextStyle(fontSize: 22)),
+        title: Text(nameOf(g.data.plants[p], p),
+            style: const TextStyle(fontSize: 15, color: kInk)),
+        subtitle: Wrap(spacing: 4, children: [
+          for (final b in birdsForPlant(g, p).take(4))
+            BirdChip(g, b,
+                seen: g.discovered.contains(b) || (g.observed[b] ?? 0) > 0,
+                size: 24),
+        ]),
+        trailing: Text(seedCostText(g.seedCost(p)),
+            style: const TextStyle(fontSize: 13, color: kInk)),
+        onTap: () async {
+          if (!g.plant(p)) return;
+          await g.save();
+          onChanged?.call();
+          setCard(() {});
+        },
+      ),
+  ];
 }

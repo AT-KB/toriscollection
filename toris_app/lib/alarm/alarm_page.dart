@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 
 import '../credits.dart';
+import '../garden/garden_state.dart' show Garden;
 import '../i18n.dart';
 import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
@@ -26,7 +27,18 @@ class AlarmPage extends StatefulWidget {
 
   /// 同じタブのもう1画面との切り替え(`PairSwitch`)。見出しの下に出す。
   final PreferredSizeWidget? switcher;
-  const AlarmPage({super.key, this.met = const [], this.switcher});
+
+  /// 庭の状態。あれば、止めた朝に「朝露のたね」と植栽3択が出る(issue #64)。無くても目覚ましはそのまま動く。
+  final Garden? garden;
+
+  /// 庭の状態が変わった(たね・植栽)。庭の表示を更新してもらう。
+  final VoidCallback? onGardenChanged;
+  const AlarmPage(
+      {super.key,
+      this.met = const [],
+      this.switcher,
+      this.garden,
+      this.onGardenChanged});
 
   @override
   State<AlarmPage> createState() => _AlarmPageState();
@@ -89,7 +101,8 @@ class _AlarmPageState extends State<AlarmPage> {
   void _showMorning(List<String> callers) {
     if (!mounted || _morningShown || callers.isEmpty) return;
     _morningShown = true;
-    showMorningCard(context, callers);
+    showMorningCard(context, callers,
+        garden: widget.garden, onChanged: widget.onGardenChanged);
   }
 
   @override

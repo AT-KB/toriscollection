@@ -23,6 +23,7 @@ import 'chibi.dart';
 import 'garden_scene.dart' show kSceneOfBiome, landBound;
 import 'first_bird.dart' show hearVoices;
 import 'planted_scene.dart' show PlantCatalog, assignPlantSpots;
+import 'seeds.dart';
 
 class GardenData {
   final Map<String, dynamic> birds;
@@ -120,6 +121,16 @@ class Garden {
   /// 庭の記録(来た日・そばに来てくれた日・見つけたつながり)。週の手紙と図鑑の「つながり」の元。
   /// **起きたときに書くだけ**で、増える一方(減らさない)。端末ローカル。
   GardenLog log = GardenLog();
+
+  /// **たねポケット**(issue #64)。新しい植物を迎えるときだけ使う。声・来訪・ラジオ・目覚ましには関係しない。
+  /// 端末ローカル(セーブコードには入れない)。
+  SeedPocket pocket = SeedPocket();
+
+  /// 直近の `catchUp` で増えたたね(毎日ぶん・初めて会った鳥ぶん)。おかえりの板に一行だけ添える。
+  int lastSeedGain = 0;
+
+  /// 直近の `catchUp` で迎えた記念の日(累計の開いた日数。3/7/14/30)。
+  List<int> lastMilestones = [];
 
   /// 推しを選ぶ(null で外す)。図鑑に載っていない鳥は選べない。変えたら true。
   bool setFavorite(String? birdId) {
@@ -434,8 +445,14 @@ class Garden {
     } catch (_) {}
   }
 
+  /// 植物 [plantId] を迎えるのに要るたね。一度芽吹いた植物や、いま植わっている植物は 0。
+  int seedCost(String plantId) =>
+      planted.contains(plantId) ? 0 : pocket.costFor(plantId);
+
   bool plant(String plantId) {
     if (planted.length >= maxPlants || planted.contains(plantId)) return false;
+    // たねで迎える(一度芽吹いた植物は無料)。足りなければ植えない — 何も減らさない。
+    if (!pocket.spendFor(plantId)) return false;
     planted.add(plantId);
     // 植えた時点で、庭の絵の植える場所を決める(空いている最初の場所。あとから動かさない)。
     syncPlantSpots();
@@ -563,6 +580,7 @@ class Garden {
         if ((birdDays[b] ?? 0) == 1) firstMetDay.putIfAbsent(b, () => today);
       }
     }
+    settleSeeds(now);
     // **進んだときだけ時計を進める。**
     // 無条件に now を書くと、5分未満で開き直すたびに経過時間が消え、
     // 数分おきに開く人の庭には鳥が永遠に来なくなる(2026-08-18 に発覚)。
@@ -573,6 +591,24 @@ class Garden {
     } else if (lastTicks > 0) {
       lastSeenAt = core.pacedLastSeen(last, now, lastTicks);
     }
+  }
+
+  /// 庭に植わっているもの・土地ごとに覚えているものを「芽吹いた」ことにする(増えるだけ)。
+  void _syncGrown() {
+    pocket.grown.addAll(planted);
+    for (final l in plantedByLand.values) {
+      pocket.grown.addAll(l);
+    }
+  }
+
+  /// たねを数える: 毎日ぶん・初めて会った鳥ぶん・記念の日。**開いた瞬間に一度**(`catchUp`)。
+  /// 来訪の乱数・確率には触れない(たねは来訪の結果を見て渡すだけ)。
+  void settleSeeds(DateTime now) {
+    _syncGrown();
+    var gain = pocket.accrue(now);
+    gain += pocket.grantFirstVisits({...discovered, ...observed.keys});
+    lastSeedGain = gain;
+    lastMilestones = pocket.newMilestones(openDays);
   }
 
   /// 留守のぶんを進める計算。`catchUp` と通知の予約(`planNewBirdNotice`)が
@@ -910,6 +946,7 @@ class Garden {
   static const _noticeKey = 'toris_new_bird_notice';
   static const _noticeOptKey = 'toris_new_bird_notice_on';
   static const _favoriteKey = 'toris_favorite';
+  static const _seedsKey = 'toris_seeds';
   static const _logKey = 'toris_garden_log';
   static const _quizDayKey = 'toris_quiz_day';
   static const _quizPickKey = 'toris_quiz_pick';
@@ -1005,6 +1042,8 @@ class Garden {
     final qp = quizPick;
     if (qp != null) await p.setString(_quizPickKey, qp);
     await p.setInt(_quizCorrectKey, quizCorrect);
+    _syncGrown();
+    await p.setString(_seedsKey, pocket.toJsonString());
     final fav = favorite;
     if (fav == null) {
       await p.remove(_favoriteKey);
@@ -1037,6 +1076,10 @@ class Garden {
     quizPick = p.getString(_quizPickKey);
     quizCorrect = p.getInt(_quizCorrectKey) ?? 0;
     favorite = p.getString(_favoriteKey);
+    final seedsRaw = p.getString(_seedsKey);
+    final saved = SeedPocket.fromJsonString(seedsRaw);
+    pocket = saved ?? SeedPocket();
+    _pocketIsNew = saved == null;
     log = GardenLog.fromJsonString(p.getString(_logKey));
     try {
       final raw = p.getString(_noticeKey);
@@ -1117,6 +1160,7 @@ class Garden {
       settleFeeders();
       // 推しは、図鑑に載っている鳥だけ(外れるだけ。何も失わない)。
       if (favorite != null && !canFavorite(this, favorite!)) favorite = null;
+      _adoptExistingForSeeds();
       return;
     }
     final s = core.decodeSave(code);
@@ -1141,6 +1185,25 @@ class Garden {
     // 推しは、図鑑に載っている鳥だけ(読めない・載っていない記録は外すだけ。何も失わない)。
     final fav = favorite;
     if (fav != null && !canFavorite(this, fav)) favorite = null;
+    _adoptExistingForSeeds();
+  }
+
+  bool _pocketIsNew = false;
+
+  /// **前の版から使っている人が、たねで困らない**ための引き継ぎ(初めてポケットができたときだけ)。
+  ///  - いま植えている物・土地ごとに覚えている物は「芽吹いた」(取り除いても植え直しは無料)。
+  ///  - もう会った鳥は「初めて会った」たねを渡さない(過去ぶんを遡って渡さない = 二重にならない)。
+  ///  - もう過ぎた記念の日は静かに済みにする(開いた途端に3つ並ばない)。
+  ///  - たねは [kSeedStart] 個(`SeedPocket` の既定)。
+  /// 以後は普通に数える。
+  void _adoptExistingForSeeds() {
+    _syncGrown();
+    if (!_pocketIsNew) return;
+    _pocketIsNew = false;
+    pocket.firstRewarded.addAll({...discovered, ...observed.keys});
+    for (final m in kMilestoneDays) {
+      if (openDays >= m) pocket.milestones.add(m);
+    }
   }
 }
 

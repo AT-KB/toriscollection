@@ -185,6 +185,8 @@ class _HomeShellState extends State<HomeShell> {
         AlarmPage(
           met: (_garden?.observed.keys ?? const <String>[]).toList(),
           switcher: soundSwitch,
+          garden: _garden,
+          onGardenChanged: () => setState(() {}),
         ),
       ]),
     ];
