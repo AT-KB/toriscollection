@@ -22,6 +22,7 @@ import 'package:flutter/rendering.dart' show CustomPainter, Size;
 
 import 'garden_scene.dart';
 import 'plant_forms.dart';
+import 'plant_season.dart' show SeasonState;
 import 'scene_layers.dart' show inForegroundLeaves, kForegroundLeaves;
 
 /// 背景(空・丘・中景・地面)の色。**一段引く**ため、彩度は抑える(試験 A2 が上限を見る)。
@@ -216,12 +217,15 @@ class WindowBackPainter extends CustomPainter {
 
 /// 植えた物(4つの形と成長の段階)。絵の上の植えた場所の枠([ScenePlant])に、遠いものから。
 class WindowPlantsPainter extends CustomPainter {
-  WindowPlantsPainter(this.scene, this.stages);
+  WindowPlantsPainter(this.scene, this.stages, [this.seasons = const {}]);
 
   final GardenSceneData scene;
 
   /// 植物ID → 段階。無い植物は育った扱い。
   final Map<String, PlantStage> stages;
+
+  /// 植物ID → 季節の姿(issue #71。既定オフ。無い植物は今までの絵)。
+  final Map<String, SeasonState> seasons;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -234,7 +238,7 @@ class WindowPlantsPainter extends CustomPainter {
       final shadow = _px(const Color(0x33405838));
       canvas.drawRect(
           Rect.fromLTWH(r.width * 0.18, r.height - 4 * k * 3, r.width * 0.64, 4 * k * 3), shadow);
-      PlantDotPainter(p.kind, stages[p.kind] ?? PlantStage.grown)
+      PlantDotPainter(p.kind, stages[p.kind] ?? PlantStage.grown, season: seasons[p.kind])
           .paint(canvas, Size(r.width, r.height));
       canvas.restore();
     }
@@ -242,7 +246,17 @@ class WindowPlantsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(WindowPlantsPainter old) =>
-      old.scene.name != scene.name || !_sameStages(old.stages, stages);
+      old.scene.name != scene.name ||
+      !_sameStages(old.stages, stages) ||
+      !_sameSeasons(old.seasons, seasons);
+
+  static bool _sameSeasons(Map<String, SeasonState> a, Map<String, SeasonState> b) {
+    if (a.length != b.length) return false;
+    for (final e in a.entries) {
+      if (b[e.key] != e.value) return false;
+    }
+    return true;
+  }
 
   static bool _sameStages(Map<String, PlantStage> a, Map<String, PlantStage> b) {
     if (a.length != b.length) return false;
