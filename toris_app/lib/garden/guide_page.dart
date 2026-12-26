@@ -27,6 +27,7 @@ import '../ui/lang_button.dart';
 import 'silhouette.dart';
 import 'attachment.dart';
 import 'garden_state.dart';
+import 'long_record_page.dart';
 import 'popups.dart';
 import 'postcard.dart';
 import 'why_came.dart';
@@ -124,6 +125,8 @@ class _GuidePageState extends State<GuidePage> {
                   style: const TextStyle(fontSize: 12, color: kSub)),
             ),
           ),
+        // 庭のこよみ(issue #75)。見たい人だけが入る。庭には出さない。
+        CalendarDoor(g: g, onBack: () => setState(() {})),
         // 庭のなじみ(Lv と日数)は表に出さない(2026-11-17 シンプル化)。
         // 仕組みは `core.pacing` で効き続け、上がったときに庭で一言だけ伝える。
         Expanded(
@@ -331,6 +334,15 @@ class _Entry extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 4),
                             child: Text(linkBirdLine(foundLinks),
                                 key: ValueKey('dex_links_$id'),
+                                style: const TextStyle(
+                                    fontSize: 13, height: 1.45, color: kInk)),
+                          ),
+                        // 回数クラブ(issue #75)。届いた節目だけ。「あと何回」は言わない。
+                        if (g.longRec.topClub(id) != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(clubOne(g.longRec.topClub(id)!),
+                                key: ValueKey('dex_club_$id'),
                                 style: const TextStyle(
                                     fontSize: 13, height: 1.45, color: kInk)),
                           ),
