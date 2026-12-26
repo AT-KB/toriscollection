@@ -107,6 +107,18 @@ class L10n {
     'Stone water basin': '石の水場',
     'A garden decoration. It does not change which birds come.':
         '庭のかざりです。来る鳥は変わりません。',
+    'Garden pebbles': '置き石',
+    'Grass tuft': '草むら',
+    'Low fence': '小さな柵',
+    'Garden decorations are only for looks. They do not change which birds come. You can put them out or put them away any time, for free.':
+        'かざりは見た目だけです。来る鳥は変わりません。出すのも、しまうのも、いつでも無料です。',
+    'Postcard frame': '枠',
+    'No frame': '枠なし',
+    'Paper border': '白いふち',
+    'Leaf border': '葉っぱの角',
+    'Dot border': 'ドットのふち',
+    'Frames are only for looks. Putting one on or taking it off is always free.':
+        '枠は見た目だけです。付けるのも外すのも、いつでも無料です。',
     'One seed arrives every day, whether you open the garden or not. They never expire.':
         'たねは、庭を開いても開かなくても、毎日1つ届きます。なくなることはありません。',
     'Not enough seeds yet. One more arrives tomorrow.':

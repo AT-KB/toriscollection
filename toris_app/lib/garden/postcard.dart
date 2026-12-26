@@ -23,13 +23,15 @@ import '../i18n.dart';
 import '../ui/bird_mark.dart';
 import '../ui/theme.dart';
 import 'garden_state.dart';
+import 'postcard_frame.dart';
+import 'seeds.dart' show kFrameCost, kFrameDots, kFrameLeaf, kFramePaper;
 import 'why_came.dart';
 
 /// ポストカードにできる鳥。**いま庭にいて、図鑑に載っている鳥**(会えた順に近くで会った鳥を先に)。
 List<String> postcardBirds(Garden g) {
   final ids = [
     for (final b in g.visiting)
-      if (g.discovered.contains(b) || (g.observed[b] ?? 0) > 0) b
+      if (g.discovered.contains(b) || (g.observed[b] ?? 0) > 0) b,
   ];
   ids.sort((a, b) {
     final oa = (g.observed[a] ?? 0) > 0 ? 0 : 1;
@@ -43,8 +45,18 @@ List<String> postcardBirds(Garden g) {
 String postcardDate(DateTime d) {
   if (L10n.lang.value == Lang.ja) return '${d.year}年${d.month}月${d.day}日';
   const m = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
   return '${m[d.month - 1]} ${d.day}, ${d.year}';
 }
@@ -53,11 +65,15 @@ String postcardDate(DateTime d) {
 typedef PostcardSharer = Future<void> Function(Uint8List png, String text);
 
 Future<void> sharePostcardPng(Uint8List png, String text) async {
-  await SharePlus.instance.share(ShareParams(
-    files: [XFile.fromData(png, mimeType: 'image/png', name: 'toris_postcard.png')],
-    fileNameOverrides: const ['toris_postcard.png'],
-    // 文は添えない(画像だけ。投稿の文は利用者が決める)。
-  ));
+  await SharePlus.instance.share(
+    ShareParams(
+      files: [
+        XFile.fromData(png, mimeType: 'image/png', name: 'toris_postcard.png'),
+      ],
+      fileNameOverrides: const ['toris_postcard.png'],
+      // 文は添えない(画像だけ。投稿の文は利用者が決める)。
+    ),
+  );
 }
 
 /// ポストカード1枚(縦長 4:5)。見た目はここだけで決める(プレビューも書き出しも同じ物)。
@@ -69,12 +85,17 @@ class PostcardCard extends StatelessWidget {
   /// カードの幅(論理px)。高さは 5/4 倍。文字・余白・絵はこの幅の割合で決める
   /// (プレビューと書き出しで同じ見た目)。
   final double width;
-  const PostcardCard(
-      {super.key,
-      required this.g,
-      required this.birdId,
-      required this.date,
-      this.width = 280});
+
+  /// 枠(`kFrameCost` の鍵)。null = 枠なし。見た目だけ。
+  final String? frame;
+  const PostcardCard({
+    super.key,
+    required this.g,
+    required this.birdId,
+    required this.date,
+    this.frame,
+    this.width = 280,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -86,91 +107,138 @@ class PostcardCard extends StatelessWidget {
     return SizedBox(
       width: w,
       height: w * 5 / 4,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFF1F7E6), Color(0xFFDCEBC8)],
-          ),
-        ),
-        child: Builder(builder: (context) {
-          return Padding(
-            padding: EdgeInsets.fromLTRB(w * .07, w * .07, w * .07, w * .05),
-            child: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: ClipRRect(
-                      key: const ValueKey('postcard_bird'),
-                      borderRadius: BorderRadius.circular(w * .05),
-                      child: sprite != null
-                          ? Image.asset(sprite,
-                              width: w * .72,
-                              height: w * .72,
-                              fit: BoxFit.contain,
-                              filterQuality: FilterQuality.none)
-                          : BirdMark.forBird(b.cast<String, dynamic>(),
-                              size: w * .5),
-                    ),
-                  ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFFF1F7E6), Color(0xFFDCEBC8)],
                 ),
-                Text(g.labelFor(birdId),
-                    key: const ValueKey('postcard_name'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: w * .075,
-                        fontWeight: FontWeight.w700,
-                        color: kInk)),
-                if (sci.isNotEmpty)
-                  Text(sci,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: w * .04,
-                          fontStyle: FontStyle.italic,
-                          color: kSub)),
-                if (why != null) ...[
-                  SizedBox(height: w * .035),
-                  Text(why,
-                      key: const ValueKey('postcard_why'),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: w * .045, height: 1.45, color: kInk)),
-                ],
-                SizedBox(height: w * .04),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Flexible(
-                      child: Text(postcardDate(date),
-                          key: const ValueKey('postcard_date'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: w * .036, color: kSub)),
+              ),
+              child: Builder(
+                builder: (context) {
+                  return Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      w * .07,
+                      w * .07,
+                      w * .07,
+                      w * .05,
                     ),
-                    Flexible(
-                      child: Text('Toris Collection',
-                          key: const ValueKey('postcard_app'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Center(
+                            child: ClipRRect(
+                              key: const ValueKey('postcard_bird'),
+                              borderRadius: BorderRadius.circular(w * .05),
+                              child: sprite != null
+                                  ? Image.asset(
+                                      sprite,
+                                      width: w * .72,
+                                      height: w * .72,
+                                      fit: BoxFit.contain,
+                                      filterQuality: FilterQuality.none,
+                                    )
+                                  : BirdMark.forBird(
+                                      b.cast<String, dynamic>(),
+                                      size: w * .5,
+                                    ),
+                            ),
+                          ),
+                        ),
+                        Text(
+                          g.labelFor(birdId),
+                          key: const ValueKey('postcard_name'),
+                          textAlign: TextAlign.center,
                           style: TextStyle(
-                              fontSize: w * .032,
-                              color: kSub.withValues(alpha: .8))),
+                            fontSize: w * .075,
+                            fontWeight: FontWeight.w700,
+                            color: kInk,
+                          ),
+                        ),
+                        if (sci.isNotEmpty)
+                          Text(
+                            sci,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: w * .04,
+                              fontStyle: FontStyle.italic,
+                              color: kSub,
+                            ),
+                          ),
+                        if (why != null) ...[
+                          SizedBox(height: w * .035),
+                          Text(
+                            why,
+                            key: const ValueKey('postcard_why'),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: w * .045,
+                              height: 1.45,
+                              color: kInk,
+                            ),
+                          ),
+                        ],
+                        SizedBox(height: w * .04),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                postcardDate(date),
+                                key: const ValueKey('postcard_date'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: w * .036,
+                                  color: kSub,
+                                ),
+                              ),
+                            ),
+                            Flexible(
+                              child: Text(
+                                'Toris Collection',
+                                key: const ValueKey('postcard_app'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: w * .032,
+                                  color: kSub.withValues(alpha: .8),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ],
+                  );
+                },
+              ),
             ),
-          );
-        }),
+          ),
+          if (frame != null && kFrameCost.containsKey(frame))
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  key: const ValueKey('postcard_frame'),
+                  painter: PostcardFramePainter(frame!),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
 }
 
 /// カードを画像にする(端末の中だけ)。[pixelRatio] 3 で、幅 320dp なら 960px。
-Future<Uint8List> capturePostcard(GlobalKey boundaryKey,
-    {double pixelRatio = 3}) async {
+Future<Uint8List> capturePostcard(
+  GlobalKey boundaryKey, {
+  double pixelRatio = 3,
+}) async {
   final boundary =
       boundaryKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
   final image = await boundary.toImage(pixelRatio: pixelRatio);
@@ -181,8 +249,14 @@ Future<Uint8List> capturePostcard(GlobalKey boundaryKey,
 
 /// ポストカードの板。[birdId] を先頭に、いま庭にいる鳥をえらべる。
 /// 共有ボタンを押すまで、何も外へは出ない。「とじる」で何も失わない。
-Future<void> showPostcardSheet(BuildContext context, Garden g,
-    {String? birdId, PostcardSharer? sharer, DateTime? now}) {
+Future<void> showPostcardSheet(
+  BuildContext context,
+  Garden g, {
+  String? birdId,
+  PostcardSharer? sharer,
+  DateTime? now,
+  Future<void> Function()? onChanged,
+}) {
   final birds = postcardBirds(g);
   if (birdId != null && !birds.contains(birdId)) birds.insert(0, birdId);
   if (birds.isEmpty) return Future.value();
@@ -190,11 +264,13 @@ Future<void> showPostcardSheet(BuildContext context, Garden g,
   return showDialog<void>(
     context: context,
     builder: (_) => _PostcardDialog(
-        g: g,
-        birds: birds,
-        first: first,
-        sharer: sharer ?? sharePostcardPng,
-        date: now ?? DateTime.now()),
+      g: g,
+      birds: birds,
+      first: first,
+      sharer: sharer ?? sharePostcardPng,
+      onChanged: onChanged,
+      date: now ?? DateTime.now(),
+    ),
   );
 }
 
@@ -204,12 +280,15 @@ class _PostcardDialog extends StatefulWidget {
   final String first;
   final PostcardSharer sharer;
   final DateTime date;
-  const _PostcardDialog(
-      {required this.g,
-      required this.birds,
-      required this.first,
-      required this.sharer,
-      required this.date});
+  final Future<void> Function()? onChanged;
+  const _PostcardDialog({
+    required this.g,
+    required this.birds,
+    required this.first,
+    required this.sharer,
+    required this.date,
+    this.onChanged,
+  });
 
   @override
   State<_PostcardDialog> createState() => _PostcardDialogState();
@@ -220,6 +299,16 @@ class _PostcardDialogState extends State<_PostcardDialog> {
   late String _bird = widget.first;
   bool _busy = false;
 
+  /// 見ている枠。持っている枠か、まだ迎えていない枠の**試し見**(買うまで共有には載せない)。
+  late String? _frame = widget.g.pocket.frame;
+
+  bool get _owned => _frame == null || widget.g.pocket.frames.contains(_frame);
+
+  Future<void> _changed() async {
+    final f = widget.onChanged;
+    if (f != null) await f();
+  }
+
   Future<void> _share() async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -229,14 +318,98 @@ class _PostcardDialogState extends State<_PostcardDialog> {
       await widget.sharer(png, '');
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(ja
-                ? '共有できませんでした。あとでまた試せます。'
-                : 'Could not share. You can try again later.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              ja
+                  ? '共有できませんでした。あとでまた試せます。'
+                  : 'Could not share. You can try again later.',
+            ),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  static const _frameNames = {
+    kFramePaper: 'Paper border',
+    kFrameLeaf: 'Leaf border',
+    kFrameDots: 'Dot border',
+  };
+
+  /// 枠えらび。持っている枠と「枠なし」はいつでも無料で付け替えられる。
+  /// 持っていない枠は、押すと**試し見**(値段つき)。「迎える」を押すまでたねは減らない。
+  Widget _frameChips() {
+    final p = widget.g.pocket;
+    final preview = _frame != null && !p.frames.contains(_frame);
+    return Column(
+      children: [
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          alignment: WrapAlignment.center,
+          children: [
+            ChoiceChip(
+              key: const ValueKey('frame_none'),
+              label: Text(t('No frame')),
+              selected: _frame == null,
+              onSelected: (_) async {
+                p.selectFrame(null);
+                setState(() => _frame = null);
+                await _changed();
+              },
+            ),
+            for (final id in kFrameCost.keys)
+              ChoiceChip(
+                key: ValueKey('frame_$id'),
+                label: Text(
+                  p.frames.contains(id)
+                      ? t(_frameNames[id]!)
+                      : '${t(_frameNames[id]!)} ${seedCostText(kFrameCost[id]!)}',
+                ),
+                selected: _frame == id,
+                onSelected: (_) async {
+                  setState(() => _frame = id);
+                  if (p.selectFrame(id)) await _changed();
+                },
+              ),
+          ],
+        ),
+        if (preview)
+          TextButton(
+            key: const ValueKey('frame_buy'),
+            onPressed: () async {
+              final id = _frame!;
+              if (!p.buyFrame(id)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      t('Not enough seeds yet. One more arrives tomorrow.'),
+                    ),
+                  ),
+                );
+                return;
+              }
+              setState(() {});
+              await _changed();
+            },
+            child: Text(
+              L10n.lang.value == Lang.ja
+                  ? '迎える ${seedCostText(kFrameCost[_frame]!)}'
+                  : 'Get it ${seedCostText(kFrameCost[_frame]!)}',
+            ),
+          ),
+        Text(
+          t(
+            'Frames are only for looks. Putting one on or taking it off is always free.',
+          ),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 12, height: 1.4, color: kSub),
+        ),
+      ],
+    );
   }
 
   @override
@@ -254,37 +427,50 @@ class _PostcardDialogState extends State<_PostcardDialog> {
               child: RepaintBoundary(
                 key: _boundary,
                 child: PostcardCard(
-                    g: widget.g, birdId: _bird, date: widget.date, width: 280),
+                  g: widget.g,
+                  birdId: _bird,
+                  date: widget.date,
+                  frame: _frame,
+                  width: 280,
+                ),
               ),
             ),
+            const SizedBox(height: 10),
+            _frameChips(),
             if (widget.birds.length > 1) ...[
               const SizedBox(height: 10),
-              Wrap(spacing: 6, runSpacing: 4, children: [
-                for (final b in widget.birds)
-                  ChoiceChip(
-                    label: Text(widget.g.labelFor(b)),
-                    selected: b == _bird,
-                    onSelected: (_) => setState(() => _bird = b),
-                  ),
-              ]),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final b in widget.birds)
+                    ChoiceChip(
+                      label: Text(widget.g.labelFor(b)),
+                      selected: b == _bird,
+                      onSelected: (_) => setState(() => _bird = b),
+                    ),
+                ],
+              ),
             ],
             const SizedBox(height: 10),
             Text(
-                ja
-                    ? '共有は、えらんだときだけ。しなくても、なにも変わりません。'
-                    : 'Sharing is only if you choose. Nothing changes if you don\'t.',
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 12, height: 1.4, color: kSub)),
+              ja
+                  ? '共有は、えらんだときだけ。しなくても、なにも変わりません。'
+                  : 'Sharing is only if you choose. Nothing changes if you don\'t.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12, height: 1.4, color: kSub),
+            ),
           ],
         ),
       ),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(ja ? 'とじる' : 'Close')),
+          onPressed: () => Navigator.pop(context),
+          child: Text(ja ? 'とじる' : 'Close'),
+        ),
         FilledButton.icon(
           key: const ValueKey('postcard_share'),
-          onPressed: _busy ? null : _share,
+          onPressed: _busy || !_owned ? null : _share,
           icon: const Icon(Icons.image_outlined, size: 18),
           label: Text(ja ? '画像を共有' : 'Share image'),
         ),

@@ -205,7 +205,7 @@ Future<void> showMetBirdPopup(
             key: const ValueKey('met_postcard'),
             onPressed: () {
               Navigator.pop(ctx);
-              showPostcardSheet(context, g, birdId: met.single.id);
+              showPostcardSheet(context, g, birdId: met.single.id, onChanged: g.save);
             },
             icon: const Icon(Icons.photo_camera_outlined, size: 18),
             label: Text(L10n.lang.value == Lang.ja ? 'ポストカード' : 'Postcard'),

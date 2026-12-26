@@ -597,6 +597,17 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           ),
         ));
       }
+      for (final id in kBandX.keys) {
+        if (scene != null && widget.decor.contains(id)) {
+          children.add(Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                  key: ValueKey('decor_$id'),
+                  painter: BandDecorPainter(id, scene.w, scene.h)),
+            ),
+          ));
+        }
+      }
       // 時間帯の色味(試作)。絵と切り抜きの上、鳥の下。鳥は色を変えない(かわいさ最優先)。
       final tint = widget.layers.timeTint
           ? timeTintAt((widget.hourClock ?? hourNow)())
