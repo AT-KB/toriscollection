@@ -108,4 +108,46 @@ void main() {
     expect(jsonEncode(g.toState().toString()), before);
     expect(g.plantedOn.containsKey(plant), isFalse);
   });
+
+  group('植える前の記録(issue #91)', () {
+    Garden cand() => Garden(data, biomeId: 'kyoto'); // 植えていない
+
+    test('初回・会った鳥なし: 何も足さない', () {
+      expect(plantRecord(cand(), plant), isNull);
+    });
+
+    test('会った鳥だけ載る。つながらない鳥・未会の鳥は載らない', () {
+      final g = cand();
+      g.birdDays[bird] = 7;
+      g.birdDays[other] = 9;
+      final r = plantRecord(g, plant)!;
+      expect(r.map((b) => b.birdId), [bird]);
+      expect(ledgerBirdLine(r.single), contains('会えた7日'));
+    });
+
+    test('植わっている植物には出さない(台帳 #87 の役目)', () {
+      final g = cand()..planted.add(plant);
+      g.birdDays[bird] = 7;
+      expect(plantRecord(g, plant), isNull);
+    });
+
+    test('見出しは記録であって推薦でないと言い、順位・断定を含まない', () {
+      for (final lang in [Lang.ja, Lang.en]) {
+        L10n.lang.value = lang;
+        final h = recordHeadline();
+        expect(h, isNot(contains('食べました')));
+        expect(h, isNot(contains('あと')));
+        expect(h, anyOf(contains('おすすめではありません'), contains('not a recommendation')));
+      }
+    });
+
+    test('読むだけ: 庭の状態も植えた日も変わらない', () {
+      final g = cand();
+      g.birdDays[bird] = 3;
+      final before = g.toState().toString();
+      plantRecord(g, plant);
+      expect(g.toState().toString(), before);
+      expect(g.plantedOn.containsKey(plant), isFalse);
+    });
+  });
 }
