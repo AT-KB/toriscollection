@@ -10,6 +10,7 @@ import '../i18n.dart';
 import '../ui/theme.dart';
 import 'attachment.dart' show dayKeyOf;
 import 'garden_state.dart';
+import 'garden_walk_page.dart';
 import 'long_record.dart';
 
 /// 図鑑に置く入口(1行)。
@@ -78,6 +79,7 @@ class _LongRecordPageState extends State<LongRecordPage> {
       key: const ValueKey('long_record_list'),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
       children: [
+        GardenWalkDoor(g: g),
         _note(calNote()),
         _head(calSongHead()),
         ..._calendar(),
