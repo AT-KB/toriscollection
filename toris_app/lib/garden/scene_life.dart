@@ -309,3 +309,69 @@ Map<String, bool> alignedFlips(
   }
   return out;
 }
+
+// ── 寄り添い(issue #101。#83 の案C)─────────────────────────────────
+//
+// 近くにいる**別の種の常連さん2羽**が、向きをそろえて、**交互に**小さく鳴く短い場面。
+// 実際に庭に来ている2羽だけを使う。同じ種の2羽目は作らない(1種1羽の台帳と食い違う)。
+// 「つがい」「夫婦」とは言わない(関係は作らない。居る場所の近さと、なかよし段だけを見る)。
+// 来訪・滞在・退去・登録の確率には触れない(見た目の時計だけ)。
+
+/// 寄り添いに出られる、なかよし段の下限。
+const int kCompanionMinTier = 3;
+
+/// 場面を考える枠(秒)。**1枠に最大1回**(庭全体で。クールダウン = 枠の長さ)。
+const double kCompanionSlot = 120.0;
+
+/// 枠ごとに起きる確率。期待は約400秒(開いたままで)に1回。個々のそぶりの「歌う」(約16秒に1回)の約25分の1。
+const double kCompanionChance = 0.30;
+
+/// 場面の長さ(秒)。1羽ずつ約1.4秒、交互に。
+const double kCompanionLength = 3.2;
+
+/// 2羽目が応える時刻(秒)。この時刻に「実際に起きた」として記録する(1羽目だけで消えたら記録しない)。
+const double kCompanionAnswerAt = 1.6;
+
+/// 近さの判定は [alignedFlips] と同じ(同じ段・[near] m 以内)。**別の種**で、どちらも [kCompanionMinTier] 以上。
+/// 戻りは ID の昇順の組(a < b)を昇順に並べたもの。
+List<(String, String)> companionPairs(
+  Map<String, ({double x, double y, double z, String tier})> at,
+  Map<String, int> bondTier, {
+  double near = 1.6,
+}) {
+  final ids = at.keys.where((id) => (bondTier[id] ?? 0) >= kCompanionMinTier).toList()..sort();
+  final out = <(String, String)>[];
+  for (var i = 0; i < ids.length; i++) {
+    for (var j = i + 1; j < ids.length; j++) {
+      if (ids[i] == ids[j]) continue;
+      final a = at[ids[i]]!, b = at[ids[j]]!;
+      if (a.tier != b.tier) continue;
+      final dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+      if (dx * dx + dy * dy + dz * dz > near * near) continue;
+      out.add((ids[i], ids[j]));
+    }
+  }
+  return out;
+}
+
+/// 枠 [slot] で場面を考えるか(確かな乱数。同じ枠なら同じ答え)。
+bool companionSlotFires(int slot) => _h(slot, 7001) < kCompanionChance;
+
+/// 枠のなかで場面が始まる秒(最初と終わりの余白を置く)。
+double companionStartIn(int slot) =>
+    8 + _h(slot, 7002) * (kCompanionSlot - 8 - kCompanionLength - 4);
+
+/// 近い組のなかから1組を選ぶ(空なら null)。1羽目が先に鳴く。
+((String, String), bool)? companionPick(int slot, List<(String, String)> pairs) {
+  if (pairs.isEmpty) return null;
+  final i = (_h(slot, 7003) * pairs.length).floor().clamp(0, pairs.length - 1);
+  return (pairs[i], _h(slot, 7004) < 0.5);
+}
+
+/// 場面の [u] 秒目の姿勢。[first] は先に鳴くほう。鳴くのは交互(同時に鳴かない): くちばしを上げる(1ドット背のび)。
+/// 鳴いていないほうは null(そぶりをそのまま)。
+LifePose? companionPose(bool first, double u) {
+  if (u < 0 || u >= kCompanionLength) return null;
+  final mine = first ? u < 1.4 : (u >= kCompanionAnswerAt && u < kCompanionAnswerAt + 1.4);
+  return mine ? const LifePose(dy: -1) : null;
+}

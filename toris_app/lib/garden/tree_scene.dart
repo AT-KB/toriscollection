@@ -187,6 +187,9 @@ class TreeScene extends StatefulWidget {
   /// 声に合わせて体をはずませる(同時に鳴くとき、動きもそろう)。
   final Set<String> singing;
 
+  /// 寄り添い(issue #101)が**実際に起きた**とき(2羽が応えた時点)。種ID(a < b)。庭が日付つきで記録する。
+  final void Function(String a, String b)? onCompanion;
+
   /// 植えた物ごとの成長の段階(案A「窓辺ドット庭園」だけが読む。無い植物は育った扱い。`plant_forms.dart`)。
   final Map<String, PlantStage> plantStages;
 
@@ -209,6 +212,7 @@ class TreeScene extends StatefulWidget {
     this.hourClock,
     this.life = true,
     this.singing = const {},
+    this.onCompanion,
     this.plantStages = const {},
     this.plantSeasons = const {},
     this.decor = const {},
@@ -266,6 +270,15 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
   /// 驚いて飛び立った鳥の、飛び立った時刻(_lifeT の秒)。戻ったら外す。
   final Map<String, double> _flushAt = {};
+
+  /// 近くにいる別種の常連さん2羽の組(描くたびに更新。`companionPairs`)。
+  List<(String, String)> _nearPairs = const [];
+
+  /// いま起きている寄り添い(始まった時刻・組・先に鳴くほう・記録したか)。
+  ({double start, (String, String) pair, bool first, bool noted})? _companion;
+
+  /// この枠はもう考えた(1枠1回)。
+  int _companionSlotDone = -1;
 
   /// 試験用: そぶりで描き直した回数。
   static int debugLifeRedraws = 0;
@@ -410,10 +423,45 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       next[b.id] =
           lifePose(b.id, params, t, singing: widget.singing.contains(b.id));
     }
+    _companionTick(t, next);
     if (mapEquals(next, _poses)) return;
     _poses = next;
     debugLifeRedraws++;
     _life.bump();
+  }
+
+  /// 寄り添い(`scene_life.dart`)。既存のそぶりの時計(約8回/秒)に乗せるだけで、新しい時計は無い。
+  /// 声が鳴っている間(儀式)・飛び立っている鳥がいるときは起きない。**音は鳴らさない**(見た目だけ)。
+  void _companionTick(double t, Map<String, LifePose> next) {
+    final c = _companion;
+    bool ok((String, String) p) =>
+        _nearPairs.contains(p) &&
+        !_flushAt.containsKey(p.$1) &&
+        !_flushAt.containsKey(p.$2) &&
+        widget.singing.isEmpty;
+    if (c != null) {
+      final u = t - c.start;
+      if (u >= kCompanionLength || !ok(c.pair)) {
+        _companion = null; // 終わった・離れた・驚いた: 静かに消える(記録は応えた時点で済んでいる)
+        return;
+      }
+      if (!c.noted && u >= kCompanionAnswerAt) {
+        _companion = (start: c.start, pair: c.pair, first: c.first, noted: true);
+        widget.onCompanion?.call(c.pair.$1, c.pair.$2);
+      }
+      final p1 = companionPose(c.first, u), p2 = companionPose(!c.first, u);
+      if (p1 != null) next[c.pair.$1] = p1;
+      if (p2 != null) next[c.pair.$2] = p2;
+      return;
+    }
+    final slot = (t / kCompanionSlot).floor();
+    if (slot == _companionSlotDone) return;
+    if (t - slot * kCompanionSlot < companionStartIn(slot)) return;
+    _companionSlotDone = slot; // 1枠1回(起きなくても、この枠はもう考えない)
+    if (!companionSlotFires(slot)) return;
+    final pick = companionPick(slot, _nearPairs.where(ok).toList());
+    if (pick == null) return;
+    _companion = (start: t, pair: pick.$1, first: pick.$2, noted: false);
   }
 
   /// 飛び立って見えない間の目印(この値のとき鳥は描かない)。
@@ -833,6 +881,16 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
                 tier: perches[hops.at[b.id]!].tier,
               )
         }, _flip);
+        _nearPairs = companionPairs({
+          for (final b in widget.birds)
+            if (hops.at[b.id] != null && perches[hops.at[b.id]!].g != null)
+              b.id: (
+                x: perches[hops.at[b.id]!].g!.x,
+                y: perches[hops.at[b.id]!].g!.y,
+                z: perches[hops.at[b.id]!].g!.z,
+                tier: perches[hops.at[b.id]!].tier,
+              )
+        }, {for (final b in widget.birds) b.id: b.bondTier});
         final layers = <({double d, List<Widget> ws})>[];
         for (final a in animals) {
           final foot = _motion.shown(a.key)!;

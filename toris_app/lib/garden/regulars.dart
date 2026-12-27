@@ -81,6 +81,16 @@ class BondEvent {
   const BondEvent(this.bird, this.tier, {this.mark});
 }
 
+/// 寄り添いの記録(issue #101)。**実際に起きた日**と、2種(種ID。a < b の順)。
+/// 名前は**記録しない**。見るときの現在の名前を使う(名前はあとから変えられるので、
+/// 昔の名前を残すと「いまの呼び名と違う」嘘になる)。
+class CompanionRecord {
+  final String day;
+  final String a;
+  final String b;
+  const CompanionRecord(this.day, this.a, this.b);
+}
+
 /// 1種1羽の常連さん。
 class Regular {
   String? name;
@@ -110,7 +120,22 @@ class RegularBook {
   /// 直近に起きた出来事。UI が読んで [takeEvents] で空にする。
   final List<BondEvent> fresh = [];
 
-  bool get isEmpty => regs.isEmpty && asked.isEmpty;
+  /// 寄り添いの記録(日付つきのものだけ。増える一方)。
+  final List<CompanionRecord> scenes = [];
+
+  bool get isEmpty => regs.isEmpty && asked.isEmpty && scenes.isEmpty;
+
+  /// 寄り添いが**実際に起きた**ことを書く。別の種の2羽・どちらもなかよし段3以上・日付が正しいときだけ。
+  /// 同じ2種の組み合わせは**1日1件**(2回目以降は書かない)。書いたら true。
+  bool noteScene(String x, String y, String day) {
+    if (x == y || !_ymd.hasMatch(day)) return false;
+    if (tierOf(x) < 3 || tierOf(y) < 3) return false;
+    final a = x.compareTo(y) < 0 ? x : y;
+    final b = x.compareTo(y) < 0 ? y : x;
+    if (scenes.any((s) => s.day == day && s.a == a && s.b == b)) return false;
+    scenes.add(CompanionRecord(day, a, b));
+    return true;
+  }
 
   Regular _of(String bird) => regs.putIfAbsent(bird, Regular.new);
 
@@ -252,6 +277,10 @@ class RegularBook {
   // ── 保存 ──
   String toJsonString() => jsonEncode({
         'asked': asked.toList()..sort(),
+        if (scenes.isNotEmpty)
+          'sc': [
+            for (final c in scenes) [c.day, c.a, c.b]
+          ],
         'regs': {
           for (final e in regs.entries)
             e.key: {
@@ -279,6 +308,23 @@ class RegularBook {
       final book = RegularBook();
       final a = m['asked'];
       if (a is List) book.asked.addAll(a.whereType<String>());
+      final sc = m['sc'];
+      if (sc is List) {
+        for (final x in sc) {
+          if (x is List &&
+              x.length == 3 &&
+              x[0] is String &&
+              x[1] is String &&
+              x[2] is String &&
+              _ymd.hasMatch(x[0] as String) &&
+              x[1] != x[2]) {
+            final p = x[1] as String, q = x[2] as String;
+            book.scenes.add(p.compareTo(q) < 0
+                ? CompanionRecord(x[0] as String, p, q)
+                : CompanionRecord(x[0] as String, q, p));
+          }
+        }
+      }
       final rs = m['regs'];
       if (rs is Map) {
         rs.forEach((k, v) {
