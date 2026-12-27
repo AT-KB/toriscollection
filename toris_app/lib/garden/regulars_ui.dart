@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../i18n.dart';
 import '../ui/theme.dart';
 import 'garden_state.dart';
+import 'milestone_card.dart';
 import 'regulars.dart';
 
 /// 常連さんの名前をつける・変える。[quick] なら最初の3種向けの「候補名1タップ」。
@@ -101,6 +102,14 @@ class RegularCard extends StatelessWidget {
         Text(regularPointsLine(points, tier), key: ValueKey('regular_points_$id'), style: sub),
         if (r.feathers.isNotEmpty) Text(regularFeathersLine(r.feathers.length), style: sub),
         for (final m in marks) Text(markLine(m.key, m.value), style: sub),
+        // 過去の羽根からも、いつでもカードにできる(任意。しなくても何も失わない)。
+        if (r.feathers.isNotEmpty)
+          TextButton(
+            key: ValueKey('milestone_card_$id'),
+            style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: kInk, alignment: Alignment.centerLeft),
+            onPressed: () => showMilestoneCardSheet(context, g, id),
+            child: Text(milestoneCardEntryLabel()),
+          ),
         TextButton.icon(
           key: ValueKey('regular_rename_$id'),
           style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: kInk),
