@@ -1,0 +1,117 @@
+/// 庭の歩み(issue #93)。庭のこよみから入る**見たい人だけの**ページ。読むだけ。
+///
+/// 庭の画面には出さない・通知しない・赤い印を付けない。連続日数も空白の強調も「あと○件」も無い。
+library;
+
+import 'package:flutter/material.dart';
+
+import '../i18n.dart';
+import '../ui/theme.dart';
+import 'garden_state.dart';
+import 'garden_walk.dart';
+
+/// 庭のこよみの先頭に置く入口(1行)。
+class GardenWalkDoor extends StatelessWidget {
+  final Garden g;
+  const GardenWalkDoor({super.key, required this.g});
+
+  @override
+  Widget build(BuildContext context) => Card(
+    elevation: 0,
+    color: Colors.white,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    child: ListTile(
+      key: const ValueKey('walk_door'),
+      dense: true,
+      title: Text(
+        walkEntryTitle(),
+        style: const TextStyle(fontWeight: FontWeight.w700, color: kInk),
+      ),
+      subtitle: Text(
+        walkEntrySub(),
+        style: const TextStyle(color: kSub, fontSize: 12, height: 1.4),
+      ),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => GardenWalkPage(g: g))),
+    ),
+  );
+}
+
+class GardenWalkPage extends StatelessWidget {
+  final Garden g;
+  const GardenWalkPage({super.key, required this.g});
+
+  @override
+  Widget build(BuildContext context) {
+    final w = gardenWalk(g);
+    final kids = <Widget>[
+      _note(walkNote()),
+      if (w.entries.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Text(
+            walkEmpty(),
+            key: const ValueKey('walk_empty'),
+            style: const TextStyle(fontSize: 13, height: 1.5, color: kSub),
+          ),
+        ),
+    ];
+    String? year;
+    for (var i = 0; i < w.entries.length; i++) {
+      final e = w.entries[i];
+      final y = e.day.substring(0, 4);
+      if (y != year) {
+        year = y;
+        kids.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 16, bottom: 2),
+            child: Text(
+              calYear(int.parse(y)),
+              key: ValueKey('walk_year_$y'),
+              style: const TextStyle(fontWeight: FontWeight.w800, color: kInk),
+            ),
+          ),
+        );
+      }
+      kids.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Text(
+            '${calDay(e.day)}  ${walkLine(e, g)}',
+            key: ValueKey('walk_${i}_${e.kind.name}'),
+            style: const TextStyle(fontSize: 13.5, height: 1.45, color: kInk),
+          ),
+        ),
+      );
+    }
+    if (w.hasUndated) {
+      kids.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 18),
+          child: Text(
+            walkUndatedNote(),
+            key: const ValueKey('walk_undated'),
+            style: const TextStyle(fontSize: 12, height: 1.5, color: kSub),
+          ),
+        ),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: Text(walkTitle())),
+      body: ListView(
+        key: const ValueKey('walk_list'),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+        children: kids,
+      ),
+    );
+  }
+
+  Widget _note(String s) => Padding(
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Text(
+      s,
+      style: const TextStyle(fontSize: 12, height: 1.5, color: kSub),
+    ),
+  );
+}
