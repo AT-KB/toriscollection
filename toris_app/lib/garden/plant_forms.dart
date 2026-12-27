@@ -386,7 +386,7 @@ class PlantDotPainter extends CustomPainter {
   /// 季節の姿(issue #71。null なら今までの絵)。
   final SeasonState? season;
 
-  /// 金銀風タイル(issue #88。既定オフ `PLANT_TILES=true`)。粗い格子・太い輪郭・少ない色。
+  /// 金銀風タイル(issue #88。案Aの中で既定オン `PLANT_TILES=false` で戻す)。粗い格子・太い輪郭・少ない色。
   final bool tiles;
 
   static const _green = {

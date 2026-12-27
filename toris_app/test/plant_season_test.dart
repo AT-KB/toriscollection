@@ -157,9 +157,9 @@ void main() {
     expect(birdsEating('sakura', kyoto, birds) <= birdsEating('sakura', birds.keys, birds), isTrue);
   });
 
-  test('S5 既定オフ(フラグ)・見た目だけ(保存・来訪に触れない・季節の姿を付けない植物は入らない)', () async {
-    expect(kPlantSeasons, isFalse);
-    expect(SceneLayerFlags.dev.windowGarden, isFalse);
+  test('S5 既定オン(#106)・見た目だけ(保存・来訪に触れない・季節の姿を付けない植物は入らない)', () async {
+    expect(kPlantSeasons, isTrue, reason: '#106 で既定オン(オフに戻す: PLANT_SEASONS=false)');
+    expect(SceneLayerFlags.dev.windowGarden, isFalse, reason: 'フィールド既定は案Bのまま');
     final g = Garden(realData());
     g.planted..add('sakura')..add('pine')..add('kaki');
     final before = g.toState().toString();
@@ -184,6 +184,26 @@ void main() {
     final core0 = Directory('../toris_core/lib').listSync(recursive: true).whereType<File>();
     for (final f in core0) {
       expect(f.readAsStringSync().contains('plant_season'), isFalse);
+    }
+  });
+
+  test('S7 (#106) sure:false の種は季節で変わらない(緑のまま・帯も出さない)。sure:true は変わる', () {
+    final unsure = {for (final e in kPlantPhenology.entries) if (!e.value.sure) e.key};
+    final sure = kPlantPhenology.keys.toSet().difference(unsure);
+    expect(unsure, {'enoki', 'kobushi', 'kunugi', 'kuwa', 'murasaki_shikibu', 'pokeweed', 'service_berry', 'sweetbay'});
+    expect(sure.length, 22);
+    final g = Garden(realData());
+    g.planted.addAll(unsure);
+    for (var m = 1; m <= 12; m++) {
+      expect(g.plantSeasons(m), isEmpty, reason: '$m月に裏取り未了の種が季節を主張した');
+    }
+    for (final id in unsure) {
+      expect(seasonStateOf(id, 4), isNull, reason: id);
+      expect(seasonYearOf(id), isNull, reason: id);
+    }
+    // 裏取り済みは月で変わる。
+    for (final id in sure) {
+      expect({for (var m = 1; m <= 12; m++) seasonStateOf(id, m)}.length, greaterThan(1), reason: id);
     }
   });
 
