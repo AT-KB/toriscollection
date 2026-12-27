@@ -110,24 +110,23 @@ class MorningCard extends StatelessWidget {
 }
 
 /// 朝の植栽3択(issue #64)。**採点しない・時刻で変えない**: 庭にまだ植わっていない植物のうち、
-/// いまのたねで迎えられるものから、**まだ会っていない鳥につながる数が多い順**に最大 [max] 件。
+/// 植えられるもの(植栽は常に無料)から、**まだ会っていない鳥につながる数が多い順**に最大 [max] 件。
 /// 並べ方は「つながる鳥」という事実だけ(来訪の確率には触れない)。庭がいっぱいなら空。
 List<String> morningChoices(Garden g, {int max = 3}) {
   if (g.planted.length >= g.maxPlants) return const [];
-  final scored = <({String id, int fresh, int cost})>[];
+  final scored = <({String id, int fresh})>[];
   for (final p in g.availablePlants) {
-    if (g.planted.contains(p) || !g.pocket.canAfford(p)) continue;
+    if (g.planted.contains(p)) continue;
     final birds = birdsForPlant(g, p);
     final fresh = birds
         .where((b) => !(g.discovered.contains(b) || (g.observed[b] ?? 0) > 0))
         .length;
-    scored.add((id: p, fresh: fresh, cost: g.seedCost(p)));
+    scored.add((id: p, fresh: fresh));
   }
   scored.sort((a, b) {
     final c = b.fresh.compareTo(a.fresh);
     if (c != 0) return c;
-    final d = a.cost.compareTo(b.cost);
-    return d != 0 ? d : a.id.compareTo(b.id);
+    return a.id.compareTo(b.id);
   });
   return [for (final e in scored.take(max)) e.id];
 }
@@ -222,8 +221,6 @@ List<Widget> _pickRows(BuildContext ctx, Garden g, StateSetter setCard,
                 seen: g.discovered.contains(b) || (g.observed[b] ?? 0) > 0,
                 size: 24),
         ]),
-        trailing: Text(seedCostText(g.seedCost(p)),
-            style: const TextStyle(fontSize: 13, color: kInk)),
         onTap: () async {
           if (!g.plant(p)) return;
           await g.save();

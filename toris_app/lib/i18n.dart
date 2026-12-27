@@ -743,11 +743,8 @@ String chorusText(int met, int total, int species, int voices) =>
 /// 庭の「たね n」。
 String seedPocketText(int n) => L10n.lang.value == Lang.ja ? '🌱 たね $n' : '🌱 Seeds $n';
 
-/// 植物ごとの値段。0 は「また植えるのは無料」。
-String seedCostText(int c) {
-  if (c == 0) return L10n.lang.value == Lang.ja ? '無料' : 'Free';
-  return L10n.lang.value == Lang.ja ? '🌱 $c' : '🌱 $c';
-}
+/// かざり・枠の値段(植物には値段が無い。issue #108)。
+String seedCostText(int c) => '🌱 $c';
 
 /// 開いたときに届いたたね(おかえりの板に一行)。
 String seedGainText(int n) => L10n.lang.value == Lang.ja

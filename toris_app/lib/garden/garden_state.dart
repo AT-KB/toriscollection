@@ -479,9 +479,6 @@ class Garden {
     } catch (_) {}
   }
 
-  /// 植物 [plantId] を迎えるのに要るたね。一度芽吹いた植物や、いま植わっている植物は 0。
-  int seedCost(String plantId) =>
-      planted.contains(plantId) ? 0 : pocket.costFor(plantId);
   /// 植えた日(`yyyy-MM-dd`。植物ID → 日)。庭の見た目の「成長の段階」(芽・わかば・育った)にだけ使う
   /// (issue #63。到来・図鑑・食物網には効かない)。記録の無いもの(昔から植えてある)は育った扱い。
   /// セーブコード(`toState`)には入れない端末ローカル。
@@ -517,8 +514,8 @@ class Garden {
 
   bool plant(String plantId) {
     if (planted.length >= maxPlants || planted.contains(plantId)) return false;
-    // たねで迎える(一度芽吹いた植物は無料)。足りなければ植えない — 何も減らさない。
-    if (!pocket.spendFor(plantId)) return false;
+    // 植えるのは常に無料(issue #108)。たねの残高は見ない・減らさない。芽吹いた記録だけ残す(旧セーブ互換)。
+    pocket.noteGrown(plantId);
     planted.add(plantId);
     plantedOn[plantId] = dayKeyOf(DateTime.now());
     // 植えた時点で、庭の絵の植える場所を決める(空いている最初の場所。あとから動かさない)。
@@ -1300,7 +1297,7 @@ class Garden {
   bool _pocketIsNew = false;
 
   /// **前の版から使っている人が、たねで困らない**ための引き継ぎ(初めてポケットができたときだけ)。
-  ///  - いま植えている物・土地ごとに覚えている物は「芽吹いた」(取り除いても植え直しは無料)。
+  ///  - いま植えている物・土地ごとに覚えている物は「芽吹いた」記録に入れる(表示・支払いには使わない)。
   ///  - もう会った鳥は「初めて会った」たねを渡さない(過去ぶんを遡って渡さない = 二重にならない)。
   ///  - もう過ぎた記念の日は静かに済みにする(開いた途端に3つ並ばない)。
   ///  - たねは [kSeedStart] 個(`SeedPocket` の既定)。

@@ -5,12 +5,11 @@
 ///
 /// 守ること(交渉不能の5原則):
 ///  1. **急かさない**: たねは**開かなくても1日1個たまる**。使い道に期限は無い。スタミナ・時短課金・ガチャは作らない。
-///  2. **罰しない**: たねは**消えない**(休んでも減らない)。**一度芽吹いた植物は、取り除いても植え直しが無料**
-///     (嵐で倒れても、自分で片づけても、また植えるのにたねは要らない)。連続日数は数えない・出さない。
-///  3. **声と来訪は無料**: たねを使うのは「新しい植物を迎える」ときだけ。鳥の声・来訪・ラジオ・目覚ましは
+///  2. **罰しない**: たねは**消えない**(休んでも減らない)。連続日数は数えない・出さない。
+///  3. **声と来訪は無料**: **植物を植えるのは、たねに関係なく常に無料**(issue #108)。たねを使うのは、
+///     かざり・ポストカードの枠のような「なくても庭が回る物」だけ。鳥の声・来訪・ラジオ・目覚ましも
 ///     たねに関係なく鳴る。たねを買う道・見る道(広告)は、この版には無い。
-///  4. **生態に誠実**: たねの値段は**植物の大きさ**(草花1・低木2・樹木3)だけで決める。
-///     どの鳥が来るかには一切触れない(来訪の確率・乱数は1ビットも変えない)。
+///  4. **生態に誠実**: たねは、どの鳥が来るかには一切触れない(来訪の確率・乱数は1ビットも変えない)。
 ///  5. **かわいさ優先**: 見せ方は一行と小さな 🌱 だけ。画面を覆わない。
 ///
 /// 端末ローカルの保存(セーブコードには入れない — Python 側の SAVE_KEYS を変えずに済ませる)。
@@ -21,7 +20,7 @@ import 'dart:convert';
 /// 毎日1個の自動たまりの上限(上限を超えるのは「毎日ぶん」だけ。贈りものは上限の外)。
 const int kSeedCap = 7;
 
-/// 初めて使う人(と、前の版から来た人)に渡すたね。草花・低木・樹木を数個植えられる量。
+/// 初めて使う人(と、前の版から来た人)に渡すたね。
 const int kSeedStart = 7;
 
 /// 目覚ましで起きた朝の「朝露のたね」。
@@ -63,61 +62,6 @@ const String kFrameDots = 'frame_dots';
 /// 枠の値段(買い切り)。シミュレーションで決めた(issue #69 設計文書 §4)。
 const Map<String, int> kFrameCost = {kFramePaper: 5, kFrameLeaf: 6, kFrameDots: 8};
 
-/// 植物の大きさ。たねの値段はこれだけで決まる。
-enum PlantSize { herb, shrub, tree }
-
-/// 植物ごとの大きさ(植物の背丈という**事実**だけ。鳥との関係は含まない)。
-/// `assets/data/plants.json` の全 id を持つこと(`seeds_test.dart` が突き合わせる)。
-const Map<String, PlantSize> kPlantSize = {
-  // 草花
-  'sunflower': PlantSize.herb,
-  'pokeweed': PlantSize.herb,
-  'rice': PlantSize.herb,
-  'susuki': PlantSize.herb,
-  // 低木・小さな木
-  'beautyberry': PlantSize.shrub,
-  'buttonbush': PlantSize.shrub,
-  'service_berry': PlantSize.shrub,
-  'camellia': PlantSize.shrub,
-  'sazanka': PlantSize.shrub,
-  'egonoki': PlantSize.shrub,
-  'murasaki_shikibu': PlantSize.shrub,
-  'nanten': PlantSize.shrub,
-  'noibara': PlantSize.shrub,
-  // 樹木
-  'dogwood': PlantSize.tree,
-  'loblolly': PlantSize.tree,
-  'magnolia': PlantSize.tree,
-  'red_cedar': PlantSize.tree,
-  'red_maple': PlantSize.tree,
-  'redbud': PlantSize.tree,
-  'sourwood': PlantSize.tree,
-  'sweetbay': PlantSize.tree,
-  'tulip_tree': PlantSize.tree,
-  'white_oak': PlantSize.tree,
-  'enoki': PlantSize.tree,
-  'kaki': PlantSize.tree,
-  'kobushi': PlantSize.tree,
-  'kunugi': PlantSize.tree,
-  'kuwa': PlantSize.tree,
-  'momiji': PlantSize.tree,
-  'pine': PlantSize.tree,
-  'sakura': PlantSize.tree,
-  'ume': PlantSize.tree,
-};
-
-/// 新しい植物を迎えるのに要るたね。表に無い植物は樹木と同じ(安全側 = 一番高いが、決して0にはしない)。
-int seedCostOf(String plantId) {
-  switch (kPlantSize[plantId] ?? PlantSize.tree) {
-    case PlantSize.herb:
-      return 1;
-    case PlantSize.shrub:
-      return 2;
-    case PlantSize.tree:
-      return 3;
-  }
-}
-
 final RegExp _ymd = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
 DateTime? _parseDay(String? s) {
@@ -135,7 +79,8 @@ class SeedPocket {
   /// 毎日ぶんを最後に数えた日。
   String? accrualDay;
 
-  /// 一度芽吹いた植物。**取り除いても植え直しは無料**(罰しない)。
+  /// 一度芽吹いた植物の記録。**表示・支払いには使わない**(issue #108 以降、植物は常に無料)。
+  /// 旧セーブとの互換のために保存だけ残す。
   final Set<String> grown = {};
 
   /// 初めて会ったときのたねを渡した鳥(二重に渡さない)。
@@ -224,19 +169,9 @@ class SeedPocket {
     if (n > 0) balance += n;
   }
 
-  /// 植物 [plantId] を**新しく**迎える値段。芽吹いたことがある植物は 0。
-  int costFor(String plantId) => grown.contains(plantId) ? 0 : seedCostOf(plantId);
-
-  bool canAfford(String plantId) => balance >= costFor(plantId);
-
-  /// 払って芽吹かせる。足りなければ何も変えず false。
-  bool spendFor(String plantId) {
-    final c = costFor(plantId);
-    if (balance < c) return false;
-    balance -= c;
-    grown.add(plantId);
-    return true;
-  }
+  /// 植物を植えたことの**記録だけ**(issue #108)。表示にも支払いにも使わない。
+  /// 植えるのにたねは要らない。保存形式(`g`)は前の版との互換のために残してあり、読み書きだけする。
+  void noteGrown(String plantId) => grown.add(plantId);
 
   /// 目覚ましで起きた朝の「朝露のたね」。**1日1回**。時刻・スヌーズ・睡眠では変えない。渡したら true。
   bool grantMorning(DateTime now) {
