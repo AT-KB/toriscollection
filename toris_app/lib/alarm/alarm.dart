@@ -108,6 +108,7 @@ class Alarm {
 
   /// 設定する。**false が返ったら**「正確なアラーム」が未許可なので、
   /// [openExactAlarmSettings] で設定画面へ案内する。
+  /// その場合も時刻は保存され、**近似の予約が入る**(少しずれて鳴ることがある。issue #95)。
   /// [first] は1羽目。[met] は**近くで出会った鳥**の並び(2羽目・3羽目の元)。
   static Future<bool> set(int hour, int minute,
       {required String first, required List<String> met}) async {
@@ -118,6 +119,14 @@ class Alarm {
       'met': met.join(','),
     });
     return ok ?? false;
+  }
+
+  /// 保存済みの設定で登録し直す(冪等。アプリを開いたときに呼ぶ)。
+  /// 読めない環境(試験・古い版)では何もしない。落とさない。
+  static Future<void> resync() async {
+    try {
+      await _ch.invokeMethod<bool>('resync');
+    } catch (_) {}
   }
 
   static Future<void> cancel() => _ch.invokeMethod<void>('cancel');
