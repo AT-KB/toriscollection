@@ -140,52 +140,6 @@ Widget _hintCard(String text) => Container(
           style: const TextStyle(fontSize: 13, height: 1.45, color: kInk)),
     );
 
-/// 名前をつける / 変える。[rename] があれば変える(空にすると外れる)。
-/// 図鑑と、6回目に近くで会えたその場の両方から呼ぶ。
-Future<bool> showNameDialog(BuildContext context, Garden g, String id,
-    {String? rename}) async {
-  final c = TextEditingController(text: rename ?? '');
-  final name = await showDialog<String>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(t("It's used to you now")),
-      content: Column(mainAxisSize: MainAxisSize.min, children: [
-        Row(children: [
-          _plate(g, id, 48),
-          const SizedBox(width: 12),
-          Expanded(
-              child: Text(nameOf(g.data.birds[id], id),
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w700, color: kInk))),
-        ]),
-        const SizedBox(height: 12),
-        Text(t('Give it a name. It will show up in your garden and guide.'),
-            style: const TextStyle(fontSize: 14, height: 1.5, color: kSub)),
-        const SizedBox(height: 8),
-        TextField(
-          controller: c,
-          autofocus: true,
-          maxLength: 12,
-          decoration: InputDecoration(hintText: t('Name')),
-        ),
-      ]),
-      actions: [
-        TextButton(
-            onPressed: () => Navigator.pop(ctx), child: Text(t('Later'))),
-        FilledButton(
-            onPressed: () => Navigator.pop(ctx, c.text), child: Text(t('Save'))),
-      ],
-    ),
-  );
-  if (name == null) return false;
-  if (rename != null) {
-    g.renameNickname(id, rename, name);
-  } else {
-    g.addNickname(id, name);
-  }
-  return true;
-}
-
 Future<void> showMetBirdPopup(
     BuildContext context, Garden g, List<MetBird> met, {String? hint}) {
   return showDialog<void>(

@@ -94,8 +94,6 @@ extension FirstBirdGarden on Garden {
     discovered.add(pick);
     heard.remove(pick);
     visiting.add(pick);
-    final n = pickVisitor(pick, rng);
-    if (n != null) visitingName[pick] = n;
     lastFirstTimers
       ..clear()
       ..add(pick);

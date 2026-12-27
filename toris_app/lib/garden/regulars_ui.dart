@@ -102,6 +102,9 @@ class RegularCard extends StatelessWidget {
         Text(regularPointsLine(points, tier), key: ValueKey('regular_points_$id'), style: sub),
         if (r.feathers.isNotEmpty) Text(regularFeathersLine(r.feathers.length), style: sub),
         for (final m in marks) Text(markLine(m.key, m.value), style: sub),
+        // 旧い「名前3つ」から移した名前。記録として残す(件数・達成率にしない。issue #110)。
+        if (r.formerNames.isNotEmpty)
+          Text(formerNamesLine(r.formerNames), key: ValueKey('regular_former_$id'), style: sub),
         // 過去の羽根からも、いつでもカードにできる(任意。しなくても何も失わない)。
         if (r.feathers.isNotEmpty)
           TextButton(

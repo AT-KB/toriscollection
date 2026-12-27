@@ -397,24 +397,12 @@ class _GardenPageState extends State<GardenPage>
     return null;
   }
 
-  /// 名前の枠がちょうど開いた鳥(3・12・18回目)には、**その場で**聞く。
+  /// 最初の3種には、常連さんの名前を**その場で**聞く(旧い「名前3つ」の問いは issue #110 で無くした)。
   Future<void> _offerNames(Garden g, List<MetBird> met) async {
     for (final m in met) {
       // 最初の3種だけ、常連さんの名前を候補1タップで聞く(新しく図鑑に載ったとき。断っても何も失わない)。
       if (g.book.shouldAskName(m.id) && mounted) {
         if (await showRegularNameDialog(context, g, m.id, quick: true)) {
-          await maybeAskReview(g, justNamed: true);
-          await _save();
-        }
-        if (mounted) setState(() {});
-        continue;
-      }
-      final n = g.observed[m.id] ?? 0;
-      if (core.opensNicknameSlot(n) && g.canNickname(m.id) &&
-          // 常連さんに名前をつけた種には、同じ問いを重ねない(名前は図鑑からいつでも足せる)。
-          g.book.nameOf(m.id) == null &&
-          mounted) {
-        if (await showNameDialog(context, g, m.id)) {
           await maybeAskReview(g, justNamed: true);
           await _save();
         }

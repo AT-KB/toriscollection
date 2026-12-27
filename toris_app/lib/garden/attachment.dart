@@ -217,7 +217,8 @@ WeekLetter? weekLetter(Garden g, DateTime now) {
   return l.isEmpty ? null : l;
 }
 
-String _birdName(Garden g, String id) => nameOf(g.data.birds[id], id);
+/// 手紙に出す鳥の呼び名。**常連さん1羽の名前**(ほかの面と同じ。`Garden.labelFor`)。
+String _birdName(Garden g, String id) => g.labelFor(id);
 
 String _linkSentence(Garden g, String key) {
   final i = key.indexOf('|');
@@ -226,7 +227,7 @@ String _linkSentence(Garden g, String key) {
   final foodName = rest.startsWith('p:')
       ? nameOf(g.data.plants[food], food)
       : nameOf(g.data.insects[food], food);
-  return linkFoundText(_birdName(g, bird), foodName, insect: rest.startsWith('i:'));
+  return linkFoundText(nameOf(g.data.birds[bird], bird), foodName, insect: rest.startsWith('i:'));
 }
 
 /// 手紙の本文(段落ごと)。**記録にあることだけ**。

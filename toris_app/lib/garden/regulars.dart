@@ -94,6 +94,10 @@ class CompanionRecord {
 /// 1種1羽の常連さん。
 class Regular {
   String? name;
+
+  /// この庭で**呼ばれてきた名前**(旧い「名前3つ」から移したもの・増える一方)。
+  /// 記録として残すだけで、表示の主ではない。件数・達成率にはしない(issue #110)。
+  final List<String> formerNames = [];
   String? firstDay;
   int points = 0;
   final List<Feather> feathers = [];
@@ -124,6 +128,39 @@ class RegularBook {
   final List<CompanionRecord> scenes = [];
 
   bool get isEmpty => regs.isEmpty && asked.isEmpty && scenes.isEmpty;
+
+  /// 旧い「名前3つ」を移し終えたか(issue #110)。一度きり。
+  bool legacyNamesMerged = false;
+
+  /// **旧い「名前3つ」を1羽の常連さんに寄せる**(issue #110)。何度呼んでも同じ結果(冪等)。
+  ///  - 常連さんに名前が**無い**種: 最初の名前を常連さんの名前にし、残りは「呼ばれてきた名前」へ。
+  ///  - 常連さんに名前が**ある**種: 旧い名前は全部「呼ばれてきた名前」へ(常連さんの名前は変えない)。
+  /// どの名前も消さない。なかよし・来訪・登録の記録には触れない。移した名前の数を返す。
+  int mergeLegacyNames(Map<String, List<String>> nicknames) {
+    if (legacyNamesMerged) return 0;
+    var moved = 0;
+    for (final e in nicknames.entries) {
+      final names = [
+        for (final n in e.value)
+          if (n.trim().isNotEmpty) n.trim()
+      ];
+      if (names.isEmpty) continue;
+      final r = _of(e.key);
+      var rest = names;
+      if (r.name == null) {
+        r.name = names.first;
+        rest = names.skip(1).toList();
+        moved++;
+      }
+      for (final n in rest) {
+        if (n == r.name || r.formerNames.contains(n)) continue;
+        r.formerNames.add(n);
+        moved++;
+      }
+    }
+    legacyNamesMerged = true;
+    return moved;
+  }
 
   /// 寄り添いが**実際に起きた**ことを書く。別の種の2羽・どちらもなかよし段3以上・日付が正しいときだけ。
   /// 同じ2種の組み合わせは**1日1件**(2回目以降は書かない)。書いたら true。
@@ -277,6 +314,7 @@ class RegularBook {
   // ── 保存 ──
   String toJsonString() => jsonEncode({
         'asked': asked.toList()..sort(),
+        if (legacyNamesMerged) 'nm': true,
         if (scenes.isNotEmpty)
           'sc': [
             for (final c in scenes) [c.day, c.a, c.b]
@@ -285,6 +323,7 @@ class RegularBook {
           for (final e in regs.entries)
             e.key: {
               if (e.value.name != null) 'n': e.value.name,
+              if (e.value.formerNames.isNotEmpty) 'fn': e.value.formerNames,
               if (e.value.firstDay != null) 'f': e.value.firstDay,
               'p': e.value.points,
               'fe': [
@@ -308,6 +347,7 @@ class RegularBook {
       final book = RegularBook();
       final a = m['asked'];
       if (a is List) book.asked.addAll(a.whereType<String>());
+      book.legacyNamesMerged = m['nm'] == true;
       final sc = m['sc'];
       if (sc is List) {
         for (final x in sc) {
@@ -332,6 +372,12 @@ class RegularBook {
           final r = Regular();
           final n = v['n'];
           if (n is String && n.trim().isNotEmpty) r.name = n;
+          final fn = v['fn'];
+          if (fn is List) {
+            for (final x in fn) {
+              if (x is String && x.trim().isNotEmpty && !r.formerNames.contains(x)) r.formerNames.add(x);
+            }
+          }
           final f = v['f'];
           if (f is String && _ymd.hasMatch(f)) r.firstDay = f;
           r.points = math.max(0, (v['p'] as num?)?.toInt() ?? 0);
@@ -365,6 +411,11 @@ class RegularBook {
     }
   }
 }
+
+/// 図鑑の常連さんカードの「呼ばれてきた名前」(記録。件数や達成率にはしない)。
+String formerNamesLine(List<String> names) => L10n.lang.value == Lang.ja
+    ? 'この庭で呼ばれてきた名前: ${names.join('・')}'
+    : 'Names this one has been called here: ${names.join(', ')}';
 
 // ── 名前の候補 ─────────────────────────────────────────────────────
 
