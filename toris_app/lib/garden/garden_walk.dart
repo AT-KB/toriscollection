@@ -149,8 +149,8 @@ String walkLine(WalkEntry e, Garden g) {
         return (n == null || n.isEmpty) ? sp : individualLabel(sp, n);
       }
       return _ja
-          ? '${who(e.id)} と ${who(other)} が、近くで小さく鳴き交わしました'
-          : '${who(e.id)} and ${who(other)} sang softly to each other nearby';
+          ? '${who(e.id)} と ${who(other)} が、近くで交互に背のびして、応え合うそぶりを見せました'
+          : '${who(e.id)} and ${who(other)} stretched up in turn nearby, as if answering each other';
     case WalkKind.bloom:
       return _ja ? '$plant(花)をその年はじめて見ました' : 'First saw $plant (bloom) this year';
     case WalkKind.fruit:
