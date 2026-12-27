@@ -92,6 +92,8 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <!-- 「アラームとリマインダー」を許可されたとき、近似の予約を正確なものに置き換える(issue #95) -->
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
         </receiver>
         <!-- ホームの「今日の来客」ウィジェット(issue #55)。updatePeriodMillis=0。

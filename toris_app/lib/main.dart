@@ -31,6 +31,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'ads/ads.dart';
 import 'credits.dart';
 import 'ui/pair_switch.dart';
+import 'alarm/alarm.dart' show Alarm;
 import 'alarm/alarm_page.dart';
 import 'garden/garden_page.dart';
 import 'garden/garden_state.dart';
@@ -61,6 +62,8 @@ void main() async {
   } catch (_) {
     // 読めなければ英名のまま出る(落ちない)。
   }
+  // 目覚ましを保存済みの設定で登録し直す(冪等・常駐処理ではない)。待たない。
+  Alarm.resync();
   runApp(const TorisApp());
 }
 

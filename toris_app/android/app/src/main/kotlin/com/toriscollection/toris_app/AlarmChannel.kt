@@ -47,6 +47,8 @@ class AlarmChannel(private val activity: Activity) {
                 result.success(true)
             }
             "get" -> result.success(getAlarm())
+            // アプリを開いたとき、保存済みの設定で登録し直す(強制停止・許可の変更のあとの取りこぼし防止)。
+            "resync" -> result.success(AlarmScheduler.scheduleNext(activity))
             "getPrelude" -> result.success(AlarmScheduler.prelude(activity))
             "setPrelude" -> {
                 AlarmScheduler.setPrelude(activity, call.argument<String>("key") ?: "lake")

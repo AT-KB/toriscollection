@@ -58,10 +58,16 @@ object AlarmScheduler {
         return am?.canScheduleExactAlarms() ?: false
     }
 
-    /** 画面から設定する。設定を保存してから登録する。登録できたら true。 */
+    /**
+     * 画面から設定する。設定を保存してから登録する。
+     *
+     * @return **正確な時刻で**登録できたら true。正確なアラームが未許可なら false
+     *  (画面が案内を出す)。**false でも、時刻は保存して近似の予約を入れる**(issue #95)。
+     *  前は何も予約しないまま false を返していて、画面の「鳴ります。少しずれることが
+     *  あります」と食い違っていた。許可を強制せず、鳴らない朝を作らないための代替。
+     */
     @JvmStatic
     fun set(ctx: Context, hour: Int, minute: Int, first: String?, met: String?): Boolean {
-        if (!canScheduleExact(ctx)) return false
         prefs(ctx).edit()
             .putBoolean(K_ENABLED, true)
             .putInt(K_HOUR, hour)
@@ -69,12 +75,17 @@ object AlarmScheduler {
             .putString(K_FIRST, first)
             .putString(K_MET, met)
             .apply()
-        return scheduleNext(ctx)
+        return scheduleNext(ctx) && canScheduleExact(ctx)
     }
 
     /**
      * 保存してある設定で、**次に来るその時刻**を登録する。
-     * 鳴ったあと・再起動のあとに呼ぶ。オフなら何もしない。
+     * 鳴ったあと・再起動のあと・アプリを開いたときに呼ぶ。オフなら何もしない。
+     * 同じ PendingIntent を上書きするので、何度呼んでも予約は1つ。
+     *
+     * 正確なアラームが未許可(Android 12+)のときは、`setAndAllowWhileIdle`(近似・Doze 中も鳴る)で
+     * 予約する。**何も予約しない、にはしない**(issue #95)。許可が後から出れば、
+     * `AlarmRestoreReceiver` が正確な予約に置き換える。
      */
     @JvmStatic
     fun scheduleNext(ctx: Context): Boolean {
@@ -82,7 +93,6 @@ object AlarmScheduler {
         if (!p.getBoolean(K_ENABLED, false)) return false
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
             ?: return false
-        if (!canScheduleExact(ctx)) return false
 
         val next = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, p.getInt(K_HOUR, 7))
@@ -93,11 +103,12 @@ object AlarmScheduler {
             if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
         }
         return try {
-            am.setExactAndAllowWhileIdle(
-                AlarmManager.RTC_WAKEUP,
-                next.timeInMillis,
-                pendingIntent(ctx, p.getString(K_FIRST, null), p.getString(K_MET, null)),
-            )
+            val pi = pendingIntent(ctx, p.getString(K_FIRST, null), p.getString(K_MET, null))
+            if (canScheduleExact(ctx)) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.timeInMillis, pi)
+            } else {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.timeInMillis, pi)
+            }
             true
         } catch (e: SecurityException) {
             false
