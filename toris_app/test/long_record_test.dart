@@ -354,6 +354,10 @@ void main() {
 
     testWidgets('こよみ: 年ごとに初鳴きが並ぶ。クラブは届いた節目だけ', (tester) async {
       final g = fresh();
+      // 入口が1行増えて(#99)、遅延描画の ListView の下端が画面の外に出るので、縦を広げる。
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
       final a = land().first;
       g.discovered.add(a);
       g.longRec.recordSong(a, '2026-03-02');

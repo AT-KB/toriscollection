@@ -10,6 +10,7 @@ import '../i18n.dart';
 import '../ui/theme.dart';
 import 'attachment.dart' show dayKeyOf;
 import 'garden_state.dart';
+import 'connection_garden_page.dart';
 import 'garden_walk_page.dart';
 import 'long_record.dart';
 
@@ -80,6 +81,7 @@ class _LongRecordPageState extends State<LongRecordPage> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
       children: [
         GardenWalkDoor(g: g),
+        ConnectionGardenDoor(g: g),
         _note(calNote()),
         _head(calSongHead()),
         ..._calendar(),
