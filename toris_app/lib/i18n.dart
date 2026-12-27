@@ -204,6 +204,8 @@ class L10n {
     'No one yet.': 'まだ誰も来ていません。',
     'Watch quietly': 'そっと見守る',
     'May bring': '来るかも',
+    'From an earlier version': '前の版からある植物です',
+    'Birds that come for this plant have visited your garden:': 'この植物を食べに来る鳥が、庭に来てくれました:',
     'Tree': '高木',
     'Shrub': '低木',
     'Herb / groundcover': '草花・地被',
