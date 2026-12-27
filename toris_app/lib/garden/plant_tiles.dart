@@ -1,4 +1,4 @@
-/// 植物の「金銀風タイル」試作(issue #88。**既定オフ**。`--dart-define=PLANT_TILES=true`、案A `SCENE_WINDOW=true` と一緒に)。
+/// 植物の「金銀風タイル」試作(issue #88。**issue #106 で案Aの中だけ既定オン**。戻す: `--dart-define=PLANT_TILES=false`。案A `SCENE_WINDOW=true` のときだけ効く)。
 ///
 /// CEO 12/27「鳥はルビー・サファイア級(主役)。植物は金銀級(背景・類型化して簡易に)」。
 /// 解像度の差は意図的で、鳥が主役に見えるための差。既存の4類型(広葉の高木・針葉・低木・草と穂)を土台に、
@@ -13,8 +13,8 @@ import 'dart:ui' show Color;
 
 import 'plant_forms.dart';
 
-/// 開発用フラグ(既定オフ)。案A(`SCENE_WINDOW=true`)のときだけ効く。案Bの庭の絵は1枚絵なので変わらない。
-const bool kPlantTiles = bool.fromEnvironment('PLANT_TILES');
+/// 開発用フラグ(案Aの中で既定オン)。案A(`SCENE_WINDOW=true`)のときだけ効く。案Bの庭の絵は1枚絵なので変わらない。
+const bool kPlantTiles = bool.fromEnvironment('PLANT_TILES', defaultValue: true);
 
 /// タイルの格子(列×行)。
 const int kTileCols = 12;

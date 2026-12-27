@@ -1,7 +1,8 @@
 /// 植物の季節の姿(蕾・花・実・紅葉・冬)の試作(issue #71、設計
 /// `docs/team/proposals/2026-12-26_植物の季節状態とニッチ表示の試作_設計とコスト.md`)。
 ///
-/// **既定オフ**(`--dart-define=PLANT_SEASONS=true`)。見た目と情報だけ。**来訪・到来確率・図鑑・食物網は1行も変えない**
+/// **既定オン**(issue #106。オフに戻す開発用: `--dart-define=PLANT_SEASONS=false`)。見た目と情報だけ。
+/// **季節の姿を出すのは `sure: true`(2出典で月が合った)の種だけ。** `sure: false` の種は一年中ふつうの緑のまま(花・実・紅葉を主張しない)。**来訪・到来確率・図鑑・食物網は1行も変えない**
 /// (到来の季節性は、もとから `temp_fit` と月の気温で決まっている。ここはそれに触れない)。
 ///
 /// ## 嘘の季節を作らない
@@ -37,8 +38,8 @@ enum SeasonState {
   fruitBare,
 }
 
-/// 開発用フラグ(既定オフ)。`--dart-define=PLANT_SEASONS=true`。
-const bool kPlantSeasons = bool.fromEnvironment('PLANT_SEASONS');
+/// 開発用フラグ(**既定オン**、issue #106)。オフに戻す: `--dart-define=PLANT_SEASONS=false`。
+const bool kPlantSeasons = bool.fromEnvironment('PLANT_SEASONS', defaultValue: true);
 
 /// 見た目を確かめるための月の固定(0 = 今月)。`--dart-define=PLANT_SEASON_MONTH=11`。
 const int kPlantSeasonMonth = int.fromEnvironment('PLANT_SEASON_MONTH');
@@ -228,13 +229,18 @@ const Map<String, PlantPhenology> kPlantPhenology = {
 };
 
 /// [plantId] の [month] の姿。季節の姿を付けない植物は null(**でっち上げない**)。
-SeasonState? seasonStateOf(String plantId, int month) =>
-    kPlantPhenology[plantId]?.at(month);
+///
+/// **`sure: false`(出典で月を確かめていない)の種は null = 季節で変えない(ふつうの緑)**(issue #106)。
+SeasonState? seasonStateOf(String plantId, int month) {
+  final p = kPlantPhenology[plantId];
+  if (p == null || !p.sure) return null;
+  return p.at(month);
+}
 
 /// 12か月の姿の一覧(植栽シートの帯用)。付けない植物は null。
 List<SeasonState>? seasonYearOf(String plantId) {
   final p = kPlantPhenology[plantId];
-  if (p == null) return null;
+  if (p == null || !p.sure) return null; // 裏取り未了の種は帯も出さない(月を言い切らない)
   return [for (var m = 1; m <= 12; m++) p.at(m)];
 }
 

@@ -13,6 +13,7 @@ import 'chibi.dart';
 import 'connection_garden.dart';
 import 'garden_state.dart';
 import 'plant_forms.dart';
+import 'scene_layers.dart';
 
 class ConnectionGardenDoor extends StatelessWidget {
   final Garden g;
@@ -116,7 +117,7 @@ class _ConnectionGardenPageState extends State<ConnectionGardenPage> {
                         height: 56,
                         child: CustomPaint(
                             painter: PlantDotPainter(c.plants[i], PlantStage.grown,
-                                tiles: kPlantTiles)),
+                                tiles: kPlantTiles && SceneLayerFlags.dev.windowGarden)), // 案Aの中だけ(#106)
                       )),
                 ),
               for (var i = 0; i < c.birds.length; i++)

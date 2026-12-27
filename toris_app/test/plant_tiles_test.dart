@@ -3,17 +3,42 @@
 /// 季節(蕾・花・実・紅葉・冬)が重なる / 描く枠は今と同じ高さに収まる(鳥より目立たない)。
 library;
 
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/plant_forms.dart';
 import 'package:toris_app/garden/plant_season.dart';
+import 'package:toris_app/garden/scene_layers.dart';
 
 void main() {
   String sig(List<DotCell> l) => l.map((d) => '${d.c},${d.r},${d.tone.name}').join(';');
 
-  test('T0 フラグは既定オフ(案Bも今までの案Aも変わらない)', () {
-    expect(kPlantTiles, isFalse);
+  test('T0 フラグは案Aの中で既定オン(#106)。案B既定は変わらない', () {
+    expect(kPlantTiles, isTrue);
+    expect(SceneLayerFlags.dev.windowGarden, isFalse, reason: 'フィールド既定は案B。タイルは案Aのときだけ効く');
+  });
+
+  test('T0b (#106) タイルは案A(scene_window)の描画だけが読む。案Bの経路・止まり場所・接地影は差分なし', () {
+    final users = <String>[];
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      if (!f.path.endsWith('.dart')) continue;
+      final src = f.readAsStringSync();
+      if (RegExp(r'\bkPlantTiles\b').hasMatch(src)) users.add(f.path.split('/').last);
+    }
+    users.sort();
+    // 定義(plant_tiles / plant_forms の export)、案A、つながりの庭(案Aのときだけ)以外が読んだら、案Bに差が出うる。
+    expect(users, ['connection_garden_page.dart', 'plant_forms.dart', 'plant_tiles.dart', 'scene_window.dart']);
+    expect(File('lib/garden/connection_garden_page.dart').readAsStringSync(),
+        contains('kPlantTiles && SceneLayerFlags.dev.windowGarden'));
+    // 止まり場所・接地影(scene_window の地面・影・止まる位置)はタイルの有無に依らない: tiles を引数にとるのは PlantDotPainter だけ。
+    expect(RegExp(r'tiles:').allMatches(File('lib/garden/scene_window.dart').readAsStringSync()).length, 1);
+    // タイルを切った(PLANT_TILES=false)絵は従来の案Aと同じ点(既定の tiles:false)。
+    for (final a in PlantArchetype.values) {
+      for (final s in PlantStage.values) {
+        expect(sig(plantDotCells(a, s)), sig(plantDotCells(a, s, tiles: false)));
+      }
+    }
   });
 
   test('T1 全形・全段階が格子に収まり、同じ入力は同じ結果', () {

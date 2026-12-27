@@ -231,16 +231,19 @@ void main() {
     final defaultLookup = plantMomentLookup;
     PlantMoment? Function(String, int) fresh0() =>
         (id, m) => plantMomentOf(id, m);
-    test('フラグがオフ(既定)では、咲く月に開いても何も記録されない', () {
-      expect(kPlantSeasons, isFalse, reason: '試験の既定はオフ');
+    test('既定オン(#106)では、咲く月に開けば既定の窓のまま記録される。オフ(enabled:false)なら何も書かない', () {
+      expect(kPlantSeasons, isTrue, reason: '#106 で既定オン');
       plantMomentLookup = fresh0();
       final g = fresh()..plant('sakura');
       g.recordLongToday(DateTime(2027, 4, 2));
-      g.recordLongToday(DateTime(2027, 11, 20));
-      expect(g.longRec.bloomFirst, isEmpty);
-      expect(g.longRec.fruitFirst, isEmpty);
-      expect(plantMomentOf('sakura', 4), isNull);
-      expect(plantMomentOf('sakura', 4, enabled: true), PlantMoment.bloom);
+      expect(g.longRec.bloomFirst[2027], {'sakura': '2027-04-02'});
+      expect(plantMomentOf('sakura', 4), PlantMoment.bloom);
+      expect(plantMomentOf('sakura', 4, enabled: false), isNull);
+      // 戻したとき(PLANT_SEASONS=false 相当)は何も書かない。
+      plantMomentLookup = (id, m) => plantMomentOf(id, m, enabled: false);
+      final h = fresh()..plant('sakura');
+      h.recordLongToday(DateTime(2027, 4, 2));
+      expect(h.longRec.bloomFirst, isEmpty);
     });
 
     test('オンのときは、表の花・実の月だけ。同じ年は初回だけ。年が変われば、また書く', () {
