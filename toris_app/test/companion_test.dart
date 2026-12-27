@@ -132,11 +132,20 @@ void main() {
     g.book.setName(x, 'モモ');
     final line = walkLine(e, g);
     expect(line, contains('モモ')); // 記録時でなく、いまの名前
+    // 音は鳴らないので、声・鳴き声を言わない。起きた「そぶり」だけ(#104)
+    expect(line, contains('背のび'));
+    expect(line, contains('そぶり'));
+    expect(line, isNot(contains('鳴')));
+    expect(line, isNot(contains('声')));
     for (final w in ['つがい', '夫婦', '恋人']) {
       expect(line, isNot(contains(w)));
     }
     L10n.lang.value = Lang.en;
     final en = walkLine(e, g);
+    expect(en, contains('stretched up in turn'));
+    for (final w in ['sang', 'sing', 'call', 'voice', 'chirp']) {
+      expect(en.toLowerCase(), isNot(contains(w)));
+    }
     for (final w in ['mate', 'pair', 'couple', 'lover']) {
       expect(en.toLowerCase(), isNot(contains(w)));
     }
