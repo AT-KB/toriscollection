@@ -9,6 +9,7 @@ import '../i18n.dart';
 import '../ui/theme.dart';
 import 'garden_state.dart';
 import 'garden_walk.dart';
+import 'walk_card.dart';
 
 /// 庭のこよみの先頭に置く入口(1行)。
 class GardenWalkDoor extends StatelessWidget {
@@ -57,6 +58,17 @@ class GardenWalkPage extends StatelessWidget {
           ),
         ),
     ];
+    if (w.entries.isNotEmpty) {
+      // 入口は静かに1か所だけ。記録が無いときは出さない(無理にカードを作らない)。
+      kids.add(Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton(
+          key: const ValueKey('walk_card_door'),
+          onPressed: () => showWalkCardSheet(context, g),
+          child: Text(walkCardEntryLabel()),
+        ),
+      ));
+    }
     String? year;
     for (var i = 0; i < w.entries.length; i++) {
       final e = w.entries[i];
