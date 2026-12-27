@@ -39,9 +39,9 @@ class PlantLedger {
   bool get legacy => days == null;
 }
 
-/// 植わっている [plantId] の台帳。植わっていなければ null。
-PlantLedger? plantLedger(Garden g, String plantId, [DateTime? now]) {
-  if (!g.planted.contains(plantId)) return null;
+/// [plantId] と食物網でつながり、庭で会った記録のある鳥(会えた日数の多い順)。
+/// 植わっているかどうかに依らない・読むだけ(確率・状態には触れない)。
+List<LedgerBird> metBirdsForPlant(Garden g, String plantId) {
   final out = <LedgerBird>[];
   for (final b in g.data.birds.keys) {
     final eats = (g.data.birds[b]?['eats_plants'] as List?) ?? const [];
@@ -62,9 +62,29 @@ PlantLedger? plantLedger(Garden g, String plantId, [DateTime? now]) {
     final k = c.daysMet.compareTo(a.daysMet);
     return k != 0 ? k : a.birdId.compareTo(c.birdId);
   });
-  final days = g.daysPlanted(plantId, now);
-  return PlantLedger(plantId, days == null ? null : g.plantedOn[plantId], days, out);
+  return out;
 }
+
+/// 植わっている [plantId] の台帳。植わっていなければ null。
+PlantLedger? plantLedger(Garden g, String plantId, [DateTime? now]) {
+  if (!g.planted.contains(plantId)) return null;
+  final days = g.daysPlanted(plantId, now);
+  return PlantLedger(plantId, days == null ? null : g.plantedOn[plantId], days,
+      metBirdsForPlant(g, plantId));
+}
+
+/// まだ植えていない植物の「これまでの記録」(issue #91)。植栽候補の行にだけ出す。
+/// 会った鳥が居なければ null(何も足さない・責めない)。**記録であって推薦ではない**:
+/// 順位・「当たり」・「あと○種」は出さず、会っていない鳥の名前も出さない。
+List<LedgerBird>? plantRecord(Garden g, String plantId) {
+  if (g.planted.contains(plantId)) return null; // 植わっているものは台帳(#87)
+  final r = metBirdsForPlant(g, plantId);
+  return r.isEmpty ? null : r;
+}
+
+/// 候補の記録の見出し。推薦ではなく記録だと伝える。
+String recordHeadline() => t(
+    'Birds linked to this plant that have visited your garden (a record, not a recommendation):');
 
 /// 日付行。「植えた日 2026-12-01(植えてから 26 日)」。記録が無ければ「前の版からある植物です」。
 String ledgerDateLine(PlantLedger l) {

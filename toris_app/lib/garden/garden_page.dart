@@ -645,7 +645,7 @@ class _GardenPageState extends State<GardenPage>
   /// 季節の試作(`PLANT_SEASONS`)のときだけ、ニッチ(層・資源)と季節の帯を足す(issue #71)。
   Widget? _plantSubtitle(Garden g, String p) {
     final birds = _birdPreview(g, p);
-    final ledger = _ledger(g, p);
+    final ledger = _ledger(g, p) ?? _record(g, p);
     if (!kPlantSeasons) {
       if (ledger == null) return birds;
       return Column(
@@ -679,6 +679,24 @@ class _GardenPageState extends State<GardenPage>
           Text(ledgerDateLine(l), style: st),
           if (head != null) Text(head, style: st),
           for (final b in l.birds) Text(ledgerBirdLine(b), style: st),
+        ],
+      ),
+    );
+  }
+
+  /// まだ植えていない候補の「これまでの記録」(issue #91)。実際に会った鳥だけ。庭の絵には何も足さない。
+  Widget? _record(Garden g, String p) {
+    final r = plantRecord(g, p);
+    if (r == null) return null;
+    const st = TextStyle(fontSize: 12, color: kSub);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(
+        key: ValueKey('plant_record_$p'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(recordHeadline(), style: st),
+          for (final b in r) Text(ledgerBirdLine(b), style: st),
         ],
       ),
     );
