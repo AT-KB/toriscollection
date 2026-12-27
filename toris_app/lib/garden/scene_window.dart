@@ -238,7 +238,7 @@ class WindowPlantsPainter extends CustomPainter {
       final shadow = _px(const Color(0x33405838));
       canvas.drawRect(
           Rect.fromLTWH(r.width * 0.18, r.height - 4 * k * 3, r.width * 0.64, 4 * k * 3), shadow);
-      PlantDotPainter(p.kind, stages[p.kind] ?? PlantStage.grown, season: seasons[p.kind])
+      PlantDotPainter(p.kind, stages[p.kind] ?? PlantStage.grown, season: seasons[p.kind], tiles: kPlantTiles)
           .paint(canvas, Size(r.width, r.height));
       canvas.restore();
     }
