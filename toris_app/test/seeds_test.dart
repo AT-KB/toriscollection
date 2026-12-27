@@ -37,21 +37,26 @@ void main() {
     L10n.lang.value = Lang.ja;
   });
 
-  group('値段の表', () {
-    test('plants.json の全植物に大きさがあり、値段は 1〜3', () {
-      for (final id in data.plants.keys) {
-        expect(kPlantSize.containsKey(id), isTrue, reason: '$id の大きさが表に無い');
-        expect(seedCostOf(id), inInclusiveRange(1, 3));
-      }
-      for (final id in kPlantSize.keys) {
-        expect(data.plants.containsKey(id), isTrue, reason: '表に余計な $id');
-      }
+  group('植栽は無料(issue #108)', () {
+    test('値段の表も関数も無い。植物のたねの値段は存在しない', () {
+      final src = File('lib/garden/seeds.dart').readAsStringSync();
+      expect(src.contains('seedCostOf'), isFalse);
+      expect(src.contains('kPlantSize'), isFalse);
+      expect(src.contains('spendFor'), isFalse);
     });
-    test('値段は草花1・低木2・樹木3。表に無い物は樹木(0にはならない)', () {
-      expect(seedCostOf('sunflower'), 1);
-      expect(seedCostOf('nanten'), 2);
-      expect(seedCostOf('sakura'), 3);
-      expect(seedCostOf('???'), 3);
+    test('植栽シートと朝の3択に、植物の値段・足りない一言を出す道が無い', () {
+      final morning = File('lib/alarm/morning_card.dart').readAsStringSync();
+      expect(morning.contains('seedCostText'), isFalse);
+      expect(morning.contains('canAfford'), isFalse);
+      final page = File('lib/garden/garden_page.dart').readAsStringSync();
+      final a = page.indexOf('Future<void> _openPlantPicker');
+      final b = page.indexOf('Widget _decorRow');
+      expect(a, greaterThan(0));
+      expect(b, greaterThan(a));
+      final sheet = page.substring(a, b);
+      expect(sheet.contains('seedCostText'), isFalse);
+      expect(sheet.contains('Not enough seeds'), isFalse);
+      expect(sheet.contains('seedPocketText'), isFalse);
     });
   });
 
@@ -104,24 +109,30 @@ void main() {
   });
 
   group('植える(Garden)', () {
-    test('新しい植物はたねで迎える。足りなければ植わらず、何も減らない', () {
+    test('残高0でも新しい植物を植えられ、たねは減らない(植栽は無料)', () {
       final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
-      g.pocket.balance = 2;
-      expect(g.plant('sakura'), isFalse, reason: '樹木は3');
-      expect(g.planted, isEmpty);
-      expect(g.pocket.balance, 2);
+      g.pocket.balance = 0;
+      expect(g.plant('sakura'), isTrue, reason: '樹木でも残高0で植えられる');
       expect(g.plant('nanten'), isTrue);
       expect(g.pocket.balance, 0);
+      g.pocket.balance = 5;
+      expect(g.plant('sunflower'), isTrue);
+      expect(g.pocket.balance, 5, reason: '植えてもたねは減らない');
     });
-    test('一度芽吹いた植物は、取り除いても植え直しが無料(罰しない)', () {
+    test('かざりに使い切った直後でも植えられる。取り除いた後の植え直しも無料', () {
       final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
-      g.pocket.balance = 3;
+      g.pocket.balance = kDecorCost[kDecorFence]!;
+      expect(g.pocket.buyDecor(kDecorFence), isTrue);
+      expect(g.pocket.balance, 0);
       expect(g.plant('sakura'), isTrue);
       g.remove('sakura');
+      expect(g.plant('sakura'), isTrue);
       expect(g.pocket.balance, 0);
-      expect(g.seedCost('sakura'), 0);
-      expect(g.plant('sakura'), isTrue, reason: 'たね0でも植え直せる');
-      expect(g.pocket.balance, 0);
+    });
+    test('芽吹いた記録は残すが、植えるかどうかには使わない', () {
+      final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+      g.plant('sakura');
+      expect(g.pocket.grown, contains('sakura'));
     });
     test('たねを使うかどうかは、来訪の結果に効かない', () {
       Garden make(int seeds) {
@@ -168,7 +179,7 @@ void main() {
       expect(g.pocket.balance, kSeedStart);
       expect(g.pocket.grown, contains('sakura'));
       g.remove('sakura');
-      expect(g.seedCost('sakura'), 0);
+      expect(g.plant('sakura'), isTrue);
       expect(
         g.pocket.milestones,
         containsAll([3, 7, 14]),
@@ -197,14 +208,13 @@ void main() {
   });
 
   group('朝の植栽3択', () {
-    test('最大3つ。植わっている物と払えない物は出ない。庭がいっぱいなら空', () {
+    test('最大3つ。植わっている物は出ない。残高0でも出る。庭がいっぱいなら空', () {
       final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
-      g.pocket.balance = 2;
+      g.pocket.balance = 0;
       final c = morningChoices(g);
       expect(c.length, 3);
       for (final id in c) {
-        expect(g.pocket.canAfford(id), isTrue);
-        expect(seedCostOf(id), lessThanOrEqualTo(2));
+        expect(g.planted.contains(id), isFalse);
       }
       g.pocket.balance = 20;
       for (final id in ['sakura', 'ume', 'kaki', 'pine']) {
@@ -264,12 +274,13 @@ void main() {
       await tester.tap(find.byKey(ValueKey('morning_pick_$pick')));
       await tester.pumpAndSettle();
       expect(g.planted, contains(pick));
-      expect(g.pocket.balance, 2 - seedCostOf(pick));
+      expect(find.textContaining('🌱 1'), findsNothing, reason: '朝の3択に植物の値段は出ない');
+      expect(g.pocket.balance, 2, reason: '植えてもたねは減らない');
       await tester.tap(find.text(t('Close')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('go'));
       await tester.pumpAndSettle();
-      expect(g.pocket.balance, 2 - seedCostOf(pick), reason: '同じ日は二度目のたねは届かない');
+      expect(g.pocket.balance, 2, reason: '同じ日は二度目のたねは届かない');
       expect(find.byKey(const ValueKey('morning_seed_line')), findsNothing);
     }
     expect(changed, greaterThan(0));
