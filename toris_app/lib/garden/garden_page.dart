@@ -36,6 +36,7 @@ import 'listening.dart';
 import 'new_bird_notifier.dart';
 import '../alarm/alarm.dart' show Alarm;
 import 'plant_niche.dart';
+import 'plant_ledger.dart';
 import 'plant_season.dart';
 import 'planted_scene.dart';
 import 'milestone_card.dart';
@@ -644,14 +645,42 @@ class _GardenPageState extends State<GardenPage>
   /// 季節の試作(`PLANT_SEASONS`)のときだけ、ニッチ(層・資源)と季節の帯を足す(issue #71)。
   Widget? _plantSubtitle(Garden g, String p) {
     final birds = _birdPreview(g, p);
-    if (!kPlantSeasons) return birds;
+    final ledger = _ledger(g, p);
+    if (!kPlantSeasons) {
+      if (ledger == null) return birds;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [?birds, ledger],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ?birds,
         _nicheLine(g, p),
         ?_seasonStrip(p),
+        ?ledger,
       ],
+    );
+  }
+
+  /// 植わっている植物の台帳(issue #87)。実際の記録だけ。庭の絵には何も足さない。
+  Widget? _ledger(Garden g, String p) {
+    final l = plantLedger(g, p);
+    if (l == null) return null;
+    final head = ledgerHeadline(l);
+    const st = TextStyle(fontSize: 12, color: kSub);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(
+        key: ValueKey('plant_ledger_$p'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(ledgerDateLine(l), style: st),
+          if (head != null) Text(head, style: st),
+          for (final b in l.birds) Text(ledgerBirdLine(b), style: st),
+        ],
+      ),
     );
   }
 
