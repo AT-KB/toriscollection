@@ -15,7 +15,7 @@ import '../i18n.dart';
 import 'garden_state.dart';
 import 'regulars.dart' show bondTierName, markText;
 
-enum WalkKind { firstMet, bond, mark, bloom, fruit, planted }
+enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion }
 
 /// 年表の1行。[day] は必ず `yyyy-MM-dd`(日付の無いものはここに入らない)。
 class WalkEntry {
@@ -69,6 +69,11 @@ GardenWalk gardenWalk(Garden g) {
         undated = true;
       }
     }
+  }
+
+  // 寄り添い(実際に起きた日と2種だけ。名前は見るときの現在の名前)。
+  for (final c in g.book.scenes) {
+    if (_ymd.hasMatch(c.day)) out.add(WalkEntry(c.day, WalkKind.companion, c.a, c.b));
   }
 
   // 初花・初実り暦(その年はじめて見た日)。
@@ -136,6 +141,16 @@ String walkLine(WalkEntry e, Garden g) {
       return _ja ? '$who と「$tier」になりました(羽根を1枚)' : '$who — now "$tier" (one feather)';
     case WalkKind.mark:
       return '$bird: ${markText(e.detail ?? '')}';
+    case WalkKind.companion:
+      final other = e.detail ?? '';
+      String who(String id) {
+        final n = g.book.nameOf(id);
+        final sp = nameOf(g.data.birds[id], id);
+        return (n == null || n.isEmpty) ? sp : individualLabel(sp, n);
+      }
+      return _ja
+          ? '${who(e.id)} と ${who(other)} が、近くで小さく鳴き交わしました'
+          : '${who(e.id)} and ${who(other)} sang softly to each other nearby';
     case WalkKind.bloom:
       return _ja ? '$plant(花)をその年はじめて見ました' : 'First saw $plant (bloom) this year';
     case WalkKind.fruit:

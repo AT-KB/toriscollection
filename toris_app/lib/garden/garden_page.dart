@@ -1012,6 +1012,10 @@ class _GardenPageState extends State<GardenPage>
                     for (final b in g.visiting)
                       if ((_ritual!.branch[b] ?? 0) >= 1) b
                 },
+                // 寄り添い(issue #101): 実際に起きたときだけ、日付と2種を台帳に書く(1日1組1件)。
+                onCompanion: (a, b) {
+                  if (g.book.noteScene(a, b, dayKeyOf(DateTime.now()))) _save().ignore();
+                },
                 // リスとタカは `feeder_chain` が「いる」と言うときだけ(`Garden.sceneAnimals`)。
                 hasSquirrel: g.sceneAnimals.squirrel,
                 hasRaptor: g.sceneAnimals.hawk,
