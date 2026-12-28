@@ -16,7 +16,7 @@ import 'elapsed_marks.dart' show year1ShownByElapsed;
 import 'garden_state.dart';
 import 'regulars.dart' show bondTierName, keeperTitle, kKeeperTiers, markText;
 
-enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion, keeper }
+enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion, twin, keeper }
 
 /// 年表の1行。[day] は必ず `yyyy-MM-dd`(日付の無いものはここに入らない)。
 class WalkEntry {
@@ -77,6 +77,11 @@ GardenWalk gardenWalk(Garden g) {
   // 寄り添い(実際に起きた日と2種だけ。名前は見るときの現在の名前)。
   for (final c in g.book.scenes) {
     if (_ymd.hasMatch(c.day)) out.add(WalkEntry(c.day, WalkKind.companion, c.a, c.b));
+  }
+
+  // 並んで休んだ(相方。実際に起きた日と常連さんの種だけ。相方は数えない。#122)。
+  for (final t in g.book.twins) {
+    if (_ymd.hasMatch(t.day)) out.add(WalkEntry(t.day, WalkKind.twin, t.id));
   }
 
   // 庭守りの称号に届いた日(#114)。日付のある段だけ。'' (記録を始める前に届いていた段)・壊れた値は並べず、
@@ -162,6 +167,13 @@ String walkLine(WalkEntry e, Garden g) {
       return _ja
           ? '${who(e.id)} と ${who(other)} が、近くで交互に背のびして、応え合うそぶりを見せました'
           : '${who(e.id)} and ${who(other)} stretched up in turn nearby, as if answering each other';
+    case WalkKind.twin:
+      // 画面で起きたことだけ。名前も関係も付けない(「夫婦」「つがい」と言わない)。声は足さない。
+      final n = g.book.nameOf(e.id);
+      final who = (n == null || n.isEmpty) ? bird : individualLabel(bird, n);
+      return _ja
+          ? '$who のそばに、同じ種の鳥がもう1羽来て、並んで休んでいました'
+          : 'Another bird of the same species came by $who, and they rested side by side';
     case WalkKind.bloom:
       return _ja ? '$plant(花)をその年はじめて見ました' : 'First saw $plant (bloom) this year';
     case WalkKind.fruit:

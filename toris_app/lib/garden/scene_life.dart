@@ -375,3 +375,127 @@ LifePose? companionPose(bool first, double u) {
   final mine = first ? u < 1.4 : (u >= kCompanionAnswerAt && u < kCompanionAnswerAt + 1.4);
   return mine ? const LifePose(dy: -1) : null;
 }
+
+// ── 寄り添いの相方(issue #122。同じ種の「常連さん+名前のない相方」)──────────────
+//
+// なかよし段3以上の常連さんが落ち着いて休んでいる(休む・羽づくろいの姿勢)ときだけ、
+// **同じ種の鳥がもう1羽**、そのすぐそば(ほぼ触れる距離)に来て、並んで休む短い場面。
+// 相方は**絵の上の飾りだけ**: 来訪者ではなく、登録・命名・台帳・図鑑・節目・称号・たねのどこにも入らない
+// (`Garden.visiting` は種IDの一覧のまま。見える数と台帳は、相方を「数えない」ことで合わせる)。
+// 新しいちびドットは作らない(常連さんと同じ絵を、移動・向き・上下だけで使う)。
+// 「つがい」「夫婦」とは言わない。来訪・滞在・退去・登録の確率には触れない(見た目の時計だけ)。
+
+/// 相方の場面に出られる、なかよし段の下限。
+const int kTwinMinTier = 3;
+
+/// 場面を考える枠(秒)。**1枠に最大1回**(庭全体で。クールダウン = 枠の長さ)。
+const double kTwinSlot = 1200.0;
+
+/// 枠ごとに起きる確率(期待は約80分に1回)。
+const double kTwinChance = 0.25;
+
+/// 開いている間(1つの庭の絵が出ている間)に起きる回数の上限。
+const int kTwinMaxPerView = 2;
+
+/// 場面の長さ(秒)。
+const double kTwinLength = 40.0;
+
+/// 「並んで休んでいた」と記録する時刻(秒)。ほぼ触れる距離になって、頭を寄せはじめた時点。
+const double kTwinNoteAt = 11.0;
+
+/// 相方が来るとき、常連さんから最初に空いている距離(ドット)。ここから1ドットずつ詰める。
+const int kTwinGapDots = 3;
+
+/// 相方が出られる姿勢の種類。幹にとまる・空中・水辺の鳥は、横に並べないので出ない。
+bool twinArchetypeOk(LifeArchetype a) =>
+    a == LifeArchetype.perch || a == LifeArchetype.ground;
+
+/// 時刻 [t] に、その常連さんが**休む・羽づくろい**の落ち着いた姿勢か([lifePose] と同じ枠・同じ乱数)。
+bool twinCalmNow(String id, LifeParams p, double t) {
+  if (!twinArchetypeOk(p.archetype)) return false;
+  final seed = _seedOf(id);
+  final tt = max(0.0, t) + _h(seed, 2) * p.slot;
+  final act = _actOf(p, seed, (tt / p.slot).floor(), true);
+  return act == _Act.rest || act == _Act.preen;
+}
+
+/// 枠 [slot] で場面を考えるか(確かな乱数。同じ枠なら同じ答え)。
+bool twinSlotFires(int slot) => _h(slot, 8001) < kTwinChance;
+
+/// 枠のなかで場面が始まる秒。
+double twinStartIn(int slot) =>
+    20 + _h(slot, 8002) * (kTwinSlot - 20 - kTwinLength - 20);
+
+/// 候補(段3以上で空きのある常連さん。ID順)から1羽を選ぶ(空なら null)。
+String? twinPick(int slot, List<String> ids) {
+  if (ids.isEmpty) return null;
+  final s = ids.toList()..sort();
+  return s[(_h(slot, 8003) * s.length).floor().clamp(0, s.length - 1)];
+}
+
+/// 場面の [u] 秒目の姿勢。**dx は「相方のいる側」を正**とした向き(描くときに左右へ置き換える)。
+///
+/// 流れ(各段のあいだに静止の間): 0〜1.2 舞い降りる(上から)→ 1.2〜5 静止 → 5〜8 近づく(3→2→1→0ドット)
+/// → 8〜11 静止 → 11〜15 頭を相手側へ小さく傾ける(1ドット寄る)→ 15〜19 静止
+/// → 19〜27 ゆっくりした往復(相方・常連さんが交互に、頭を相手の首まわりへ。1.2秒ずつ)→ 27〜30 静止
+/// → 30〜34 常連さんが少し沈んで頭を預ける → 34〜38 ゆっくり離れる(0→3ドット)→ 38〜40 飛び立つ。
+/// 声は鳴らさない・ずっと跳ねない。
+({LifePose mine, LifePose twin, int gap, bool visible}) twinPose(double u) {
+  const hide = LifePose(dx: 9999);
+  if (u < 0 || u >= kTwinLength) {
+    return (mine: LifePose.zero, twin: hide, gap: kTwinGapDots, visible: false);
+  }
+  var mine = LifePose.zero;
+  var twin = LifePose.zero;
+  var gap = kTwinGapDots;
+  if (u < 1.2) {
+    twin = LifePose(
+      dy: -(4 - (u / 0.3).floor()).clamp(0, 4),
+    ); // 4,3,2,1 ドット上から降りる
+  } else if (u < 5) {
+    // 着地で1ドット沈んで、じっと
+    twin = u < 1.6 ? const LifePose(dy: 1) : LifePose.zero;
+  } else if (u < 8) {
+    gap = u < 6.0 ? 3 : (u < 7.0 ? 2 : 1);
+    if (u >= 7.5) gap = 0;
+  } else if (u < 11) {
+    gap = 0;
+  } else if (u < 15) {
+    gap = 0;
+    mine = const LifePose(dx: 1);
+    twin = const LifePose(dx: 1);
+  } else if (u < 19) {
+    gap = 0;
+    mine = const LifePose(dx: 1);
+    twin = const LifePose(dx: 1);
+  } else if (u < 27) {
+    gap = 0;
+    // 1.2秒ずつ交互に、相手の首まわりへ(1ドット下げて寄せる)。2.4秒に1往復。
+    final k = ((u - 19) / 1.2).floor();
+    final lean = const LifePose(dx: 1, dy: 1);
+    const base = LifePose(dx: 1);
+    if (k.isEven) {
+      twin = lean;
+      mine = base;
+    } else {
+      mine = lean;
+      twin = base;
+    }
+  } else if (u < 30) {
+    gap = 0;
+    mine = const LifePose(dx: 1);
+    twin = const LifePose(dx: 1);
+  } else if (u < 34) {
+    gap = 0;
+    mine = const LifePose(dx: 1, dy: 1); // 少し沈んで、頭を預ける
+    twin = const LifePose(dx: 1);
+  } else if (u < 38) {
+    gap = u < 35.2 ? 0 : (u < 36.0 ? 1 : (u < 37.0 ? 2 : 3));
+  } else {
+    gap = kTwinGapDots;
+    final k = ((u - 38) / 0.4).floor() + 1; // 1..5 ドット上へ
+    twin = LifePose(dy: -k.clamp(1, 5));
+    if (u >= 39.2) return (mine: mine, twin: hide, gap: gap, visible: false);
+  }
+  return (mine: mine, twin: twin, gap: gap, visible: true);
+}

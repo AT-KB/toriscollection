@@ -988,6 +988,13 @@ class _GardenPageState extends State<GardenPage>
                 onCompanion: (a, b) {
                   if (g.book.noteScene(a, b, dayKeyOf(DateTime.now()))) _save().ignore();
                 },
+                // 相方(issue #122): 並んで休んだことが実際に起きたときだけ、日付と常連さんの種を書く(1日1種1件)。
+                // 相方そのものは何も書かない(名前・個体・数)。
+                onTwin: (id) {
+                  if (g.book.noteTwin(id, dayKeyOf(DateTime.now()))) {
+                    _save().ignore();
+                  }
+                },
                 // リスとタカは `feeder_chain` が「いる」と言うときだけ(`Garden.sceneAnimals`)。
                 hasSquirrel: g.sceneAnimals.squirrel,
                 hasRaptor: g.sceneAnimals.hawk,
