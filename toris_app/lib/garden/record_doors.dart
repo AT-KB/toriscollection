@@ -7,9 +7,12 @@ import 'package:flutter/material.dart';
 import '../ui/theme.dart';
 import 'connection_garden.dart' show connectionGarden, connEntryTitle;
 import 'connection_garden_page.dart';
+import '../i18n.dart' show letterShelfEntryTitle;
 import 'garden_state.dart';
 import 'garden_walk.dart' show gardenWalk, walkEntryTitle;
 import 'garden_walk_page.dart';
+import 'letter_shelf.dart';
+import 'letter_shelf_page.dart';
 
 /// 庭の歩み: 並べる行があるときだけ。
 bool hasWalkRecord(Garden g) => gardenWalk(g).entries.isNotEmpty;
@@ -21,17 +24,31 @@ bool hasConnectionRecord(Garden g) => !connectionGarden(g).isEmpty;
 /// 件数・達成率・赤い印・未読・通知は付けない。
 class GardenRecordLinks extends StatelessWidget {
   final Garden g;
-  const GardenRecordLinks({super.key, required this.g});
+
+  /// 試験で「今日」を差し替えるための窓。
+  final DateTime? now;
+  const GardenRecordLinks({super.key, required this.g, this.now});
 
   @override
   Widget build(BuildContext context) {
     final walk = hasWalkRecord(g);
     final conn = hasConnectionRecord(g);
-    if (!walk && !conn) return const SizedBox.shrink();
+    final letters = hasPastLetters(g, now);
+    if (!walk && !conn && !letters) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 4),
       child: Wrap(
         children: [
+          if (letters)
+            TextButton(
+              key: const ValueKey('past_letters_link'),
+              style: TextButton.styleFrom(foregroundColor: kSub),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                    builder: (_) => LetterShelfPage(g: g, now: now)),
+              ),
+              child: Text(letterShelfEntryTitle()),
+            ),
           if (walk)
             TextButton(
               key: const ValueKey('garden_walk_link'),

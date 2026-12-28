@@ -19,6 +19,7 @@ import 'package:toris_core/toris_core.dart' as core;
 import '../credits.dart' show photoIds, recordingIds;
 import '../i18n.dart';
 import 'attachment.dart';
+import 'letter_shelf.dart';
 import 'chibi.dart';
 import 'garden_scene.dart' show kSceneOfBiome, landBound;
 import 'long_record.dart';
@@ -140,6 +141,9 @@ class Garden {
   /// 庭の記録(来た日・そばに来てくれた日・見つけたつながり)。週の手紙と図鑑の「つながり」の元。
   /// **起きたときに書くだけ**で、増える一方(減らさない)。端末ローカル。
   GardenLog log = GardenLog();
+
+  /// しまってある週の手紙(#128)。届いた文面のまま・書き換えない・消さない。
+  LetterShelf letters = LetterShelf();
 
   /// 長期の記録(issue #75): 初鳴き・初花暦・回数クラブ・多様性の満開・タイムカプセル。
   /// **起きたときに書くだけ・減らさない**。来訪の確率・たねには触れない。端末ローカル。
@@ -1013,6 +1017,7 @@ class Garden {
   static const _favoriteKey = 'toris_favorite';
   static const _seedsKey = 'toris_seeds';
   static const _logKey = 'toris_garden_log';
+  static const _lettersKey = 'toris_week_letters';
   static const _longKey = 'toris_long_record';
   static const _bookKey = 'toris_regulars';
   static const _quizDayKey = 'toris_quiz_day';
@@ -1077,6 +1082,7 @@ class Garden {
       await p.setString(_favoriteKey, fav);
     }
     await p.setString(_logKey, log.toJsonString());
+    await p.setString(_lettersKey, letters.toJsonString());
     await p.setString(_longKey, longRec.toJsonString());
     await p.setString(_bookKey, book.toJsonString());
     final on = noticeOptIn;
@@ -1109,6 +1115,7 @@ class Garden {
     pocket = saved ?? SeedPocket();
     _pocketIsNew = saved == null;
     log = GardenLog.fromJsonString(p.getString(_logKey));
+    letters = LetterShelf.fromJsonString(p.getString(_lettersKey));
     longRec = LongRecord.fromJsonString(p.getString(_longKey));
     // 常連さんの台帳。無ければ(前の版から来た人)、applyState の最後で記録から起こす。
     book = RegularBook.fromJsonString(p.getString(_bookKey)) ?? RegularBook();

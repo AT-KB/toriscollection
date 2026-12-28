@@ -30,6 +30,8 @@ class WeekLetterDoor extends StatelessWidget {
   Widget build(BuildContext context) {
     final letter = weekLetter(g, now ?? DateTime.now());
     if (letter == null) return const SizedBox.shrink();
+    // 届いた手紙を、届いた文面のまま棚にしまう(#128)。同じ週は1通だけ・書き換えない。
+    if (_shelve(g, letter)) Future.microtask(() => g.save().ignore());
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Card(
@@ -52,11 +54,24 @@ class WeekLetterDoor extends StatelessWidget {
   }
 }
 
-Future<void> showWeekLetter(BuildContext context, Garden g, WeekLetter l) {
-  // 本文のあと(おわりの一文の前)に、生態レポート(今週のつながり・次の一手)を添える。
+/// 手紙の文面(本文のあと・おわりの一文の前に、生態レポートを添える)。
+List<String> _composeLines(Garden g, WeekLetter l) {
   final base = letterParagraphs(g, l);
   final eco = ecoParagraphs(g, l);
-  final lines = [...base.take(base.length - 1), ...eco, base.last];
+  return [...base.take(base.length - 1), ...eco, base.last];
+}
+
+/// 棚にしまう。既にあれば何もしない(書き換えない)。新しくしまったら true。
+bool _shelve(Garden g, WeekLetter l) {
+  final key = dayKeyOf(l.start);
+  if (g.letters.has(key)) return false;
+  return g.letters.keep(key, _composeLines(g, l));
+}
+
+Future<void> showWeekLetter(BuildContext context, Garden g, WeekLetter l) {
+  // しまってあれば、その文面を出す(開き直しても変わらない)。無ければ作ってしまう。
+  _shelve(g, l);
+  final lines = g.letters.of(dayKeyOf(l.start))?.lines ?? _composeLines(g, l);
   // ポストカードへの導線。今週来た鳥で、いま庭にいる鳥があればそれを(任意)。
   final cardBirds = postcardBirds(g);
   final cardBird = [

@@ -13,6 +13,8 @@ import 'garden_state.dart';
 import 'connection_garden_page.dart';
 import 'garden_walk_page.dart';
 import 'record_doors.dart' show hasWalkRecord, hasConnectionRecord;
+import 'letter_shelf.dart' show hasPastLetters;
+import 'letter_shelf_page.dart' show LetterShelfDoor;
 import 'long_record.dart';
 
 /// 図鑑に置く入口(1行)。
@@ -82,6 +84,7 @@ class _LongRecordPageState extends State<LongRecordPage> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
       children: [
         // 入口は、中身があるときだけ(#124)。記録の無い庭に、空の画面へ着く入口を並べない。
+        if (hasPastLetters(g, _now)) LetterShelfDoor(g: g, now: widget.now),
         if (hasWalkRecord(g)) GardenWalkDoor(g: g),
         if (hasConnectionRecord(g)) ConnectionGardenDoor(g: g),
         _note(calNote()),
