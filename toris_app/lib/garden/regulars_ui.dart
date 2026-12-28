@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import '../i18n.dart';
 import '../ui/theme.dart';
 import 'garden_state.dart';
+import 'elapsed_card.dart';
+import 'elapsed_marks.dart';
 import 'milestone_card.dart';
 import 'regulars.dart';
 
@@ -112,6 +114,14 @@ class RegularCard extends StatelessWidget {
             style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: kInk, alignment: Alignment.centerLeft),
             onPressed: () => showMilestoneCardSheet(context, g, id),
             child: Text(milestoneCardEntryLabel()),
+          ),
+        // はじめて会ってから10/50/100/365日。**過ぎた節目があるときだけ**入口が出る(日付なし・未到達は何も出さない。#118)。
+        if (elapsedMarksOf(r.firstDay, DateTime.now()).isNotEmpty)
+          TextButton(
+            key: ValueKey('elapsed_card_$id'),
+            style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: kInk, alignment: Alignment.centerLeft),
+            onPressed: () => showElapsedCardSheet(context, g, id),
+            child: Text(elapsedCardEntryLabel()),
           ),
         TextButton.icon(
           key: ValueKey('regular_rename_$id'),
