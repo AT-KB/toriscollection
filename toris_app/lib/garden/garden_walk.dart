@@ -12,6 +12,7 @@
 library;
 
 import '../i18n.dart';
+import 'elapsed_marks.dart' show year1ShownByElapsed;
 import 'garden_state.dart';
 import 'regulars.dart' show bondTierName, keeperTitle, kKeeperTiers, markText;
 
@@ -62,7 +63,9 @@ GardenWalk gardenWalk(Garden g) {
         undated = true;
       }
     }
+    final hideYear1 = year1ShownByElapsed(e.value.firstDay, DateTime.now());
     for (final m in e.value.marks.entries) {
+      if (hideYear1 && m.key == 'year1') continue; // 1年は365日の計算日に寄せる(保存値は残す。#120)
       if (_ymd.hasMatch(m.value)) {
         out.add(WalkEntry(m.value, WalkKind.mark, e.key, m.key));
       } else {

@@ -83,8 +83,12 @@ class RegularCard extends StatelessWidget {
     final tier = r.tier;
     final name = r.name;
     const sub = TextStyle(fontSize: 12, height: 1.5, color: kSub);
-    final marks = <MapEntry<String, String>>[...r.marks.entries]
-      ..sort((a, b) => a.key.compareTo(b.key));
+    // 「1年」は、はじめて会った日から数えた365日(下のカード)を正とする。既存 year1 の保存値は消さず、表示だけ畳む(#120)。
+    final hideYear1 = year1ShownByElapsed(r.firstDay, DateTime.now());
+    final marks = <MapEntry<String, String>>[
+      for (final e in r.marks.entries)
+        if (!(hideYear1 && e.key == 'year1')) e
+    ]..sort((a, b) => a.key.compareTo(b.key));
     return Container(
       key: ValueKey('regular_card_$id'),
       margin: const EdgeInsets.only(top: 10),

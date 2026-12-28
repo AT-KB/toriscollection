@@ -54,6 +54,13 @@ List<ElapsedMark> elapsedMarksOf(String? firstDay, DateTime today) {
   ];
 }
 
+/// 「1年」の節目を、経過365日の計算日で**もう見せられる**か(issue #120)。
+/// はじめて会った日があり、365日を過ぎているときだけ true。このとき、既存の `year1`(気づいた日の保存)は
+/// **表示だけ**畳む(同じ節目を二重に並べない)。保存値は消さない・書き換えない。
+/// はじめて会った日が無い・壊れている個体は false(`year1` の記録が残っていれば従来どおり見せる)。
+bool year1ShownByElapsed(String? firstDay, DateTime today) =>
+    elapsedMarksOf(firstDay, today).any((m) => m.days == 365);
+
 bool get _ja => L10n.lang.value == Lang.ja;
 
 /// 「はじめて会ってから100日」。365日だけ「(1年)」を添える。

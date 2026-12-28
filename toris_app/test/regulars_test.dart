@@ -83,7 +83,8 @@ void main() {
       expect(b.of('a')!.marks, {'days10': '2026-12-10'});
       b.noteFirst('a', '2026-12-01');
       b.checkMarks('a', 11, '2027-12-01');
-      expect(b.of('a')!.marks['year1'], '2027-12-01');
+      expect(b.of('a')!.marks.containsKey('year1'), isFalse, reason: '1年は新しく保存しない(#120)。365日はカードで計算して見せる');
+      expect(b.takeEvents().where((e) => e.mark == 'year1'), isEmpty);
     });
 
     test('庭守りポイントは、全部のなかよし+開いた日数。称号は 50/150/400/1000/2500/4000', () {
