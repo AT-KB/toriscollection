@@ -121,19 +121,18 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     autumn: Color(0xFFE0B84A),
     sure: false,
   ),
+  // issue #116: 実は8月から目立ち(我孫子市鳥の博物館)、紅葉は出典が割れる(NC State「ほぼ無し」/UConn「黄」)ので言わず緑のまま。
   'kobushi': PlantPhenology(
-    'dbffggggrrcd',
+    'dbffgggrrrgd',
     bloom: Color(0xFFF1EBDD),
     fruit: Color(0xFFC8553D),
-    autumn: Color(0xFFD9B84A),
     bloomBeforeLeaves: true,
-    sure: false,
   ),
+  // issue #116: 枯れ葉は枝に付いたまま冬を越す(積水ハウス・NC State)ので、12〜3月は「休み」でなく茶色の葉のまま。
   'kunugi': PlantPhenology(
-    'dddbgggggrcd',
+    'cccbgggggrcc',
     fruit: Color(0xFF8A6A4A),
     autumn: Color(0xFFB88A4A),
-    sure: false,
   ),
   'kuwa': PlantPhenology(
     'ddbbrrggggcd',
@@ -175,11 +174,11 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     autumn: Color(0xFFB8473E),
   ),
   'magnolia': PlantPhenology('ggggffggrrrg', bloom: _white, fruit: _red),
+  // issue #116: 花は7〜9月(NC State。野田市は6〜10月)の共通の範囲、実は晩夏〜11月(NC State)。
   'pokeweed': PlantPhenology(
-    'dddbgffrrrdd',
+    'dddbggffrrrd',
     bloom: Color(0xFFE8EAD8),
     fruit: Color(0xFF6E3A66),
-    sure: false,
   ),
   'red_cedar': PlantPhenology('rrggggggrrrr', fruit: Color(0xFF5E7FA8)),
   'red_maple': PlantPhenology(
@@ -201,7 +200,6 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     bloom: _white,
     fruit: Color(0xFF8E3A5A),
     autumn: Color(0xFFD9783C),
-    sure: false,
   ),
   'sourwood': PlantPhenology('dddbgffgrccd', bloom: _white, autumn: _red),
   'sunflower': PlantPhenology(
@@ -209,12 +207,7 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     bloom: Color(0xFFE9C23A),
     fruit: Color(0xFF6A4A30),
   ),
-  'sweetbay': PlantPhenology(
-    'ggggffggrrgg',
-    bloom: _white,
-    fruit: _red,
-    sure: false,
-  ),
+  'sweetbay': PlantPhenology('ggggffggrrgg', bloom: _white, fruit: _red),
   'tulip_tree': PlantPhenology(
     'dddbfggggrcd',
     bloom: Color(0xFFE3C060),
