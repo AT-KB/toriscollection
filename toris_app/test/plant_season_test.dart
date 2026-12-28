@@ -190,8 +190,9 @@ void main() {
   test('S7 (#106) sure:false の種は季節で変わらない(緑のまま・帯も出さない)。sure:true は変わる', () {
     final unsure = {for (final e in kPlantPhenology.entries) if (!e.value.sure) e.key};
     final sure = kPlantPhenology.keys.toSet().difference(unsure);
-    expect(unsure, {'enoki', 'kobushi', 'kunugi', 'kuwa', 'murasaki_shikibu', 'pokeweed', 'service_berry', 'sweetbay'});
-    expect(sure.length, 22);
+    // issue #116: 8種を裏取りし直し、5種を確定(コブシ・クヌギ・ヨウシュヤマゴボウ・サービスベリー・ヒメタイサンボク)。
+    expect(unsure, {'enoki', 'kuwa', 'murasaki_shikibu'});
+    expect(sure.length, 27);
     final g = Garden(realData());
     g.planted.addAll(unsure);
     for (var m = 1; m <= 12; m++) {
@@ -204,6 +205,28 @@ void main() {
     // 裏取り済みは月で変わる。
     for (final id in sure) {
       expect({for (var m = 1; m <= 12; m++) seasonStateOf(id, m)}.length, greaterThan(1), reason: id);
+    }
+  });
+
+  test('S8 (#116) 再裏取りで確定した5種の月は、出典に合わせた表のとおり(出典と矛盾する月を入れると落ちる)', () {
+    // 設計: docs/team/proposals/2026-12-28_季節状態sureFalse8種の再裏取り_設計.md §3(出典表)
+    const pinned = {
+      'kobushi': 'dbffgggrrrgd', // 花3〜4月(野田市)・実は8月から目立ち9月中旬に裂開(我孫子市鳥の博物館)。紅葉は出典が割れるので言わない
+      'kunugi': 'cccbgggggrcc', // どんぐり10月(神奈川県)・枯れ葉は冬も枝に残る(積水ハウス・NC State)
+      'pokeweed': 'dddbggffrrrd', // 花7〜9月(NC State。野田市6〜10月)・実は晩夏〜11月(NC State)
+      'service_berry': 'dbffgrgggccd', // 花3〜4月(Clemson・Purdue)・実6月(Purdue・UConn)
+      'sweetbay': 'ggggffggrrgg', // 花5〜6月(Purdue・Penn State)・実は秋(Purdue 7〜10月・NC State)
+    };
+    for (final e in pinned.entries) {
+      final p = kPlantPhenology[e.key]!;
+      expect(p.months, e.value, reason: e.key);
+      expect(p.sure, isTrue, reason: e.key);
+    }
+    // コブシは紅葉を言わない(出典が割れている)。
+    expect(kPlantPhenology['kobushi']!.months.contains('c'), isFalse);
+    // クヌギ: 冬の月は「葉が落ちた休み」でなく茶色の葉のまま。
+    for (final m in [12, 1, 2, 3]) {
+      expect(seasonStateOf('kunugi', m), SeasonState.colour, reason: '$m月');
     }
   });
 
