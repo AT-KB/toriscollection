@@ -721,6 +721,11 @@ String favoriteArrivalText(String name, int days) {
   return '♥ Your favorite, $name, came by.${days >= 2 ? ' (day $days of meeting)' : ''}';
 }
 
+/// 植えてから初めて来てくれた日の一文(#132)。順序と実績だけ。「呼んだ」「来やすくなった」とは言わない。
+String plantedFirstText(String plant, String bird) => L10n.lang.value == Lang.ja
+    ? '$plantを植えてから、初めて$birdが来てくれました。'
+    : '$bird visited for the first time since you planted the $plant.';
+
 /// 図鑑の「つながり」の合計。**数だけ**(全体の何%かは言わない)。
 String linkTotalLine(int n) => L10n.lang.value == Lang.ja
     ? '🔗 見つけたつながり: $n(まだ知らないつながりも、きっとあります)'

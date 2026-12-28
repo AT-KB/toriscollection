@@ -39,6 +39,7 @@ import '../alarm/alarm.dart' show Alarm;
 import 'plant_niche.dart';
 import 'plant_ledger.dart';
 import 'plant_season.dart';
+import 'planted_first.dart';
 import 'planted_scene.dart';
 import 'milestone_card.dart';
 import 'popups.dart';
@@ -283,7 +284,14 @@ class _GardenPageState extends State<GardenPage>
         g.openDays > openDaysBefore &&
         hoursAway >= 6 &&
         g.visiting.isNotEmpty;
+    // 植えてから初めて来てくれた日の一文(#132)。板に出る6羽の中から、条件を満たす1つだけ。
+    final pf = plantedFirstVisit(
+        g,
+        g.lastArrivals.take(6).where(g.lastFirstTimers.contains),
+        dayKeyOf(DateTime.now()));
     final report = AwayReport(
+      plantedFirstBird: pf?.birdId,
+      plantedFirstLine: pf == null ? null : plantedFirstSentence(g, pf),
       hoursAway: hoursAway,
       heard: g.lastHeard.length,
       arrivals: arrivals,
