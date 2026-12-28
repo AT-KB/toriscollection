@@ -11,7 +11,9 @@ import '../ui/theme.dart';
 import 'attachment.dart' show dayKeyOf;
 import 'garden_state.dart';
 import 'connection_garden_page.dart';
+import 'garden_walk.dart' show gardenWalk;
 import 'garden_walk_page.dart';
+import 'connection_garden.dart' show connectionGarden;
 import 'long_record.dart';
 
 /// 図鑑に置く入口(1行)。
@@ -80,8 +82,9 @@ class _LongRecordPageState extends State<LongRecordPage> {
       key: const ValueKey('long_record_list'),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
       children: [
-        GardenWalkDoor(g: g),
-        ConnectionGardenDoor(g: g),
+        // 入口は、中身があるときだけ(#124)。記録の無い庭に、空の画面へ着く入口を並べない。
+        if (gardenWalk(g).entries.isNotEmpty) GardenWalkDoor(g: g),
+        if (!connectionGarden(g).isEmpty) ConnectionGardenDoor(g: g),
         _note(calNote()),
         _head(calSongHead()),
         ..._calendar(),

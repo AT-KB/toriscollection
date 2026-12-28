@@ -131,8 +131,8 @@ bool get _ja => L10n.lang.value == Lang.ja;
 
 String walkEntryTitle() => _ja ? '🧭 庭の歩み' : '🧭 Your garden’s walk';
 String walkEntrySub() => _ja
-    ? '会えた日・羽根・初花・植えた日を、日付順に。見たいときだけ。'
-    : 'First meetings, feathers, first blooms and planting days, in date order. Only when you want to look.';
+    ? '会えた日・羽根・初花・植えた日・寄り添い・庭守りの称号を、日付順に。見たいときだけ。'
+    : 'First meetings, feathers, first blooms, planting days, companions and keeper titles, in date order. Only when you want to look.';
 String walkTitle() => _ja ? '庭の歩み' : 'Garden walk';
 String walkNote() => _ja
     ? 'ここにあるのは、記録に日付が残っていることだけです。いつ何があったかを並べているだけで、何が何のおかげかは言いません。'

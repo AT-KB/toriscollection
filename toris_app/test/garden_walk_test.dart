@@ -114,17 +114,20 @@ void main() {
     }
   });
 
-  testWidgets('こよみに入口が1つ。開くと日付順に並び、空なら静かな一文だけ', (t) async {
+  testWidgets('こよみの入口は中身があるときだけ(#124)。開くと日付順に並び、空のページは静かな一文だけ', (t) async {
     final g = fresh();
     await t.pumpWidget(MaterialApp(home: LongRecordPage(g: g)));
-    expect(find.byKey(const ValueKey('walk_door')), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('walk_door')));
-    await t.pumpAndSettle();
-    expect(find.byType(GardenWalkPage), findsOneWidget);
+    expect(find.byKey(const ValueKey('walk_door')), findsNothing); // 記録の無い庭に、空へ着く入口は出さない
+    await t.pumpWidget(MaterialApp(home: GardenWalkPage(g: g)));
     expect(find.byKey(const ValueKey('walk_empty')), findsOneWidget);
     expect(find.byKey(const ValueKey('walk_undated')), findsNothing);
 
     g.birdDays[a] = 1;
+    g.firstMetDay[a] = '2026-12-01';
+    await t.pumpWidget(MaterialApp(home: LongRecordPage(g: g)));
+    expect(find.byKey(const ValueKey('walk_door')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('walk_door')));
+    await t.pumpAndSettle();
     g.firstMetDay[a] = '2026-12-01';
     await t.pumpWidget(MaterialApp(home: GardenWalkPage(g: g)));
     expect(find.byKey(const ValueKey('walk_year_2026')), findsOneWidget);

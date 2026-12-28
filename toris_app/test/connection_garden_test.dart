@@ -107,8 +107,10 @@ void main() {
     }
   });
 
-  testWidgets('庭のこよみに入口があり、開くと会った鳥だけが出る。タップで切り替わる', (tester) async {
+  testWidgets('庭のこよみに入口があり、開くと会った鳥だけが出る。タップで切り替わる。線が無い庭には入口を出さない(#124)', (tester) async {
     final g = mk();
+    await tester.pumpWidget(MaterialApp(home: LongRecordPage(g: g)));
+    expect(find.byKey(const ValueKey('conn_door')), findsNothing);
     g.birdDays[bird] = 3;
     await tester.pumpWidget(MaterialApp(home: LongRecordPage(g: g)));
     expect(find.byKey(const ValueKey('conn_door')), findsOneWidget);
