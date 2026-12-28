@@ -190,6 +190,10 @@ class TreeScene extends StatefulWidget {
   /// 寄り添い(issue #101)が**実際に起きた**とき(2羽が応えた時点)。種ID(a < b)。庭が日付つきで記録する。
   final void Function(String a, String b)? onCompanion;
 
+  /// 相方(issue #122)が常連さんのそばで**並んで休んだ**とき(頭を寄せはじめた時点)。常連さんの種ID。
+  /// 庭が日付つきで記録する。相方は来訪者ではない(登録・命名・台帳には何も渡さない)。
+  final void Function(String id)? onTwin;
+
   /// 植えた物ごとの成長の段階(案A「窓辺ドット庭園」だけが読む。無い植物は育った扱い。`plant_forms.dart`)。
   final Map<String, PlantStage> plantStages;
 
@@ -213,6 +217,7 @@ class TreeScene extends StatefulWidget {
     this.life = true,
     this.singing = const {},
     this.onCompanion,
+    this.onTwin,
     this.plantStages = const {},
     this.plantSeasons = const {},
     this.decor = const {},
@@ -279,6 +284,19 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
   /// この枠はもう考えた(1枠1回)。
   int _companionSlotDone = -1;
+
+  /// 相方が並べる常連さん(段3以上・止まっている・横に空きがある)と、相方が来る側(-1 左・1 右)。描くたびに更新。
+  Map<String, int> _twinSpots = const {};
+
+  /// いま起きている相方の場面(始まった時刻・常連さん・側・記録したか)。
+  ({double start, String id, int side, bool noted})? _twin;
+
+  /// 相方を描くための、いまの形(変わったときだけ描き直す)。
+  ({String id, int side, LifePose twin, int gap})? _twinView;
+
+  /// 相方の枠はもう考えた(1枠1回)・開いている間に起きた回数。
+  int _twinSlotDone = -1;
+  int _twinCount = 0;
 
   /// 試験用: そぶりで描き直した回数。
   static int debugLifeRedraws = 0;
@@ -395,6 +413,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       _lifeTimer!.cancel();
       _lifeTimer = null;
       _flushAt.clear();
+      _twin = null; // 止まったら相方も静かに消える(途中の形で凍らせない)
+      _twinView = null;
       if (_poses.isNotEmpty) {
         _poses = const {}; // 止まったら元の位置(途中の形で凍らせない)
         if (mounted) _life.bump();
@@ -424,7 +444,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           lifePose(b.id, params, t, singing: widget.singing.contains(b.id));
     }
     _companionTick(t, next);
-    if (mapEquals(next, _poses)) return;
+    final twinBefore = _twinView;
+    _twinTick(t, next);
+    if (mapEquals(next, _poses) && twinBefore == _twinView) return;
     _poses = next;
     debugLifeRedraws++;
     _life.bump();
@@ -436,6 +458,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     final c = _companion;
     bool ok((String, String) p) =>
         _nearPairs.contains(p) &&
+        _twin?.id != p.$1 &&
+        _twin?.id != p.$2 &&
         !_flushAt.containsKey(p.$1) &&
         !_flushAt.containsKey(p.$2) &&
         widget.singing.isEmpty;
@@ -462,6 +486,66 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     final pick = companionPick(slot, _nearPairs.where(ok).toList());
     if (pick == null) return;
     _companion = (start: t, pair: pick.$1, first: pick.$2, noted: false);
+  }
+
+  /// 相方(`scene_life.dart` の「寄り添いの相方」)。既存のそぶりの時計に乗せるだけで、新しい時計は無い。
+  /// 条件は**場面の層だけ**(来訪・滞在・退去・登録の確率・置き場所の判定には触れない)。
+  /// 声が鳴っている間・飛び立っている鳥がいる間・寄り添いC の最中は起きない。**音は鳴らさない**。
+  void _twinTick(double t, Map<String, LifePose> next) {
+    final w = _twin;
+    final c = _companion;
+    bool ok(String id) =>
+        _twinSpots.containsKey(id) &&
+        !_flushAt.containsKey(id) &&
+        widget.singing.isEmpty &&
+        (c == null || (c.pair.$1 != id && c.pair.$2 != id));
+    if (w != null) {
+      final u = t - w.start;
+      if (u >= kTwinLength || !ok(w.id) || !_twinSpots.containsKey(w.id)) {
+        _twin = null; // 終わった・離れた・驚いた: 静かに消える
+        _twinView = null;
+        return;
+      }
+      if (!w.noted && u >= kTwinNoteAt) {
+        _twin = (start: w.start, id: w.id, side: w.side, noted: true);
+        widget.onTwin?.call(w.id);
+      }
+      final f = twinPose(u);
+      if (!f.visible) {
+        _twinView = null;
+      } else {
+        next[w.id] = LifePose(dx: w.side * f.mine.dx, dy: f.mine.dy);
+        _twinView = (
+          id: w.id,
+          side: w.side,
+          twin: LifePose(dx: -w.side * f.twin.dx, dy: f.twin.dy),
+          gap: f.gap,
+        );
+      }
+      return;
+    }
+    final slot = (t / kTwinSlot).floor();
+    if (slot == _twinSlotDone) return;
+    if (t - slot * kTwinSlot < twinStartIn(slot)) return;
+    _twinSlotDone = slot; // 1枠1回(起きなくても、この枠はもう考えない)
+    if (!twinSlotFires(slot) || _twinCount >= kTwinMaxPerView || c != null) {
+      return;
+    }
+    final cands = [
+      for (final b in widget.birds)
+        if (b.bondTier >= kTwinMinTier &&
+            ok(b.id) &&
+            twinCalmNow(
+              b.id,
+              lifeParamsFor(b.id, b.data, bondTier: b.bondTier),
+              t,
+            ))
+          b.id,
+    ];
+    final id = twinPick(slot, cands);
+    if (id == null) return;
+    _twinCount++;
+    _twin = (start: t, id: id, side: _twinSpots[id]!, noted: false);
   }
 
   /// 飛び立って見えない間の目印(この値のとき鳥は描かない)。
@@ -920,6 +1004,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
             ]
           ));
         }
+        final boxes = <String, BirdBox>{};
+        final restingBox = <String, bool>{};
         for (final b in widget.birds) {
           // 絵の上でいま居る場所(跳んでいる間は降りる先)。記録上の段の場所とは限らない(追いつく途中)。
           final at = hops.at[b.id];
@@ -939,6 +1025,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           final size = b.dots ?? kChibiFallback;
           final dotPx = perchDotPhysical(perch.dot, scale);
           final bx = boxAt(foot.dx.round(), foot.dy.round(), size, dotPx);
+          boxes[b.id] = bx;
+          restingBox[b.id] = !moving;
           final ws = <Widget>[];
           // 影: 平らな面の上にとまっているときだけ(枝の上・跳んでいる間は描かない)。
           final rest = perches[at];
@@ -979,8 +1067,31 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
           // 空気の色は、絵の上でいま居る場所の段で(追いつく途中も、見えている場所どおり)。
           ws.add(_bird(b, bx, dpr, scene, perch.tier,
               pose: pose, flipBase: aligned[b.id] ?? (_flip[b.id] ?? false)));
+          // 相方(見た目だけ。来訪者ではない)。常連さんのすぐ横。
+          final tv = _twinView;
+          if (tv != null && tv.id == b.id && !moving) {
+            ws.add(
+              _twinBird(
+                b,
+                bx,
+                dpr,
+                scene,
+                perch.tier,
+                tv,
+                flipBase: aligned[b.id] ?? (_flip[b.id] ?? false),
+              ),
+            );
+          }
           layers.add((d: perch.d, ws: ws));
         }
+        // 相方が並べる常連さん: 段3以上・止まっている・横に空きがある(他の鳥と重ならない・絵の外に出ない)。
+        final spots = <String, int>{};
+        for (final b in widget.birds) {
+          if (b.bondTier < kTwinMinTier || !(restingBox[b.id] ?? false)) continue;
+          final side = _twinSide(b.id, boxes, w * dpr);
+          if (side != null) spots[b.id] = side;
+        }
+        _twinSpots = spots;
         // 遠い鳥から描く(手前の鳥が上に来る)。
         layers.sort((x, y) => y.d.compareTo(x.d));
         return Stack(
@@ -991,6 +1102,80 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     );
   }
 
+  /// 相方が来る側(-1 左・1 右)。常連さんの横(触れる位置から [kTwinGapDots] ドット先まで)が、
+  /// 他の鳥と重ならず絵の幅に収まるほう。両方空いていれば右。無ければ null(場面は起きない)。
+  int? _twinSide(String id, Map<String, BirdBox> boxes, double width) {
+    final me = boxes[id];
+    if (me == null) return null;
+    bool free(int side) {
+      final reach = me.width + kTwinGapDots * me.dot;
+      final l = side > 0 ? me.right : me.left - reach;
+      final r = side > 0 ? me.right + reach : me.left;
+      if (l < 0 || r > width) return false;
+      for (final e in boxes.entries) {
+        if (e.key == id) continue;
+        final o = e.value;
+        if (o.left < r && o.right > l && o.top < me.bottom && o.bottom > me.top) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    if (free(1)) return 1;
+    if (free(-1)) return -1;
+    return null;
+  }
+
+  /// 相方1羽。常連さんと**同じちびドット**を、位置・上下だけ変えて置く(新しい絵は作らない。名前も付かない)。
+  /// 鳥の列には入らないので、タップ・台帳・図鑑には何も届かない。
+  Widget _twinBird(
+    PerchedBird b,
+    BirdBox bx,
+    double dpr,
+    GardenSceneData scene,
+    String tier,
+    ({String id, int side, LifePose twin, int gap}) v, {
+    bool flipBase = false,
+  }) {
+    final dot = bx.dot / dpr;
+    final air = airTintStrength(tier);
+    final tint = air > 0 ? scene.air.withValues(alpha: air) : null;
+    final size = b.dots ?? kChibiFallback;
+    final art = _birdArt(b, size, dot, tint, const ValueKey('twin_img'));
+    final off = v.side * (bx.width + v.gap * bx.dot) + v.twin.dx * bx.dot;
+    return Positioned(
+      key: const ValueKey('twin_bird'),
+      left: (bx.left + off) / dpr,
+      top: (bx.top + v.twin.dy * bx.dot) / dpr,
+      child: IgnorePointer(
+        child: Transform.flip(flipX: flipBase, child: art),
+      ),
+    );
+  }
+
+  /// 鳥の絵(ちびドット。無い種は、その鳥の色をした小鳥のかたち)。
+  Widget _birdArt(
+    PerchedBird b,
+    ChibiSize size,
+    double dot,
+    Color? tint,
+    Key key,
+  ) => b.chibi != null
+      ? ChibiImage(b.chibi!, key: key, size: size, dot: dot, tint: tint)
+      : SizedBox(
+          key: key,
+          width: size.w * dot,
+          height: size.h * dot,
+          child: ColorFiltered(
+            colorFilter: ColorFilter.mode(
+              tint ?? Colors.transparent,
+              BlendMode.srcATop,
+            ),
+            child: Center(child: BirdMark.forBird(b.data, size: size.h * dot)),
+          ),
+        );
+
   /// 鳥1羽。[tier] は絵の上でいま居る場所の段(空気の色に使う)。
   Widget _bird(PerchedBird b, BirdBox bx, double dpr, GardenSceneData scene, String tier,
       {LifePose pose = LifePose.zero, bool flipBase = false}) {
@@ -999,23 +1184,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     // 奥行きは空気の色で(半透明にしない。B10)。
     final air = airTintStrength(tier);
     final tint = air > 0 ? scene.air.withValues(alpha: air) : null;
-    final art = b.chibi != null
-        ? ChibiImage(b.chibi!,
-            key: ValueKey('perch_img_${b.id}'),
-            size: size,
-            dot: dot,
-            tint: tint)
-        // 絵が無い種は、その鳥の色をした小鳥のかたちで代える。
-        : SizedBox(
-            key: ValueKey('perch_img_${b.id}'),
-            width: size.w * dot,
-            height: size.h * dot,
-            child: ColorFiltered(
-              colorFilter: ColorFilter.mode(
-                  tint ?? Colors.transparent, BlendMode.srcATop),
-              child: Center(child: BirdMark.forBird(b.data, size: size.h * dot)),
-            ),
-          );
+    final art = _birdArt(b, size, dot, tint, ValueKey('perch_img_${b.id}'));
     return Positioned(
       // そぶりのずれは**ドットの整数倍**(格子から外れない)。
       left: (bx.left + pose.dx * bx.dot) / dpr,

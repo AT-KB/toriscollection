@@ -92,6 +92,14 @@ class CompanionRecord {
   const CompanionRecord(this.day, this.a, this.b);
 }
 
+/// 「そばに同じ種の鳥がもう1羽来て、並んで休んでいた」の記録(issue #122)。**実際に起きた日**と、常連さんの種(種ID)。
+/// 相方は**名前も個体も持たない**(種IDは常連さんのもの1つだけ)。来訪・なかよし・節目・庭守り・たねには数えない。
+class TwinRecord {
+  final String day;
+  final String id;
+  const TwinRecord(this.day, this.id);
+}
+
 /// 1種1羽の常連さん。
 class Regular {
   String? name;
@@ -128,7 +136,10 @@ class RegularBook {
   /// 寄り添いの記録(日付つきのものだけ。増える一方)。
   final List<CompanionRecord> scenes = [];
 
-  bool get isEmpty => regs.isEmpty && asked.isEmpty && scenes.isEmpty;
+  /// 相方が並んで休んだ記録(日付つきのものだけ。増える一方。相方は台帳に載らない。issue #122)。
+  final List<TwinRecord> twins = [];
+
+  bool get isEmpty => regs.isEmpty && asked.isEmpty && scenes.isEmpty && twins.isEmpty;
 
   /// 旧い「名前3つ」を移し終えたか(issue #110)。一度きり。
   bool legacyNamesMerged = false;
@@ -172,6 +183,15 @@ class RegularBook {
     final b = x.compareTo(y) < 0 ? y : x;
     if (scenes.any((s) => s.day == day && s.a == a && s.b == b)) return false;
     scenes.add(CompanionRecord(day, a, b));
+    return true;
+  }
+
+  /// 相方が並んで休んだことが**実際に起きた**ことを書く。常連さんがなかよし段3以上・日付が正しいときだけ。
+  /// 同じ種は**1日1件**。相方そのものは何も書かない(名前・個体・数)。書いたら true。
+  bool noteTwin(String id, String day) {
+    if (!_ymd.hasMatch(day) || tierOf(id) < 3) return false;
+    if (twins.any((t) => t.day == day && t.id == id)) return false;
+    twins.add(TwinRecord(day, id));
     return true;
   }
 
@@ -330,6 +350,10 @@ class RegularBook {
           'sc': [
             for (final c in scenes) [c.day, c.a, c.b]
           ],
+        if (twins.isNotEmpty)
+          'tw': [
+            for (final t in twins) [t.day, t.id]
+          ],
         'regs': {
           for (final e in regs.entries)
             e.key: {
@@ -383,6 +407,18 @@ class RegularBook {
             book.scenes.add(p.compareTo(q) < 0
                 ? CompanionRecord(x[0] as String, p, q)
                 : CompanionRecord(x[0] as String, q, p));
+          }
+        }
+      }
+      final tw = m['tw'];
+      if (tw is List) {
+        for (final x in tw) {
+          if (x is List &&
+              x.length == 2 &&
+              x[0] is String &&
+              x[1] is String &&
+              _ymd.hasMatch(x[0] as String)) {
+            book.twins.add(TwinRecord(x[0] as String, x[1] as String));
           }
         }
       }
