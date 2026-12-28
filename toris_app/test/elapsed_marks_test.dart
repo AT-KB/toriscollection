@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/elapsed_card.dart';
 import 'package:toris_app/garden/elapsed_marks.dart';
 import 'package:toris_app/garden/garden_state.dart';
+import 'package:toris_app/garden/garden_walk.dart';
 import 'package:toris_app/garden/regulars.dart';
 import 'package:toris_app/garden/regulars_ui.dart';
 import 'package:toris_app/i18n.dart';
@@ -141,4 +142,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('elapsed_dialog')), findsNothing);
   });
+
+  group('1年の一本化(#120)', () {
+    Garden withYear1(String? first) {
+      final g = gardenWith(first);
+      g.book.regs.values.first.marks['year1'] = '2027-01-03'; // 気づいた日(計算日と数日ずれる)
+      return g;
+    }
+
+    testWidgets('日付あり+year1保存あり: 札の「1年」行は畳まれ、保存値は残る。カード入口は1つ', (tester) async {
+      L10n.lang.value = Lang.ja;
+      final g = withYear1('2000-01-01');
+      final id = g.book.regs.keys.first;
+      await tester.pumpWidget(host((_) => RegularCard(g, id, () async {})));
+      expect(find.textContaining('1年'), findsNothing);
+      expect(find.byKey(ValueKey('elapsed_card_$id')), findsOneWidget);
+      expect(g.book.of(id)!.marks['year1'], '2027-01-03', reason: '保存値は書き換えない・消さない');
+      expect(gardenWalkHasYear1(g), isFalse, reason: '庭の歩みにも1年が二重に並ばない');
+    });
+
+    testWidgets('日付なし+year1のみ: 記録は従来どおり見え、計算節目は作らない', (tester) async {
+      L10n.lang.value = Lang.ja;
+      final g = withYear1(null);
+      final id = g.book.regs.keys.first;
+      await tester.pumpWidget(host((_) => RegularCard(g, id, () async {})));
+      expect(find.textContaining('初めて会ってから1年'), findsOneWidget);
+      expect(find.byKey(ValueKey('elapsed_card_$id')), findsNothing);
+      expect(elapsedMarksOf(null, DateTime(2030, 1, 1)), isEmpty);
+      expect(year1ShownByElapsed(null, DateTime(2030, 1, 1)), isFalse);
+    });
+
+    testWidgets('日付あり・365日未満+year1保存あり: 記録を隠さない', (tester) async {
+      L10n.lang.value = Lang.ja;
+      final today = DateTime.now();
+      final t = '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
+      final g = withYear1(t);
+      final id = g.book.regs.keys.first;
+      await tester.pumpWidget(host((_) => RegularCard(g, id, () async {})));
+      expect(find.textContaining('初めて会ってから1年'), findsOneWidget);
+    });
+
+    test('新しく year1 を保存しない。どちらも無い個体は何も出ない', () {
+      final b = RegularBook()..noteDay('a', '2026-01-01');
+      b.noteFirst('a', '2026-01-01');
+      b.checkMarks('a', 3, '2028-01-01');
+      expect(b.of('a')!.marks.containsKey('year1'), isFalse);
+      expect(year1ShownByElapsed('2026-01-01', DateTime(2026, 12, 31)), isFalse, reason: '364日');
+      expect(year1ShownByElapsed('2026-01-01', DateTime(2027, 1, 1)), isTrue, reason: '365日');
+    });
+  });
 }
+
+bool gardenWalkHasYear1(Garden g) =>
+    gardenWalk(g).entries.any((e) => e.kind == WalkKind.mark && e.detail == 'year1');

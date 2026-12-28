@@ -239,7 +239,7 @@ class RegularBook {
     r.firstDay ??= day;
   }
 
-  /// 会った日数の節目と、初めて会ってから1年。**実際にその日を迎えたとき**だけ書く。
+  /// 会った日数の節目(10/50/100日)。**実際にその日を迎えたとき**だけ書く。
   void checkMarks(String bird, int days, String today) {
     final r = regs[bird];
     if (r == null) return;
@@ -250,14 +250,8 @@ class RegularBook {
         fresh.add(BondEvent(bird, r.tier, mark: k));
       }
     }
-    final f = r.firstDay;
-    if (f != null && !r.marks.containsKey('year1')) {
-      final a = DateTime.tryParse(f), b = DateTime.tryParse(today);
-      if (a != null && b != null && b.difference(a).inDays >= 365) {
-        r.marks['year1'] = today;
-        fresh.add(BondEvent(bird, r.tier, mark: 'year1'));
-      }
-    }
+    // 「初めて会ってから1年」(year1)は新しく保存しない(#120)。1年は、はじめて会った日から数えた365日として
+    // 図鑑のカード(elapsed_marks.dart)に一本化した。既存の保存値は消さず、日付が無い個体では従来どおり見せる。
   }
 
   /// 名前をつける・変える(空なら外す。記録は残る)。12文字まで。
