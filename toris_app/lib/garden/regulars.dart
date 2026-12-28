@@ -104,6 +104,10 @@ class TwinRecord {
 class Regular {
   String? name;
 
+  /// **はじめて名前を付けた日**(issue #134)。`yyyy-MM-dd`=実際に付けた日(最初の1回だけ・改名や付け直しで変えない)。
+  /// '' = 記録を始める前から名前があった(日付は分からない・作らない)。null = まだ一度も付けていない。
+  String? namedDay;
+
   /// この庭で**呼ばれてきた名前**(旧い「名前3つ」から移したもの・増える一方)。
   /// 記録として残すだけで、表示の主ではない。件数・達成率にはしない(issue #110)。
   final List<String> formerNames = [];
@@ -275,9 +279,18 @@ class RegularBook {
   }
 
   /// 名前をつける・変える(空なら外す。記録は残る)。12文字まで。
-  void setName(String bird, String? name) {
+  /// [today] があれば、**一度も名前が無かった**個体にはじめて名前を付けたとき1回だけ命名日を書く(#134)。
+  /// 記録を始める前から名前があった個体は、改名・外す・付け直しのどれでも日付を作らない('' のまま)。
+  void setName(String bird, String? name, {String? today}) {
     final n = (name ?? '').trim();
     final r = _of(bird);
+    if (r.namedDay == null) {
+      if (r.name != null || r.formerNames.isNotEmpty) {
+        r.namedDay = ''; // 以前から名前があった(日付は分からない)
+      } else if (n.isNotEmpty && today != null && _ymd.hasMatch(today)) {
+        r.namedDay = today;
+      }
+    }
     r.name = n.isEmpty ? null : (n.length > kRegularNameMax ? n.substring(0, kRegularNameMax) : n);
   }
 
@@ -359,6 +372,7 @@ class RegularBook {
             e.key: {
               if (e.value.name != null) 'n': e.value.name,
               if (e.value.formerNames.isNotEmpty) 'fn': e.value.formerNames,
+              if (e.value.namedDay != null) 'nd': e.value.namedDay,
               if (e.value.firstDay != null) 'f': e.value.firstDay,
               'p': e.value.points,
               'fe': [
@@ -429,6 +443,8 @@ class RegularBook {
           final r = Regular();
           final n = v['n'];
           if (n is String && n.trim().isNotEmpty) r.name = n;
+          final nd = v['nd'];
+          if (nd is String && (nd.isEmpty || _ymd.hasMatch(nd))) r.namedDay = nd;
           final fn = v['fn'];
           if (fn is List) {
             for (final x in fn) {
@@ -473,6 +489,12 @@ class RegularBook {
 String formerNamesLine(List<String> names) => L10n.lang.value == Lang.ja
     ? 'この庭で呼ばれてきた名前: ${names.join('・')}'
     : 'Names this one has been called here: ${names.join(', ')}';
+
+/// 常連さんカードの「名前を付けた日」(issue #134)。日付のあるときだけ出す。
+String namedDayLine(String ymd) => _ja ? '名前を付けた日: ${_dayText(ymd)}' : 'Named on ${_dayText(ymd)}';
+
+/// 命名日を見せてよいか: 名前が今あり、日付が実際の日のときだけ。
+bool namedDayShown(Regular r) => r.name != null && r.namedDay != null && _ymd.hasMatch(r.namedDay!);
 
 // ── 名前の候補 ─────────────────────────────────────────────────────
 
