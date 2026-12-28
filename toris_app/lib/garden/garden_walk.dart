@@ -13,9 +13,9 @@ library;
 
 import '../i18n.dart';
 import 'garden_state.dart';
-import 'regulars.dart' show bondTierName, markText;
+import 'regulars.dart' show bondTierName, keeperTitle, kKeeperTiers, markText;
 
-enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion }
+enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion, keeper }
 
 /// 年表の1行。[day] は必ず `yyyy-MM-dd`(日付の無いものはここに入らない)。
 class WalkEntry {
@@ -74,6 +74,14 @@ GardenWalk gardenWalk(Garden g) {
   // 寄り添い(実際に起きた日と2種だけ。名前は見るときの現在の名前)。
   for (final c in g.book.scenes) {
     if (_ymd.hasMatch(c.day)) out.add(WalkEntry(c.day, WalkKind.companion, c.a, c.b));
+  }
+
+  // 庭守りの称号に届いた日(#114)。日付のある段だけ。'' (記録を始める前に届いていた段)・壊れた値は並べず、
+  // 日付も作らない。「前の版の記録から」の注記は出さない(称号は図鑑にそのまま残っている)。
+  for (final e in g.book.keeperDays.entries) {
+    if (e.key >= 1 && e.key <= kKeeperTiers.length && _ymd.hasMatch(e.value)) {
+      out.add(WalkEntry(e.value, WalkKind.keeper, 'keeper', '${e.key}'));
+    }
   }
 
   // 初花・初実り暦(その年はじめて見た日)。
@@ -157,5 +165,9 @@ String walkLine(WalkEntry e, Garden g) {
       return _ja ? '$plant(実)をその年はじめて見ました' : 'First saw $plant (fruit) this year';
     case WalkKind.planted:
       return _ja ? '$plant を植えました' : 'Planted $plant';
+    case WalkKind.keeper:
+      // 称号名と事実だけ。残り・次・達成率は言わない。
+      final t = keeperTitle(int.tryParse(e.detail ?? '') ?? 0);
+      return _ja ? '「$t」になりました' : 'Became “$t”';
   }
 }
