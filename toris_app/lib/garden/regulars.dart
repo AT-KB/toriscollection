@@ -39,7 +39,8 @@ const int kBondClose = 1;
 const int kBondDailyCap = 4;
 
 /// 庭守りの称号の閾値(庭守りポイント)。
-const List<int> kKeeperTiers = [50, 150, 400, 1000, 2500];
+/// 6段目(4000)は issue #112 で足した。既存の5段は動かさない。
+const List<int> kKeeperTiers = [50, 150, 400, 1000, 2500, 4000];
 
 /// 会った日数の節目(「◯日目に会えた」の記録)。
 const List<int> kBondDayMarks = [10, 50, 100];
@@ -63,7 +64,7 @@ int? bondToNext(int points) {
   return null;
 }
 
-/// 庭守りポイントから称号の段(0〜5)。
+/// 庭守りポイントから称号の段(0〜6)。
 int keeperTierOf(int points) => kKeeperTiers.where((t) => points >= t).length;
 
 /// 置いていった羽根。[day] が空なら、この機能が入る前の記録から移したもの(日付は分からない)。
@@ -309,12 +310,28 @@ class RegularBook {
   int keeperPoints(int openDays) =>
       regs.values.fold<int>(0, (a, r) => a + r.points) + (openDays < 0 ? 0 : openDays);
 
+  /// 庭守りの称号に届いた日(段 → 日付)。**日付が '' のものは、記録を始める前にもう届いていた**(日付は作らない)。
+  final Map<int, String> keeperDays = {};
+
+  /// 記録を始めたか。始める前に届いていた段は '' で残す。
+  bool keeperRecorded = false;
+
+  /// 開いた日に呼ぶ。新しく届いた段にだけ今日の日付を書く(過去分の日付は作らない・冪等)。
+  void checkKeeper(int openDays, String today) {
+    final tier = keeperTierOf(keeperPoints(openDays));
+    for (var t = 1; t <= tier; t++) {
+      keeperDays.putIfAbsent(t, () => keeperRecorded ? today : '');
+    }
+    keeperRecorded = true;
+  }
+
   int get featherCount => regs.values.fold<int>(0, (a, r) => a + r.feathers.length);
 
   // ── 保存 ──
   String toJsonString() => jsonEncode({
         'asked': asked.toList()..sort(),
         if (legacyNamesMerged) 'nm': true,
+        if (keeperRecorded) 'kd': {for (final e in keeperDays.entries) '${e.key}': e.value},
         if (scenes.isNotEmpty)
           'sc': [
             for (final c in scenes) [c.day, c.a, c.b]
@@ -348,6 +365,16 @@ class RegularBook {
       final a = m['asked'];
       if (a is List) book.asked.addAll(a.whereType<String>());
       book.legacyNamesMerged = m['nm'] == true;
+      final kd = m['kd'];
+      if (kd is Map) {
+        book.keeperRecorded = true;
+        kd.forEach((a, b) {
+          final t = int.tryParse('$a');
+          if (t != null && t >= 1 && t <= kKeeperTiers.length && b is String && (b.isEmpty || _ymd.hasMatch(b))) {
+            book.keeperDays[t] = b;
+          }
+        });
+      }
       final sc = m['sc'];
       if (sc is List) {
         for (final x in sc) {
@@ -442,9 +469,9 @@ String bondTierName(int tier) {
 
 /// 称号(0 = まだ無い)。
 String keeperTitle(int tier) {
-  const ja = ['', '見習い庭守り', '庭守り', '庭守り・銀の羽', '庭守り・金の羽', '庭の長老'];
-  const en = ['', 'Garden apprentice', 'Garden keeper', 'Keeper · silver feather', 'Keeper · gold feather', 'Garden elder'];
-  final i = tier.clamp(0, 5);
+  const ja = ['', '見習い庭守り', '庭守り', '庭守り・銀の羽', '庭守り・金の羽', '庭の長老', '庭の語り部'];
+  const en = ['', 'Garden apprentice', 'Garden keeper', 'Keeper · silver feather', 'Keeper · gold feather', 'Garden elder', 'Garden storyteller'];
+  final i = tier.clamp(0, 6);
   return _ja ? ja[i] : en[i];
 }
 

@@ -57,18 +57,18 @@ void main() {
 
     // B. 本物の来訪の式。
     out.writeln('\n## B. 本物の来訪(`Garden.catchUp`)。京都・植物4本・200人ぶんの乱数の中央値\n');
-    out.writeln('| 開き方 | そばに来てもらう? | 庭守りpt 30日/90日/180日/365日 | 称号1(50)/2(150)/3(400)/4(1000)/5(2500) に着く日(中央値) | 会った種の数 90日 | 最多の種: 段1/2/3/4/5 に着く日(中央値) | 365日で段3以上になった種(中央値) | 羽根(365日) |');
+    out.writeln('| 開き方 | そばに来てもらう? | 庭守りpt 30日/90日/180日/365日 | 称号1(50)/2(150)/3(400)/4(1000)/5(2500)/6(4000) に着く日(中央値) | 会った種の数 90日 | 最多の種: 段1/2/3/4/5 に着く日(中央値) | 365日で段3以上になった種(中央値) | 羽根(365日) |');
     out.writeln('|---|---|---|---|---|---|---|---|');
     final personas = <(String, bool Function(int))>[
       ('毎日', (d) => true),
       ('週3回(月水金)', (d) => const [0, 2, 4].contains(d % 7)),
       ('週1回', (d) => d % 7 == 0),
     ];
-    const runs = 30, days = 365;
+    const runs = 30, days = 900; // issue #112: 6段目(4000)まで見るため 365 → 900
     for (final close in [false, true]) {
       for (final p in personas) {
         final kp = {30: <int>[], 90: <int>[], 180: <int>[], 365: <int>[]};
-        final keeperDay = List.generate(5, (_) => <int>[]);
+        final keeperDay = List.generate(6, (_) => <int>[]);
         final met90 = <int>[], tier3 = <int>[], feathers = <int>[];
         final topDay = List.generate(5, (_) => <int>[]);
         for (var s = 0; s < runs; s++) {
@@ -105,7 +105,7 @@ void main() {
               }
             }
             final pts = g.book.keeperPoints(g.openDays);
-            while (kt < 5 && keeperTierOf(pts) > kt) {
+            while (kt < 6 && keeperTierOf(pts) > kt) {
               keeperDay[kt].add(d);
               kt++;
             }

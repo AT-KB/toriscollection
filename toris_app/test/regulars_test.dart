@@ -86,17 +86,43 @@ void main() {
       expect(b.of('a')!.marks['year1'], '2027-12-01');
     });
 
-    test('庭守りポイントは、全部のなかよし+開いた日数。称号は 50/150/400/1000/2500', () {
+    test('庭守りポイントは、全部のなかよし+開いた日数。称号は 50/150/400/1000/2500/4000', () {
       final b = RegularBook()
         ..noteDay('a', '2026-12-01')
         ..noteDay('b', '2026-12-01');
       expect(b.keeperPoints(3), 7);
-      expect(kKeeperTiers, [50, 150, 400, 1000, 2500]);
-      expect([for (final p in [0, 49, 50, 149, 150, 399, 400, 999, 1000, 2499, 2500]) keeperTierOf(p)],
-          [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5]);
-      for (var i = 1; i <= 5; i++) {
+      expect(kKeeperTiers, [50, 150, 400, 1000, 2500, 4000]);
+      expect(kKeeperTiers.sublist(0, 5), [50, 150, 400, 1000, 2500], reason: '既存5段は動かさない');
+      expect([for (final p in [0, 49, 50, 149, 150, 399, 400, 999, 1000, 2499, 2500, 3999, 4000, 99999]) keeperTierOf(p)],
+          [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
+      for (var i = 1; i <= 6; i++) {
         expect(keeperTitle(i), isNotEmpty);
       }
+    });
+  });
+
+  group('庭守りの称号に届いた日', () {
+    test('記録前に届いていた段は空、後から届いた段だけ日付。冪等で、保存→復元できる', () {
+      final b = RegularBook()..noteDay('a', '2026-12-01');
+      b.regs['a']!.points = 60;
+      b.checkKeeper(0, '2026-12-27'); // 記録の開始。段1(50)は既に超えている
+      expect(b.keeperDays, {1: ''});
+      b.regs['a']!.points = 160;
+      b.checkKeeper(0, '2026-12-28');
+      b.checkKeeper(0, '2026-12-29'); // 二度目でも変わらない
+      expect(b.keeperDays, {1: '', 2: '2026-12-28'});
+      final r = RegularBook.fromJsonString(b.toJsonString())!;
+      expect(r.keeperDays, {1: '', 2: '2026-12-28'});
+      expect(r.toJsonString(), b.toJsonString());
+    });
+
+    test('旧いセーブ(kd なし)はそのまま読め、壊れた kd は捨てる', () {
+      final old = RegularBook()..noteDay('a', '2026-12-01');
+      final j = old.toJsonString();
+      expect(j.contains('"kd"'), isFalse);
+      expect(RegularBook.fromJsonString(j)!.keeperRecorded, isFalse);
+      final bad = RegularBook.fromJsonString('{"kd":{"9":"2026-01-01","x":"y","1":5,"2":"2026-12-28"},"regs":{}}')!;
+      expect(bad.keeperDays, {2: '2026-12-28'});
     });
   });
 

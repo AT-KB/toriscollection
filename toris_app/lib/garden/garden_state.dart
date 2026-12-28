@@ -639,6 +639,7 @@ class Garden {
     for (final b in book.regs.keys.toList()) {
       book.checkMarks(b, birdDays[b] ?? 0, today);
     }
+    book.checkKeeper(openDays, today);
     lastBondEvents = book.takeEvents();
     settleSeeds(now);
     // **進んだときだけ時計を進める。**
