@@ -27,6 +27,7 @@ import '../ui/lang_button.dart';
 import 'arrival_beats.dart';
 import 'attachment.dart';
 import 'week_letter_door.dart';
+import 'record_doors.dart';
 import 'daily_bird_card.dart';
 import 'first_bird.dart';
 import 'silhouette.dart';
@@ -1112,6 +1113,8 @@ class _GardenPageState extends State<GardenPage>
                     onOpenRadio: widget.onOpenRadio),
                 // 先週の庭のお手紙(issue #61)。記録がある週だけ。赤い印・未読は無い。
                 WeekLetterDoor(g: g, onChanged: () => setState(() {})),
+                // 庭の歩み・つながりの庭へ1タップ(#126)。記録があるときだけ。
+                GardenRecordLinks(g: g),
                 const SizedBox(height: 20),
               ],
 

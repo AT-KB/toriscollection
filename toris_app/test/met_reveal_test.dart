@@ -510,7 +510,9 @@ Future<_Run> _listenRun(WidgetTester tester, int seed,
           if (!revealed.contains(id)) shownBeforeReveal.add('$id@$step');
         }
       }
-      await tester.tap(find.text('Close'));
+      // 板が閉じる途中の刻みでは、手前に出ていない「Close」を押さない(後ろの庭の部品に当たるため)。
+      final close = find.text('Close').hitTestable();
+      if (close.evaluate().isNotEmpty) await tester.tap(close);
       await tester.pump();
     }
     if (stopWhenPending) {
