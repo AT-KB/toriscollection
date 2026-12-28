@@ -75,7 +75,14 @@ class AwayReport {
     this.milestones = const [],
     this.bondLines = const [],
     this.bondEvents = const [],
+    this.plantedFirstBird,
+    this.plantedFirstLine,
   });
+
+  /// 植えてから初めて来てくれた日の一文(#132。`plantedFirstVisit`)と、その鳥。条件を満たす日だけ。
+  /// その鳥の来訪レシートの代わりに1行だけ出す(重ねない)。この板を出すかには効かない。
+  final String? plantedFirstBird;
+  final String? plantedFirstLine;
 
   /// 開いたときに届いたたね(毎日ぶん・初めて会った鳥ぶん)。**この板を出すかには効かない**(出すときに一行添える)。
   final int seedGain;
@@ -299,22 +306,23 @@ Widget _arrivalRow(Garden g, MetBird a) => Padding(
 
 /// 来訪レシート(issue #73)。「ナンテンの実を食べに、ヒヨドリが来ました。」食物網でつながるときだけ。
 /// つながりが無ければ何も出さない(でっち上げない)。
-Widget _receiptLine(Garden g, MetBird a) {
-  final s = receiptSentence(g, a.id);
+Widget _receiptLine(Garden g, MetBird a, {String? plantedFirst}) {
+  // 植えてから初めて来た日(#132)は、レシートの代わりにその一文だけ(同じ鳥に2行出さない)。
+  final s = plantedFirst ?? receiptSentence(g, a.id);
   if (s == null) return const SizedBox.shrink();
   return Padding(
     padding: const EdgeInsets.only(left: 56, bottom: 10),
     child: Text(s,
-        key: ValueKey('receipt_${a.id}'),
+        key: ValueKey(plantedFirst != null ? 'planted_first_${a.id}' : 'receipt_${a.id}'),
         style: const TextStyle(fontSize: 12.5, height: 1.4, color: kSub)),
   );
 }
 
 /// 来た鳥の1行 + 来訪レシート。名前を含むので、2コマのときは着地したあと(`landed`)にだけ出る。
-Widget _arrivalWithReceipt(Garden g, MetBird a) => Column(
+Widget _arrivalWithReceipt(Garden g, MetBird a, {String? plantedFirst}) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
-      children: [_arrivalRow(g, a), _receiptLine(g, a)],
+      children: [_arrivalRow(g, a), _receiptLine(g, a, plantedFirst: plantedFirst)],
     );
 
 /// 声→着地の2コマ(issue #51)。1コマ目は「♪ 声が聞こえます…」(シルエット+♪+文言。消音でも伝わる)、
@@ -451,10 +459,12 @@ Future<void> showWelcomeBackPopup(
                   g: g,
                   bird: a,
                   beat: r.beat,
-                  landed: _arrivalWithReceipt(g, a),
+                  landed: _arrivalWithReceipt(g, a,
+                      plantedFirst: r.plantedFirstBird == a.id ? r.plantedFirstLine : null),
                 )
               else
-                _arrivalWithReceipt(g, a),
+                _arrivalWithReceipt(g, a,
+                    plantedFirst: r.plantedFirstBird == a.id ? r.plantedFirstLine : null),
             // 推しが来てくれたとき(実際の来訪だけ)。
             if (r.favorite != null)
               Padding(
