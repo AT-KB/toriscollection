@@ -773,8 +773,8 @@ String _lj(String ja, String en) => L10n.lang.value == Lang.ja ? ja : en;
 
 String calEntryTitle() => _lj('🗓 庭のこよみと記録', '🗓 Your garden almanac');
 String calEntrySub() => _lj(
-  '初鳴き・初花・多様さ・来訪の節目・未来への手紙。見たいときだけ。',
-  'First songs, first blooms, variety, visit milestones, letters to the future. Only when you want to look.',
+  '初鳴き・初花・多様さ・来訪の節目・未来への手紙。記録があれば、庭の歩みとつながりの庭も。見たいときだけ。',
+  'First songs, first blooms, variety, visit milestones, letters to the future — and, once there is something to show, your garden’s walk and connected garden. Only when you want to look.',
 );
 String calTitle() => _lj('庭のこよみ', 'Garden almanac');
 String calNote() => _lj(
