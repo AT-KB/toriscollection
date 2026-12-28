@@ -893,3 +893,15 @@ String capErr(String why) => switch (why) {
   _ => _lj('封をできませんでした。', 'Could not seal it.'),
 };
 const int kCapsuleCapHint = 12;
+
+// ── しまってある週の手紙(#128) ──
+String letterShelfEntryTitle() => L10n.lang.value == Lang.ja ? '📮 しまってある手紙' : '📮 Letters kept';
+String letterShelfEntrySub() => L10n.lang.value == Lang.ja
+    ? '届いたときの文面のまま、とってあります。見たいときだけ。'
+    : 'Kept just as they arrived. Only when you want to look.';
+String letterShelfTitle() => L10n.lang.value == Lang.ja ? 'しまってある手紙' : 'Letters kept';
+String letterShelfNote() => L10n.lang.value == Lang.ja
+    ? '届いた手紙を、届いたときの文面のままとってあります。作り直したものではありません。'
+    : 'Each letter is kept as it arrived, not rebuilt afterwards.';
+String letterShelfWeek(DateTime a, DateTime b) =>
+    '${letterDay(a)} – ${letterDay(b)}';
