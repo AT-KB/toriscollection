@@ -234,58 +234,14 @@ void main() {
     expect(g.openDays, 1, reason: '同じ日に何度開いても1日');
   });
 
-  // CEO 2026-11-08「1羽あたり3名まで。名前がある鳥と無い鳥で表示を変える」
-  test('名前の枠は会うほど増え、1種3羽まで', () {
-    final g = Garden(_data(), biomeId: 'kyoto');
-    g.observed['blue_jay'] = 2;
-    expect(g.canNickname('blue_jay'), isFalse);
-    g.observed['blue_jay'] = 3; // CEO 2026-11-18: 1羽目は3回目
-    g.addNickname('blue_jay', ' ピョンタ ');
-    expect(g.nicknames['blue_jay'], ['ピョンタ']);
-    expect(g.canNickname('blue_jay'), isFalse, reason: '3回では1羽ぶんだけ');
-    g.observed['blue_jay'] = 11;
-    expect(g.canNickname('blue_jay'), isFalse, reason: '2羽目は12回目から');
-    g.observed['blue_jay'] = 99;
-    g.addNickname('blue_jay', 'ピーコ');
-    g.addNickname('blue_jay', 'チュン');
-    g.addNickname('blue_jay', '4羽目');
-    expect(g.nicknames['blue_jay'], ['ピョンタ', 'ピーコ', 'チュン'], reason: '3羽まで');
-  });
-
-  test('来たのが名前のある子なら「種名の名前」、ない子なら種名だけ', () {
+  // 旧い「名前3つ」は issue #110 で常連さん1羽に寄せた(移行と表示の試験は nickname_merge_test.dart)。
+  test('名前が出る面(labelFor)は常連さん1羽の名前。無ければ種名だけ', () {
     final g = Garden(_data(), biomeId: 'kyoto');
     final species = g.labelFor('blue_jay');
-    g.visiting.add('blue_jay');
-    g.visitingName['blue_jay'] = 'ピョンタ';
+    g.book.setName('blue_jay', 'ピョンタ');
     expect(g.labelFor('blue_jay'), allOf(contains('ピョンタ'), contains(species)));
-    g.visitingName.remove('blue_jay');
+    g.book.setName('blue_jay', '');
     expect(g.labelFor('blue_jay'), species);
-  });
-
-  test('来た子は、名前のある子と名前のない子から同じ重みで選ぶ', () {
-    final g = Garden(_data(), biomeId: 'kyoto');
-    expect(g.pickVisitor('blue_jay', Random(1)), isNull, reason: '名前が無ければ、名前のない子');
-    g.observed['blue_jay'] = 12;
-    g.addNickname('blue_jay', 'ピョンタ');
-    g.addNickname('blue_jay', 'ピーコ');
-    final seen = <String?>{};
-    final r = Random(3);
-    for (var i = 0; i < 200; i++) {
-      seen.add(g.pickVisitor('blue_jay', r));
-    }
-    expect(seen, {'ピョンタ', 'ピーコ', null});
-  });
-
-  test('名前を空にすると外れ、来ている子の表示も種名に戻る', () {
-    final g = Garden(_data(), biomeId: 'kyoto');
-    g.observed['blue_jay'] = 6;
-    g.addNickname('blue_jay', 'ピョンタ');
-    g.visitingName['blue_jay'] = 'ピョンタ';
-    g.renameNickname('blue_jay', 'ピョンタ', 'ピー');
-    expect(g.visitingName['blue_jay'], 'ピー');
-    g.renameNickname('blue_jay', 'ピー', '');
-    expect(g.nicknames.containsKey('blue_jay'), isFalse);
-    expect(g.visitingName.containsKey('blue_jay'), isFalse);
   });
 
   // HANDOFF_00 §7-7: 京都に切り替えてシャーロットに戻ると、植えたものが全部消えていた。

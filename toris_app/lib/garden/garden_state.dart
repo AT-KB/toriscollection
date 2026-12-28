@@ -180,10 +180,10 @@ class Garden {
     book.noteClose(birdId, day);
   }
 
-  /// **鳥につけた名前**。種ごとに最大3羽(`core.nicknameSlots`)。
-  ///
-  /// CEO 2026-11-08「1羽あたり3名まで。名前がある鳥と無い鳥で表示を変える。
-  /// 『ルリツグミが来ました』と『ルリツグミのピョンタが来ました』」。
+  /// **旧い「名前3つ」(種ごとに最大3羽)。issue #110 で常連さん1羽に寄せた。**
+  /// 新しく付けることはなく、**表示にも判定にも使わない**。ユーザーが付けた名前を消さないため、
+  /// 保存形式(`toris_nicknames`)はそのまま残し、読み込み時に `book.mergeLegacyNames` が
+  /// 常連さんの名前・「呼ばれてきた名前」へ移す(一度きり・冪等)。
   ///
   /// セーブコードには入れない — Python 側の SAVE_KEYS を変えずに済ませるため。
   /// そのぶん、**引っ越しコードでは名前は移らない**(端末ローカル)。
@@ -197,13 +197,6 @@ class Garden {
 
   /// 一言をまだ出していなければ、出したことにして true を返す。
   bool takeHint(String key) => shownHints.add(key);
-
-  /// いま庭に来ているのが**どの子か**(種 → 名前)。名前のない子なら入らない。
-  /// 来たときに決め、帰るまで変えない。
-  final Map<String, String> visitingName = {};
-
-  /// 直前の留守のあいだに帰った子の名前(「旅立っていきました」に出すため)。
-  final Map<String, String> lastDepartedName = {};
 
   /// いま庭に来ている鳥。
   final List<String> visiting = [];
@@ -585,21 +578,9 @@ class Garden {
         itemsAt: usePlan ? plan.evalAt : null,
       );
       lastTicks = r.ticks;
-      // 帰った子の名前を控えてから外す。来た鳥は、どの子が来たかを決める。
-      lastDepartedName.clear();
-      for (final b in r.departures) {
-        final n = visitingName.remove(b);
-        if (n != null) lastDepartedName[b] = n;
-      }
-      for (final b in r.arrivals) {
-        visitingName.remove(b);
-        final n = pickVisitor(b, rng);
-        if (n != null) visitingName[b] = n;
-      }
       visiting
         ..clear()
         ..addAll(r.residents);
-      visitingName.removeWhere((b, _) => !visiting.contains(b));
       lastArrivals = r.arrivals;
       lastDepartures = r.departures;
       // 来てくれた記録(週の手紙の元)。core が決めた来訪だけ — 空の庭に置く1羽(`keepOneBird`)は
@@ -919,8 +900,6 @@ class Garden {
     if (lastDepartures.contains(best)) {
       // 帰ったはずの子が残った。「旅立っていきました」から外す。
       lastDepartures = [for (final b in lastDepartures) if (b != best) b];
-      final n = lastDepartedName.remove(best);
-      if (n != null) visitingName[best] = n;
     } else {
       // 図鑑には既に載っている。「はじめまして」にはしない。
       lastArrivals = [...lastArrivals, best];
@@ -1021,7 +1000,6 @@ class Garden {
   static const _openDaysKey = 'toris_open_days';
   static const _openDayKey = 'toris_last_open_day';
   static const _nicknamesKey = 'toris_nicknames';
-  static const _visitingNameKey = 'toris_visiting_name';
   static const _hintsKey = 'toris_hints';
   static const _heardKey = 'toris_heard';
   static const _plantedByLandKey = 'toris_planted_by_land';
@@ -1040,56 +1018,12 @@ class Garden {
   static const _quizPickKey = 'toris_quiz_pick';
   static const _quizCorrectKey = 'toris_quiz_correct';
 
-  /// その種に、あといくつ名前をつけられるか。
-  int freeNameSlots(String birdId) =>
-      core.nicknameSlots(observed[birdId] ?? 0) -
-      (nicknames[birdId]?.length ?? 0);
-
-  /// 名前をつけられるか(枠が1つ以上空いている)。
-  bool canNickname(String birdId) => freeNameSlots(birdId) > 0;
-
-  /// 来た子を決める。名前のある子それぞれと「名前のない子」を同じ重みで引く
-  /// (名前が2つなら 1/3 ずつ)。名前のない子なら null。
-  String? pickVisitor(String birdId, Random rng) {
-    final names = nicknames[birdId] ?? const <String>[];
-    if (names.isEmpty) return null;
-    final i = rng.nextInt(names.length + 1);
-    return i < names.length ? names[i] : null;
-  }
-
-  /// 画面に出す名前。名前のある子なら「ルリツグミのピョンタ」、なければ種名。
+  /// 画面に出す名前。**常連さん1羽の名前**があれば「ルリツグミのピョンタ」、なければ種名。
+  /// 名前が出る面はすべてここを通す(issue #110)。
   String labelFor(String birdId) {
     final species = nameOf(data.birds[birdId], birdId);
-    // 名前のある子(旧「最大3羽」)が先。無ければ**常連さんの名前**(issue #74。その種の姿は一羽に託している)。
-    final n = visitingName[birdId] ??
-        lastDepartedName[birdId] ??
-        ((nicknames[birdId]?.isEmpty ?? true) ? book.nameOf(birdId) : null);
-    return n == null ? species : individualLabel(species, n);
-  }
-
-  /// 名前を足す。枠が無ければ何もしない。12文字まで。
-  void addNickname(String birdId, String name) {
-    final n = name.trim();
-    if (n.isEmpty || !canNickname(birdId)) return;
-    (nicknames[birdId] ??= []).add(n.length > 12 ? n.substring(0, 12) : n);
-  }
-
-  /// 名前を変える / 外す(空なら外す)。
-  void renameNickname(String birdId, String oldName, String name) {
-    final list = nicknames[birdId];
-    if (list == null) return;
-    final i = list.indexOf(oldName);
-    if (i < 0) return;
-    final n = name.trim();
-    if (n.isEmpty) {
-      list.removeAt(i);
-      if (list.isEmpty) nicknames.remove(birdId);
-      if (visitingName[birdId] == oldName) visitingName.remove(birdId);
-    } else {
-      final v = n.length > 12 ? n.substring(0, 12) : n;
-      list[i] = v;
-      if (visitingName[birdId] == oldName) visitingName[birdId] = v;
-    }
+    final n = book.nameOf(birdId);
+    return (n == null || n.isEmpty) ? species : individualLabel(species, n);
   }
 
   Future<void> save() async {
@@ -1115,7 +1049,6 @@ class Garden {
     final od = lastOpenDay;
     if (od != null) await p.setString(_openDayKey, od);
     await p.setString(_nicknamesKey, jsonEncode(nicknames));
-    await p.setString(_visitingNameKey, jsonEncode(visitingName));
     await p.setStringList(_hintsKey, shownHints.toList());
     await p.setStringList(_heardKey, heard.toList());
     await p.setInt(_staleKey, staleVisits);
@@ -1242,15 +1175,11 @@ class Garden {
           if (list.isNotEmpty) nicknames['$k'] = list.take(core.kMaxNicknames).toList();
         });
       }
-      final vn = p.getString(_visitingNameKey);
-      if (vn != null) {
-        visitingName
-          ..clear()
-          ..addAll((jsonDecode(vn) as Map).map((k, v) => MapEntry('$k', '$v')));
-      }
     } catch (_) {
       // 読めなければ名前なしで続ける(落ちない)。
     }
+    // 旧い「名前3つ」を常連さん1羽に寄せる(issue #110。名前は消さない・一度きり・冪等)。
+    book.mergeLegacyNames(nicknames);
     final raw = p.getString(_itemKey);
     if (raw != null) {
       final i = raw.indexOf('|');

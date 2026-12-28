@@ -29,7 +29,6 @@ import 'attachment.dart';
 import 'garden_state.dart';
 import 'long_record_page.dart';
 import 'regulars_ui.dart';
-import 'popups.dart';
 import 'season_sets_card.dart';
 import 'postcard.dart';
 import 'why_came.dart';
@@ -466,9 +465,7 @@ class _Entry extends StatelessWidget {
                   t('Watch quietly in the garden, and it may come close.'),
                   style: const TextStyle(
                       fontSize: 12, height: 1.45, color: kSub)),
-            )
-          else
-            _tame(context),
+            ),
           // 庭の常連さん(issue #74)。来客簿・慣れのあとに置く(上の入口の位置は動かさない)。
           RegularCard(g, id, onChanged),
         ],
@@ -508,53 +505,6 @@ class _Entry extends StatelessWidget {
     final y = int.tryParse(p[0]), m = int.tryParse(p[1]), d = int.tryParse(p[2]);
     if (y == null || m == null || d == null || m < 1 || m > 12) return ymd;
     return postcardDate(DateTime(y, m, d));
-  }
-
-  /// 慣れ(`core.pacing`)。近くで会うほど警戒心が下がり、慣れきると名前をつけられる。
-  Widget _tame(BuildContext context) {
-    final meets = g.observed[id] ?? 0;
-    final names = g.nicknames[id] ?? const <String>[];
-    final next = core.meetsToNextSlot(meets);
-    const sub = TextStyle(fontSize: 12, height: 1.45, color: kSub);
-    return Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        // まだ1つも枠が無いあいだは、慣れのメーターを出す。
-        if (core.nicknameSlots(meets) == 0)
-          Text(
-              tameLine(
-                  '●' * meets.clamp(0, core.kNicknameMeets) +
-                      '○' * (core.kNicknameMeets - meets)
-                          .clamp(0, core.kNicknameMeets),
-                  core.kNicknameMeets - meets),
-              style: sub),
-        // 名前のある子たち。押すと名前を変えられる(空にすると外れる)。
-        if (names.isNotEmpty)
-          Wrap(spacing: 6, runSpacing: 4, children: [
-            for (final n in names)
-              ActionChip(
-                visualDensity: VisualDensity.compact,
-                avatar: const Icon(Icons.favorite_rounded, size: 14),
-                label: Text(n),
-                onPressed: () => _askName(context, rename: n),
-              ),
-          ]),
-        if (g.canNickname(id))
-          TextButton.icon(
-            style: TextButton.styleFrom(
-                padding: EdgeInsets.zero, foregroundColor: kInk),
-            icon: const Icon(Icons.edit_rounded, size: 16),
-            label: Text(nameSlotLabel(names.length + 1)),
-            onPressed: () => _askName(context),
-          )
-        else if (names.isNotEmpty && next != null)
-          Text(nextNameLine(next), style: sub),
-      ]),
-    );
-  }
-
-  Future<void> _askName(BuildContext context, {String? rename}) async {
-    if (await showNameDialog(context, g, id, rename: rename)) await onChanged();
   }
 
   /// 図版。**近くで会う前はアイコン、会ったら詳細画に入れ替わる。**
