@@ -101,10 +101,12 @@ void main() {
       expect(c.total, 9);
       expect(c.voices, 2);
     });
-    test('文言は両方の言語で数字が入る', () {
-      expect(chorusText(5, 23, 3, 6), contains('5 of 23'));
+    test('文言は両方の言語で会った数が入り、分母は入らない(#142)', () {
+      expect(chorusText(5, 3, 6), contains('met here: 5'));
+      expect(chorusText(5, 3, 6), isNot(contains('23')));
       L10n.lang.value = Lang.ja;
-      expect(chorusText(5, 23, 3, 6), contains('5/23'));
+      expect(chorusText(5, 3, 6), contains('会った鳥 5種'));
+      expect(chorusText(5, 3, 6), isNot(contains('/')));
       L10n.lang.value = Lang.en;
     });
   });

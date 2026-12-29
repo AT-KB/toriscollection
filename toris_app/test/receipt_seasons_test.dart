@@ -154,7 +154,7 @@ void main() {
     expect(find.byKey(const ValueKey('season_count_winter')), findsOneWidget);
     expect(
         (tester.widget(find.byKey(const ValueKey('season_count_winter'))) as Text).data,
-        '1/${winter.birds.length}');
+        '1種');
     expect(find.byKey(const ValueKey('season_note_winter')), findsOneWidget);
   });
 

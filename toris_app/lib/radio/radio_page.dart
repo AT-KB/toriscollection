@@ -89,7 +89,7 @@ class _RadioPageState extends State<RadioPage>
     super.dispose();
   }
 
-  /// 「この土地で会った鳥 n/m 種」と「いま k 種・j 羽で鳴いている」。会った鳥が居るときだけ。
+  /// 「この土地で会った鳥 n 種」と「いま k 種・j 羽で鳴いている」。会った鳥が居るときだけ。
   List<Widget> _chorus(RadioEngine e) {
     final c = chorusInfo(
         met: e.metInLand,
@@ -98,7 +98,7 @@ class _RadioPageState extends State<RadioPage>
     if (!e.ready || !c.show) return const [];
     return [
       const SizedBox(height: 10),
-      Text(chorusText(c.met, c.total, c.species, c.voices),
+      Text(chorusText(c.met, c.species, c.voices),
           key: const ValueKey('radio_chorus'),
           style: const TextStyle(fontSize: 14, height: 1.4, color: kInk)),
       Text(t('Meet the same bird again and again, and more voices join it.'),

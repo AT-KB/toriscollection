@@ -443,7 +443,7 @@ void main() {
       expect(g.longRec.capsules, isEmpty);
     });
 
-    testWidgets('満開のあとは%を出さない。満開の前は%と種数を出す', (tester) async {
+    testWidgets('満開のあとは%を出さない。満開の前も%・分母は出さず、種数だけ出す', (tester) async {
       final g = fresh();
       final pool = land();
       g.discovered.addAll(pool.take(2));
@@ -455,6 +455,8 @@ void main() {
       await tester.pump();
       expect(find.byKey(const ValueKey('div_line')), findsOneWidget);
       expect(find.byKey(const ValueKey('div_full')), findsNothing);
+      expect(find.textContaining('%'), findsNothing, reason: '達成率に読めるものは出さない');
+      expect(find.textContaining('2種'), findsOneWidget, reason: '会った種数は出る');
 
       g.discovered.addAll(pool.take((pool.length * kFullBloomAt).ceil()));
       g.longRec.checkFullBloom(g, '2027-05-02');

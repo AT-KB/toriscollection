@@ -80,7 +80,7 @@ class _SetRow extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 14, fontWeight: FontWeight.w600, color: kInk)),
               ),
-              Text(setCount(met, set.birds.length),
+              Text(setCount(met),
                   key: ValueKey('season_count_${set.season.name}'),
                   style: const TextStyle(fontSize: 13, color: kInk)),
             ]),
