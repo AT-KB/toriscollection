@@ -152,6 +152,7 @@ class L10n {
     'Wake with the birds': '鳥の声で起きる',
     'Starts almost too quiet to hear, then grows.':
         '聞こえるか聞こえないかの音から始まって、少しずつ大きくなります。',
+    'Mornings stopped with the birds: {n}': '鳥の声で止めた朝 {n}回',
     'Set': 'セット',
     'Turn off': '解除',
     'Turned off': '解除しました',

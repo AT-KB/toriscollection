@@ -45,6 +45,48 @@ object AlarmScheduler {
     fun setPrelude(ctx: Context, key: String) {
         if (key in PRELUDES) prefs(ctx).edit().putString(K_PRELUDE, key).apply()
     }
+
+    /**
+     * 「鳥の声で止めた朝」の台帳(issue #148)。**止めるボタンを押した日**(yyyy-MM-dd)の集合。
+     * 自動停止(約15分)では書かない。同じ日は集合なので何度止めても1朝。
+     * 連続・途切れ・起きられなかった日は持たない。保存開始前の朝は数えない。
+     * 既存の `m`(Dart 側「たねを渡した日」)とは別物。
+     */
+    const val K_STOPPED_DAYS = "stopped_days"
+
+    /**
+     * 今日を「止めた朝」に1件足す。**例外は全部握りつぶす**(書けなくても止まる)。
+     * `apply()` は非同期で、停止をディスク書き込みで待たせない。
+     * getStringSet が返す集合は書き換えてはいけないので、必ずコピーしてから足す。
+     */
+    @JvmStatic
+    fun recordStoppedToday(ctx: Context) {
+        try {
+            val p = prefs(ctx)
+            val next = HashSet(p.getStringSet(K_STOPPED_DAYS, emptySet()) ?: emptySet())
+            next.add(dayKey(Calendar.getInstance()))
+            p.edit().putStringSet(K_STOPPED_DAYS, next).apply()
+        } catch (_: Throwable) {
+        }
+    }
+
+    /** 件数と最初の記録日。記録なし・読めないときは 0 と null(画面を壊さない)。 */
+    @JvmStatic
+    fun stoppedMornings(ctx: Context): Map<String, Any?> {
+        return try {
+            val days = prefs(ctx).getStringSet(K_STOPPED_DAYS, emptySet()) ?: emptySet()
+            mapOf("count" to days.size, "first" to days.minOrNull())
+        } catch (_: Throwable) {
+            mapOf("count" to 0, "first" to null)
+        }
+    }
+
+    private fun dayKey(c: Calendar): String =
+        String.format(
+            java.util.Locale.US, "%04d-%02d-%02d",
+            c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH)
+        )
+
     private const val REQUEST_CODE = 8101
 
     private fun prefs(ctx: Context) =

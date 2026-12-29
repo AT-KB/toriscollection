@@ -63,6 +63,8 @@ class AlarmChannel(private val activity: Activity) {
             "isRinging" -> result.success(BirdAlarmService.RINGING)
             // いま鳴いている鳥(鳴き始めた順)。画面が名前を光らせるのに使う。
             "ringingBirds" -> result.success(BirdAlarmService.SINGING.toList())
+            // 鳥の声で止めた朝の件数と最初の記録日(issue #148)。読むだけ。
+            "stoppedMornings" -> result.success(AlarmScheduler.stoppedMornings(activity))
             "stopRinging" -> {
                 stopRinging()
                 result.success(true)

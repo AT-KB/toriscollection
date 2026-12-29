@@ -157,7 +157,19 @@ public class BirdAlarmService extends Service {
         // 目覚ましで「止められない」は最悪の壊れ方なので、止める道を3つ用意する:
         //   1. 通知の「Stop」ボタン   2. 通知の本文タップ   3. アプリ内のボタン
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
-            stopSelf();
+            // 「鳥の声で止めた朝」を1件足す(issue #148)。**手動停止のこの枝だけ**。
+            // 自動停止(下の postDelayed の stopSelf)では書かない。
+            // ⚠️ **記録は停止を絶対に妨げない。** 書き込みは例外を全部握りつぶし、
+            // 停止は finally で必ず実行する。鳴っていないときの Stop
+            // (すでに自動停止したあと等)は数えない(RINGING で見る)。
+            try {
+                if (RINGING) {
+                    AlarmScheduler.recordStoppedToday(this);
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                stopSelf();
+            }
             return START_NOT_STICKY;
         }
 
