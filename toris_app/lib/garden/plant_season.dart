@@ -201,7 +201,14 @@ const Map<String, PlantPhenology> kPlantPhenology = {
     fruit: Color(0xFF8E3A5A),
     autumn: Color(0xFFD9783C),
   ),
-  'sourwood': PlantPhenology('dddbgffgrccd', bloom: _white, autumn: _red),
+  // issue #144: 9月は実の月(#116・NC State: 蒴果は9〜10月)。実の色も同じ NC State の本文
+  // "ripen to silver-gray in September and October"(同ページの色欄は Brown/Copper で割れる→本文の月つき記述を採る)。
+  'sourwood': PlantPhenology(
+    'dddbgffgrccd',
+    bloom: _white,
+    fruit: Color(0xFFB4B2A8),
+    autumn: _red,
+  ),
   'sunflower': PlantPhenology(
     'ddddbgffrrdd',
     bloom: Color(0xFFE9C23A),
