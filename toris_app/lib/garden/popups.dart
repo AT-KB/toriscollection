@@ -77,7 +77,14 @@ class AwayReport {
     this.bondEvents = const [],
     this.plantedFirstBird,
     this.plantedFirstLine,
+    this.reunionBird,
+    this.reunionLine,
   });
+
+  /// 久しぶりに会えた常連さんの一文(#136。`reunionVisit`)と、その鳥。条件を満たす日だけ・1羽だけ。
+  /// #132 の一文と同じ日は #132 を優先して出さない。その鳥のレシートの代わりに1行(重ねない)。
+  final String? reunionBird;
+  final String? reunionLine;
 
   /// 植えてから初めて来てくれた日の一文(#132。`plantedFirstVisit`)と、その鳥。条件を満たす日だけ。
   /// その鳥の来訪レシートの代わりに1行だけ出す(重ねない)。この板を出すかには効かない。
@@ -460,11 +467,15 @@ Future<void> showWelcomeBackPopup(
                   bird: a,
                   beat: r.beat,
                   landed: _arrivalWithReceipt(g, a,
-                      plantedFirst: r.plantedFirstBird == a.id ? r.plantedFirstLine : null),
+                      plantedFirst: r.plantedFirstBird == a.id
+                          ? r.plantedFirstLine
+                          : (r.reunionBird == a.id ? r.reunionLine : null)),
                 )
               else
                 _arrivalWithReceipt(g, a,
-                    plantedFirst: r.plantedFirstBird == a.id ? r.plantedFirstLine : null),
+                    plantedFirst: r.plantedFirstBird == a.id
+                        ? r.plantedFirstLine
+                        : (r.reunionBird == a.id ? r.reunionLine : null)),
             // 推しが来てくれたとき(実際の来訪だけ)。
             if (r.favorite != null)
               Padding(

@@ -121,6 +121,12 @@ class Garden {
   ///  同じ日に後から来た鳥が数えられない)。
   final Map<String, String> lastMetDay = {};
 
+  /// 直近の `catchUp` で、**会えた日を更新する直前の「前回会えた日」**(鳥→`yyyy-MM-dd`)。
+  /// 久しぶりの再会の一文(#136 `reunion.dart`)の読み元。保存しない・開くたびに作り直す
+  /// (同じ日に開き直すと `lastMetDay` が今日になるので、2回目以降は空になり、重複しない)。
+  /// 前回の記録が無い(旧セーブ・初めて会う)鳥は入れない(過去分を作らない)。
+  final Map<String, String> lastPrevMet = {};
+
   /// 鳥ごとの**初めて会った日**(`YYYY-MM-DD`)。来客簿(図鑑)に出す。
   /// この記録を持つ前に出会った鳥は、日付が無い(**日付をでっち上げない**。図鑑は日付の行を出さない)。
   /// セーブの `bird_days` の各エントリに `first` として足す(読めない古い版は、この欄を無視するだけ)。
@@ -570,6 +576,7 @@ class Garden {
       openDays += 1;
     }
     lastTicks = 0;
+    lastPrevMet.clear();
     lastArrivals = [];
     lastDepartures = [];
     if (last != null && planted.isNotEmpty) {
@@ -629,6 +636,10 @@ class Garden {
         '${now.day.toString().padLeft(2, '0')}';
     for (final b in visiting) {
       if (lastMetDay[b] != today) {
+        final prev = lastMetDay[b];
+        if (prev != null && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(prev)) {
+          lastPrevMet[b] = prev;
+        }
         lastMetDay[b] = today;
         birdDays[b] = (birdDays[b] ?? 0) + 1;
         if ((birdDays[b] ?? 0) == 1) firstMetDay.putIfAbsent(b, () => today);
