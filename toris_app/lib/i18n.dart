@@ -726,6 +726,12 @@ String plantedFirstText(String plant, String bird) => L10n.lang.value == Lang.ja
     ? '$plantを植えてから、初めて$birdが来てくれました。'
     : '$bird visited for the first time since you planted the $plant.';
 
+/// 久しぶりに会えた常連さんの一文(#136)。事実(会えた日の間隔)だけ。
+/// 待っていた・寂しかった・理由(渡り等)は言わない。
+String reunionText(String bird, int days) => L10n.lang.value == Lang.ja
+    ? '$birdとは、$days日ぶりに会えました。'
+    : 'You met $bird again, $days days since last time.';
+
 /// 図鑑の「つながり」の合計。**数だけ**(全体の何%かは言わない)。
 String linkTotalLine(int n) => L10n.lang.value == Lang.ja
     ? '🔗 見つけたつながり: $n(まだ知らないつながりも、きっとあります)'

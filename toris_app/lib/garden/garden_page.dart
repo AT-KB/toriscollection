@@ -40,6 +40,7 @@ import 'plant_niche.dart';
 import 'plant_ledger.dart';
 import 'plant_season.dart';
 import 'planted_first.dart';
+import 'reunion.dart';
 import 'planted_scene.dart';
 import 'milestone_card.dart';
 import 'popups.dart';
@@ -289,7 +290,11 @@ class _GardenPageState extends State<GardenPage>
         g,
         g.lastArrivals.take(6).where(g.lastFirstTimers.contains),
         dayKeyOf(DateTime.now()));
+    // 久しぶりに会えた常連さんの一文(#136)。#132 の一文がある日は出さない(1日に1文だけ)。
+    final ru = reunionForBoard(g, g.lastArrivals.take(6), plantedFirstShown: pf != null);
     final report = AwayReport(
+      reunionBird: ru?.birdId,
+      reunionLine: ru == null ? null : reunionSentence(g, ru),
       plantedFirstBird: pf?.birdId,
       plantedFirstLine: pf == null ? null : plantedFirstSentence(g, pf),
       hoursAway: hoursAway,
