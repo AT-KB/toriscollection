@@ -16,7 +16,7 @@ import 'elapsed_marks.dart' show year1ShownByElapsed;
 import 'garden_state.dart';
 import 'regulars.dart' show bondTierName, keeperTitle, kKeeperTiers, markText;
 
-enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion, twin, keeper }
+enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion, twin, keeper, reunion }
 
 /// 年表の1行。[day] は必ず `yyyy-MM-dd`(日付の無いものはここに入らない)。
 class WalkEntry {
@@ -82,6 +82,11 @@ GardenWalk gardenWalk(Garden g) {
   // 並んで休んだ(相方。実際に起きた日と常連さんの種だけ。相方は数えない。#122)。
   for (final t in g.book.twins) {
     if (_ymd.hasMatch(t.day)) out.add(WalkEntry(t.day, WalkKind.twin, t.id));
+  }
+
+  // 30日以上ぶりに会えた日(#138)。保存が始まってから実際に起きた分だけ。過去分は作らない。
+  for (final r in g.book.reunions) {
+    if (_ymd.hasMatch(r.day)) out.add(WalkEntry(r.day, WalkKind.reunion, r.id, '${r.days}'));
   }
 
   // 庭守りの称号に届いた日(#114)。日付のある段だけ。'' (記録を始める前に届いていた段)・壊れた値は並べず、
@@ -180,6 +185,9 @@ String walkLine(WalkEntry e, Garden g) {
       return _ja ? '$plant(実)をその年はじめて見ました' : 'First saw $plant (fruit) this year';
     case WalkKind.planted:
       return _ja ? '$plant を植えました' : 'Planted $plant';
+    case WalkKind.reunion:
+      // 事実(間隔)だけ。理由・感情は言わない。文言は #136 の一文と同じ。
+      return reunionText(g.labelFor(e.id), int.tryParse(e.detail ?? '') ?? 0);
     case WalkKind.keeper:
       // 称号名と事実だけ。残り・次・達成率は言わない。
       final t = keeperTitle(int.tryParse(e.detail ?? '') ?? 0);

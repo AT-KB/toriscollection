@@ -26,6 +26,7 @@ import 'long_record.dart';
 import 'first_bird.dart' show hearVoices;
 import 'planted_scene.dart' show PlantCatalog, assignPlantSpots;
 import 'regulars.dart';
+import 'reunion.dart' show reunionsFor;
 import 'seeds.dart';
 import 'plant_forms.dart' show plantStageFor, PlantStage;
 import 'plant_season.dart' show SeasonState, seasonStateOf;
@@ -647,6 +648,11 @@ class Garden {
         book.noteFirst(b, firstMetDay[b]);
         book.checkMarks(b, birdDays[b] ?? 0, today);
       }
+    }
+    // 30日以上ぶりに会えた日を台帳に残す(#138。今後起きた分だけ・同日同鳥は1件)。
+    // 条件は #136 の一文と同じ(`reunion.dart`)。板の一文の優先順位とは独立。
+    for (final c in reunionsFor(this, lastArrivals, today: today)) {
+      book.noteReunion(c.birdId, today, c.days);
     }
     // 開いた日の植物の暦と、多様性の満開(書くだけ)。
     recordLongToday(now);

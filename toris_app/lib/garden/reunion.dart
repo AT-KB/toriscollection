@@ -29,8 +29,8 @@ int _dayNum(String ymd) {
   return DateTime.utc(p[0], p[1], p[2]).millisecondsSinceEpoch ~/ 86400000;
 }
 
-/// 条件を満たす1羽。無ければ null。[arrivals] は板に出る来訪(順序は問わない)。
-Reunion? reunionVisit(Garden g, Iterable<String> arrivals, {String? today}) {
+/// 条件を満たす全員(間隔が長い順 → 鳥ID順)。台帳(庭の歩み)用(#138)。
+List<Reunion> reunionsFor(Garden g, Iterable<String> arrivals, {String? today}) {
   final t = today ?? dayKeyOf(DateTime.now());
   final cands = <Reunion>[];
   for (final b in arrivals) {
@@ -41,12 +41,17 @@ Reunion? reunionVisit(Garden g, Iterable<String> arrivals, {String? today}) {
     if (d < kReunionDays) continue;
     cands.add(Reunion(b, d));
   }
-  if (cands.isEmpty) return null;
   cands.sort((a, c) {
     final k = c.days.compareTo(a.days);
     return k != 0 ? k : a.birdId.compareTo(c.birdId);
   });
-  return cands.first;
+  return cands;
+}
+
+/// 条件を満たす1羽。無ければ null。[arrivals] は板に出る来訪(順序は問わない)。
+Reunion? reunionVisit(Garden g, Iterable<String> arrivals, {String? today}) {
+  final c = reunionsFor(g, arrivals, today: today);
+  return c.isEmpty ? null : c.first;
 }
 
 /// 板に出す一文。鳥の呼び名は既存の名前表示(`Garden.labelFor`)に従う。
