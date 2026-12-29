@@ -98,7 +98,7 @@ class _GuidePageState extends State<GuidePage> {
 
     return Scaffold(
       appBar: AppBar(
-          title: Text('${t('Birds that came')}  $found/${ids.length}'),
+          title: Text('${t('Birds that came')}  ${guideCountText(found)}'),
           actions: const [LangButton()],
           bottom: widget.switcher),
       body: Column(children: [

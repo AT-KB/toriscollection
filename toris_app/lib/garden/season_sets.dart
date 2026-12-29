@@ -123,7 +123,8 @@ String setTitle(SeasonSet s) => L10n.lang.value == Lang.ja
     ? '${seasonWord(s.season)}に会いやすい・実を食べる鳥'
     : '${seasonWord(s.season)}: fruit-eaters that visit easily';
 
-String setCount(int met, int total) => '$met/$total';
+/// 会った種数だけ(分母は出さない。issue #142)。
+String setCount(int met) => L10n.lang.value == Lang.ja ? '$met種' : '$met species';
 
 /// 状態の一言。季節外でも消えない・また来年会える、を言う。
 String setNote(Garden g, SeasonSet s, DateTime now) {

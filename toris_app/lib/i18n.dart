@@ -744,10 +744,15 @@ String linkBirdLine(List<String> names) => L10n.lang.value == Lang.ja
 
 
 /// ラジオの合唱の見せ方(issue #67)。会った鳥の数と、いま重なっている声の数。
-String chorusText(int met, int total, int species, int voices) =>
+/// 会った数だけ(分母は出さない。issue #142)。
+String chorusText(int met, int species, int voices) =>
     L10n.lang.value == Lang.ja
-        ? '🎶 この土地で会った鳥 $met/$total 種 ・ いま $species 種、$voices 羽ぶんの声'
-        : '🎶 Birds met here: $met of $total ・ now $species species, $voices voices';
+        ? '🎶 この土地で会った鳥 $met種 ・ いま $species 種、$voices 羽ぶんの声'
+        : '🎶 Birds met here: $met ・ now $species species, $voices voices';
+
+/// 図鑑の見出しの数。会った種数だけ(分母は出さない。issue #142)。
+String guideCountText(int found) =>
+    L10n.lang.value == Lang.ja ? '$found種' : '$found species';
 
 // ── リワード設計(issue #64): たね ──
 
@@ -832,9 +837,10 @@ String calBloomLabel(String name) => _lj('$name(花)', '$name (bloom)');
 String calFruitLabel(String name) => _lj('$name(実)', '$name (fruit)');
 
 String divHead() => _lj('🌷 庭の多様さ', '🌷 Garden variety');
-String divBuilding(int percent, int met) => _lj(
-  '多様さ $percent%(これまでに会った鳥 $met種)',
-  'Variety $percent% ($met species met so far)',
+/// 会った種数だけ(%は出さない。issue #142)。
+String divBuilding(int met) => _lj(
+  'これまでに会った鳥 $met種',
+  '$met species met so far',
 );
 String divFull(String land) => _lj(
   '🌸 満開 — $landの庭は、多様な鳥でにぎわっています。ここから先を追いかけなくて大丈夫です。',
@@ -878,13 +884,13 @@ String capOpenedOn(String ymd) =>
     _lj('${calDayFull(ymd)}に開けました', 'Opened on ${calDayFull(ymd)}');
 String capSealedOn(String ymd) =>
     _lj('封をした日: ${calDayFull(ymd)}', 'Sealed on ${calDayFull(ymd)}');
-String capThen(int met, int visits, int div) => _lj(
-  '封をしたときの庭: 会った鳥 $met種・多様さ $div%・数えた来訪 $visits回',
-  'Your garden then: $met species met, variety $div%, $visits visits counted',
+String capThen(int met, int visits) => _lj(
+  '封をしたときの庭: 会った鳥 $met種・数えた来訪 $visits回',
+  'Your garden then: $met species met, $visits visits counted',
 );
-String capNow(int met, int visits, int div) => _lj(
-  'いまの庭: 会った鳥 $met種・多様さ $div%・数えた来訪 $visits回',
-  'Your garden now: $met species met, variety $div%, $visits visits counted',
+String capNow(int met, int visits) => _lj(
+  'いまの庭: 会った鳥 $met種・数えた来訪 $visits回',
+  'Your garden now: $met species met, $visits visits counted',
 );
 String capDiscard() => _lj('取り消す', 'Discard');
 String capDiscardAsk() => _lj(

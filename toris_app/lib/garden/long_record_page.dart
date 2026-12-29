@@ -197,13 +197,13 @@ class _LongRecordPageState extends State<LongRecordPage> {
     final land = nameOf(g.data.biomes[g.biomeId], g.biomeId, enKey: 'name_en');
     final out = <Widget>[];
     if (d.fullBloom) {
-      // 満開のあとは数字を見せない(100%を追わせない)。
+      // 満開のあとは数字を見せない。
       out.add(_line(divFull(land), key: const ValueKey('div_full')));
       final day = g.longRec.fullBloom[g.biomeId];
       if (day != null) out.add(_note(divFullOn(day)));
     } else {
       out.add(
-        _line(divBuilding(d.percent, d.met), key: const ValueKey('div_line')),
+        _line(divBuilding(d.met), key: const ValueKey('div_line')),
       );
     }
     out.add(_note(divWhy()));
@@ -318,12 +318,11 @@ class _LongRecordPageState extends State<LongRecordPage> {
                 capThen(
                   opened.snap.met,
                   opened.snap.visits,
-                  opened.snap.diversity,
                 ),
                 style: const TextStyle(fontSize: 12, color: kSub, height: 1.5),
               ),
               Text(
-                capNow(now.met, now.visits, now.diversity),
+                capNow(now.met, now.visits),
                 style: const TextStyle(fontSize: 12, color: kSub, height: 1.5),
               ),
             ],
