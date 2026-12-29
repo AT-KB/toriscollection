@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../i18n.dart';
 import '../ui/theme.dart';
+import 'attachment.dart' show dayKeyOf;
 import 'garden_state.dart';
 import 'elapsed_card.dart';
 import 'elapsed_marks.dart';
@@ -63,7 +64,7 @@ Future<bool> showRegularNameDialog(BuildContext context, Garden g, String id,
     ),
   );
   if (picked == null) return false;
-  g.book.setName(id, picked);
+  g.book.setName(id, picked, today: dayKeyOf(DateTime.now()));
   return true;
 }
 
@@ -107,6 +108,8 @@ class RegularCard extends StatelessWidget {
         // 初めて会った日・会った日数は、すぐ上の来客簿に出ている(重ねない)。
         Text(regularPointsLine(points, tier), key: ValueKey('regular_points_$id'), style: sub),
         if (r.feathers.isNotEmpty) Text(regularFeathersLine(r.feathers.length), style: sub),
+        // 名前を付けた日(実際に付けた日だけ。以前からの名前・未命名では何も出さない。#134)。
+        if (namedDayShown(r)) Text(namedDayLine(r.namedDay!), key: ValueKey('regular_named_$id'), style: sub),
         for (final m in marks) Text(markLine(m.key, m.value), style: sub),
         // 旧い「名前3つ」から移した名前。記録として残す(件数・達成率にしない。issue #110)。
         if (r.formerNames.isNotEmpty)
