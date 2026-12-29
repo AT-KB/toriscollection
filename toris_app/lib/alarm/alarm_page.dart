@@ -45,12 +45,20 @@ class AlarmPage extends StatefulWidget {
   State<AlarmPage> createState() => _AlarmPageState();
 }
 
+/// 「鳥の声で止めた朝 ○回」の1行。0回以下は null(何も出さない)。
+/// 「起きた朝」とは言わない。確かなのは止めるボタンを押したところまで。
+String? stoppedMorningsLine(int n) =>
+    n > 0 ? t('Mornings stopped with the birds: {n}').replaceAll('{n}', '$n') : null;
+
 class _AlarmPageState extends State<AlarmPage> {
   TimeOfDay _time = const TimeOfDay(hour: 7, minute: 0);
   AlarmSetting? _current;
   bool _exactAllowed = true;
   bool _notifyAllowed = true;
   bool _batteryOk = true;
+
+  /// 鳥の声で止めた朝の累計(issue #148)。0なら何も出さない。
+  int _stoppedMornings = 0;
 
   /// 鳴っている最中かどうか。鳴っていれば画面のいちばん上に「止める」を出す。
   bool _ringing = false;
@@ -119,8 +127,10 @@ class _AlarmPageState extends State<AlarmPage> {
     final notify = await Alarm.hasNotificationPermission();
     final prelude = await Alarm.getPrelude();
     final battery = await Alarm.batteryUnrestricted();
+    final stopped = await Alarm.stoppedMornings();
     if (!mounted) return;
     setState(() {
+      _stoppedMornings = stopped.count;
       _batteryOk = battery;
       _prelude = prelude;
       _current = s;
@@ -262,6 +272,15 @@ class _AlarmPageState extends State<AlarmPage> {
                     'Set it once, or not at all.'),
                 style: const TextStyle(fontSize: 13, height: 1.5, color: kSub)),
           ),
+
+          // 鳥の声で止めた朝の累計(issue #148)。0回は出さない。累計だけ。
+          if (stoppedMorningsLine(_stoppedMornings) != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(stoppedMorningsLine(_stoppedMornings)!,
+                  style:
+                      const TextStyle(fontSize: 13, height: 1.5, color: kSub)),
+            ),
 
           // ── 時刻 ──
           Card(

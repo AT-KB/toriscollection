@@ -191,6 +191,23 @@ class Alarm {
 
   static Future<void> stopRinging() => _ch.invokeMethod<void>('stopRinging');
 
+  /// 「鳥の声で止めた朝」の件数と、最初に記録できた日(yyyy-MM-dd)。issue #148。
+  ///
+  /// 数えるのはネイティブが**止めるボタンを押された日**だけ(自動停止は数えない)。
+  /// 読むだけで、Dart 側に保存キーは作らない。旧ネイティブ・読み取り失敗・
+  /// 形が違う値は 0 件として返し、画面を壊さない。
+  static Future<({int count, String? first})> stoppedMornings() async {
+    try {
+      final m = await _ch.invokeMapMethod<String, dynamic>('stoppedMornings');
+      final c = m?['count'];
+      final f = m?['first'];
+      final n = c is int && c > 0 ? c : 0;
+      return (count: n, first: n > 0 && f is String ? f : null);
+    } catch (_) {
+      return (count: 0, first: null);
+    }
+  }
+
   /// **いま鳴いている鳥**(鳴き始めた順)。鳴っていなければ空。
   ///
   /// 順番も時刻も Dart 側では組み立てない。ネイティブが実際に音を足した
