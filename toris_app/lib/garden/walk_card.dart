@@ -30,8 +30,8 @@ const int kWalkCardLines = 5;
 const int kWalkCardBirds = 3;
 
 /// カードにする記録。新しい日が先の先頭 [kWalkCardLines] 件。空なら入口を出さない。
-List<WalkEntry> walkCardEntries(Garden g) =>
-    gardenWalk(g).entries.take(kWalkCardLines).toList();
+List<WalkEntry> walkCardEntries(Garden g, {List<String> stoppedDays = const []}) =>
+    gardenWalk(g, stoppedDays: stoppedDays).entries.take(kWalkCardLines).toList();
 
 /// 絵に写す鳥(載せる行に出てくる鳥。重複なし・最大 [kWalkCardBirds])。
 List<String> walkCardBirds(Garden g, List<WalkEntry> es) {
@@ -57,11 +57,12 @@ class WalkCard extends StatelessWidget {
   final Garden g;
   final double width;
   final String? frame;
-  const WalkCard({super.key, required this.g, this.frame, this.width = 280});
+  final List<String> stoppedDays;
+  const WalkCard({super.key, required this.g, this.frame, this.width = 280, this.stoppedDays = const []});
 
   @override
   Widget build(BuildContext context) {
-    final es = walkCardEntries(g);
+    final es = walkCardEntries(g, stoppedDays: stoppedDays);
     final ids = walkCardBirds(g, es);
     final w = width;
     TextStyle s(double k, Color c, {FontWeight? fw}) =>
@@ -136,18 +137,20 @@ class WalkCard extends StatelessWidget {
   }
 }
 
-Future<void> showWalkCardSheet(BuildContext context, Garden g, {PostcardSharer? sharer}) {
-  if (walkCardEntries(g).isEmpty) return Future.value();
+Future<void> showWalkCardSheet(BuildContext context, Garden g,
+    {PostcardSharer? sharer, List<String> stoppedDays = const []}) {
+  if (walkCardEntries(g, stoppedDays: stoppedDays).isEmpty) return Future.value();
   return showDialog<void>(
     context: context,
-    builder: (_) => _WalkCardDialog(g: g, sharer: sharer ?? sharePostcardPng),
+    builder: (_) => _WalkCardDialog(g: g, sharer: sharer ?? sharePostcardPng, stoppedDays: stoppedDays),
   );
 }
 
 class _WalkCardDialog extends StatefulWidget {
   final Garden g;
   final PostcardSharer sharer;
-  const _WalkCardDialog({required this.g, required this.sharer});
+  final List<String> stoppedDays;
+  const _WalkCardDialog({required this.g, required this.sharer, this.stoppedDays = const []});
 
   @override
   State<_WalkCardDialog> createState() => _WalkCardDialogState();
@@ -184,7 +187,7 @@ class _WalkCardDialogState extends State<_WalkCardDialog> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           SizedBox(
             width: 280,
-            child: RepaintBoundary(key: _boundary, child: WalkCard(g: g, frame: fr)),
+            child: RepaintBoundary(key: _boundary, child: WalkCard(g: g, frame: fr, stoppedDays: widget.stoppedDays)),
           ),
           const SizedBox(height: 10),
           Text(walkCardNote(),

@@ -5,6 +5,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../alarm/alarm.dart';
 import '../i18n.dart';
 import '../ui/theme.dart';
 import 'garden_state.dart';
@@ -39,13 +40,41 @@ class GardenWalkDoor extends StatelessWidget {
   );
 }
 
-class GardenWalkPage extends StatelessWidget {
+/// 止めた朝の日付一覧を読む窓(試験で差し替える)。読み取り失敗・旧ネイティブは空。
+typedef StoppedDaysLoader = Future<List<String>> Function();
+Future<List<String>> _loadStoppedDays() async => (await Alarm.stoppedMornings()).days;
+
+class GardenWalkPage extends StatefulWidget {
   final Garden g;
-  const GardenWalkPage({super.key, required this.g});
+  final StoppedDaysLoader? loadStoppedDays;
+  const GardenWalkPage({super.key, required this.g, this.loadStoppedDays});
+
+  @override
+  State<GardenWalkPage> createState() => _GardenWalkPageState();
+}
+
+class _GardenWalkPageState extends State<GardenWalkPage> {
+  List<String> _stopped = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final d = await (widget.loadStoppedDays ?? _loadStoppedDays)();
+      if (mounted && d.isNotEmpty) setState(() => _stopped = d);
+    } catch (_) {
+      // 読めなくても節目の行が出ないだけ。画面は壊さない。
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final w = gardenWalk(g);
+    final g = widget.g;
+    final w = gardenWalk(g, stoppedDays: _stopped);
     final kids = <Widget>[
       _note(walkNote()),
       if (w.entries.isEmpty)
@@ -64,7 +93,7 @@ class GardenWalkPage extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: TextButton(
           key: const ValueKey('walk_card_door'),
-          onPressed: () => showWalkCardSheet(context, g),
+          onPressed: () => showWalkCardSheet(context, g, stoppedDays: _stopped),
           child: Text(walkCardEntryLabel()),
         ),
       ));

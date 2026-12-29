@@ -15,9 +15,10 @@ import '../i18n.dart';
 import 'elapsed_marks.dart' show year1ShownByElapsed;
 import 'garden_state.dart';
 import 'species_milestone.dart';
+import 'stopped_milestone.dart';
 import 'regulars.dart' show bondTierName, keeperTitle, kKeeperTiers, markText;
 
-enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion, twin, keeper, reunion, species }
+enum WalkKind { firstMet, bond, mark, bloom, fruit, planted, companion, twin, keeper, reunion, species, stopped }
 
 /// 年表の1行。[day] は必ず `yyyy-MM-dd`(日付の無いものはここに入らない)。
 class WalkEntry {
@@ -40,7 +41,9 @@ class GardenWalk {
 final RegExp _ymd = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
 /// 庭 [g] の歩みを組む。**読むだけ**(状態は変えない)。
-GardenWalk gardenWalk(Garden g) {
+///
+/// [stoppedDays] はネイティブの「止めた朝」の日付一覧(任意。無ければ止めた朝の節目の行は出ない)。
+GardenWalk gardenWalk(Garden g, {List<String> stoppedDays = const []}) {
   final out = <WalkEntry>[];
   var undated = false;
 
@@ -93,6 +96,11 @@ GardenWalk gardenWalk(Garden g) {
   // 来てくれた種の節目(#140)。保存せず、種ごとの初めて会った日から導く(順序が証明できる分だけ)。
   for (final m in speciesMilestones(g)) {
     out.add(WalkEntry(m.day, WalkKind.species, 'species', '${m.n}'));
+  }
+
+  // 鳥の声で止めた朝の節目(#154)。保存せず、止めた日の集合の昇順 N 番目から導く。
+  for (final m in stoppedMilestones(stoppedDays)) {
+    out.add(WalkEntry(m.day, WalkKind.stopped, 'stopped', '${m.n}'));
   }
 
   // 庭守りの称号に届いた日(#114)。日付のある段だけ。'' (記録を始める前に届いていた段)・壊れた値は並べず、
@@ -196,6 +204,8 @@ String walkLine(WalkEntry e, Garden g) {
       return reunionText(g.labelFor(e.id), int.tryParse(e.detail ?? '') ?? 0);
     case WalkKind.species:
       return speciesMilestoneText(int.tryParse(e.detail ?? '') ?? 0, ja: _ja);
+    case WalkKind.stopped:
+      return stoppedMilestoneText(int.tryParse(e.detail ?? '') ?? 0, ja: _ja);
     case WalkKind.keeper:
       // 称号名と事実だけ。残り・次・達成率は言わない。
       final t = keeperTitle(int.tryParse(e.detail ?? '') ?? 0);
