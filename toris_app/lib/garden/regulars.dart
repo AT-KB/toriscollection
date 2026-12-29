@@ -100,6 +100,15 @@ class TwinRecord {
   const TwinRecord(this.day, this.id);
 }
 
+/// 「30日以上ぶりに会えた」日の記録(issue #138)。**保存が始まってから実際に起きた日**と、常連さんの種、日数(その日の事実)。
+/// 過去の再会は履歴が無く、作らない。
+class ReunionRecord {
+  final String day;
+  final String id;
+  final int days;
+  const ReunionRecord(this.day, this.id, this.days);
+}
+
 /// 1種1羽の常連さん。
 class Regular {
   String? name;
@@ -143,7 +152,11 @@ class RegularBook {
   /// 相方が並んで休んだ記録(日付つきのものだけ。増える一方。相方は台帳に載らない。issue #122)。
   final List<TwinRecord> twins = [];
 
-  bool get isEmpty => regs.isEmpty && asked.isEmpty && scenes.isEmpty && twins.isEmpty;
+  /// 30日以上ぶりに会えた日の記録(今後起きた分だけ。増える一方。issue #138)。
+  final List<ReunionRecord> reunions = [];
+
+  bool get isEmpty =>
+      regs.isEmpty && asked.isEmpty && scenes.isEmpty && twins.isEmpty && reunions.isEmpty;
 
   /// 旧い「名前3つ」を移し終えたか(issue #110)。一度きり。
   bool legacyNamesMerged = false;
@@ -196,6 +209,15 @@ class RegularBook {
     if (!_ymd.hasMatch(day) || tierOf(id) < 3) return false;
     if (twins.any((t) => t.day == day && t.id == id)) return false;
     twins.add(TwinRecord(day, id));
+    return true;
+  }
+
+  /// 久しぶりに会えたことが**実際に起きた**ことを書く。常連さん・日付が正しい・日数が1以上のときだけ。
+  /// 同じ日・同じ鳥は1件(開き直しても増えない)。書いたら true。
+  bool noteReunion(String id, String day, int days) {
+    if (!_ymd.hasMatch(day) || days < 1 || !regs.containsKey(id)) return false;
+    if (reunions.any((r) => r.day == day && r.id == id)) return false;
+    reunions.add(ReunionRecord(day, id, days));
     return true;
   }
 
@@ -367,6 +389,10 @@ class RegularBook {
           'tw': [
             for (final t in twins) [t.day, t.id]
           ],
+        if (reunions.isNotEmpty)
+          'ru': [
+            for (final r in reunions) [r.day, r.id, r.days]
+          ],
         'regs': {
           for (final e in regs.entries)
             e.key: {
@@ -433,6 +459,20 @@ class RegularBook {
               x[1] is String &&
               _ymd.hasMatch(x[0] as String)) {
             book.twins.add(TwinRecord(x[0] as String, x[1] as String));
+          }
+        }
+      }
+      final ru = m['ru'];
+      if (ru is List) {
+        for (final x in ru) {
+          if (x is List &&
+              x.length == 3 &&
+              x[0] is String &&
+              x[1] is String &&
+              x[2] is int &&
+              (x[2] as int) >= 1 &&
+              _ymd.hasMatch(x[0] as String)) {
+            book.reunions.add(ReunionRecord(x[0] as String, x[1] as String, x[2] as int));
           }
         }
       }
