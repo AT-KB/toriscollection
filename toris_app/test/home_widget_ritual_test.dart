@@ -128,6 +128,7 @@ void main() {
     final link = find.byKey(const ValueKey('dex_wake_link'));
     expect(link, findsOneWidget);
     await tester.ensureVisible(link);
+    await tester.pump(); // スクロール後の配置を反映してから押す(押す前に1フレーム)。
     await tester.tap(link);
     expect(opened, 1);
   });
