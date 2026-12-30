@@ -123,7 +123,7 @@ export async function nanten(o={}){const R=rng(o.seed??3),G=new THREE.Group(),w=
 
 // ── アカマツ ──
 export async function pine(o={}){const R=rng(o.seed??8),G=new THREE.Group(),w=new Wood(),L=new Leaves(),perch=[],shoots=[];
-  const red=(p)=>{const t=THREE.MathUtils.smoothstep(p.y,.25,1.15);return[lerp(.72,1.35,t),lerp(.62,.72,t),lerp(.56,.46,t)];};
+  const red=(p)=>{const t=THREE.MathUtils.smoothstep(p.y,.25,1.15);return[lerp(1.15,2.9,t),lerp(.95,1.3,t),lerp(.85,.8,t)];};
   const cur=new THREE.CatmullRomCurve3([V(0,0,0),V(.07,.35,.02),V(.2,.72,.03),V(.17,1.1,0),V(.02,1.45,-.02),V(-.03,1.78,0),V(.05,2.08,.02)]);const tr=cur.getPoints(26);w.tube(tr,tr.map((_,i)=>i==0?.115:lerp(.088,.018,Math.pow(i/26,.9))),14,red,1.0);
   const br=[[.40,.25,.92],[.47,3.3,.78],[.56,1.7,.55],[.62,5.4,.72],[.69,2.9,.72],[.76,.5,.66],[.82,4.2,.5],[.88,2.2,.46],[.93,5.9,.38],[.99,3.6,.26],[.995,1.0,.24]];
   for(const [t,az,len] of br){const d=V(Math.cos(az),t>.95?.8:.16,Math.sin(az)*.85);const b=path(at(tr,t),d,len,9,R,{gnarl:.2,flat:.1,up:.02});w.tube(b,taper(lerp(.034,.012,(t-.4)/.6),.007,9),8,red,1.6);perch.push(b);
