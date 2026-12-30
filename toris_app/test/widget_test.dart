@@ -134,7 +134,7 @@ void main() {
     // ⚠️ **順序は比べない。** Dart 側はアルファベット順(画面のため)、
     // Java 側は「出会いが足りないときの埋め順」で、役割が違う。
     // 中身がずれると、選ばせても鳴らせない/鳴らせるのに選べない種が出る。
-    expect(keys!.toSet(), alarmBirds.map((b) => b.key).toSet(),
+    expect(keys.toSet(), alarmBirds.map((b) => b.key).toSet(),
         reason: 'Java の KEYS と Dart の alarmBirds で中身がずれている');
     expect(keys.take(2).toList(), ['northern_cardinal', 'american_robin'],
         reason: 'KEYS の先頭は埋め順の優先。変えると既存の朝が変わる');

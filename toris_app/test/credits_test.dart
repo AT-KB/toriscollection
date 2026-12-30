@@ -22,7 +22,7 @@ void main() {
     expect(mp3s, isNotEmpty);
     final raw = jsonDecode(File('assets/birds/_credits.json').readAsStringSync())
         as List;
-    final byId = {for (final e in raw) '${(e as Map)['id']}': e as Map};
+    final byId = {for (final e in raw) '${(e as Map)['id']}': e};
     for (final id in mp3s) {
       final c = byId[id];
       expect(c, isNotNull, reason: '$id.mp3 の録音者が _credits.json に無い');
