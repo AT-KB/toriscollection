@@ -3,6 +3,10 @@ import * as THREE from 'three';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z), UP=V(0,1,0);
 // 花・実は本物より少し大きく描く(CEO 2026-12-30「特徴出るものは少し特徴を大きめに」)
 export const FEATURE=1.35;
+// 季節の姿(アプリの plant_season.dart の名前): fruit 実 / green 緑 / bud 芽ぶき / colour 紅葉 / dormant 葉が落ちた / fruitBare 葉が落ちて実だけ / bloom 花。
+// 枝(鳥の止まる所)はどの姿でも同じ。葉と実だけを足し引きする。
+const BARE=new Set(['dormant','fruitBare']);
+const budLeaf=(L)=>{for(const e of L.l){e.size*=.5;e.color.lerp(new THREE.Color(.52,.62,.2),.55);}};
 export function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 
@@ -21,11 +25,11 @@ function leafOvate({w=.62,tip=.18,veins=7,base='#7f9a4a',edge='#5f7d33',vein='rg
   for(let i=1;i<=veins;i++){const y=H-6-(i/(veins+1.2))*(H-12);for(const s of[-1,1]){g.beginPath();g.moveTo(W/2,y);g.quadraticCurveTo(W/2+s*W*.2,y-14,W/2+s*W*.4,y-62);g.stroke();}}
   g.restore();return tex(c);
 }
-function leafPalmate(lobes=7){
+function leafPalmate(lobes=7,base='#8aa850'){
   const W=384,c=canvas(W,W),g=c.getContext('2d'),cx=W/2,cy=W*.72;
   const ang=[...Array(lobes)].map((_,i)=>(i-(lobes-1)/2)*(lobes>5?.62:.72));
   const len=ang.map(a=>W*.66*(1-.36*Math.pow(Math.abs(a)/ang[lobes-1],1.35)));
-  g.fillStyle='#8aa850';
+  g.fillStyle=base;
   ang.forEach((a,i)=>{const L=len[i],ww=L*.155;g.save();g.translate(cx,cy);g.rotate(a);g.beginPath();g.moveTo(0,8);
     const N=26;for(let k=0;k<=N;k++){const t=k/N;const h=ww*Math.pow(Math.sin(Math.PI*Math.pow(clamp(t,0,1),.74)),.9)+(k%2?3.2:0)*(t<.93?1:0)+(1-t)*6;g.lineTo(-h*(t<1?1:0),-t*L);}
     for(let k=N;k>=0;k--){const t=k/N;const h=ww*Math.pow(Math.sin(Math.PI*Math.pow(clamp(t,0,1),.74)),.9)+(k%2?3.2:0)*(t<.93?1:0)+(1-t)*6;g.lineTo(h*(t<1?1:0),-t*L);}
@@ -76,7 +80,7 @@ const col=(h,s,l)=>new THREE.Color().setHSL(((h%360)+360)%360/360,s,l);
 function crown(c,r){return p=>{const q=V((p.x-c.x)/r.x,(p.y-c.y)/r.y,(p.z-c.z)/r.z);const d=q.length();return{out:V(q.x/r.x,q.y/r.y+.25,q.z/r.z).normalize(),k:lerp(.5,1.06,THREE.MathUtils.smoothstep(d,.3,1))};};}
 
 // ── カキ ──
-export async function kaki(o={}){const R=rng(o.seed??11),G=new THREE.Group(),w=new Wood(),L=new Leaves(),H=2.35,perch=[],fr=[];
+export async function kaki(o={}){const S=o.state??'fruit',R=rng(o.seed??11),G=new THREE.Group(),w=new Wood(),L=new Leaves(),H=2.35,perch=[],fr=[];
   const tr=path(V(0,0,0),V(.05,1,.03),.95,9,R,{gnarl:.07});w.tube(tr,taper(.075,.055,9).map((r,i)=>i==0?.1:r),12,null,1.1);
   const C=crown(V(.03,1.52,0),V(1.0,.86,1.0));const tips=[];
   const N=7;for(let i=0;i<N;i++){const t=lerp(.72,1,i/(N-1)),a=i*2.4+R()*.5,ang=lerp(1.12,.3,i/(N-1));
@@ -88,6 +92,7 @@ export async function kaki(o={}){const R=rng(o.seed??11),G=new THREE.Group(),w=n
       L.add(p,d,V((R()-.5)*.9,1,(R()-.5)*.9),.82+R()*.42,co,c.out);}}
   // 実: 枝先からぶら下がる平たい玉とへた
   const order=tips.map((s,i)=>[R(),s]).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);for(const s of order){const p=s[s.length-1].clone();p.y-=.055*FEATURE;const q=C(p);const dd=V((p.x-.03)/1,(p.y-1.52)/.86,p.z).length();if(dd<.72||p.z<-.55||fr.some(f=>f.distanceTo(p)<.2))continue;fr.push(p);if(fr.length>=(o.fruit??40))break;}
+  if(S!='fruit'&&S!='fruitBare')fr.length=0;if(BARE.has(S))L.l.length=0;if(S=='bud')budLeaf(L);
   const fg=new THREE.SphereGeometry(.05*FEATURE,20,14);{const p=fg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),a=Math.atan2(z,x),k=1+.035*Math.cos(4*a);p.setXYZ(i,x*k,p.getY(i)*.8,z*k);}fg.computeVertexNormals();}
   const fm=new THREE.InstancedMesh(fg,new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.42,clearcoat:.2,clearcoatRoughness:.4}),fr.length);
   const cg=new THREE.CircleGeometry(.034*FEATURE,4);cg.rotateX(-Math.PI/2);const cm=new THREE.InstancedMesh(cg,new THREE.MeshStandardMaterial({color:0x6d7434,side:THREE.DoubleSide}),fr.length);
@@ -95,19 +100,20 @@ export async function kaki(o={}){const R=rng(o.seed??11),G=new THREE.Group(),w=n
   G.add(w.mesh(await bark('oak',0xf2e6d8,1.4)),L.mesh(leafGeo(.085,.128,.2,.28),leafMat(leafOvate({w:.86}),{rough:.42})));G.userData={perch,n:L.l.length,H};return G;}
 
 // ── イロハモミジ ──
-export async function momiji(o={}){const R=rng(o.seed??5),G=new THREE.Group(),w=new Wood(),L=new Leaves(),perch=[],autumn=!!o.autumn;
+export async function momiji(o={}){const S=o.state??'green',R=rng(o.seed??5),G=new THREE.Group(),w=new Wood(),L=new Leaves(),perch=[],autumn=S=='colour';
   const C=crown(V(0,1.45,0),V(1.18,.84,1.1)),bc=()=>[1,1,1],sprays=[];
   const stems=[[.42,.2,1],[.5,2.4,.92],[.36,4.3,1.02]];const tr=path(V(0,0,0),V(.02,1,0),.42,4,R,{gnarl:.08});w.tube(tr,[.085,.066,.06,.058,.055],12,bc,1.3);
   for(const [ang,az,k] of stems){const s=path(tr[4],side(UP,ang,az),1.3*k,10,R,{gnarl:.14,up:.045});w.tube(s,taper(.046,.012,10),9,bc,1.5);
     for(let i=0;i<11;i++){const t=.16+.84*i/10,l=lerp(.95,.42,i/10)*(.8+R()*.4),b=path(at(s,t),side(dirAt(s,t),1.0-R()*.35,i*2.4+az),l,7,R,{gnarl:.2,flat:.13,up:.012});w.tube(b,taper(.017,.005,7),6,bc,2);perch.push(b);
       for(let j=0;j<11;j++){const tt=.14+.86*j/10,sd=j%2?1:-1,d=dirAt(b,tt),h=V(-d.z,0,d.x).normalize().multiplyScalar(sd);const dd=d.clone().multiplyScalar(.75).add(h).normalize();const q=path(at(b,tt),dd,lerp(.36,.18,j/10)*(.8+R()*.4),4,R,{gnarl:.2,flat:.2,up:-.035});w.tube(q,taper(.005,.002,4),4,bc,2);sprays.push(q);}}}
   for(const s of sprays)for(let i=0;i<17;i++){const t=.04+.96*i/16,p=at(s,t),d=dirAt(s,t),h=V(-d.z,0,d.x).normalize().multiplyScalar(i%2?1:-1);const dir=d.clone().multiplyScalar(.6+R()*.5).add(h.multiplyScalar(i==16?.1:.9));dir.y-=.22+R()*.25;p.add(V((R()-.5)*.03,(R()-.5)*.03,(R()-.5)*.03));const c=C(p),r=R();
-      const co=autumn?(r<.2?col(26+R()*10,.85,.46):col(2+R()*14,.8,.34+R()*.12)):(r<.05?col(18+R()*12,.6,.42):col(76+R()*20,.5+R()*.12,.36+R()*.12));co.multiplyScalar(c.k*1.45);
+      const co=autumn?(r<.2?col(20+R()*12,.9,.42):col(1+R()*11,.86,.3+R()*.1)):(r<.05?col(18+R()*12,.6,.42):col(76+R()*20,.5+R()*.12,.36+R()*.12));co.multiplyScalar(c.k*1.45);
       L.add(p,dir,V((R()-.5)*.8,1,(R()-.5)*.8+.25),.75+R()*.5,co,c.out);}
-  G.add(w.mesh(await bark('willow',0xf4eee0,.5)),L.mesh(leafGeo(.088,.088,.08,.2),leafMat(leafPalmate(7),{rough:.6})));G.userData={perch,n:L.l.length};return G;}
+  if(BARE.has(S))L.l.length=0;if(S=='bud')budLeaf(L);
+  G.add(w.mesh(await bark('willow',0xf4eee0,.5)),L.mesh(leafGeo(.088,.088,.08,.2),leafMat(leafPalmate(7,autumn?'#f4e4d4':undefined),{rough:.6})));G.userData={perch,n:L.l.length};return G;}
 
 // ── ナンテン ──
-export async function nanten(o={}){const R=rng(o.seed??3),G=new THREE.Group(),w=new Wood(),L=new Leaves(),be=[],perch=[];const C=crown(V(0,.78,0),V(.56,.56,.54));
+export async function nanten(o={}){const S=o.state??'fruit',R=rng(o.seed??3),G=new THREE.Group(),w=new Wood(),L=new Leaves(),be=[],perch=[];const C=crown(V(0,.78,0),V(.56,.56,.54));
   const cane=(p,t)=>[1,.84,.64],pet=()=>[.78,.42,.34];const N=o.canes??10;
   for(let i=0;i<N;i++){const a=i*2.4,r=.05+.17*Math.sqrt(i/N),hgt=lerp(.92,.46,i/(N-1))*(.92+R()*.16);const p0=V(Math.cos(a)*r,0,Math.sin(a)*r);const s=path(p0,V(Math.cos(a)*.17,1,Math.sin(a)*.17),hgt,9,R,{gnarl:.045,up:.03});w.tube(s,taper(.0145,.0095,9),8,cane,5);perch.push(s);
     const whorls=[[1,7,.40],[.84,5,.38],[.66,i<7?4:2,.33]];
@@ -118,9 +124,9 @@ export async function nanten(o={}){const R=rng(o.seed??3),G=new THREE.Group(),w=
             for(let z=0;z<9;z++){const last=z==8,tz=last?1:.2+.75*Math.floor(z/2)/3.6,qd=dirAt(q,tz),qh=V(-qd.z,0,qd.x).normalize(),ld=qd.clone().multiplyScalar(.75).addScaledVector(qh,last?0:(z%2?1:-1));ld.y-=.12;const p=at(q,tz),c=C(p),rr=R();
               const co=red?col(4+R()*22,.62,.36+R()*.1):rr<.07?col(20+R()*12,.6,.42):col(92+R()*24,.42+R()*.12,.3+R()*.13);co.multiplyScalar(c.k*1.5);L.add(p,ld,V((R()-.5)*.5,1,(R()-.5)*.5),.78+R()*.45,co,c.out);}}}}
     // 実の房: 茎の先から立ち、重みで少し傾く円すい形
-    if(i<(o.pan??6)){const top=s[s.length-1],ax=path(top,V(Math.cos(a)*.7+.1,1,Math.sin(a)*.5+.5),.30,7,R,{gnarl:.05,up:-.12});w.tube(ax,taper(.004,.002,7),4,pet,2);
+    if(S!='green'&&i<(o.pan??6)){const top=s[s.length-1],ax=path(top,V(Math.cos(a)*.7+.1,1,Math.sin(a)*.5+.5),.30,7,R,{gnarl:.05,up:-.12});w.tube(ax,taper(.004,.002,7),4,pet,2);
       for(let k=0;k<13;k++){const t=.2+.8*k/12,q=path(at(ax,t),side(dirAt(ax,t),1.05,k*2.4),lerp(.15,.04,k/12),3,R,{gnarl:.1,up:-.09});w.tube(q,taper(.0018,.001,3),3,pet,2);const nb=Math.round(lerp(9,3,k/12));for(let z=0;z<nb;z++){const p=at(q,.25+.75*z/Math.max(1,nb-1));p.add(V((R()-.5)*.03,(R()-.5)*.026,(R()-.5)*.03));be.push(p);}}}}
-  const bm=new THREE.InstancedMesh(new THREE.SphereGeometry(.0125*FEATURE,12,9),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.25,clearcoat:.6,clearcoatRoughness:.25}),be.length);be.forEach((p,i)=>{const s=.85+R()*.3;bm.setMatrixAt(i,new THREE.Matrix4().makeScale(s,s,s).setPosition(p));bm.setColorAt(i,col(354+R()*8,.95,.36+R()*.08));});bm.castShadow=bm.receiveShadow=true;bm.frustumCulled=false;
+  const bm=new THREE.InstancedMesh(new THREE.SphereGeometry(.0125*FEATURE*(S=='bloom'?.72:1),12,9),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.25,clearcoat:.6,clearcoatRoughness:.25}),be.length);be.forEach((p,i)=>{const s=.85+R()*.3;bm.setMatrixAt(i,new THREE.Matrix4().makeScale(s,s,s).setPosition(p));bm.setColorAt(i,S=='bloom'?col(48+R()*8,.4,.88+R()*.06):col(354+R()*8,.95,.36+R()*.08));});bm.castShadow=bm.receiveShadow=true;bm.frustumCulled=false;
   G.add(bm,w.mesh(await bark('willow',0xffe2b4,.4)),L.mesh(leafGeo(.021,.058,.2,.18),leafMat(leafOvate({w:.8,tip:.4,veins:4}),{rough:.45,blend:.55})));G.userData={perch,n:L.l.length,berries:be.length};return G;}
 
 // ── アカマツ ──

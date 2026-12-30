@@ -317,6 +317,9 @@ if (APP) {
   // beyond the pond were an island, and some plants cut the far ground off). Chosen by a tool from the 0.3 m grid of gridcands, against
   // every plant's mask on every spot (cutouts.py), by the app's own rules (2.2 m hops, the four largest birds on every tier). [x, z] in metres.
   const BRIDGES = [[-0.5, -6.2], [-1.4, -5.3], [-0.8, -4.4], [-1.7, -4.1], [-0.5, -4.1], [0.4, -3.2], [0.7, -3.2], [0.4, -2.6], [1, -2.6], [-0.5, -0.2]];
+  // without the stump, and with the low feeder's tray in front of the places behind it, four birds could shut each other in (2026-12-30,
+  // perch_hops_test H2): ground where the stump stood, right of the feeder's front, and two places past its right side
+  if (!STUMP) BRIDGES.push([-0.35, 5.6], [0.1, 5.0], [0.1, -0.6], [0.1, -4.2]);
   if (!BIG) for (const [x, z] of BRIDGES) cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "ground" });
   // for tuning only (12/13): gridcands=<step> adds ground on a grid over the whole meadow, marked `cand`, for a tool to choose from
   if (Q.get("gridcands")) { const st = +Q.get("gridcands");
@@ -523,5 +526,7 @@ composer.render(); await new Promise(r => setTimeout(r, 50)); composer.render();
 window.__result = { jpg: canvas.toDataURL("image/jpeg", 0.95), perches: out, app: appOut, w: OUT_W, h: OUT_H, log: LOG, focusD };
 // mask=1 (cutouts.py): the planted plants as a white-on-black mask, drawn last (plants.js plantMask)
 if (Q.get("mask")) { const m = plantMask({ THREE, renderer, scene, camera }); window.__result.mask = m.png; LOG.push("mask: planted meshes " + m.planted + " materials " + JSON.stringify(m.kinds)); }
+// depth=1 (tools/garden_real): the garden's distance at every pixel, drawn last (depth.js)
+if (Q.get("depth")) { const { gardenDepth } = await import("./depth.js"); window.__result.depth = gardenDepth({ THREE, renderer, scene, camera }); }
 } catch (e) { if (e !== "done") window.__result = { error: String(e && e.stack || e), log: LOG }; }
 </script></body></html>

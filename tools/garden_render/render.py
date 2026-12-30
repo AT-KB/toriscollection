@@ -61,6 +61,16 @@ base.save(os.path.join(sp, f"{name}_bg.png"))
 if res.get("mask"):   # mask=1: the planted plants white on black (plants.js plantMask), at the picture's size
     Image.open(io.BytesIO(base64.b64decode(res["mask"].split(",", 1)[1]))).convert("L").resize((OW, OH), Image.LANCZOS).save(os.path.join(sp, f"{name}_mask.png"))
 
+if res.get("depth"):   # depth=1: the garden's distance at every pixel (depth.js), at the working size
+    open(os.path.join(sp, f"{name}_depth.png"), "wb").write(base64.b64decode(res["depth"].split(",", 1)[1]))
+if "pale=1" in query.split("&"):   # the garden drawn back, so the planted plants stand out (CEO 2026-12-30「背景の草とかグレーでわかりやすい」).
+    # Only the app's picture: <name>_bg.png above stays as drawn (cutouts.py measures the plants on it).
+    import numpy as np
+    from PIL import ImageEnhance
+    a = np.asarray(ImageEnhance.Color(base).enhance(0.86), np.float32); y = (np.arange(OH) / OH)[:, None, None]
+    k = 0.10 + 0.22 * np.clip((y - 0.311) / 0.244, 0, 1)   # 10 % paper white over the sky, 32 % over the ground
+    base = Image.fromarray(np.clip(a * (1 - k) + np.array([243, 247, 234], np.float32) * k, 0, 255).round().astype(np.uint8), "RGB")
+
 def paste(out, sid, x, y, dot, shadow=None):
     s = sprites[sid]; im = s["img"]
     big = im.resize((im.width * dot, im.height * dot), Image.NEAREST)

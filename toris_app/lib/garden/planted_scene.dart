@@ -48,7 +48,15 @@ class PlantEntry {
   /// 植物の後ろに隠れる、庭の絵の止まれる場所(足の点と大分け)。植物があるあいだは使わない。
   final List<({double x, double y, String kind})> hides;
 
+  /// 季節の姿ごとの切り抜きのファイル名(`SeasonState.name` → ファイル)。どれも同じ四角。無ければ空。
+  final Map<String, String> states;
+
+  /// 切り抜きに足元の影まで描いてある。
+  final bool grounded;
+
   const PlantEntry({
+    this.states = const {},
+    this.grounded = false,
     required this.kind,
     required this.spot,
     required this.image,
@@ -127,7 +135,12 @@ class PlantCatalog {
   }
 
   /// 切り抜きのアセットのパス。
-  String assetOf(PlantEntry e) => 'assets/garden/plants/$land/${e.image}';
+  String assetOf(PlantEntry e) => _asset(e.image);
+  String _asset(String file) => 'assets/garden/plants/$land/$file';
+
+  /// 季節の姿ごとの切り抜きのアセットのパス。
+  Map<String, String> statesOf(PlantEntry e) =>
+      {for (final s in e.states.entries) s.key: _asset(s.value)};
 
   factory PlantCatalog.fromJson(String land, Map<String, dynamic> j,
       {Map<String, Map<String, Set<int>>> covers = const {}}) {
@@ -153,6 +166,11 @@ class PlantCatalog {
             kind: '$kind',
             spot: spot,
             image: '${e['image']}',
+            states: {
+              if (e['states'] is Map)
+                for (final st in (e['states'] as Map).entries) '${st.key}': '${st.value}',
+            },
+            grounded: e['grounded'] == true,
             x0: (e['x0'] as num).toInt(),
             y0: (e['y0'] as num).toInt(),
             w: (e['w'] as num).toInt(),
@@ -393,6 +411,8 @@ GardenSceneData plantedScene(
         kind: e.kind,
         spot: e.spot,
         asset: catalog.assetOf(e),
+        states: catalog.statesOf(e),
+        grounded: e.grounded,
         x0: e.x0,
         y0: e.y0,
         w: e.w,

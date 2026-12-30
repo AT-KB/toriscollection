@@ -28,7 +28,7 @@ from PIL import Image, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAM = "w=1080&h=1350&ss=2&fov=46&cam=[0.2,1.45,9.5]&look=[-0.4,1.6,0]&bokeh=0.001&style=paint&bigtrees=0&far=2"
 LANDS = {
-    "kyoto": dict(page="satoyama.html", tiers="6.2,11.5", q="mode=app&" + CAM + "&fog=0.0095&feeder=1",
+    "kyoto": dict(page="satoyama.html", tiers="6.2,11.5", q="mode=app&" + CAM + "&fog=0.0095&feeder=1&hdrmax=30000&feedtop=0.55&stump=0&pale=1",
                   kinds="kaki nanten momiji camellia egonoki enoki kobushi kunugi kuwa murasaki_shikibu noibara pine rice sakura sazanka susuki ume".split()),
     # Charlotte's far tier from 9.5 m (12/13; it was 12.5 with the shade tree): without the trees the far tier was only the strip
     # behind every planting spot, and four plants left no room there for the four largest birds in 80 % of plantings (0 % at 9.5)
@@ -39,6 +39,9 @@ LANDS = {
 # does not stand in front of the garden while a back spot is free. Spot numbers as on the pages (① to ④).
 LOW = {"nanten", "camellia", "murasaki_shikibu", "noibara", "rice", "sazanka", "susuki", "pokeweed", "beautyberry", "sunflower", "buttonbush"}
 SPOT_ORDER = {"kyoto": {"tree": [3, 1, 2, 4], "low": [4, 2, 3, 1]}, "charlotte": {"tree": [2, 1, 3, 4], "low": [4, 3, 1, 2]}}
+# plants drawn more like real ones (CEO 2026-12-30): tools/garden_real/cutouts_real.py writes their cut-outs, masks and places
+# (<kind>_<spot>_real.json) into the same folder before this runs; here they only get their `hides`, and `covers` below
+REAL = {"kyoto": {"kaki", "momiji", "nanten", "pine"}, "charlotte": set()}
 THRESH = 6      # a pixel belongs to the plant when any channel moved by more than this (out of 255)
 GROW = 2        # then the mask grows this many pixels, and its edge is softened, so no fringe is left
 
@@ -54,7 +57,8 @@ def behind(p, d, body):
 
 def render(out, name, query, land):
     L = LANDS[land]
-    cmd = ["py", "-3", os.path.join(HERE, "render.py"), out, name, query, "--page=" + L["page"], "--tiers=" + L["tiers"]]
+    cmd = [sys.executable, os.path.join(HERE, "render.py"), out, name, query, "--page=" + L["page"], "--tiers=" + L["tiers"]]
+    if "--swiftshader" in sys.argv: cmd.append("--swiftshader")   # no GPU (Kyoto only: hdrmax)
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0 or not os.path.exists(os.path.join(out, name + "_bg.png")):
         sys.exit(f"render failed: {name}\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
@@ -77,6 +81,12 @@ def main():
         kid, _, one = item.partition("@")
         for sp in ([int(one)] if one else spots):
             name = f"{kid}_{sp}"
+            if kid in REAL[land]:
+                e = json.load(open(os.path.join(out, name + "_real.json"), encoding="utf-8"))
+                body = np.asarray(Image.open(os.path.join(out, name + "_mask.png")).convert("L"), np.float32) / 255
+                e["hides"] = [[p["x"], p["y"], p["kind"]] for p in bmeta["perches"] if behind(p, e["d"], body)]
+                index["plants"].setdefault(kid, {})[str(sp)] = e
+                print(f"{name}: real  places {len(e['perches'])}  hides {len(e['hides'])}"); continue
             ids = ["-"] * 4; ids[sp - 1] = kid
             if not skip and not done(name, "_bg.png", ".json", "_mask.png"): render(out, name, L["q"] + "&plants=" + ",".join(ids) + "&mask=1", land)
             img = np.asarray(Image.open(os.path.join(out, name + "_bg.png")).convert("RGB"), np.int16)
