@@ -7,6 +7,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/credits.dart';
 import 'package:toris_app/i18n.dart';
@@ -48,4 +49,41 @@ void main() {
       expect(File('assets/birds/$id.mp3').existsSync(), isTrue, reason: id);
     }
   });
+
+  test('licenseLabel: URL から読める名前。読めなければ URL のまま', () {
+    expect(licenseLabel('https://creativecommons.org/licenses/by-nc-sa/4.0/'),
+        'CC BY-NC-SA 4.0');
+    expect(licenseLabel('https://creativecommons.org/licenses/by/4.0/'),
+        'CC BY 4.0');
+    expect(licenseLabel('https://example.org/x'), 'https://example.org/x');
+  });
+
+  for (final lang in Lang.values) {
+    testWidgets('録音のクレジット画面に42件全部が録音者・ライセンス名・出典つきで並ぶ(${lang.name})',
+        (tester) async {
+      L10n.lang.value = lang;
+      final raw = jsonDecode(File('assets/birds/_credits.json').readAsStringSync())
+          as List;
+      setCreditsForTest(parseBirdCredits(jsonEncode(raw)));
+      expect(recordingCreditIds.length, raw.length);
+      tester.view.physicalSize = const Size(1080, 60000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const MaterialApp(
+          home: RecordingCreditsPage(birds: <String, dynamic>{})));
+      await tester.pumpAndSettle();
+      expect(find.text(t('Recording credits')), findsOneWidget);
+      for (final e in raw.cast<Map>()) {
+        final id = '${e['id']}';
+        expect(find.byKey(ValueKey('recording_credit_row_$id')), findsOneWidget,
+            reason: '$id の行が無い');
+      }
+      for (final e in raw.cast<Map>()) {
+        expect(find.text('🎙 ${e['recordist']}'), findsWidgets);
+        expect(find.text('${e['url']}'), findsWidgets);
+        expect(find.text(licenseLabel('${e['license']}')), findsWidgets);
+      }
+      setCreditsForTest({});
+    });
+  }
 }

@@ -456,6 +456,9 @@ class L10n {
     'Photos from Wikimedia Commons, resized for this app.':
         'Wikimedia Commons の写真を、縮小して使っています。',
     'Resized': '縮小して使用',
+    'Recording credits': '録音のクレジット',
+    'Bird songs are recordings from xeno-canto.':
+        '鳥の声は xeno-canto の録音です。録音者・ライセンス・出典を載せています。',
 
     // ── 言語の切り替え(guide_page.dart の先頭) ──
     'Language': '言語',

@@ -77,6 +77,93 @@ String? creditLine(String birdId) {
   return '🎙 ${t('Recording')}: ${c.recordist} · xeno-canto';
 }
 
+/// `_credits.json` の license(Creative Commons の URL)→ 読める名前。
+/// 例: `.../licenses/by-nc-sa/4.0/` → 「CC BY-NC-SA 4.0」。**URL に書いてある
+/// 種類と版を大文字にするだけ**(新しい事実は足さない)。読み解けなければ URL をそのまま返す
+/// (ライセンスを黙って落とさない)。
+String licenseLabel(String url) {
+  final m = RegExp(r'creativecommons\.org/licenses/([a-z-]+)/(\d\.\d)')
+      .firstMatch(url);
+  if (m == null) return url;
+  return 'CC ${m.group(1)!.toUpperCase()} ${m.group(2)}';
+}
+
+/// 録音のクレジットの一覧用。試験が読む窓。
+List<String> get recordingCreditIds => _credits.keys.toList();
+
+/// 録音のクレジットの一覧。録音者・ライセンス名(押すとライセンスの頁)・出典(xeno-canto の頁)。
+///
+/// 図鑑の一番下から開く(写真のクレジットと同じ置き方。副次的な操作は下に小さく)。
+/// **アプリに入っている録音は全部ここに載せる**。ただし [known](来た鳥)に無い鳥は
+/// 名前を伏せて「???」にする(図鑑の「まだ来ていない鳥は、何も明かさない」を崩さない)。
+/// 録音者・ライセンス・出典はそのまま出す。声は変えない・聴かせない(読むだけの画面)。
+class RecordingCreditsPage extends StatelessWidget {
+  final Map<String, dynamic> birds;
+  final Set<String>? known;
+  const RecordingCreditsPage({super.key, required this.birds, this.known});
+
+  bool _known(String id) => known == null || known!.contains(id);
+
+  @override
+  Widget build(BuildContext context) {
+    final ids = _credits.keys.toList()
+      ..sort((a, b) {
+        final ka = _known(a), kb = _known(b);
+        if (ka != kb) return ka ? -1 : 1;
+        return ka
+            ? nameOf(birds[a], a).compareTo(nameOf(birds[b], b))
+            : a.compareTo(b);
+      });
+    const sub = TextStyle(fontSize: 12, height: 1.45, color: kSub);
+    const link = TextStyle(
+        fontSize: 12,
+        height: 1.45,
+        color: Color(0xFF3A5A3A),
+        decoration: TextDecoration.underline);
+    return Scaffold(
+      appBar: AppBar(title: Text(t('Recording credits'))),
+      body: ListView.builder(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        itemCount: ids.length + 1,
+        itemBuilder: (_, i) {
+          if (i == 0) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(t('Bird songs are recordings from xeno-canto.'),
+                  style: const TextStyle(fontSize: 13, color: kSub)),
+            );
+          }
+          final id = ids[i - 1];
+          final c = _credits[id]!;
+          final licUrl = c.license.trim();
+          return Padding(
+            key: ValueKey('recording_credit_row_$id'),
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(_known(id) ? nameOf(birds[id], id) : '???',
+                  style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w600, color: kInk)),
+              Text('🎙 ${c.recordist}', style: sub),
+              InkWell(
+                onTap: licUrl.startsWith('http')
+                    ? () => openOutside(licUrl)
+                    : null,
+                child: Text(licenseLabel(licUrl),
+                    style: licUrl.startsWith('http') ? link : sub),
+              ),
+              if (c.url.isNotEmpty)
+                InkWell(
+                  onTap: () => openOutside(c.url),
+                  child: Text(c.url, style: link),
+                ),
+            ]),
+          );
+        },
+      ),
+    );
+  }
+}
+
 /// 土地を選んだときに3秒だけ聴かせる、その土地の代表の鳥(軸を最初の60秒で)。
 const Map<String, String> kSignatureBird = {
   'kyoto': 'mejiro',
