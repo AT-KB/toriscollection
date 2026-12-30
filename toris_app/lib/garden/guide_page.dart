@@ -98,7 +98,11 @@ class _GuidePageState extends State<GuidePage> {
 
     return Scaffold(
       appBar: AppBar(
-          title: Text('${t('Birds that came')}  ${guideCountText(found)}'),
+          // 英語だと幅が足りず「14 spec…」と切れていた。入らないときだけ少し縮める(日本語は今のまま)。
+          title: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text('${t('Birds that came')}  ${guideCountText(found)}')),
           actions: const [LangButton()],
           bottom: widget.switcher),
       body: Column(children: [

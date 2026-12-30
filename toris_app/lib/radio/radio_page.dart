@@ -150,9 +150,10 @@ class _RadioPageState extends State<RadioPage>
           if (e.ready && e.birds.isEmpty) ...[
             Text(
               L10n.lang.value == Lang.ja
-                  ? radioEmptyJa(widget.biomeId)
+                  // 庭の土地ではなく、いまラジオで選んでいる土地を言う(上の切り替えと同じ e.biomeId)。
+                  ? radioEmptyJa(e.biomeId)
                   : 'Once you meet birds in '
-                      '${widget.biomeId == 'kyoto' ? 'Kyoto' : 'Charlotte'}, '
+                      '${e.biomeId == 'kyoto' ? 'Kyoto' : 'Charlotte'}, '
                       "you can hear their voices here.",
               style: const TextStyle(fontSize: 15, height: 1.4, color: kSub),
             ),
