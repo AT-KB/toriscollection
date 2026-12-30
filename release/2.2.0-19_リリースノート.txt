@@ -1,0 +1,22 @@
+<ja-JP>
+・植えた直後に、最初の1羽が来ます
+・植える前に、来てくれそうな鳥が見えます
+・庭が水彩ふうのやわらかい絵になりました
+・「庭の歩み」:あなたの庭で実際に起きたことを、日付つきで残します
+・週ごとの庭の手紙を、しまって読み返せます
+・久しぶりに来た常連さんには、再会のひと言が出ます
+・今日の庭をポストカードにして送れます(送りたいときだけ)
+・ホーム画面に「今日の来客」ウィジェットを置けます
+・目覚ましがより確実に鳴るようにしました
+</ja-JP>
+<en-US>
+- A bird arrives right after your first planting
+- See which birds may come before you plant
+- A softer, watercolor-style garden
+- "Garden walk": a dated record of what really happened in your garden
+- Keep your weekly garden letters and read them again
+- A familiar bird back after a long time gets a short "welcome back"
+- Make a postcard of today's garden, and share it only if you want
+- Add a "Today's visitor" widget to your home screen
+- The alarm rings more reliably
+</en-US>
