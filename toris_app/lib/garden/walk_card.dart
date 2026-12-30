@@ -29,9 +29,19 @@ const int kWalkCardLines = 5;
 /// カードに写すちびドットの最大数。
 const int kWalkCardBirds = 3;
 
-/// カードにする記録。新しい日が先の先頭 [kWalkCardLines] 件。空なら入口を出さない。
-List<WalkEntry> walkCardEntries(Garden g, {List<String> stoppedDays = const []}) =>
-    gardenWalk(g, stoppedDays: stoppedDays).entries.take(kWalkCardLines).toList();
+/// カードにする記録。新しい日が先で、[offset] 件目から [kWalkCardLines] 件。
+/// 既定(offset 0)は今まで通り最新の先頭 [kWalkCardLines] 件。[offset] を進めると古い行を選べる
+/// (issue #160。1枚に載る行数は変えない=絵の割り付けはそのまま)。範囲外は丸めず空にする。
+/// 空なら入口を出さない。
+List<WalkEntry> walkCardEntries(Garden g, {List<String> stoppedDays = const [], int offset = 0}) {
+  final all = gardenWalk(g, stoppedDays: stoppedDays).entries;
+  final o = offset < 0 ? 0 : offset;
+  return all.skip(o).take(kWalkCardLines).toList();
+}
+
+/// [offset] より古い行がまだあるか(件数は言わない)。
+bool walkCardHasOlder(Garden g, {List<String> stoppedDays = const [], int offset = 0}) =>
+    gardenWalk(g, stoppedDays: stoppedDays).entries.length > (offset < 0 ? 0 : offset) + kWalkCardLines;
 
 /// 絵に写す鳥(載せる行に出てくる鳥。重複なし・最大 [kWalkCardBirds])。
 List<String> walkCardBirds(Garden g, List<WalkEntry> es) {
@@ -48,6 +58,8 @@ List<String> walkCardBirds(Garden g, List<WalkEntry> es) {
 String walkCardEntryLabel() => _ja ? '📮 この歩みを1枚にする' : '📮 Make a card from this walk';
 String walkCardTitle() => _ja ? '📮 庭の歩みのカード' : '📮 Garden walk card';
 String walkCardHeading() => _ja ? '庭の歩み' : 'Garden walk';
+String walkCardOlderLabel() => _ja ? '⏪ もっと前の日へ' : '⏪ Earlier days';
+String walkCardNewerLabel() => _ja ? '新しい日へ ⏩' : 'Later days ⏩';
 String walkCardNote() => _ja
     ? '共有は、えらんだときだけ。しなくても、記録はなくなりません。'
     : 'Sharing is only if you choose. Your records stay either way.';
@@ -58,11 +70,13 @@ class WalkCard extends StatelessWidget {
   final double width;
   final String? frame;
   final List<String> stoppedDays;
-  const WalkCard({super.key, required this.g, this.frame, this.width = 280, this.stoppedDays = const []});
+  final int offset;
+  const WalkCard(
+      {super.key, required this.g, this.frame, this.width = 280, this.stoppedDays = const [], this.offset = 0});
 
   @override
   Widget build(BuildContext context) {
-    final es = walkCardEntries(g, stoppedDays: stoppedDays);
+    final es = walkCardEntries(g, stoppedDays: stoppedDays, offset: offset);
     final ids = walkCardBirds(g, es);
     final w = width;
     TextStyle s(double k, Color c, {FontWeight? fw}) =>
@@ -159,6 +173,7 @@ class _WalkCardDialog extends StatefulWidget {
 class _WalkCardDialogState extends State<_WalkCardDialog> {
   final GlobalKey _boundary = GlobalKey();
   bool _busy = false;
+  int _offset = 0; // 0=最新(既定)。古い行を選ぶときだけ進む(#160)
 
   Future<void> _share() async {
     if (_busy) return;
@@ -187,9 +202,26 @@ class _WalkCardDialogState extends State<_WalkCardDialog> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           SizedBox(
             width: 280,
-            child: RepaintBoundary(key: _boundary, child: WalkCard(g: g, frame: fr, stoppedDays: widget.stoppedDays)),
+            child: RepaintBoundary(key: _boundary, child: WalkCard(g: g, frame: fr, stoppedDays: widget.stoppedDays, offset: _offset)),
           ),
-          const SizedBox(height: 10),
+          // 任意の出口。件数・ページ数・進捗は出さない。
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            if (_offset > 0)
+              TextButton(
+                key: const ValueKey('walkcard_newer'),
+                onPressed: () => setState(() => _offset = _offset >= kWalkCardLines ? _offset - kWalkCardLines : 0),
+                child: Text(walkCardNewerLabel()),
+              )
+            else
+              const SizedBox.shrink(),
+            if (walkCardHasOlder(g, stoppedDays: widget.stoppedDays, offset: _offset))
+              TextButton(
+                key: const ValueKey('walkcard_older'),
+                onPressed: () => setState(() => _offset += kWalkCardLines),
+                child: Text(walkCardOlderLabel()),
+              ),
+          ]),
+          const SizedBox(height: 6),
           Text(walkCardNote(),
               textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, height: 1.4, color: kSub)),
         ]),
