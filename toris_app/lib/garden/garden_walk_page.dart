@@ -15,7 +15,8 @@ import 'walk_card.dart';
 /// 庭のこよみの先頭に置く入口(1行)。
 class GardenWalkDoor extends StatelessWidget {
   final Garden g;
-  const GardenWalkDoor({super.key, required this.g});
+  final StoppedDaysLoader? loadStoppedDays;
+  const GardenWalkDoor({super.key, required this.g, this.loadStoppedDays});
 
   @override
   Widget build(BuildContext context) => Card(
@@ -42,7 +43,7 @@ class GardenWalkDoor extends StatelessWidget {
 
 /// 止めた朝の日付一覧を読む窓(試験で差し替える)。読み取り失敗・旧ネイティブは空。
 typedef StoppedDaysLoader = Future<List<String>> Function();
-Future<List<String>> _loadStoppedDays() async => (await Alarm.stoppedMornings()).days;
+Future<List<String>> loadStoppedDaysDefault() async => (await Alarm.stoppedMornings()).days;
 
 class GardenWalkPage extends StatefulWidget {
   final Garden g;
@@ -64,7 +65,7 @@ class _GardenWalkPageState extends State<GardenWalkPage> {
 
   Future<void> _load() async {
     try {
-      final d = await (widget.loadStoppedDays ?? _loadStoppedDays)();
+      final d = await (widget.loadStoppedDays ?? loadStoppedDaysDefault)();
       if (mounted && d.isNotEmpty) setState(() => _stopped = d);
     } catch (_) {
       // 読めなくても節目の行が出ないだけ。画面は壊さない。
