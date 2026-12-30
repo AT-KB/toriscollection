@@ -57,7 +57,11 @@ class LongRecordPage extends StatefulWidget {
 
   /// 試験で「今日」を差し替える窓。
   final DateTime? now;
-  const LongRecordPage({super.key, required this.g, this.now});
+
+  /// 止めた朝の日付を読む窓(試験で差し替える)。
+  final StoppedDaysLoader? loadStoppedDays;
+  const LongRecordPage(
+      {super.key, required this.g, this.now, this.loadStoppedDays});
 
   @override
   State<LongRecordPage> createState() => _LongRecordPageState();
@@ -66,6 +70,22 @@ class LongRecordPage extends StatefulWidget {
 class _LongRecordPageState extends State<LongRecordPage> {
   Garden get g => widget.g;
   DateTime get _now => widget.now ?? DateTime.now();
+  List<String> _stopped = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadStopped();
+  }
+
+  Future<void> _loadStopped() async {
+    try {
+      final d = await (widget.loadStoppedDays ?? loadStoppedDaysDefault)();
+      if (mounted && d.isNotEmpty) setState(() => _stopped = d);
+    } catch (_) {
+      // 読めなければ節目の行も入口も出ないだけ。
+    }
+  }
 
   String _bird(String id) => nameOf(g.data.birds[id], id);
   String _plant(String id) =>
@@ -85,7 +105,8 @@ class _LongRecordPageState extends State<LongRecordPage> {
       children: [
         // 入口は、中身があるときだけ(#124)。記録の無い庭に、空の画面へ着く入口を並べない。
         if (hasPastLetters(g, _now)) LetterShelfDoor(g: g, now: widget.now),
-        if (hasWalkRecord(g)) GardenWalkDoor(g: g),
+        if (hasWalkRecord(g, stoppedDays: _stopped))
+          GardenWalkDoor(g: g, loadStoppedDays: widget.loadStoppedDays),
         if (hasConnectionRecord(g)) ConnectionGardenDoor(g: g),
         _note(calNote()),
         _head(calSongHead()),
