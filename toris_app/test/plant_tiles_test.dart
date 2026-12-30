@@ -24,7 +24,7 @@ void main() {
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
       if (!f.path.endsWith('.dart')) continue;
       final src = f.readAsStringSync();
-      if (RegExp(r'\bkPlantTiles\b').hasMatch(src)) users.add(f.path.split('/').last);
+      if (RegExp(r'\bkPlantTiles\b').hasMatch(src)) users.add(f.uri.pathSegments.last); // Windows の \ でも名前だけを取る
     }
     users.sort();
     // 定義(plant_tiles / plant_forms の export)、案A、つながりの庭(案Aのときだけ)以外が読んだら、案Bに差が出うる。
