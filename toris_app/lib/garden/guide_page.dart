@@ -525,8 +525,11 @@ class _Entry extends StatelessWidget {
       art = Image.asset(detail,
           height: box - 14, filterQuality: FilterQuality.none);
     } else if (small != null) {
+      // ちびドット(18×16 ほど)は fit が無いと拡大されない。
       art = Image.asset(small,
-          height: observed ? box - 30 : 54, filterQuality: FilterQuality.none);
+          height: observed ? box - 30 : 54,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.none);
     } else {
       art = BirdMark.forBird((g.data.birds[id] as Map?)?.cast<String, dynamic>(),
           size: observed ? 74 : 50);

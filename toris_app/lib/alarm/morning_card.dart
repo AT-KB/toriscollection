@@ -27,11 +27,13 @@ import 'alarm.dart';
 /// 1枚に書く日付。月/日 の数字だけ。
 String morningDateLine(DateTime d) => '${d.month}/${d.day}';
 
-/// 鳥の絵。大きい絵(`_detail.png`)があればそちら。無ければ庭の絵を拡大する。
+/// 鳥の絵。大きい絵(`_detail.png`)があればそちら。無ければ庭の絵、それも無ければちびドットを拡大する。
 Widget _plate(String id, double size) {
   final path = Garden.detailIds.contains(id)
       ? 'assets/sprites/${id}_detail.png'
-      : 'assets/sprites/$id.png';
+      : (Garden.spriteIds.contains(id) || !Garden.chibiDots.containsKey(id))
+          ? 'assets/sprites/$id.png'
+          : 'assets/sprites/chibi/$id.png';
   return ClipRRect(
     borderRadius: BorderRadius.circular(size >= 120 ? 16 : 10),
     child: Image.asset(path,

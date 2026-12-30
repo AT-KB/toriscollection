@@ -1,0 +1,32 @@
+2.2.1(versionCode 20)のリリースノート案。2026-12-31。
+19(2.2.0)が審査中のため、直し(PR #169・#172)は 20 で出す。どちらの場合かで貼るものを選ぶ。
+
+──── A. 19(2.2.0)が公開された後に、20 を出すとき ────
+<ja-JP>
+・まだ大きい絵の無い鳥も、庭と同じドット絵で出るようになりました
+・ラジオで別の土地を選んだときの案内を直しました
+・細かな表示を直しました
+</ja-JP>
+<en-US>
+- Birds without a large portrait yet now appear in the same pixel art as in your garden
+- Fixed the radio's message when another land is selected
+- Small display fixes
+</en-US>
+
+──── B. 19 の審査を取り下げて、20 を代わりに出すとき(19 は世に出ない) ────
+<ja-JP>
+・庭の見た目が新しくなりました。植えた木や草が、庭の絵の中に立ちます
+・京都のカキ・モミジ・ナンテン・マツを、本物に近い絵に描き直しました。葉や実、紅葉も月によって変わります
+・来た鳥は、食べる実のなる木や、食べる虫のいる木に寄ってくるようになりました
+・庭を見ているあいだに来た鳥が、飛んでくるところが見えるようになりました
+・京都の庭を、鳥と植物が見やすい淡い色にしました
+・まだ大きい絵の無い鳥も、庭と同じドット絵で出るようになりました
+</ja-JP>
+<en-US>
+- A new look for the garden: what you plant now stands in the picture
+- Kyoto's persimmon, maple, nandina and pine are redrawn closer to life, with leaves, fruit and autumn color that follow the months
+- Birds now settle on the plants they feed on, or the plants that host the insects they eat
+- Watch a new bird fly in while your garden is open
+- A paler Kyoto garden, so birds and plants stand out
+- Birds without a large portrait yet now appear in the same pixel art as in your garden
+</en-US>

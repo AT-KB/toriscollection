@@ -26,7 +26,10 @@ class BirdChip extends StatelessWidget {
     final sprite = g.spriteFor(id);
     Widget art = sprite != null
         ? Image.asset(sprite,
-            width: size, height: size, filterQuality: FilterQuality.none)
+            width: size,
+            height: size,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.none)
         : BirdMark.forBird((g.data.birds[id] as Map?)?.cast<String, dynamic>(),
             size: size);
     if (!seen) {
