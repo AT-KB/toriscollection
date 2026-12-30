@@ -412,9 +412,14 @@ class Garden {
     return 'b3';
   }
 
-  /// ドット絵(64px。図鑑の一覧・チップ)。無い種は null(丸で代用する)。
-  String? spriteFor(String birdId) =>
-      spriteIds.contains(birdId) ? 'assets/sprites/$birdId.png' : null;
+  /// ドット絵(64px。図鑑の一覧・チップ)。**無い種はちびドット**(全43種ある)で代える。
+  /// 両方無いときだけ null(`BirdMark` の丸い代役)。
+  /// CEO 2026-12-31「ちびドットの代わりもやって」: 大きい絵がまだ無い19種で、
+  /// カード・おかえり・図鑑に仮の丸い鳥が出ていた。ちびドットは小さいので、
+  /// 描く側は `fit: BoxFit.contain`(+ `FilterQuality.none`)で拡大すること。
+  String? spriteFor(String birdId) => spriteIds.contains(birdId)
+      ? 'assets/sprites/$birdId.png'
+      : chibiFor(birdId);
 
   /// ちびドット(庭の枝の鳥・きょうの一羽の答え合わせ)。無い種は null。
   String? chibiFor(String birdId) =>
