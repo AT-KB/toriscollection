@@ -1,0 +1,10 @@
+{
+  "name": "garden_real",
+  "private": true,
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@dgreenheck/ez-tree": "1.1.0",
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
