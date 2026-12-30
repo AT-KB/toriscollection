@@ -132,7 +132,10 @@ Widget _plate(Garden g, String birdId, double size) {
   final sprite = g.spriteFor(birdId);
   if (sprite != null) {
     return Image.asset(sprite,
-        width: size, height: size, filterQuality: FilterQuality.none);
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.none);
   }
   return BirdMark.forBird(
       (g.data.birds[birdId] as Map?)?.cast<String, dynamic>(), size: size);

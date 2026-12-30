@@ -485,7 +485,8 @@ class _GardenPageState extends State<GardenPage>
   Widget _birdAvatar(Garden g, String birdId) {
     final sprite = g.spriteFor(birdId);
     if (sprite != null) {
-      return Image.asset(sprite, filterQuality: FilterQuality.none);
+      return Image.asset(sprite,
+          fit: BoxFit.contain, filterQuality: FilterQuality.none);
     }
     return BirdMark.forBird(
       (g.data.birds[birdId] as Map?)?.cast<String, dynamic>(),
