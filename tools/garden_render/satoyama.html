@@ -168,6 +168,8 @@ const onStone = (x, z) => STONES.some(([sx, sz]) => Math.hypot(x - sx, z - sz) <
 
 // ---------- a stump in the front-left (a place a bird can come close) ----------
 const stump = await model("tree_stump_01"); stump.scale.setScalar(0.75); stump.position.set(-0.35, 0.1, 5.6); stump.rotation.y = 1.2; world.add(stump);
+// stump=0 (CEO 2026-12-30「手前の岩はいらんな」): the stump is left out, with its places for birds
+const STUMP = Q.get("stump") !== "0"; if (!STUMP) stump.visible = false;
 // near places for birds that keep off the ground: a fallen log on the right, bushes at the front-left and by the pond, a boulder
 const logM = await model("dead_tree_trunk_02"); logM.scale.setScalar(0.42); logM.position.set(-1.0, 0.0, 4.0); logM.rotation.y = 0.35; world.add(logM);
 const bushNear = shrubB.clone(); bushNear.scale.setScalar(1.1); bushNear.position.set(2.75, 0, 3.7); bushNear.rotation.y = 0.7; world.add(bushNear);
@@ -176,11 +178,12 @@ const bushMid = shrubA.clone(); bushMid.scale.setScalar(1.25); bushMid.position.
 const boulderM = await model("boulder_01"); log("boulder size", new THREE.Box3().setFromObject(boulderM).getSize(new THREE.Vector3()).toArray().map(v => v.toFixed(2)).join(","));
 const boulder = boulderM.clone(); boulder.scale.setScalar(+(Q.get("bk") || 0.5)); boulder.position.set(3.1, -0.05, 1.5); boulder.rotation.y = 0.9; world.add(boulder);
 const rockNear = boulderM.clone(); rockNear.scale.setScalar(+(Q.get("bk") || 0.16) * 0.7); rockNear.position.set(1.65, -0.05, 5.15); rockNear.rotation.y = 2.6; world.add(rockNear);
+// feedtop=<m>: the height of the tray (1.0; CEO 2026-12-30「巣箱がちょっと邪魔 もっと低くていい」).
 // the feeder (feeder.js, the same one as Charlotte's; trial, CEO 12/13「京都にも同じフィーダー置いていいよ」): feeder=1, or feeder=[x,z].
 // In front, between the pond and the path; its cottage stands in the gap between planting spots ① and ③, so it hides neither.
 // It draws its own random numbers, so nothing else in the garden moves.
 const FD = Q.get("feeder") ? await (async () => { let s3 = 11; const R3 = () => (s3 = (s3 * 16807) % 2147483647) / 2147483647;
-  return makeFeeder({ THREE, world, texSet, noMip, R: R3, at: Q.get("feeder") === "1" ? [-0.2, 2.9] : JSON.parse(Q.get("feeder")), top: 1.0, rotY: 0.2, paint: Q.get("style") === "paint" }); })() : null;
+  return makeFeeder({ THREE, world, texSet, noMip, R: R3, at: Q.get("feeder") === "1" ? [-0.2, 2.9] : JSON.parse(Q.get("feeder")), top: +(Q.get("feedtop") || 1.0), rotY: 0.2, paint: Q.get("style") === "paint" }); })() : null;
 const nearFeeder = (x, z, m = 0.25) => !!FD && Math.hypot(x - FD.feeder.position.x, z - FD.feeder.position.z) < m;
 
 // ---------- two clipped mounds made of moss sprigs (tamamono) ----------
@@ -268,7 +271,7 @@ perches.push({ id: "suzume", p: L(new THREE.Vector3(pathX(4.6) - 0.2, 0.0, 4.6))
 // The app places the birds itself (they come and go), so the background carries no bird shadows.
 let appOut = null;
 if (APP) {
-  const cands = [], blockers = [...treeMeshes, ...meshesOf(stump), ...meshesOf(rocksA), ...shore, ...meshesOf(logM), ...meshesOf(boulder), ...meshesOf(rockNear), ...(FD ? meshesOf(FD.feeder) : [])];
+  const cands = [], blockers = [...treeMeshes, ...(STUMP ? meshesOf(stump) : []), ...meshesOf(rocksA), ...shore, ...meshesOf(logM), ...meshesOf(boulder), ...meshesOf(rockNear), ...(FD ? meshesOf(FD.feeder) : [])];
   for (const m of [...meshesOf(logM), ...meshesOf(boulder), ...meshesOf(rockNear), ...meshesOf(bushNear), ...meshesOf(bushPond), ...meshesOf(bushMid)]) m.geometry.boundsTree || m.geometry.computeBoundsTree();
   // tops of an object: rays straight down over its footprint, kept at least `gap` metres apart
   const topsOn = (obj, minY, gap, step = 0.12) => { const bb = new THREE.Box3().setFromObject(obj), ms = meshesOf(obj), got = [];
@@ -295,7 +298,7 @@ if (APP) {
     if (cands.some(c => c.kind === "branch" && c.p.distanceTo(h.point) < 0.2)) continue;
     cands.push({ p: h.point.clone(), kind: "branch" });
   }
-  { const c = topOf(meshesOf(stump), stumpW.x, stumpW.z); cands.push({ p: c, kind: "stump" });
+  if (STUMP) { const c = topOf(meshesOf(stump), stumpW.x, stumpW.z); cands.push({ p: c, kind: "stump" });
     for (const [dx, dz] of [[0.16, 0.02], [-0.15, 0.04]]) { const q = topOf(meshesOf(stump), stumpW.x + dx, stumpW.z + dz); if (q.y > 0.15) cands.push({ p: q, kind: "stump" }); } }
   for (const st of shore) { const sw = st.getWorldPosition(new THREE.Vector3()); cands.push({ p: topOf([st], sw.x, sw.z), kind: "stone" }); }
   for (const t of rockTops) cands.push({ p: t, kind: "stone" });

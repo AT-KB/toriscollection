@@ -1,6 +1,8 @@
 // 本物寄りの植物(先に描く用)。葉を1枚ずつ置く。枝は骨組みから管にする。
 import * as THREE from 'three';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z), UP=V(0,1,0);
+// 花・実は本物より少し大きく描く(CEO 2026-12-30「特徴出るものは少し特徴を大きめに」)
+export const FEATURE=1.35;
 export function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 
@@ -85,11 +87,11 @@ export async function kaki(o={}){const R=rng(o.seed??11),G=new THREE.Group(),w=n
       const co=r<.1?col(14+R()*14,.8,.45):r<.22?col(36+R()*14,.75,.46):col(84+R()*22,.52+R()*.14,.36+R()*.12);co.multiplyScalar(c.k*1.6);
       L.add(p,d,V((R()-.5)*.9,1,(R()-.5)*.9),.82+R()*.42,co,c.out);}}
   // 実: 枝先からぶら下がる平たい玉とへた
-  const order=tips.map((s,i)=>[R(),s]).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);for(const s of order){const p=s[s.length-1].clone();p.y-=.055;const q=C(p);const dd=V((p.x-.03)/1,(p.y-1.52)/.86,p.z).length();if(dd<.72||p.z<-.55||fr.some(f=>f.distanceTo(p)<.17))continue;fr.push(p);if(fr.length>=(o.fruit??40))break;}
-  const fg=new THREE.SphereGeometry(.05,20,14);{const p=fg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),a=Math.atan2(z,x),k=1+.035*Math.cos(4*a);p.setXYZ(i,x*k,p.getY(i)*.8,z*k);}fg.computeVertexNormals();}
+  const order=tips.map((s,i)=>[R(),s]).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);for(const s of order){const p=s[s.length-1].clone();p.y-=.055*FEATURE;const q=C(p);const dd=V((p.x-.03)/1,(p.y-1.52)/.86,p.z).length();if(dd<.72||p.z<-.55||fr.some(f=>f.distanceTo(p)<.2))continue;fr.push(p);if(fr.length>=(o.fruit??40))break;}
+  const fg=new THREE.SphereGeometry(.05*FEATURE,20,14);{const p=fg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),a=Math.atan2(z,x),k=1+.035*Math.cos(4*a);p.setXYZ(i,x*k,p.getY(i)*.8,z*k);}fg.computeVertexNormals();}
   const fm=new THREE.InstancedMesh(fg,new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.42,clearcoat:.2,clearcoatRoughness:.4}),fr.length);
-  const cg=new THREE.CircleGeometry(.034,4);cg.rotateX(-Math.PI/2);const cm=new THREE.InstancedMesh(cg,new THREE.MeshStandardMaterial({color:0x6d7434,side:THREE.DoubleSide}),fr.length);
-  fr.forEach((p,i)=>{const M=new THREE.Matrix4().makeRotationY(R()*3).setPosition(p);fm.setMatrixAt(i,M);fm.setColorAt(i,col(15+R()*8,1,.43+R()*.05));cm.setMatrixAt(i,M.clone().setPosition(p.x,p.y+.0405,p.z));});for(const m of[fm,cm]){m.castShadow=m.receiveShadow=true;m.frustumCulled=false;G.add(m);}
+  const cg=new THREE.CircleGeometry(.034*FEATURE,4);cg.rotateX(-Math.PI/2);const cm=new THREE.InstancedMesh(cg,new THREE.MeshStandardMaterial({color:0x6d7434,side:THREE.DoubleSide}),fr.length);
+  fr.forEach((p,i)=>{const M=new THREE.Matrix4().makeRotationY(R()*3).setPosition(p);fm.setMatrixAt(i,M);fm.setColorAt(i,col(15+R()*8,1,.43+R()*.05));cm.setMatrixAt(i,M.clone().setPosition(p.x,p.y+.0405*FEATURE,p.z));});for(const m of[fm,cm]){m.castShadow=m.receiveShadow=true;m.frustumCulled=false;G.add(m);}
   G.add(w.mesh(await bark('oak',0xf2e6d8,1.4)),L.mesh(leafGeo(.085,.128,.2,.28),leafMat(leafOvate({w:.86}),{rough:.42})));G.userData={perch,n:L.l.length,H};return G;}
 
 // ── イロハモミジ ──
@@ -117,8 +119,8 @@ export async function nanten(o={}){const R=rng(o.seed??3),G=new THREE.Group(),w=
               const co=red?col(4+R()*22,.62,.36+R()*.1):rr<.07?col(20+R()*12,.6,.42):col(92+R()*24,.42+R()*.12,.3+R()*.13);co.multiplyScalar(c.k*1.5);L.add(p,ld,V((R()-.5)*.5,1,(R()-.5)*.5),.78+R()*.45,co,c.out);}}}}
     // 実の房: 茎の先から立ち、重みで少し傾く円すい形
     if(i<(o.pan??6)){const top=s[s.length-1],ax=path(top,V(Math.cos(a)*.7+.1,1,Math.sin(a)*.5+.5),.30,7,R,{gnarl:.05,up:-.12});w.tube(ax,taper(.004,.002,7),4,pet,2);
-      for(let k=0;k<13;k++){const t=.2+.8*k/12,q=path(at(ax,t),side(dirAt(ax,t),1.05,k*2.4),lerp(.125,.03,k/12),3,R,{gnarl:.1,up:-.09});w.tube(q,taper(.0018,.001,3),3,pet,2);const nb=Math.round(lerp(9,3,k/12));for(let z=0;z<nb;z++){const p=at(q,.25+.75*z/Math.max(1,nb-1));p.add(V((R()-.5)*.03,(R()-.5)*.026,(R()-.5)*.03));be.push(p);}}}}
-  const bm=new THREE.InstancedMesh(new THREE.SphereGeometry(.0125,12,9),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.25,clearcoat:.6,clearcoatRoughness:.25}),be.length);be.forEach((p,i)=>{const s=.85+R()*.3;bm.setMatrixAt(i,new THREE.Matrix4().makeScale(s,s,s).setPosition(p));bm.setColorAt(i,col(354+R()*8,.95,.36+R()*.08));});bm.castShadow=bm.receiveShadow=true;bm.frustumCulled=false;
+      for(let k=0;k<13;k++){const t=.2+.8*k/12,q=path(at(ax,t),side(dirAt(ax,t),1.05,k*2.4),lerp(.15,.04,k/12),3,R,{gnarl:.1,up:-.09});w.tube(q,taper(.0018,.001,3),3,pet,2);const nb=Math.round(lerp(9,3,k/12));for(let z=0;z<nb;z++){const p=at(q,.25+.75*z/Math.max(1,nb-1));p.add(V((R()-.5)*.03,(R()-.5)*.026,(R()-.5)*.03));be.push(p);}}}}
+  const bm=new THREE.InstancedMesh(new THREE.SphereGeometry(.0125*FEATURE,12,9),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.25,clearcoat:.6,clearcoatRoughness:.25}),be.length);be.forEach((p,i)=>{const s=.85+R()*.3;bm.setMatrixAt(i,new THREE.Matrix4().makeScale(s,s,s).setPosition(p));bm.setColorAt(i,col(354+R()*8,.95,.36+R()*.08));});bm.castShadow=bm.receiveShadow=true;bm.frustumCulled=false;
   G.add(bm,w.mesh(await bark('willow',0xffe2b4,.4)),L.mesh(leafGeo(.021,.058,.2,.18),leafMat(leafOvate({w:.8,tip:.4,veins:4}),{rough:.45,blend:.55})));G.userData={perch,n:L.l.length,berries:be.length};return G;}
 
 // ── アカマツ ──
