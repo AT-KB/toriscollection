@@ -32,6 +32,25 @@ class _CommercialOnly:
         return False
 
 
+class _KeyPresent:
+    """xc_client._API_KEY をダミーで埋める(テスト後に必ず元へ戻す)。
+
+    is_nc_only() は is_enabled()(=APIキーあり)が前提で、キーが無いと先に False を
+    返す。キーファイルのあるローカルでは通り、キーの無い CI では「NC-only なのに
+    False」と見えて落ちていた。試験の前提を環境に任せず、ここで明示する。
+    ダミー値は search_recordings をパッチしているのでネットワークには出ない。
+    """
+
+    def __enter__(self):
+        self._orig = xc_client._API_KEY
+        xc_client._API_KEY = "dummy-key-for-test"
+        return self
+
+    def __exit__(self, *exc):
+        xc_client._API_KEY = self._orig
+        return False
+
+
 class _FakeSearch:
     """xc_client.search_recordings を一時的にモンキーパッチする(テスト後に必ず元へ戻す)。
 
@@ -65,7 +84,7 @@ def test_is_nc_only_false_when_commercial_only_disabled():
 
 def test_is_nc_only_true_when_all_recordings_nc():
     # 録音はあるが全部NC → NC-only 種として判定される(ウグイス相当のケース)
-    with _CommercialOnly(True):
+    with _CommercialOnly(True), _KeyPresent():
         with _FakeSearch({
             ("A", "song"): [{"lic": "//creativecommons.org/licenses/by-nc/4.0/"}],
             ("B", "call"): [{"lic": "//creativecommons.org/licenses/by-nc-sa/4.0/"}],
@@ -75,14 +94,14 @@ def test_is_nc_only_true_when_all_recordings_nc():
 
 def test_is_nc_only_false_when_commercial_recording_exists():
     # 商用可(CC BY 等)の録音が1件でもあれば NC-only ではない
-    with _CommercialOnly(True):
+    with _CommercialOnly(True), _KeyPresent():
         with _FakeSearch({("A", "song"): [{"lic": "//creativecommons.org/licenses/by/4.0/"}]}):
             assert xc_client.is_nc_only("Passer montanus") is False
 
 
 def test_is_nc_only_false_when_no_recordings_at_all():
     # 録音が1件も無い種(コゲラ相当)は「NC音源のため」ではなく別の「録音なし」表示のまま
-    with _CommercialOnly(True):
+    with _CommercialOnly(True), _KeyPresent():
         with _FakeSearch({}):
             assert xc_client.is_nc_only("Dendrocopos kizuki") is False
 
