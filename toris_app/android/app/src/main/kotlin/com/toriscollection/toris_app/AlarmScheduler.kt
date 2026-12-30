@@ -70,14 +70,18 @@ object AlarmScheduler {
         }
     }
 
-    /** 件数と最初の記録日。記録なし・読めないときは 0 と null(画面を壊さない)。 */
+    /**
+     * 件数・最初の記録日・**昇順の日付一覧**(`days`、yyyy-MM-dd は文字列順=日付順)。
+     * 昇順の N 番目が「N回目に止めた日」(節目の日付の元。issue #154)。読むだけ。
+     * 記録なし・読めないときは 0 と null と空(画面を壊さない)。`count`/`first` は従来のまま。
+     */
     @JvmStatic
     fun stoppedMornings(ctx: Context): Map<String, Any?> {
         return try {
             val days = prefs(ctx).getStringSet(K_STOPPED_DAYS, emptySet()) ?: emptySet()
-            mapOf("count" to days.size, "first" to days.minOrNull())
+            mapOf("count" to days.size, "first" to days.minOrNull(), "days" to days.sorted())
         } catch (_: Throwable) {
-            mapOf("count" to 0, "first" to null)
+            mapOf("count" to 0, "first" to null, "days" to emptyList<String>())
         }
     }
 

@@ -191,20 +191,24 @@ class Alarm {
 
   static Future<void> stopRinging() => _ch.invokeMethod<void>('stopRinging');
 
-  /// 「鳥の声で止めた朝」の件数と、最初に記録できた日(yyyy-MM-dd)。issue #148。
+  /// 「鳥の声で止めた朝」の件数・最初に記録できた日(yyyy-MM-dd)・昇順の日付一覧。issue #148 / #154。
   ///
   /// 数えるのはネイティブが**止めるボタンを押された日**だけ(自動停止は数えない)。
-  /// 読むだけで、Dart 側に保存キーは作らない。旧ネイティブ・読み取り失敗・
-  /// 形が違う値は 0 件として返し、画面を壊さない。
-  static Future<({int count, String? first})> stoppedMornings() async {
+  /// 読むだけで、Dart 側に保存キーは作らない。旧ネイティブ(`days` が無い)・読み取り失敗・
+  /// 形が違う値は、件数 0 / 空の一覧として返し、画面を壊さない。
+  /// `days` は日付の形(yyyy-MM-dd)のものだけを、重複なしの昇順にして返す。
+  static Future<({int count, String? first, List<String> days})>
+      stoppedMornings() async {
     try {
       final m = await _ch.invokeMapMethod<String, dynamic>('stoppedMornings');
       final c = m?['count'];
       final f = m?['first'];
+      final d = m?['days'];
       final n = c is int && c > 0 ? c : 0;
-      return (count: n, first: n > 0 && f is String ? f : null);
+      final days = n > 0 && d is List ? cleanStoppedDays(d) : <String>[];
+      return (count: n, first: n > 0 && f is String ? f : null, days: days);
     } catch (_) {
-      return (count: 0, first: null);
+      return (count: 0, first: null, days: <String>[]);
     }
   }
 
@@ -216,4 +220,15 @@ class Alarm {
     final v = await _ch.invokeMethod<List<Object?>>('ringingBirds');
     return [for (final e in v ?? const []) '$e'];
   }
+}
+
+final RegExp _stoppedYmd = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+
+/// ネイティブから来た日付一覧を、日付の形のものだけ・重複なし・昇順にする(壊れた値は捨てる)。
+List<String> cleanStoppedDays(Iterable<Object?> raw) {
+  final s = <String>{
+    for (final e in raw)
+      if (e is String && _stoppedYmd.hasMatch(e)) e,
+  };
+  return s.toList()..sort();
 }
