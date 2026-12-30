@@ -13,7 +13,8 @@ import 'garden_scene_fixture.dart';
 
 void main() {
   Future<void> pump(WidgetTester tester, SceneLayerFlags flags) async {
-    final s = loadScene('satoyama');
+    // 京都の庭は絵そのものを淡く描いたので掛けない(planted_arrival_test G6)。掛かるシャーロットの庭で見る。
+    final s = loadScene('backyard');
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: SizedBox(

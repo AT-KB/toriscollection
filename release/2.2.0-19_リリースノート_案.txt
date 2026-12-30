@@ -1,0 +1,36 @@
+<ja-JP>
+・庭の見た目が新しくなりました。植えた木や草が、庭の絵の中に立ちます
+・京都のカキ・モミジ・ナンテン・マツを、本物に近い絵に描き直しました。葉や実、紅葉も月によって変わります
+・来た鳥は、食べる実のなる木や、食べる虫のいる木に寄ってくるようになりました
+・庭を見ているあいだに来た鳥が、飛んでくるところが見えるようになりました
+・京都の庭を、鳥と植物が見やすい淡い色にしました
+</ja-JP>
+<en-US>
+- A new look for the garden: what you plant now stands in the picture
+- Kyoto's persimmon, maple, nandina and pine are redrawn to look closer to the real thing, with leaves, fruit and autumn color that follow the months
+- Birds now settle on the plants they feed on, or the plants that host the insects they eat
+- Watch a new bird fly in while your garden is open
+- A paler Kyoto garden, so birds and plants stand out
+</en-US>
+
+──── 2.1.0 を Play に出していなかったとき(12/05 の引継ぎでは未公開)は、上ではなく、こちらを貼る ────
+<ja-JP>
+・庭の見た目が新しくなりました。植えた木や草が、庭の絵の中に立ちます
+・京都のカキ・モミジ・ナンテン・マツは、本物に近い絵です。葉や実、紅葉も月によって変わります
+・来た鳥は、食べる実のなる木や、食べる虫のいる木に寄ってきます
+・京都に6種の鳥が加わりました(ハクセキレイ・イソヒヨドリ・シメ・ウソ・アオサギ・ハシブトガラス)
+・タブを3つ(庭・図鑑・音)にまとめました
+・毎日1問「きょうの一羽」。本物の鳴き声を聴いて、どの鳥か当ててみてください
+・図鑑のまだ来ていない鳥に、植えると来やすくなる植物を出しました
+・鳥に名前をつけられるのが早くなりました(近くで3回会うと)
+</ja-JP>
+<en-US>
+- A new garden: what you plant now stands in the picture
+- Kyoto's persimmon, maple, nandina and pine look closer to the real thing and change with the months
+- Birds settle on the plants they feed on, or the plants that host the insects they eat
+- Six new birds in Kyoto
+- Three tabs: Garden, Guide, Sounds
+- "Today's bird": listen to a real recording and guess
+- The Guide suggests what to plant for birds that haven't come yet
+- Name a bird after meeting it up close 3 times
+</en-US>

@@ -13,6 +13,10 @@
 
 バージョンは `toris_app/pubspec.yaml` の `version:`(`+` の右が versionCode)。
 
+## 🔵 次に上げるもの(2026-12-30。**AAB はまだ作っていない**)
+
+2.2.0 / versionCode **19**。手順は `2.2.0-19_出す手順.md`、リリースノートの案は `2.2.0-19_リリースノート_案.txt`。
+
 ## 🔵 いま上げるもの(2026-11-19)
 
 `toris-collection-2.1.0-18.aab` — versionCode **18** / versionName **2.1.0**。

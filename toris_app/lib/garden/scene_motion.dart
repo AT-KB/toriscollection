@@ -102,7 +102,10 @@ class _Move {
 
   /// 途中で上へふくらませる高さ(弧。単位は位置と同じ)。
   final double arc;
-  const _Move(this.from, this.to, this.t0, this.arc);
+
+  /// この移動にかける秒数。
+  final double seconds;
+  const _Move(this.from, this.to, this.t0, this.arc, this.seconds);
 }
 
 /// いまの2Dの庭の、物(鳥・リス・タカ)の移動。
@@ -172,8 +175,7 @@ class SceneMotion extends ChangeNotifier {
   double progress(String key) {
     final m = _moves[key];
     if (m == null) return 1;
-    final dur = duration.inMicroseconds / 1e6;
-    return dur <= 0 ? 1 : ((_t - m.t0) / dur).clamp(0.0, 1.0);
+    return m.seconds <= 0 ? 1 : ((_t - m.t0) / m.seconds).clamp(0.0, 1.0);
   }
 
   /// [key] の物の行き先を [target] にする。前と違えば、動いてよい間は [duration] かけて
@@ -181,8 +183,13 @@ class SceneMotion extends ChangeNotifier {
   /// 位置は [snap] の倍数にそろえる(ドット単位なら 1)。
   /// [arc] は途中で上へふくらませる高さ(少し弧を描いて跳ぶ。0 ならまっすぐ)。
   /// [instant] なら動かさずにその場で置く(画面の幅が変わって、全部の位置が変わったとき)。
+  /// [over] はこの移動だけの時間(無ければ [duration])、[delay] は動き出すまでの間(飛んでくる鳥をずらす)。
   Offset place(String key, Offset target,
-      {double snap = 1, double arc = 0, bool instant = false}) {
+      {double snap = 1,
+      double arc = 0,
+      bool instant = false,
+      Duration? over,
+      Duration delay = Duration.zero}) {
     _snap[key] = snap;
     final old = _target[key];
     if (old == target && _shown.containsKey(key)) return _shown[key]!;
@@ -194,7 +201,8 @@ class SceneMotion extends ChangeNotifier {
       if (!_gate.visible) _stale = true;
       return target;
     }
-    _moves[key] = _Move(now, target, _t, arc);
+    _moves[key] = _Move(now, target, _t + delay.inMicroseconds / 1e6, arc,
+        (over ?? duration).inMicroseconds / 1e6);
     _reschedule();
     return now;
   }
@@ -243,12 +251,11 @@ class SceneMotion extends ChangeNotifier {
   void _onTick() {
     if (_disposed) return;
     _t += tick.inMicroseconds / 1e6;
-    final dur = duration.inMicroseconds / 1e6;
     var changed = false;
     final arrived = <String>[];
     for (final key in [..._moves.keys]) {
       final m = _moves[key]!;
-      final p = dur <= 0 ? 1.0 : ((_t - m.t0) / dur).clamp(0.0, 1.0);
+      final p = m.seconds <= 0 ? 1.0 : ((_t - m.t0) / m.seconds).clamp(0.0, 1.0);
       final k = _ease(p);
       final s = _snap[key] ?? 1;
       double q(double v) => (v / s).roundToDouble() * s;

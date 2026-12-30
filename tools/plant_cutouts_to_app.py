@@ -19,7 +19,7 @@ The app does not use those places while the front plant stands, so a bird is nev
 (12/13 PJ管理部長: the cut-outs now carry the shadow as alpha too, so their alpha is not the plant); only when the source folder
 has none is it derived here from the cut-outs' alpha (alpha > 128), as before.
 
-usage: py -3 tools/plant_cutouts_to_app.py <cutouts_dir_kyoto> <cutouts_dir_charlotte> [--check]
+usage: py -3 tools/plant_cutouts_to_app.py <cutouts_dir_kyoto> <cutouts_dir_charlotte> [--check]   ("-" for a land: leave it as it is)
   --check: only check (the source folders against the app's garden pictures), copy nothing.
 Prints the size of what goes into the app. Exit 1 if a check fails (nothing is copied then).
 """
@@ -76,6 +76,9 @@ def check_land(land, src):
                 continue
             if not os.path.exists(os.path.join(src, e["image"])):
                 problems.append("%s: missing file %s" % (land, e["image"]))
+            for f in (e.get("states") or {}).values():
+                if not os.path.exists(os.path.join(src, f)):
+                    problems.append("%s: missing file %s" % (land, f))
             for p in e.get("perches", []):
                 if p.get("plant") != k or p.get("spot") != s or "g" not in p:
                     problems.append("%s: %s_%s has a place without plant/spot/g" % (land, k, s))
@@ -127,7 +130,7 @@ def main():
     only_check = "--check" in sys.argv
     if len(args) != 2:
         sys.exit(__doc__)
-    srcs = dict(zip(("kyoto", "charlotte"), (os.path.abspath(a) for a in args)))
+    srcs = {land: os.path.abspath(a) for land, a in zip(("kyoto", "charlotte"), args) if a != "-"}   # "-": leave that land as it is
     problems, idxs = [], {}
     for land, src in srcs.items():
         p, idx = check_land(land, src)
@@ -141,7 +144,7 @@ def main():
     total = 0
     for land, src in srcs.items():
         idx = idxs[land]
-        names = sorted({e["image"] for spots in idx["plants"].values() for e in spots.values()})
+        names = sorted({f for spots in idx["plants"].values() for e in spots.values() for f in [e["image"], *(e.get("states") or {}).values()]})
         size = sum(os.path.getsize(os.path.join(src, n)) for n in names)
         isize = os.path.getsize(os.path.join(src, "plants_" + land + ".json"))
         total += size + isize

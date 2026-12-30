@@ -29,6 +29,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/chibi.dart';
 import 'package:toris_app/garden/garden_scene.dart';
+import 'package:toris_app/garden/plant_season.dart';
 import 'package:toris_app/garden/planted_scene.dart';
 import 'package:toris_app/garden/tree_scene.dart';
 
@@ -249,6 +250,27 @@ void main() {
   }
 
   // ── A2: 植物の上の場所でも、いちばん大きい絵が絵の中に収まる ──
+  test('A10: 京都の本物寄りの4種は、表にある季節の姿を全部持つ', () {
+    final cat = loadCatalog('kyoto');
+    expect(sceneOf('kyoto').pale, isTrue, reason: '京都の庭は淡い絵');
+    for (final k in ['kaki', 'momiji', 'nanten', 'pine']) {
+      // 1年でその植物に出る姿(マツは変わらない)。
+      final want = {
+        for (var m = 1; m <= 12; m++)
+          if (seasonStateOf(k, m) case final st?) st.name,
+      };
+      for (var s = 1; s <= 4; s++) {
+        final e = cat.entries[k]![s]!;
+        expect(e.grounded, isTrue, reason: '${k}_$s は足元の影まで描いてある');
+        expect(e.states.keys.toSet(), containsAll(want), reason: '${k}_$s');
+        for (final f in cat.statesOf(e).values) {
+          expect(File(f).existsSync(), isTrue, reason: f);
+        }
+      }
+    }
+    expect(seasonStateOf('pine', 12), isNull);
+  });
+
   test('A2: 植物の上のどの場所でも、その土地のいちばん大きい絵が絵の中に収まる(全部の幅・倍率で)', () {
     for (final land in _lands) {
       final s = sceneOf(land);

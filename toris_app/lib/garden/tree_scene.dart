@@ -72,6 +72,12 @@ class PerchedBird {
   /// 無ければ [data] の `eats_plants`([eatsPlantsOf])。
   final Set<String>? likes;
 
+  /// その鳥が食べる虫が、いま付いている植えた物(食物網)。[likes] の次に選ぶ。
+  final Set<String> visits;
+
+  /// 「なぜ来たか」の一文が言う植物。いちばん先に選ぶ。
+  final String? why;
+
   /// 常連さんのなかよし段(0〜5。台帳の値。見た目のそぶりの落ち着きにだけ使う。issue #83)。
   final int bondTier;
   const PerchedBird(
@@ -82,8 +88,17 @@ class PerchedBird {
       this.chibi,
       this.dots,
       this.likes,
+      this.visits = const {},
+      this.why,
       this.bondTier = 0});
 }
+
+/// 来た鳥が庭の外から飛んでくる時間と、何羽もいるときのずらし(CEO 2026-12-30)。
+const Duration kFlyInTime = Duration(milliseconds: 1500);
+const Duration kFlyInStagger = Duration(milliseconds: 450);
+
+/// 植えた物がふわっと現れる時間。
+const Duration kSproutTime = Duration(milliseconds: 1100);
 
 /// 影の色(#141A12 の35%)。
 const Color kSceneShadow = Color(0x59141A12);
@@ -203,6 +218,14 @@ class TreeScene extends StatefulWidget {
   /// 迎えた庭のかざり(見た目だけ。issue #67)。
   final Set<String> decor;
 
+  /// 用のある植えた物がある鳥を、近さの段より先にその植物へ寄せる([plantTierOf]。CEO 2026-12-30
+  /// 「ちゃんと木を植えたから来た感じにしたい」)。「そっと見守る」のあいだは庭が false を渡す。
+  final bool gather;
+
+  /// 来た鳥が庭の外から飛んできて、植えた物がふわっと現れる(CEO 2026-12-30)。
+  /// 見えていない・「動きを減らす」のときは、今までどおりその場に出す。
+  final bool entrances;
+
   const TreeScene({
     super.key,
     required this.birds,
@@ -221,6 +244,8 @@ class TreeScene extends StatefulWidget {
     this.plantStages = const {},
     this.plantSeasons = const {},
     this.decor = const {},
+    this.gather = false,
+    this.entrances = false,
   });
 
   /// 試験用: 画面が始めた跳び(鳥ID・前の場所・後の場所)を書き足す先。null なら書かない。
@@ -257,6 +282,9 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
 
   /// 鳥・リス・タカの移動(毎秒30回まで。見えていない間は動かさない)。
   final SceneMotion _motion = SceneMotion();
+
+  /// ふわっと現れるのを待っている植えた物(庭の絵が見えたら始める)。
+  final Set<String> _sprouts = {};
 
   /// 前に描いたときの縮尺(幅が変わったら、動かさずに置き直す)。
   double? _lastScale;
@@ -363,6 +391,13 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       // 同じ土地で、植えた物が変わった(植えた・取り除いた・嵐で倒れた。CEO 2026-12-13)。
       // 残った場所の鳥はそのまま。消えた場所にいた鳥は、隣の空いた場所へ跳ぶ([PerchHops.rebase])。
       _hops = hops.rebase(now);
+      if (widget.entrances) {
+        final before = {for (final p in was.plants) p.kind};
+        for (final p in now.plants) {
+          if (!before.contains(p.kind)) _sprouts.add(p.kind);
+        }
+        _startSprouts();
+      }
     } else {
       // 土地が変わった。前の絵の場所は使わない(鳥は新しい絵にその場で現れる)。
       _hops = null;
@@ -373,6 +408,19 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     _publish();
   }
 
+  /// 植えたばかりの物を、見えているときにふわっと出しはじめる。「動きを減らす」ならすぐ出す。
+  /// 庭の絵が画面の外なら、見えるまで待つ([_setGate] がまた呼ぶ)。
+  void _startSprouts() {
+    if (_sprouts.isEmpty) return;
+    final g = _motion.gate;
+    if (!g.animate && !g.reduceMotion) return;
+    for (final k in _sprouts) {
+      _motion.place('plant:$k', Offset.zero, instant: true);
+      _motion.place('plant:$k', const Offset(100, 0), over: kSproutTime);
+    }
+    _sprouts.clear();
+  }
+
   /// 最初に出るときに白く抜けないよう、絵(と植えた物の切り抜き)を先に読み始める(設計 §3)。
   void _precache() {
     final s = widget.scene;
@@ -380,7 +428,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     precacheImage(AssetImage(s.imageAsset), context).catchError((_) {});
     for (final p in s.plants) {
       // 切り抜きが読めなくても、その植物が絵に出ないだけ(知らせない。落ちない)。
-      precacheImage(AssetImage(p.asset), context, onError: (_, _) {})
+      precacheImage(AssetImage(p.assetFor(widget.plantSeasons[p.kind]?.name)), context,
+              onError: (_, _) {})
           .catchError((_) {});
     }
   }
@@ -557,6 +606,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     _syncLife();
     // 動けなくなった(裏・画面の外): 跳んでいる途中の鳥も、その場で行き先に置く(D7)。
     if (!_motion.gate.animate) _settleHops();
+    _startSprouts();
     _publish();
     if (redraw && mounted) setState(() {});
   }
@@ -713,7 +763,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
                   fit: BoxFit.fill,
                   filterQuality: FilterQuality.medium,
                   gaplessPlayback: true,
-                  cacheWidth: widget.layers.watercolor
+                  cacheWidth: _watercolor
                       ? (scene.w / kWatercolorSoft).round()
                       : null,
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -723,7 +773,8 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
               // 拡大縮小・位置合わせ(絵の画素 × 幅 / 絵の幅)で。鳥・リス・タカより下。
               Positioned.fill(
                 child: _nearLayer(Stack(children: [
-                  for (final p in scene.plants) _plantShadow(p, w / scene.w),
+                  for (final p in scene.plants)
+                    if (!p.grounded) _plantShadow(p, w / scene.w),
                   for (final p in scene.plants) _plantLayer(p, w / scene.w),
                 ])),
               ),
@@ -777,7 +828,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
                 painter: WindowFrontPainter(scene.w, scene.h)),
           ),
         ));
-      } else if (scene != null && widget.layers.watercolor) {
+      } else if (scene != null && _watercolor) {
         children.add(const Positioned.fill(
           child: IgnorePointer(
             child: CustomPaint(
@@ -801,9 +852,12 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     });
   }
 
+  /// 案B(背景だけ一段引く)を掛けるか。絵そのものを淡く描いてある土地([GardenSceneData.pale])には掛けない。
+  bool get _watercolor => widget.layers.watercolor && !(widget.scene?.pale ?? false);
+
   /// 案B(試作): 背景だけ一段引く。フラグがオフなら何もしない。
   Widget _backdrop(Widget child) {
-    if (!widget.layers.watercolor) return child;
+    if (!_watercolor) return child;
     return ColorFiltered(
       key: const ValueKey('scene_watercolor'),
       colorFilter: ColorFilter.matrix(watercolorMatrix()),
@@ -852,24 +906,46 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
         width: p.w * k,
         height: p.h * k,
         child: IgnorePointer(
-          child: _seasoned(
+          child: _sprouting(p, _seasoned(
             p,
             Image.asset(
-              p.asset,
+              p.assetFor(widget.plantSeasons[p.kind]?.name),
               key: ValueKey('scene_plant_img_${p.kind}'),
               fit: BoxFit.fill,
               filterQuality: FilterQuality.medium,
               gaplessPlayback: true,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
-          ),
+          )),
         ),
       );
+
+  /// 植えたばかりの物は、足元からふわっと現れる([kSproutTime])。時計は鳥の移る動きと同じ
+  /// ([SceneMotion]。毎秒30回まで・見えているあいだだけ)。
+  Widget _sprouting(ScenePlant p, Widget child) {
+    if (!widget.entrances) return child;
+    return ListenableBuilder(
+      listenable: _motion,
+      child: child,
+      builder: (_, c) {
+        final v = _sprouts.contains(p.kind)
+            ? 0.0
+            : ((_motion.shown('plant:${p.kind}')?.dx ?? 100) / 100).clamp(0.0, 1.0);
+        return Opacity(
+          key: ValueKey('scene_plant_in_${p.kind}'),
+          opacity: v,
+          child: Transform.scale(
+              scale: 0.9 + 0.1 * v, alignment: Alignment.bottomCenter, child: c),
+        );
+      },
+    );
+  }
 
   /// 案Bの植えた物に季節の姿(紅葉・休み・芽ぶきは色の行列、花・実は点)。`plantSeasons` が空なら何もしない。
   Widget _seasoned(ScenePlant p, Widget img) {
     final s = widget.plantSeasons[p.kind];
-    if (s == null) return img;
+    // 季節の姿まで描いてある植物は、絵を替えるだけ([ScenePlant.states])。
+    if (s == null || p.states.isNotEmpty) return img;
     final f = seasonColorFilter(p.kind, s);
     final tinted = f == null ? img : ColorFiltered(colorFilter: f, child: img);
     return Stack(fit: StackFit.expand, children: [
@@ -886,7 +962,7 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     final rescaled = _lastScale != null && _lastScale != scale;
     _lastScale = scale;
     final perches = scene.perches;
-    final keep = <String>{};
+    final keep = <String>{for (final p in scene.plants) 'plant:${p.kind}'};
 
     // ── リスとタカ(feeder_chain が「いる」と言うときだけ。絵の anchors の場所)──
     // ふだんは squirrel / hawk、驚かせているときは squirrel_near / hawk_near へ移る(設計 §5)。
@@ -914,20 +990,26 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
     _animalFrom.removeWhere((k, _) => !keep.contains(k));
 
     // ── 鳥: 行き先を決め(純粋な関数。動いた鳥だけ選び直す)、絵の上の鳥は隣から隣へ跳んで追いつく ──
+    // 庭を開いた時・土地が変わった時にもういる鳥は、その場に居る(飛んでくるのは、見ているあいだに来た鳥だけ)。
+    final opening = _hops == null;
     final hops = _hops ??= PerchHops(scene);
     // 動けない間(見えていない・動きを減らす・幅が変わった)は、跳ばずにその場で行き先に置く(D6・D7)。
     final animate = _motion.gate.animate && !rescaled;
     final tapped = {..._reroll};
     _reroll.clear();
+    SceneBird placed(PerchedBird b) {
+      final s = SceneBird(b.id, b.depth, b.dots ?? kChibiFallback,
+          _pos.putIfAbsent(b.id, () => _rng.nextDouble()),
+          // その鳥が食べる植えた物の上を先に(見た目だけ。CEO 2026-12-13)。
+          likes: b.likes ?? eatsPlantsOf(b.data),
+          visits: b.visits,
+          why: b.why);
+      return widget.gather ? s.withTier(plantTierOf(scene, s)) : s;
+    }
+
     final appeared = hops.update(
       scale: scale,
-      birds: [
-        for (final b in widget.birds)
-          SceneBird(b.id, b.depth, b.dots ?? kChibiFallback,
-              _pos.putIfAbsent(b.id, () => _rng.nextDouble()),
-              // その鳥が食べる植えた物の上を先に(見た目だけ。CEO 2026-12-13)。
-              likes: b.likes ?? eatsPlantsOf(b.data)),
-      ],
+      birds: [for (final b in widget.birds) placed(b)],
       reroll: tapped,
       animalsAt: _animalPlaces(),
       bound: widget.bound,
@@ -938,11 +1020,27 @@ class _TreeSceneState extends State<TreeScene> with WidgetsBindingObserver {
       if (hops.settled(id)) _flip[id] = !(_flip[id] ?? false);
     }
     final birdKey = <String, String>{};
+    var flown = 0;
     for (final b in widget.birds) {
-      if (hops.at[b.id] == null) continue;
+      final at = hops.at[b.id];
+      if (at == null) continue;
       final key = 'bird:${b.id}';
       keep.add(key);
       birdKey[b.id] = key;
+      if (widget.entrances &&
+          !opening &&
+          animate &&
+          appeared.contains(b.id) &&
+          _motion.target(key) == null) {
+        // 来た鳥は、左の空から飛んできて降りる(鳥の絵は右向き)。何羽もいれば少しずつずらす。
+        final p = perches[at], f = footPhysical(p.x, p.y, scale);
+        final sw = scene.w * scale, sh = scene.h * scale;
+        _motion.place(key, Offset(-sw * 0.12, max(sh * 0.1, f.y - sh * 0.28)), instant: true);
+        hops.flyIn(b.id);
+        _motion.place(key, Offset(f.x.toDouble(), f.y.toDouble()),
+            over: kFlyInTime, delay: kFlyInStagger * flown++);
+        continue;
+      }
       // 新しく来た鳥は、その場に現れる(跳んでこない)。
       _placeBird(hops, b.id, scale, instant: !animate || appeared.contains(b.id));
     }
