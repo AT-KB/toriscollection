@@ -23,4 +23,5 @@ Play に出すまで `store/` には入れない(`store/撮り直し計画_2026-
 - **文言の帯**は載せていない(計画 §5。文言は CEO の承認が要る)。
 - `07_daily`(きょうの一羽)は撮っていない(夜は開くと鳴るため。答えの鳥の写真が `video_ok` の日に)。
 - `05_network` は計画どおり外す案のまま撮っていない。
-- `feature_graphic.png`・`app_icon_512.png` は `store/` のものがそのまま使える(計画 §0)。
+- **フィーチャーグラフィック(12/31 新規)**: `feature_graphic_ja_1024x500.png` / `feature_graphic_en_1024x500.png`(24bit PNG)。右は 12/31 の実画面の庭(カキ・ナンテンと鳥)を切り抜いて縮めただけ。左に名前と一言。作り直しは `py -3 tools/store_feature_graphic_2_2.py <1080x2400 の庭のスクショ> <出力先>`。一言は CEO の承認待ち。
+- `app_icon_512.png` は `store/` のものがそのまま使える(計画 §0)。
