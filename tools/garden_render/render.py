@@ -22,7 +22,7 @@ for k in WANT:
 
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
 H.log_message = lambda *a: None
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8768), H)
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)   # any free port
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
 async def main():
@@ -30,12 +30,20 @@ async def main():
     async with async_playwright() as p:
         gpu = "--swiftshader" not in sys.argv
         args = ["--ignore-gpu-blocklist", "--enable-gpu", "--use-angle=d3d11"] if gpu else ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-        b = await p.chromium.launch(args=args)
+        # GARDEN_CHROMIUM: another Chromium to use. GARDEN_CDN: a node_modules folder with the page's libraries, for a machine without jsdelivr
+        b = await p.chromium.launch(args=args, executable_path=os.environ.get("GARDEN_CHROMIUM") or None)
         pg = await b.new_page(viewport={"width": 540, "height": 960})
         await pg.add_init_script("window.__SPRITES = " + json.dumps({k: {"src": v["src"], "foot": v["foot"]} for k, v in sprites.items()}))
+        cdn = os.environ.get("GARDEN_CDN")
+        if cdn:
+            async def local(route):   # https://cdn.jsdelivr.net/npm/<package>@<version>/<file> -> <cdn>/<package>/<file>
+                pkg, rel = route.request.url.split("/npm/", 1)[1].split("/", 1)
+                await route.fulfill(path=os.path.join(cdn, pkg.split("@")[0], rel), content_type="text/javascript", headers={"access-control-allow-origin": "*"})
+            await pg.route("https://cdn.jsdelivr.net/npm/**", local)
+        pg.on("pageerror", lambda e: print("page error", str(e)[:300], flush=True))
         t0 = time.time()
         page = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--page=")), "scene.html")
-        await pg.goto(f"http://127.0.0.1:8768/{page}" + (("?" + query) if query else ""))
+        await pg.goto(f"http://127.0.0.1:{srv.server_port}/{page}" + (("?" + query) if query else ""))
         await pg.wait_for_function("window.__result !== undefined", timeout=1_500_000, polling=2000)
         res = await pg.evaluate("window.__result")
         await b.close()

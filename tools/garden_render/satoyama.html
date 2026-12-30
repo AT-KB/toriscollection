@@ -52,6 +52,9 @@ let sunTex; { const { data, width: w, height: h } = hdr.image; let best = -1, bi
   for (let i = 0; i < w * h; i++) { const l = data[i * 4] * 0.2126 + data[i * 4 + 1] * 0.7152 + data[i * 4 + 2] * 0.0722; if (l > best) { best = l; bi = i; } }
   const x = bi % w, y = (bi / w) | 0, u = (x + 0.5) / w, v = 1 - (y + 0.5) / h, th = (u - 0.5) * 2 * Math.PI, lat = (v - 0.5) * Math.PI;
   sunTex = new THREE.Vector3(Math.cos(th) * Math.cos(lat), Math.sin(lat), Math.sin(th) * Math.cos(lat)); log("hdri sun", sunTex.toArray().map(n => n.toFixed(2)).join(","), "elev", (lat * 180 / Math.PI).toFixed(1), "peak", best.toFixed(0)); }
+// hdrmax=<n>: cap the sky picture's brightness. The sun's peak (72843) is over what a half float holds (65504); some GPUs keep it as infinity, and the
+// bloom then spreads it over the whole picture. The sunlight itself is the DirectionalLight, so nothing else depends on the peak.
+if (Q.get("hdrmax")) { const m = +Q.get("hdrmax"), d = hdr.image.data; for (let i = 0; i < d.length; i++) if (d[i] > m) d[i] = m; hdr.needsUpdate = true; }
 scene.environment = hdr; scene.background = hdr; scene.environmentIntensity = ENV; scene.backgroundIntensity = BG;
 const phi = v => Math.atan2(v.x, v.z), alpha = phi(sunTex) - Math.atan2(SUN[0], SUN[1]);
 world.rotation.y = alpha; world.updateMatrixWorld(true);
