@@ -239,8 +239,18 @@ GitHub の上の Claude は、CEO のパソコンで動いている Claude Code(
 
 | 順 | 文書 | 中身 |
 |---|---|---|
+| 0 | `CURRENT.md`(リポジトリ直下) | いまの現在地(必ず最初) |
 | 1 | この文書 | 頼み方・決まり |
 | 2 | `CLAUDE.md` | 体制(PJ管理部長と4つの役)、GitHub の上で動くときの決まり |
 | 3 | `toris_collection/HANDOFF_00_最初に読む.md` | 進め方の背骨・罠・消してはいけないもの |
 | 4 | `toris_collection/HANDOFF_2026-12-03_庭の絵がアプリに入った.md` | 最新の経緯と次の順番 |
 | 5 | `toris_collection/docs/team/00〜06` | 正式な6文書(原則・各部署・運用・監査) |
+
+---
+
+## 11. 毎周期の現在地(2027-01-01 追加、issue #185)
+
+- Muse ループは**毎周期、判断の前に** origin/develop の `CURRENT.md` と live の open PR / open issue を読む。食い違えば live が正。
+- **マージと次の issue 起票のたびに**、`CURRENT.md` のスナップショットを更新する(次の issue の PR に含めるか、文書だけの PR で)。
+- 依頼の中に、読んだ CURRENT の日時と develop の SHA を書くと、Claude も同じ前提で動ける。
+- ルールの本体は `05_運用ルール.md` §6。
