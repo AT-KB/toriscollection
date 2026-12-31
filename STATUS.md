@@ -1,10 +1,11 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-01 03:05 JST(2026-12-31 18:05 UTC)/ 更新した人: Claude Duet / 基準にした develop: `999bf8a`
+最終更新: 2027-01-01 03:10 JST(2026-12-31 18:10 UTC)/ 更新した人: Claude(GitHub の `@claude`、Muse 経由の CEO 指示)/ 基準にした develop: `999bf8a`
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
 **このファイルが「いま」の正本。** Muse・Claude Duet・GitHub の上の Claude(`@claude`)・CEO のパソコンの Claude Code、
-だれが来ても、作業の前にまずこれを読む。古い文書と食い違ったら、このファイルを正とする
+だれが来ても、作業の前にまずこれを読む。製品の「交渉不能の5原則」(受動的／罰しない／鳥の声と癒しは常に無料／生態に誠実／かわいさ最優先)は
+[`00_共通サマリ.md`](toris_collection/docs/team/00_共通サマリ.md) が正。古い文書と食い違ったら、このファイルを正とする
 (ただし「交渉不能の5原則」と `05_運用ルール.md` の承認ラインは、このファイルより上)。
 
 ## このファイルの決まり
@@ -33,6 +34,7 @@
 | 2.2.1+20 | **次に出す版**。リリースノートは `release/2.2.1-20_リリースノート_案.txt` の **B**(日本語221字・英語487字、上限500字) | 同ファイル |
 | 20 に入ったもの | 京都の庭の描き直し(#167)・ちびドット(#172)・ラジオの一文(#169)・録音のクレジット画面(#178)・英語に日本語が漏れない試験(#180・#182)・**チュートリアルの作り直し(#184、12/31 マージ)** | develop の履歴 |
 | 20 の実機確認 | **#178(クレジット画面)と #184(チュートリアル)は実機で未確認**。CEO は実機で見られない(12/31) | 各スレッドの記録 |
+| 実機確認の残り(#148「鳥の声で止めた朝」の累計) | 次の6点が実機で未確認: ①通知から止めると1増える ②同じ朝に二重に増えない ③約15分の自動停止では増えない ④0回のときは表示しない ⑤旧セーブが読める ⑥停止がすぐ効く | issue #148(閉鎖済み) |
 | GitHub の Releases | 0件(使っていない) | GitHub |
 | Play の公開ページ(12/31 読んだ) | タイトル「TorisCollection」、ダウンロード 10+、スクショ6枚は古い画面 | 公開ページ(読んだだけ) |
 
@@ -50,7 +52,7 @@
 
 ---
 
-## 2. 開いている PR と、何を待っているか(2026-12-31 17:40 UTC)
+## 2. 開いている PR と、何を待っているか(2026-12-31 18:03 UTC、live の GitHub で確認)
 
 | PR | 枝 → 向き先 | 中身 | 待っているもの |
 |---|---|---|---|
@@ -60,12 +62,12 @@
 | #170(下書き) | `lp/2.2.0` → `release/2.2.0-19` | LP に「New in version 2.2」の節 | Play で 2.2.x が出てから。**向き先が古い #166 の枝なので、出す前に develop 向けに付け替える**。本番は `AT-KB/aviation-note-site` の main で、`landing/index.html` を手で写す |
 | #175 | `store/feature-graphic-2.2` → develop | Play のフィーチャーグラフィック(1024×500、日英) | CEO のマージ。Play の掲載を差し替えるときに使う |
 | #186(下書き) | `feat/first-day-focus-2026-12-31` → develop | 初日に出すものを「そっと見守るとそばで本物の声」1つに絞る(ほかは消さずに出す日をずらす)。CEO 12/31「直して PR にする」 | CEO の確認とマージ。20 に入れる想定 |
-| #187(下書き) | `docs/status-read-first` → develop | このファイルと、読む決まり | CEO のマージ |
+| #187 | `docs/status-read-first` → develop | このファイルと、読む決まり | CEO のマージ |
 
 まだ PR になっていないもの:
 
-- **issue #185**(Muse の CURRENT.md 案): 枝 `claude/issue-185-20261231-1738` はあるが PR は無い。CEO が STATUS.md に一本化したので使わない。
-- **issue #183**(英語試験の対象外のうち庭の状態が要る10件): Muse の2時間おきの依頼 → `@claude` の流れ。枝 `claude/issue-183-…` はあるが PR はまだ。
+- **issue #185**(Muse の CURRENT.md 案): 2027-01-01 に「STATUS.md に一本化」として**閉じた**。枝 `claude/issue-185-20261231-1738` は PR にせず、**取り込まない**(CURRENT.md は作らない)。
+- **issue #183**(英語試験の対象外のうち庭の状態が要る10件): Muse の2時間おきの依頼 → `@claude` の流れ。枝は `claude/issue-183-20261231-1623`(PR 未作成)。
 
 開いている issue は24件。うち多くは develop に PR が入り済みだが、develop が既定の枝ではないので自動で閉じていない。
 
@@ -77,16 +79,23 @@
 - **Claude Duet・CEO のパソコンの Claude Code**(CEO の直接の指示): 大きな変更、実機、リリース、ストア、SNS の運用。いまは #186・#187、SNS の投稿の準備。
 - **CEO**: マージ、実機確認、Play Console、署名と AAB、外への投稿の OK。
 
+- **マージ判断の委任範囲**:
+  - Muse の流れの `@claude` PR を **develop にマージする判断**は、2026-12-26 に CEO から Claude へ委任済み。
+  - **main への取り込みと Play への提出は CEO の判断**(委任していない)。
+  - Claude Duet 側の PR のマージは CEO の判断。
+
 Muse と Duet のあいだに直接の連絡は無い。**決まったことは、このファイルに書いて初めてほかの者に届く。**
 
 ## 3b. 進め方の決まり(要点)
 
 - 作業の枝は **develop**。`main` は本番(GitHub Pages のプライバシーポリシー `docs/` とウェブ版の公開元)。
-- PR は develop 向け。**取り込み(マージ)と Play への提出はいつも CEO が決める。** 「直して PR にする」は作る OK で、マージの OK ではない。
+- PR は develop 向け。**取り込み(マージ)と Play への提出は CEO が決める。** 「直して PR にする」は作る OK で、マージの OK ではない。
+  - **例外**: Muse の流れの `@claude` PR を develop にマージする判断は、2026-12-26 に CEO から Claude へ委任済み(§3)。main への取り込みと Play 提出、Duet 側 PR のマージは例外にならず、CEO が決める。
 - コードを変えたら「壊さない検証」(`CLAUDE.md` と `docs/team/03_開発部.md`)。
 - 実機・AAB・署名・Play Console は CEO のパソコンでしかできない。
 - 外への投稿・返信・フォロー・連絡は、文面を CEO に見せて OK をもらってから(Claude Duet で運用中)。
 - 詳しくは `CLAUDE.md`・`toris_collection/docs/team/05_運用ルール.md`・`07_Muse_依頼の手引き.md`。
+- 読む順番(docs/team): [00 共通サマリ](toris_collection/docs/team/00_共通サマリ.md) → [01 企画部](toris_collection/docs/team/01_企画部.md) → [02 SNS部](toris_collection/docs/team/02_SNS部.md) → [03 開発部](toris_collection/docs/team/03_開発部.md) → [04 社長](toris_collection/docs/team/04_社長.md) → [05 運用ルール](toris_collection/docs/team/05_運用ルール.md) → [06 監査](toris_collection/docs/team/06_監査.md) → [07 Claude の手引き](toris_collection/docs/team/07_Muse_依頼の手引き.md)
 
 ---
 
