@@ -35,6 +35,7 @@ flutter と dart は PATH → FLUTTER_ROOT → `~/flutter/bin` の順に探す(`
 import ast
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -423,6 +424,114 @@ def _strip_comments_all(src: str) -> str:
     return _re.sub(r"//.*", "", src)
 
 
+# ── 2026-12-31(issue #179): 「言語で分岐している」の見分け方を実態に合わせた ──
+#
+# 108件の指摘を1件ずつ読んだところ、**実漏れは1件**(`markLine` の全角中黒「・」)で、
+# 残りは英語の人には出ない行だった。原因は判定の前提の古さ:
+# 辞書の外では `final ja = L10n.lang.value == Lang.ja;` や `bool get _ja => ...` に
+# 一度受けてから `ja ? '日本語' : 'English'` と書くのが普通になっていたのに、
+# 判定は元の式(`L10n.lang.value == Lang.ja`)が**数行以内に文字どおり**あるときしか
+# 「分岐している」と認めなかった。**同じ条件を別名で受けて分けている行**も認める。
+#
+# 認めるのは次の3つだけ(どれも「英語の人には届かない」ことが構文から言える):
+#   1. 数行以内に `ja ?` / `_ja ?` / `if (ja)` / `!ja` / `ja &&` がある行。
+#   2. `if (ja) { ... }` の**ブロックの中**(行が多くて数行では届かない)。
+#   3. 日本語側だけの表(名前が `ja` / `…Ja` の const)。**使っている所がすべて分岐の中**のときだけ。
+# 辞書の外で `.contains('…')` に渡す文字は**表示ではなく、日本語の元データとの照合**
+# (例: `plants.json` の日本語名「水田」)なので数えない。
+# 認めないもの: 分岐の無い行、`ja` という語が近くに有るだけの行、else 側(英語側)の日本語。
+JP_LOCAL_GUARD = re.compile(
+    r"(?<![\w.$])_?ja\s*(\?|&&|\|\|)"      # ja ? / _ja && ...
+    r"|\bif\s*\(\s*!?\s*_?ja\s*\)"          # if (ja) / if (!ja)
+    r"|!\s*_?ja\b")
+_IF_JA_OPEN = re.compile(r"\bif\s*\(\s*_?ja\s*\)\s*\{")
+_JA_TABLE = re.compile(r"\bconst\s+(?:[\w<>, ]+\s+)?(_?ja|_?\w*Ja)\s*=")
+_MATCH_ARG = re.compile(r"\.contains\(\s*$")
+
+
+def _ja_block_lines(lines: list) -> set:
+    """`if (ja) { ... }` の中にある行番号(1始まり)。ブレースの深さで追う。"""
+    inside = set()
+    n = 0
+    while n < len(lines):
+        code = _strip_comments(lines[n])
+        if _IF_JA_OPEN.search(code):
+            depth = 0
+            started = False
+            k = n
+            while k < len(lines):
+                c = _strip_comments(lines[k])
+                if k == n:
+                    c = c[_IF_JA_OPEN.search(c).start():]
+                for ch in c:
+                    if ch == "{":
+                        depth += 1
+                        started = True
+                    elif ch == "}":
+                        depth -= 1
+                inside.add(k + 1)
+                if started and depth <= 0:
+                    break
+                k += 1
+            n = k + 1
+        else:
+            n += 1
+    return inside
+
+
+def jp_leaks(rel: str, lines: list) -> list:
+    """1ファイルの「英語の人に日本語が漏れる行」を返す: [(行番号, 文字列)]。
+
+    試験(`toris_collection/tests/test_migration_audit_jp.py`)がこの関数に
+    作り物のソースを渡して、**見逃さないこと・誤検知しないこと**を確かめる。
+    """
+    out = []
+    if any(a in rel for a in JP_ALLOWED_FILES):
+        return out
+    block = _ja_block_lines(lines)
+    # 日本語側だけの表: 使っている所が全部分岐の中か。
+    tables = {}
+    for i, raw in enumerate(lines, 1):
+        m_ = _JA_TABLE.search(_strip_comments(raw))
+        if m_:
+            tables[m_.group(1)] = i
+    ok_table_lines = set()
+    for name, decl in tables.items():
+        uses = [i for i, raw in enumerate(lines, 1)
+                if i != decl and re.search(r"(?<![\w$])" + re.escape(name) + r"(?!\w)",
+                                           _strip_comments(raw))]
+        guarded = []
+        for u in uses:
+            w = "".join(lines[max(0, u - 1 - JP_GUARD_LOOKBACK):u])
+            guarded.append(u in block or JP_LOCAL_GUARD.search(w)
+                           or any(g in w for g in JP_GUARDED))
+        if uses and all(guarded):
+            # 宣言が数行に渡るときのため、次の `;` までを対象にする。
+            j = decl
+            while j <= len(lines):
+                ok_table_lines.add(j)
+                if ";" in _strip_comments(lines[j - 1]):
+                    break
+                j += 1
+    for n, raw in enumerate(lines, 1):
+        line = _strip_comments(raw)
+        if not line.strip():
+            continue
+        if n in block or n in ok_table_lines:
+            continue
+        window = "".join(lines[max(0, n - 1 - JP_GUARD_LOOKBACK):n])
+        if any(g in window for g in JP_GUARDED) or JP_LOCAL_GUARD.search(window):
+            continue
+        for lit in re.finditer(r"'([^'\\]*)'|\"([^\"\\]*)\"", line):
+            text = lit.group(1) or lit.group(2) or ""
+            if text in JP_ALLOWED_TEXT or not re.search(JP, text):
+                continue
+            if _MATCH_ARG.search(line[:lit.start()]):
+                continue  # 元データとの照合(表示ではない)
+            out.append((n, text))
+    return out
+
+
 def screen_audit() -> list:
     """画面の作りを機械で検める。問題の一覧を返す(空なら合格)。"""
     import re
@@ -439,23 +548,11 @@ def screen_audit() -> list:
             for pat, why in FORBIDDEN_IN_UI:
                 if re.search(pat, line):
                     problems.append(f"{rel}:{n} {why}\n        {line.strip()[:90]}")
-            # 表示文字列の中の日本語だけを見る。
-            # 辞書そのものと、言語で分岐している行は除く(上の説明を読むこと)。
-            if any(a in rel for a in JP_ALLOWED_FILES):
-                continue
-            # 言語で分岐しているか。三項演算子が折れている場合に備えて、
-            # 数行さかのぼって目印を探す。
-            window = "".join(lines[max(0, n - 1 - JP_GUARD_LOOKBACK):n])
-            if any(g in window for g in JP_GUARDED):
-                continue
-            for lit in re.findall(r"'([^'\\]*)'|\"([^\"\\]*)\"", line):
-                text = lit[0] or lit[1]
-                if text in JP_ALLOWED_TEXT:
-                    continue
-                if re.search(JP, text):
-                    problems.append(
-                        f"{rel}:{n} 英語を選んでいる人に日本語が漏れる\n"
-                        f"        {text[:60]}")
+
+        for n, text in jp_leaks(rel, lines):
+            problems.append(
+                f"{rel}:{n} 英語を選んでいる人に日本語が漏れる\n"
+                f"        {text[:60]}")
 
     # あるべきものが落ちていないか。
     # 共有定数: Dart に宣言があり、かつ fixtures で突き合わせているか。
