@@ -15,7 +15,14 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toris_app/alarm/alarm.dart' show alarmBirds;
+import 'package:toris_app/alarm/morning_card.dart';
+import 'package:toris_app/garden/regulars_ui.dart';
+import 'package:toris_app/garden/season_sets_card.dart';
+import 'package:toris_core/toris_core.dart' as core;
 import 'package:toris_app/alarm/reliability.dart';
 import 'package:toris_app/garden/plant_ledger.dart';
 import 'package:toris_app/garden/postcard.dart';
@@ -467,13 +474,92 @@ final Map<String, List<String> Function()> _probes = {
 // 「試験が呼べない」を理由にするときは、**代わりに何が見ているか**まで書く。
 // 理由が空・短い物は落ちる。ここは抜け道になりうるので、件数は設計文書と一致させる(下の試験)。
 
+// ── 2-b. 実際に描いて、画面に出た文字を見る(widget test) ─────────────────
+// 呼べない(非公開で Widget を返す)・部品の中にある文言を、**組んで描いた結果の `Text`** で見る。
+// 庭は 2-a と同じく本物のデータ+実際に起こりうる操作だけで組む。文言を通すための状態は作らない。
+
+/// 描かれた全 `Text` の文字(`data` か、無ければ `textSpan` の平文)。
+List<String> _drawn(WidgetTester t) => [
+      for (final w in t.widgetList<Text>(find.byType(Text))) w.data ?? w.textSpan?.toPlainText() ?? ''
+    ];
+
+/// 朝の1枚(きのうから来た鳥)。つながりのある鳥(一文あり)と、つながりの無い鳥(`visited.` の代わりの一文)の両方を、
+/// 昨日の来訪として記録した庭で `showMorningCard` を開く(目覚ましを止める操作そのまま)。
+Future<List<String>> _receiptRowsDrawn(WidgetTester t) async {
+  SharedPreferences.setMockInitialValues({});
+  final data = _realData();
+  final c = _whyCase(data, insect: false, part: true);
+  final g = c.g;
+  final lone = core.landBirds('kyoto', data.birds).where((b) => whyLink(g, b) == null).toList()..sort();
+  if (lone.isEmpty) throw StateError('試験の組み方: つながりの無い鳥が見つからない');
+  g.log.addVisit(c.bird, '2026-12-01');
+  g.log.addVisit(lone.first, '2026-12-01');
+  await t.pumpWidget(MaterialApp(
+    home: Builder(
+      builder: (ctx) => ElevatedButton(
+        onPressed: () => showMorningCard(ctx, [alarmBirds.first.key], now: DateTime(2026, 12, 2, 6, 30), garden: g),
+        child: const Text('open'),
+      ),
+    ),
+  ));
+  await t.tap(find.text('open'));
+  await t.pumpAndSettle();
+  if (find.byKey(ValueKey('morning_receipt_${c.bird}')).evaluate().isEmpty ||
+      find.byKey(ValueKey('morning_receipt_${lone.first}')).evaluate().isEmpty) {
+    throw StateError('試験の組み方: 朝の来訪の行が描かれていない');
+  }
+  final out = _drawn(t);
+  await t.pumpWidget(const SizedBox()); // 開いたままの1枚を片づける(次の言語で押せるように)
+  return out;
+}
+
+/// 季節のセット。未着手・途中・そろった × 季節の中/外 を、会った鳥を記録するだけで作り、開いて描く。
+Future<List<String>> _seasonSetsDrawn(WidgetTester t) async {
+  final g = Garden(_realData(), biomeId: 'kyoto')..settleFeeders();
+  final sets = seasonSets(g);
+  final winter = sets.firstWhere((s) => s.season == SeasonName.winter);
+  g.discovered.addAll(winter.birds); // そろった
+  final other = sets.firstWhere((s) => s.season != SeasonName.winter);
+  g.discovered.add(other.birds.first); // 途中
+  await t.pumpWidget(MaterialApp(
+      home: Scaffold(body: SingleChildScrollView(child: SeasonSetsCard(g: g, now: DateTime(2027, 1, 10))))));
+  await t.tap(find.byType(ExpansionTile));
+  await t.pumpAndSettle();
+  if (find.byKey(const ValueKey('season_note_winter')).evaluate().isEmpty) throw StateError('試験の組み方: 季節のセットが開いていない');
+  return _drawn(t);
+}
+
+/// 図鑑の「庭の常連さん」。名前なし/名前あり × 羽根・節目つきを、台帳に記録して描く。
+Future<List<String>> _regularCardDrawn(WidgetTester t) async {
+  final data = _realData();
+  final out = <String>[];
+  for (final named in [false, true]) {
+    final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+    final id = (data.birds.keys.toList()..sort()).first;
+    g.book.regs[id] = Regular()
+      ..points = 12
+      ..firstDay = '2026-06-01'
+      ..feathers.add(const Feather(1, '2026-12-25'))
+      ..marks['days10'] = '2026-06-11';
+    if (named) g.book.setName(id, 'Momo', today: '2026-12-28');
+    await t.pumpWidget(MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: RegularCard(g, id, () async {})))));
+    await t.pumpAndSettle();
+    if (find.byKey(ValueKey('regular_card_$id')).evaluate().isEmpty) throw StateError('試験の組み方: 常連さんのカードが描かれていない');
+    out.addAll(_drawn(t));
+  }
+  return out;
+}
+
+final Map<String, Future<List<String>> Function(WidgetTester)> _widgetProbes = {
+  'alarm/morning_card.dart#_receiptRows': _receiptRowsDrawn,
+  'garden/season_sets_card.dart#SeasonSetsCard': _seasonSetsDrawn,
+  'garden/regulars_ui.dart#RegularCard': _regularCardDrawn,
+};
+
 /// 画面の部品(widget / State)の中の直書き。試験は部品を組まない。
 /// 代わりに ①audit(構文) ②下の「else 側の単純な直書き」静的検査 ③実機確認 が見る。
 const _w = 'widget/State の中の直書き。部品は組まない。代わりに audit(構文)と、この試験の「else 側の直書き」静的検査と実機確認が見る';
-
-/// 非公開で Widget の列を返す(呼べない)。文を作る `receiptSentence` は実文字で見ている。
-/// 残る直書き(`visited.` の代わりの一文)は else 側の静的検査と実機確認が見る。実文字は未検査(残った穴・設計 §6)。
-const _g = '非公開で Widget を返し呼べない。文を作る receiptSentence は実文字で見ている。残りの直書きは else 側の静的検査と実機確認が見る';
 
 /// 言語の判定そのもの・文言を持たない補助。文字を出すのは呼ぶ側。
 const _h = '言語の判定または文字を作らない補助。文字を出すのは呼ぶ側で、呼ぶ側は目録に載っている';
@@ -481,7 +567,8 @@ const _h = '言語の判定または文字を作らない補助。文字を出�
 /// 非公開で試験から呼べない。公開の関数経由で出る文字を見ている。
 const _p = '非公開で試験から呼べない。これを使う公開関数の出力を英語で見ている';
 
-const int _exemptCount = 39;
+const int _exemptCount = 36;
+const int _widgetProbeCount = 3;
 const int _probeCount = 150;
 
 const Map<String, String> _exempt = {
@@ -508,13 +595,10 @@ const Map<String, String> _exempt = {
   'garden/popups.dart#showMetBirdPopup': _w,
   'garden/popups.dart#showWelcomeBackPopup': _w,
   'garden/postcard.dart#_PostcardDialogState': _w,
-  'garden/regulars_ui.dart#RegularCard': _w,
-  'garden/season_sets_card.dart#SeasonSetsCard': _w,
   'garden/walk_card.dart#_WalkCardDialogState': _w,
   'garden/week_letter_door.dart#showWeekLetter': _w,
   'radio/radio_page.dart#_RadioPageState': _w,
   'main.dart#TorisApp': _w,
-  'alarm/morning_card.dart#_receiptRows': _g,
   'garden/arrival_beats.dart#_charm': _p,
   'garden/regulars.dart#_dayText': _p,
   'garden/why_came.dart#_plantWithPart': _p,
@@ -539,7 +623,7 @@ void main() {
   });
 
   test('分岐する宣言は、全部が「実文字を見る」か「理由付きの対象外」のどちらかに載っている(列挙漏れ)', () {
-    final known = {..._probes.keys, ..._exempt.keys};
+    final known = {..._probes.keys, ..._widgetProbes.keys, ..._exempt.keys};
     final missing = [for (final k in inv.keys) if (!known.contains(k)) k]..sort();
     expect(missing, isEmpty,
         reason: '言語で分岐する宣言が、英語に日本語が漏れない試験の一覧に載っていない。\n'
@@ -547,12 +631,14 @@ void main() {
   });
 
   test('一覧にあるのに目録に無い物は残さない(消した・名前を変えた物の古い登録)', () {
-    final stale = [for (final k in {..._probes.keys, ..._exempt.keys}) if (!inv.containsKey(k)) k]..sort();
+    final stale = [for (final k in {..._probes.keys, ..._widgetProbes.keys, ..._exempt.keys}) if (!inv.containsKey(k)) k]..sort();
     expect(stale, isEmpty);
   });
 
   test('「実文字を見る」と「対象外」は重ならない・対象外の理由は空でない', () {
     expect(_probes.keys.where(_exempt.containsKey), isEmpty);
+    expect(_widgetProbes.keys.where(_exempt.containsKey), isEmpty);
+    expect(_widgetProbes.keys.where(_probes.containsKey), isEmpty);
     for (final e in _exempt.entries) {
       expect(e.value.trim().length, greaterThanOrEqualTo(15), reason: '${e.key}: 理由が短い');
     }
@@ -585,6 +671,20 @@ void main() {
     expect(same, isEmpty);
   });
 
+  // 描いた文字を見る(widget test)。英語では日本語が1文字も無い・日本語では英語と別の文が出る。
+  for (final e in _widgetProbes.entries) {
+    testWidgets('描かれた文字: 英語では日本語が出ない・日本語では別の文が出る — ${e.key}', (tester) async {
+      L10n.lang.value = Lang.en;
+      final en = await e.value(tester);
+      L10n.lang.value = Lang.ja;
+      final ja = await e.value(tester);
+      expect(en, isNotEmpty, reason: e.key);
+      expect([for (final s in en) if (_jp.hasMatch(s)) s], isEmpty, reason: '${e.key}: 英語で描かれた文字に日本語');
+      expect(ja.any(_jp.hasMatch), isTrue, reason: '${e.key}: 日本語で描かれた文字に日本語が無い');
+      expect(ja.join('|'), isNot(en.join('|')), reason: '${e.key}: 英語と日本語が同じ');
+    });
+  }
+
   // 構文の静的検査: `ja ? '日本語' : '英語'` の else 側(単純な1行の直書き)に日本語が無い。
   // 部品の中の直書きなど、呼べない物の穴を、安く塞ぐ。複数行・変数経由は見えない(限界は設計 §5)。
   test('else 側の単純な直書きに日本語が無い(部品の中も含む)', () {
@@ -606,6 +706,7 @@ void main() {
   test('対象外の件数が、設計文書に書いた数と一致する', () {
     expect(_exempt.length, _exemptCount);
     expect(_probes.length, _probeCount);
-    expect(inv.length, _exempt.length + _probes.length);
+    expect(_widgetProbes.length, _widgetProbeCount);
+    expect(inv.length, _exempt.length + _probes.length + _widgetProbes.length);
   });
 }

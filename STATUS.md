@@ -1,6 +1,6 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-01 07:17 JST ごろ / 更新した人: Muse（自律ループ） / 基準にした develop: `6cb6368`（#188 マージ前）
+最終更新: 2027-01-01 JST（issue #190 の PR） / 更新した人: Claude（GitHub 上の @claude） / 基準にした develop: `1d70e1e`（#188 マージ後）
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
 **このファイルが「いま」の正本。** Muse・Claude Duet・GitHub の上の Claude(`@claude`)・CEO のパソコンの Claude Code、
@@ -63,8 +63,9 @@
 まだ PR になっていないもの:
 
 - **issue #185**(Muse の CURRENT.md 案): 2027-01-01 に「STATUS.md に一本化」として**閉じた**。枝 `claude/issue-185-20261231-1738` は PR にせず、**取り込まない**(CURRENT.md は作らない)。
-- **issue #183**: PR #188 で develop に取り込み済み（2027-01-01）として閉じた。残る widget 直書き20件+_receiptRows は次の issue で扱う。
+- **issue #183**: PR #188 で develop に取り込み済み（2027-01-01）として閉じた。残る widget 直書き20件+_receiptRows は issue #190 で扱う。
 - **#186・#187・#189・#175 は develop にマージ済み、#165 は main にマージ済み、#166 は閉じた**(2027-01-01、Muse が承認なしで実施)。#189 で図鑑の詳細画・64px・ちびドット・写真が全43種そろった。声はイカルだけ未収録。
+- **issue #190**(英語試験: widget 直書き20件+_receiptRows): PR で widget test の土台を足し、`_receiptRows`・`SeasonSetsCard`・`RegularCard` の3件を描かれた文字で見る試験へ移した。対象外 39→36・実文字 150→153(総数189のまま)。残る widget 直書き18件は次の土台待ち(設計 `proposals/2027-01-01_英語試験の対象外のうちwidget直書きと_receiptRowsを実文字で見る_設計.md` §3)。`lib/` 差分0・実機確認は未了。
 
 開いている issue は24件。うち多くは develop に PR が入り済みだが、develop が既定の枝ではないので自動で閉じていない。
 
