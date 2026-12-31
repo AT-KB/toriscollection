@@ -30,6 +30,12 @@ import 'package:toris_app/garden/garden_walk.dart';
 import 'package:toris_app/garden/species_milestone.dart';
 import 'package:toris_app/garden/stopped_milestone.dart';
 import 'package:toris_app/garden/garden_state.dart';
+import 'package:toris_app/garden/arrival_beats.dart';
+import 'package:toris_app/garden/attachment.dart';
+import 'package:toris_app/garden/eco_report.dart';
+import 'package:toris_app/garden/first_bird.dart';
+import 'package:toris_app/garden/home_widget.dart';
+import 'package:toris_app/garden/popups.dart' show MetBird;
 import 'package:toris_app/i18n.dart';
 
 final _jp = RegExp(r'[぀-ゟ゠-ヿ一-鿿＀-￯]');
@@ -113,7 +119,188 @@ List<String> _walkLines() {
   return [for (final e in es) walkLine(e, g)];
 }
 
+// ── 2-a'. 庭の実状態が要る文言(issue #183) ─────────────────────────────
+//
+// 本物のデータ(assets/data)で Garden を作り、**実際に起こりうる状態**だけを最小限に組む:
+// 植える(`g.plant`)・会う(`discovered`/`birdDays`)・いま庭にいる(`visiting`)。
+// 確率・判定・保存形式には触れない(本体は読むだけ。組み立ては試験の中に閉じる)。
+// 見るのは「文が日本語で漏れないか」だけ。食物網のつながりは `whyLink` が決めたものをそのまま使う。
+
+GardenData _realData() => GardenData(_j('birds'), _j('plants'), _j('insects'), _j('biomes'), _j('season_offset'), _j('predators'),
+    parts: {for (final e in _j('bird_plant_parts').entries) e.key: '${e.value}'});
+
+class _WhyCase {
+  final Garden g;
+  final String bird;
+  final String plant;
+  const _WhyCase(this.g, this.bird, this.plant);
+}
+
+/// 実際の庭で「つながりがある」状態を、条件ごとに探して組む(植物1本を植えるだけ)。
+/// [part] = 部位つきの直接つながり / [insect] = 虫を通すつながり。決定的(ID順で最初に見つかったもの)。
+_WhyCase _whyCase(GardenData data, {required bool insect, bool? part}) {
+  final plants = data.plants.keys.toList()..sort();
+  for (final p in plants) {
+    final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+    if (!g.plant(p)) continue;
+    for (final b in birdsForPlant(g, p)..sort()) {
+      final l = whyLink(g, b);
+      if (l == null || l.viaInsect != insect) continue;
+      if (!insect && part != null && (l.part != null) != part) continue;
+      return _WhyCase(g, b, l.plantId);
+    }
+  }
+  throw StateError('試験の組み方: つながりのある庭が見つからない(insect=$insect part=$part)');
+}
+
+List<_WhyCase> _whyCases(GardenData data) => [
+      _whyCase(data, insect: false, part: true),
+      _whyCase(data, insect: false, part: false),
+      _whyCase(data, insect: true),
+    ];
+
+/// つながりが無い庭(何も植えていない)と、その庭の鳥。
+_WhyCase _noLinkCase(GardenData data) {
+  final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+  final birds = _birdsWithoutLink(g)..sort();
+  return _WhyCase(g, birds.first, '');
+}
+
+List<String> _birdsWithoutLink(Garden g) => [for (final b in g.data.birds.keys) if (whyLink(g, b) == null) b];
+
+List<String> _whyDexLines() {
+  final data = _realData();
+  final out = <String>[];
+  for (final c in _whyCases(data)) {
+    out.add(whyDexLine(c.g, c.bird)!); // いま庭にいない → 「いまの庭では〜」
+    c.g.visiting.add(c.bird);
+    out.add(whyDexLine(c.g, c.bird)!); // いま庭にいる → 「〜に来てくれました」
+  }
+  final n = _noLinkCase(data); // つながりなし → 「好きなもの」
+  out.add(whyDexLine(n.g, n.bird) ?? '');
+  return out;
+}
+
+List<String> _whySentences() {
+  final data = _realData();
+  return [
+    for (final c in _whyCases(data)) ...[
+      whySentence(c.g, c.bird, here: true)!,
+      whySentence(c.g, c.bird, here: false)!,
+    ],
+  ];
+}
+
+List<String> _receiptSentences() => [for (final c in _whyCases(_realData())) receiptSentence(c.g, c.bird)!];
+
+List<String> _receiptChains() => [for (final c in _whyCases(_realData())) receiptChain(c.g, c.bird)!];
+
+List<String> _familiarLines() {
+  final data = _realData();
+  final birds = data.birds.keys.toList()..sort();
+  final out = <String>[];
+  // 知っている鳥が留守のうちに来ていた(1日目 / 2日以上)。魅力の一文は本物の description から。
+  for (final days in [1, 3]) {
+    final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+    g.discovered.add(birds[0]);
+    g.birdDays[birds[0]] = days;
+    out.add(familiarLine(g, [MetBird(birds[0], false)])!);
+  }
+  // 新種はいないが、いま庭に知っている鳥がいる(1羽 / 2羽)。
+  for (final n in [1, 2]) {
+    final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+    for (var i = 0; i < n; i++) {
+      g.discovered.add(birds[i]);
+      g.visiting.add(birds[i]);
+    }
+    out.add(familiarLine(g, const [])!);
+  }
+  return out;
+}
+
+List<String> _connSelectedLines() {
+  final out = <String>[];
+  final data = _realData();
+  for (final c in _whyCases(data)) {
+    c.g.discovered.add(c.bird);
+    c.g.birdDays[c.bird] = 2;
+    final cg = connectionGarden(c.g);
+    if (cg.isEmpty) continue; // 虫を通すつながりは、つながりの庭の線(植物を直接食べる記録)には出ない
+    out.add(connSelectedLine(c.g, cg, c.plant)); // 植物を選ぶ
+    out.add(connSelectedLine(c.g, cg, c.bird)); // 鳥を選ぶ
+  }
+  if (out.length < 4) throw StateError('試験の組み方: つながりの庭の説明が出ていない');
+  return out;
+}
+
+List<String> _ecoParagraphs() {
+  final data = _realData();
+  final out = <String>[];
+  // ハイライトあり(来た鳥が植えた物とつながる) + 次の一手(まだ会っていない鳥が増える植物)。
+  for (final c in _whyCases(data)) {
+    final l = WeekLetter(DateTime(2026, 11, 23), DateTime(2026, 11, 29), [c.bird], const {}, const []);
+    out.addAll(ecoParagraphs(c.g, l));
+  }
+  // ハイライト無し(何も植えていない)でも次の一手だけ出ることがある。
+  final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+  out.addAll(ecoParagraphs(g, WeekLetter(DateTime(2026, 11, 23), DateTime(2026, 11, 29), const [], const {}, const [])));
+  if (out.length < 4) throw StateError('試験の組み方: 生態レポートの段落が出ていない');
+  return out;
+}
+
+List<String> _todayGuests() {
+  final data = _realData();
+  final birds = data.birds.keys.toList()..sort();
+  final out = <String>[];
+  final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+  final empty = todayGuestFor(g); // まだ誰も来ていない(ネイティブが自前の文を出す)
+  out.addAll([empty.name, empty.line]);
+  // 来た鳥・いる鳥を、全種で(魅力の一文は鳥ごとの description / description_en から)。
+  for (final b in birds) {
+    final g2 = Garden(data, biomeId: 'kyoto')..settleFeeders();
+    g2.discovered.add(b);
+    g2.visiting.add(b);
+    final t = todayGuestFor(g2);
+    out.addAll([t.name, t.line]);
+  }
+  return out;
+}
+
+List<String> _setNotes() {
+  final data = _realData();
+  final g0 = Garden(data, biomeId: 'kyoto')..settleFeeders();
+  final sets = seasonSets(g0);
+  if (sets.isEmpty) throw StateError('試験の組み方: 季節セットが無い');
+  final out = <String>[];
+  for (final s in sets) {
+    // 季節の中(その季節の真ん中の月)と外(半年ずらした月)。
+    final inMonth = kSeasonMonths[s.season]![1];
+    final outMonth = (inMonth + 5) % 12 + 1;
+    for (final state in [0, 1, 2]) {
+      final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+      final n = state == 0 ? 0 : (state == 1 ? 1 : s.birds.length);
+      for (final b in s.birds.take(n)) {
+        g.discovered.add(b);
+      }
+      for (final m in [inMonth, outMonth]) {
+        out.add(setNote(g, s, DateTime(2026, m, 15)));
+      }
+    }
+  }
+  return out;
+}
+
 final Map<String, List<String> Function()> _probes = {
+  // 庭の実状態が要る文言(issue #183)。本物のデータで実際に起こりうる庭を組んで見る。
+  'garden/arrival_beats.dart#familiarLine': _familiarLines,
+  'garden/connection_garden.dart#connSelectedLine': _connSelectedLines,
+  'garden/eco_report.dart#ecoParagraphs': _ecoParagraphs,
+  'garden/home_widget.dart#todayGuestFor': _todayGuests,
+  'garden/season_sets.dart#setNote': _setNotes,
+  'garden/why_came.dart#receiptChain': _receiptChains,
+  'garden/why_came.dart#receiptSentence': _receiptSentences,
+  'garden/why_came.dart#whyDexLine': _whyDexLines,
+  'garden/why_came.dart#whySentence': _whySentences,
   // alarm/reliability.dart
   'alarm/reliability.dart#issueTitle': () => [for (final i in AlarmIssue.values) issueTitle(i)],
   'alarm/reliability.dart#issueBody': () => [for (final i in AlarmIssue.values) issueBody(i)],
@@ -284,8 +471,9 @@ final Map<String, List<String> Function()> _probes = {
 /// 代わりに ①audit(構文) ②下の「else 側の単純な直書き」静的検査 ③実機確認 が見る。
 const _w = 'widget/State の中の直書き。部品は組まない。代わりに audit(構文)と、この試験の「else 側の直書き」静的検査と実機確認が見る';
 
-/// 実状態(Garden・保存・アラームの権限)が要る。呼べないので実文字は未検査(残った穴。設計 §6 に件数)。
-const _g = '庭の実状態(Garden)が要り、ここでは組まない。実文字は未検査(残った穴)。audit(構文)と else 側の静的検査と実機確認が見る';
+/// 非公開で Widget の列を返す(呼べない)。文を作る `receiptSentence` は実文字で見ている。
+/// 残る直書き(`visited.` の代わりの一文)は else 側の静的検査と実機確認が見る。実文字は未検査(残った穴・設計 §6)。
+const _g = '非公開で Widget を返し呼べない。文を作る receiptSentence は実文字で見ている。残りの直書きは else 側の静的検査と実機確認が見る';
 
 /// 言語の判定そのもの・文言を持たない補助。文字を出すのは呼ぶ側。
 const _h = '言語の判定または文字を作らない補助。文字を出すのは呼ぶ側で、呼ぶ側は目録に載っている';
@@ -293,8 +481,8 @@ const _h = '言語の判定または文字を作らない補助。文字を出�
 /// 非公開で試験から呼べない。公開の関数経由で出る文字を見ている。
 const _p = '非公開で試験から呼べない。これを使う公開関数の出力を英語で見ている';
 
-const int _exemptCount = 48;
-const int _probeCount = 141;
+const int _exemptCount = 39;
+const int _probeCount = 150;
 
 const Map<String, String> _exempt = {
   // 補助(言語の判定・文字を作らない)
@@ -327,15 +515,6 @@ const Map<String, String> _exempt = {
   'radio/radio_page.dart#_RadioPageState': _w,
   'main.dart#TorisApp': _w,
   'alarm/morning_card.dart#_receiptRows': _g,
-  'garden/arrival_beats.dart#familiarLine': _g,
-  'garden/connection_garden.dart#connSelectedLine': _g,
-  'garden/eco_report.dart#ecoParagraphs': _g,
-  'garden/home_widget.dart#todayGuestFor': _g,
-  'garden/season_sets.dart#setNote': _g,
-  'garden/why_came.dart#receiptChain': _g,
-  'garden/why_came.dart#receiptSentence': _g,
-  'garden/why_came.dart#whyDexLine': _g,
-  'garden/why_came.dart#whySentence': _g,
   'garden/arrival_beats.dart#_charm': _p,
   'garden/regulars.dart#_dayText': _p,
   'garden/why_came.dart#_plantWithPart': _p,
