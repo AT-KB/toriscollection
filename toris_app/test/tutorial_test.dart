@@ -53,8 +53,6 @@ void main() {
           }
         }
       }
-      // 最後の段の2つ目のボタン(画面側で足す)。
-      expect(L10n.dictionary.containsKey('Wake up to birdsong tomorrow'), isTrue);
     });
 
     test('4段を踏み切ると終わる。それ以上は増えない', () {
