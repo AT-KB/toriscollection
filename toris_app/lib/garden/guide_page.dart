@@ -140,12 +140,15 @@ class _GuidePageState extends State<GuidePage> {
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 32),
             // 最後の1行は写真のクレジットへの入口(副次的な操作は下に小さく)。
-            itemCount: 1 + ids.length + (hasPhotoCredits ? 1 : 0),
+            itemCount: 1 + ids.length + (hasPhotoCredits ? 1 : 0) + (recordingIds.isNotEmpty ? 1 : 0),
             itemBuilder: (_, k) {
               // 先頭は季節のセット(issue #73)。集め切れる小さな組。空欄と開始済みが見える。罰なし。
               // 一覧の中に置く(開いても画面からはみ出さない)。
               if (k == 0) return SeasonSetsCard(g: g);
               final i = k - 1;
+              if (i == ids.length + (hasPhotoCredits ? 1 : 0)) {
+                return _RecordingCreditsLink(g);
+              }
               return i == ids.length
                   ? _PhotoCreditsLink(g)
                   : _Entry(g, ids[i], () async {
@@ -600,6 +603,33 @@ class _PhotoCreditsLink extends StatelessWidget {
               ),
             )),
           ),
+        ),
+      );
+}
+
+/// 図鑑の一番下の、録音のクレジットへの入口(写真の入口の下)。
+class _RecordingCreditsLink extends StatelessWidget {
+  final Garden g;
+  const _RecordingCreditsLink(this.g);
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: TextButton.icon(
+          key: const ValueKey('open_recording_credits'),
+          style: TextButton.styleFrom(foregroundColor: kSub),
+          icon: const Icon(Icons.mic_none, size: 16),
+          label:
+              Text(t('Recording credits'), style: const TextStyle(fontSize: 13)),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+            builder: (_) => RecordingCreditsPage(
+              birds: g.data.birds,
+              known: {
+                ...g.discovered,
+                for (final e in g.observed.entries)
+                  if (e.value > 0) e.key,
+              },
+            ),
+          )),
         ),
       );
 }
