@@ -1,0 +1,432 @@
+/// 「英語に日本語が漏れない試験」の列挙漏れを、人手の約束ではなく機械で落とす(issue #181)。
+///
+/// 仕組み(根拠は `docs/team/proposals/2026-12-31_英語に日本語が漏れない試験の列挙漏れを機械で防ぐ_設計.md`):
+///  1. **目録** — `lib/**/*.dart` の最上位の宣言(行頭から始まる関数・getter・class)のうち、
+///     本文に言語の分岐(`Lang.ja` / `_ja` / `ja` / `_lj(`)がある物を、この試験自身がソースから数える。
+///  2. **突き合わせ** — 目録の全件が、(a) 下の [_probes](英語で実際の文字を見る)か、
+///     (b) 下の [_exempt](**理由付き**の対象外)のどちらかに載っていなければ落ちる。
+///     載っているのに目録に無い(消した・名前を変えた)物も落ちる(古い登録を残さない)。
+///  3. **実文字** — (a) は英語で呼んで日本語の文字が1つも出ないこと、日本語では英語と別の文が出ること。
+///
+/// 新しい文言関数を足すと、ここに足すまで赤になる。対象外に足すときは理由を書く(黙って除外できない)。
+/// `tools/migration_audit.py`(構文)の判定は緩めていない。役割はそのまま(audit=構文、試験=実文字)。
+library;
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:toris_app/alarm/reliability.dart';
+import 'package:toris_app/garden/plant_ledger.dart';
+import 'package:toris_app/garden/postcard.dart';
+import 'package:toris_app/garden/regulars.dart';
+import 'package:toris_app/garden/season_sets.dart';
+import 'package:toris_app/garden/why_came.dart';
+import 'package:toris_app/garden/connection_garden.dart';
+import 'package:toris_app/garden/elapsed_marks.dart';
+import 'package:toris_app/garden/milestone_card.dart';
+import 'package:toris_app/garden/walk_card.dart';
+import 'package:toris_app/garden/garden_walk.dart';
+import 'package:toris_app/garden/species_milestone.dart';
+import 'package:toris_app/garden/stopped_milestone.dart';
+import 'package:toris_app/garden/garden_state.dart';
+import 'package:toris_app/i18n.dart';
+
+final _jp = RegExp(r'[぀-ゟ゠-ヿ一-鿿＀-￯]');
+
+// ── 1. 目録: ソースから数える ─────────────────────────────────────────
+
+final _marker = RegExp(r'Lang\.ja|\b_ja\b|\bja\b|\b_lj\(');
+final _declStart = RegExp(r'^(?![\s/})@]|import |export |part |library )\S');
+
+/// 'garden/regulars.dart#markLine' の形の鍵 → 宣言の本文。
+Map<String, String> inventory() {
+  final out = <String, String>{};
+  final files = Directory('lib')
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.dart'))
+      .toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
+  for (final f in files) {
+    final rel = f.path.replaceAll(r'\', '/').replaceFirst('lib/', '');
+    final lines = f.readAsLinesSync();
+    final starts = [for (var i = 0; i < lines.length; i++) if (_declStart.hasMatch(lines[i])) i, lines.length];
+    for (var k = 0; k + 1 < starts.length; k++) {
+      final body = lines.sublist(starts[k], starts[k + 1]);
+      // コメントの行(/// など)は数えない。
+      final code = body.where((l) => !l.trimLeft().startsWith('//')).join('\n');
+      if (!_marker.hasMatch(code)) continue;
+      final head = body.first;
+      final cls = RegExp(r'^(?:abstract\s+)?(?:class|mixin|enum|extension)\s+(\w+)').firstMatch(head);
+      final name = cls?.group(1) ??
+          RegExp(r'\bget\s+(\w+)').firstMatch(head)?.group(1) ??
+          RegExp(r'(\w+)\s*(?:<[^>]*>)?\s*\(').allMatches(head).first.group(1)!;
+      out['$rel#$name'] = code;
+    }
+  }
+  return out;
+}
+
+// ── 2-a. 実文字を見る(英語・日本語で呼ぶ) ─────────────────────────────
+
+const _d = '2026-12-01';
+final _t = DateTime(2026, 12, 1);
+
+final _plantLedger = PlantLedger('nandina', _d, 3, [
+  const LedgerBird('hiyodori', 'Brown-eared Bulbul', 'Pyonta', 'fruit', 4, _d),
+  const LedgerBird('mejiro', 'Japanese White-eye', null, null, 1, null),
+]);
+
+
+Map<String, dynamic> _j(String n) =>
+    (jsonDecode(File('assets/data/$n.json').readAsStringSync()) as Map).cast<String, dynamic>();
+
+/// 庭の歩みの全12種類の行を、実際に作って返す(`walk_card_all_kinds_test.dart` と同じ組み方)。
+List<String> _walkLines() {
+  final data = GardenData(_j('birds'), _j('plants'), _j('insects'), _j('biomes'), _j('season_offset'), _j('predators'));
+  final birds = data.birds.keys.toList()..sort();
+  final plants = data.plants.keys.toList()..sort();
+  final g = Garden(data, biomeId: 'kyoto');
+  final a = birds[0], b = birds[1];
+  for (var i = 0; i < 5; i++) {
+    g.birdDays[birds[i]] = 1;
+    g.firstMetDay[birds[i]] = '2026-11-${(i + 1).toString().padLeft(2, '0')}';
+  }
+  g.book.regs[a] = Regular()
+    ..feathers.add(const Feather(2, '2026-12-02'))
+    ..marks['days10'] = '2026-12-03';
+  g.book.reunions.add(ReunionRecord('2026-12-10', a, 40));
+  g.longRec.bloomFirst[2026] = {plants[0]: '2026-12-04'};
+  g.longRec.fruitFirst[2026] = {plants[0]: '2026-12-05'};
+  g.planted.add(plants[0]);
+  g.plantedOn[plants[0]] = '2026-12-06';
+  g.book.scenes.add(CompanionRecord('2026-12-07', a, b));
+  g.book.twins.add(TwinRecord('2026-12-08', a));
+  g.book.keeperDays[1] = '2026-12-09';
+  final stopped = [for (var i = 0; i < 7; i++) DateTime.utc(2030, 1, 1).add(Duration(days: i)).toIso8601String().substring(0, 10)];
+  final es = gardenWalk(g, stoppedDays: stopped).entries;
+  final kinds = es.map((e) => e.kind).toSet();
+  if (kinds.length != WalkKind.values.length) {
+    throw StateError('歩みの全種類が出ていない(試験の組み方): ${WalkKind.values.toSet().difference(kinds)}');
+  }
+  return [for (final e in es) walkLine(e, g)];
+}
+
+final Map<String, List<String> Function()> _probes = {
+  // alarm/reliability.dart
+  'alarm/reliability.dart#issueTitle': () => [for (final i in AlarmIssue.values) issueTitle(i)],
+  'alarm/reliability.dart#issueBody': () => [for (final i in AlarmIssue.values) issueBody(i)],
+  'alarm/reliability.dart#reliabilityNotes': () => reliabilityNotes(),
+  // garden/connection_garden.dart
+  'garden/connection_garden.dart#connEntryTitle': () => [connEntryTitle()],
+  'garden/connection_garden.dart#connEntrySub': () => [connEntrySub()],
+  'garden/connection_garden.dart#connTitle': () => [connTitle()],
+  'garden/connection_garden.dart#connNote': () => [connNote()],
+  'garden/connection_garden.dart#connEmpty': () => [connEmpty()],
+  'garden/connection_garden.dart#connHint': () => [connHint()],
+  // garden/elapsed_marks.dart
+  'garden/elapsed_marks.dart#elapsedMarkText': () => [for (final n in [10, 50, 100, 365]) elapsedMarkText(n)],
+  'garden/elapsed_marks.dart#elapsedCardEntryLabel': () => [elapsedCardEntryLabel()],
+  'garden/elapsed_marks.dart#elapsedCardTitle': () => [elapsedCardTitle()],
+  'garden/elapsed_marks.dart#elapsedCardLine': () => [elapsedCardLine('Hiyodori', 10)],
+  'garden/elapsed_marks.dart#elapsedCardDateLine': () => [elapsedCardDateLine(_d)],
+  'garden/elapsed_marks.dart#elapsedCardHonesty': () => [elapsedCardHonesty()],
+  'garden/elapsed_marks.dart#elapsedCardNote': () => [elapsedCardNote()],
+  // garden/garden_walk.dart
+  'garden/garden_walk.dart#walkEntryTitle': () => [walkEntryTitle()],
+  'garden/garden_walk.dart#walkEntrySub': () => [walkEntrySub()],
+  'garden/garden_walk.dart#walkTitle': () => [walkTitle()],
+  'garden/garden_walk.dart#walkNote': () => [walkNote()],
+  'garden/garden_walk.dart#walkEmpty': () => [walkEmpty()],
+  'garden/garden_walk.dart#walkUndatedNote': () => [walkUndatedNote()],
+  'garden/garden_walk.dart#walkLine': () => _walkLines(),
+  // garden/milestone_card.dart
+  'garden/milestone_card.dart#featherCardTier': () => [for (var t = 0; t <= 5; t++) featherCardTier(t)],
+  'garden/milestone_card.dart#featherCardLine': () => [for (var t = 0; t <= 5; t++) featherCardLine('Hiyodori', t)],
+  'garden/milestone_card.dart#featherNoDateLine': () => [featherNoDateLine()],
+  'garden/milestone_card.dart#milestoneCardEntryLabel': () => [milestoneCardEntryLabel()],
+  'garden/milestone_card.dart#milestoneCardTitle': () => [milestoneCardTitle()],
+  'garden/milestone_card.dart#milestoneCardNote': () => [milestoneCardNote()],
+  // garden/plant_ledger.dart
+  'garden/plant_ledger.dart#ledgerDateLine': () => [ledgerDateLine(_plantLedger), ledgerDateLine(PlantLedger('x', null, null, const []))],
+  'garden/plant_ledger.dart#ledgerBirdLine': () => [for (final b in _plantLedger.birds) ledgerBirdLine(b)],
+  // garden/postcard.dart
+  'garden/postcard.dart#postcardDate': () => [postcardDate(_t)],
+  // garden/regulars.dart
+  'garden/regulars.dart#formerNamesLine': () => [formerNamesLine(['A', 'B'])],
+  'garden/regulars.dart#namedDayLine': () => [namedDayLine(_d)],
+  'garden/regulars.dart#nameCandidates': () => [...nameCandidates('hiyodori'), ...nameCandidates('mejiro')],
+  'garden/regulars.dart#bondTierName': () => [for (var t = 0; t <= 5; t++) bondTierName(t)],
+  'garden/regulars.dart#keeperTitle': () => [for (var t = 0; t <= 6; t++) keeperTitle(t)],
+  'garden/regulars.dart#regularHonestyText': () => [regularHonestyText()],
+  'garden/regulars.dart#regularPointsLine': () => [regularPointsLine(12, 2)],
+  'garden/regulars.dart#regularFeathersLine': () => [regularFeathersLine(3)],
+  'garden/regulars.dart#markText': () => [for (final k in ['days10', 'days50', 'days100', 'year1']) markText(k)],
+  'garden/regulars.dart#markLine': () => [
+        for (final k in ['days10', 'days50', 'days100', 'year1']) ...[markLine(k, ''), markLine(k, _d)],
+      ],
+  'garden/regulars.dart#bondEventText': () => [
+        bondEventText('Hiyodori', const BondEvent('hiyodori', 3)),
+        bondEventText('Hiyodori', const BondEvent('hiyodori', 3, mark: 'days10')),
+      ],
+  'garden/regulars.dart#keeperLine': () => [for (var t = 0; t <= 6; t++) keeperLine(100, t)],
+  'garden/regulars.dart#keeperNoteLine': () => [keeperNoteLine()],
+  'garden/regulars.dart#namePromptTitle': () => [namePromptTitle()],
+  'garden/regulars.dart#namePromptBody': () => [namePromptBody()],
+  'garden/regulars.dart#nameOtherLabel': () => [nameOtherLabel()],
+  'garden/regulars.dart#nameLaterLabel': () => [nameLaterLabel()],
+  'garden/regulars.dart#nameChangeLabel': () => [nameChangeLabel()],
+  'garden/regulars.dart#nameGiveLabel': () => [nameGiveLabel()],
+  // garden/season_sets.dart
+  'garden/season_sets.dart#seasonWord': () => [for (final s in SeasonName.values) seasonWord(s)],
+  'garden/season_sets.dart#setTitle': () => [for (final s in SeasonName.values) setTitle(SeasonSet(s, const ['a']))],
+  'garden/season_sets.dart#setCount': () => [setCount(3)],
+  // garden/species_milestone.dart / stopped_milestone.dart(`ja:` を引数で受ける形。英語側を見る)
+  'garden/species_milestone.dart#speciesMilestoneText': () => [speciesMilestoneText(5, ja: L10n.lang.value == Lang.ja)],
+  'garden/stopped_milestone.dart#stoppedMilestoneText': () => [stoppedMilestoneText(7, ja: L10n.lang.value == Lang.ja)],
+  // garden/walk_card.dart
+  'garden/walk_card.dart#walkCardEntryLabel': () => [walkCardEntryLabel()],
+  'garden/walk_card.dart#walkCardTitle': () => [walkCardTitle()],
+  'garden/walk_card.dart#walkCardHeading': () => [walkCardHeading()],
+  'garden/walk_card.dart#walkCardOlderLabel': () => [walkCardOlderLabel()],
+  'garden/walk_card.dart#walkCardNewerLabel': () => [walkCardNewerLabel()],
+  'garden/walk_card.dart#walkCardNote': () => [walkCardNote()],
+  // garden/why_came.dart
+  'garden/why_came.dart#partWord': () => [for (final p in ['fruit', 'seed', 'nectar', 'bud']) partWord(p)!],
+  // i18n.dart
+  'i18n.dart#tameLine': () => [tameLine('●●○○○○', 1), tameLine('●○○○○○', 3)],
+  'i18n.dart#individualLabel': () => [individualLabel('Eastern Bluebird', 'Pyonta')],
+  'i18n.dart#nameSlotLabel': () => [for (var n = 1; n <= 3; n++) nameSlotLabel(n)],
+  'i18n.dart#plantHintLine': () => [plantHintLine('Nandina'), plantHintLine('Nandina', insect: 'Aphid')],
+  'i18n.dart#plantHintWait': () => [plantHintWait()],
+  'i18n.dart#newBirdNoticeBody': () => [newBirdNoticeBody('Hiyodori')],
+  'i18n.dart#dailyWrongLine': () => [dailyWrongLine('Hiyodori')],
+  'i18n.dart#dailyDoneLine': () => [dailyDoneLine('Hiyodori', true), dailyDoneLine('Hiyodori', false)],
+  'i18n.dart#dailyTotalLine': () => [dailyTotalLine(5)],
+  'i18n.dart#familiarLevelLine': () => [familiarLevelLine(2)],
+  'i18n.dart#badgeMomentLine': () => [for (final n in [10, 30, 100]) badgeMomentLine('Hiyodori', n, '🐦')],
+  'i18n.dart#nextNameLine': () => [nextNameLine(1), nextNameLine(2)],
+  'i18n.dart#familiarityLine': () => [familiarityLine(2, 5, null), familiarityLine(2, 5, 1), familiarityLine(2, 5, 3)],
+  'i18n.dart#letterDay': () => [letterDay(_t)],
+  'i18n.dart#letterOpening': () => [letterOpening('Mon', 'Sun')],
+  'i18n.dart#letterVisited': () => [letterVisited(['Hiyodori', 'Mejiro'])],
+  'i18n.dart#letterClose': () => [letterClose([('Hiyodori', 3), ('Mejiro', 1)])],
+  'i18n.dart#letterFavorite': () => [letterFavorite('Hiyodori')],
+  'i18n.dart#letterLinksHead': () => [letterLinksHead()],
+  'i18n.dart#letterMore': () => [letterMore(3)],
+  'i18n.dart#letterClosing': () => [letterClosing()],
+  'i18n.dart#linkFoundText': () => [linkFoundText('Hiyodori', 'Nandina', insect: false), linkFoundText('Hiyodori', 'Aphid', insect: true)],
+  'i18n.dart#favoriteArrivalText': () => [favoriteArrivalText('Hiyodori', 1), favoriteArrivalText('Hiyodori', 3)],
+  'i18n.dart#plantedFirstText': () => [plantedFirstText('Nandina', 'Hiyodori')],
+  'i18n.dart#reunionText': () => [reunionText('Hiyodori', 40)],
+  'i18n.dart#linkTotalLine': () => [linkTotalLine(3)],
+  'i18n.dart#linkBirdLine': () => [linkBirdLine(['Hiyodori', 'Mejiro'])],
+  'i18n.dart#chorusText': () => [chorusText(3, 2, 4)],
+  'i18n.dart#guideCountText': () => [guideCountText(5)],
+  'i18n.dart#seedPocketText': () => [seedPocketText(3)],
+  'i18n.dart#seedGainText': () => [seedGainText(1)],
+  'i18n.dart#seedLetterText': () => [seedLetterText(2)],
+  'i18n.dart#seedMorningText': () => [seedMorningText(1)],
+  'i18n.dart#milestoneText': () => [for (final n in [10, 30, 100]) milestoneText(n)],
+  'i18n.dart#calEntryTitle': () => [calEntryTitle()],
+  'i18n.dart#calEntrySub': () => [calEntrySub()],
+  'i18n.dart#calTitle': () => [calTitle()],
+  'i18n.dart#calNote': () => [calNote()],
+  'i18n.dart#calSongHead': () => [calSongHead()],
+  'i18n.dart#calSongNote': () => [calSongNote()],
+  'i18n.dart#calBloomHead': () => [calBloomHead()],
+  'i18n.dart#calBloomNote': () => [calBloomNote()],
+  'i18n.dart#calNothing': () => [calNothing()],
+  'i18n.dart#calYear': () => [calYear(2026)],
+  'i18n.dart#calDay': () => [calDay(_d)],
+  'i18n.dart#calDayFull': () => [calDayFull(_d)],
+  'i18n.dart#calBloomLabel': () => [calBloomLabel('Nandina')],
+  'i18n.dart#calFruitLabel': () => [calFruitLabel('Nandina')],
+  'i18n.dart#divHead': () => [divHead()],
+  'i18n.dart#divBuilding': () => [divBuilding(3)],
+  'i18n.dart#divFull': () => [divFull('Kyoto')],
+  'i18n.dart#divFullOn': () => [divFullOn(_d)],
+  'i18n.dart#divWhy': () => [divWhy()],
+  'i18n.dart#clubHead': () => [clubHead()],
+  'i18n.dart#clubNote': () => [clubNote()],
+  'i18n.dart#clubGarden': () => [clubGarden(10)],
+  'i18n.dart#clubSpecies': () => [clubSpecies('Hiyodori', 10)],
+  'i18n.dart#clubOne': () => [clubOne(10)],
+  'i18n.dart#capHead': () => [capHead()],
+  'i18n.dart#capNote': () => [capNote()],
+  'i18n.dart#capSealButton': () => [capSealButton()],
+  'i18n.dart#capHint': () => [capHint()],
+  'i18n.dart#capPickDate': () => [capPickDate()],
+  'i18n.dart#capSealed': () => [capSealed(_d)],
+  'i18n.dart#capReady': () => [capReady(_d)],
+  'i18n.dart#capOpenedOn': () => [capOpenedOn(_d)],
+  'i18n.dart#capSealedOn': () => [capSealedOn(_d)],
+  'i18n.dart#capThen': () => [capThen(3, 5)],
+  'i18n.dart#capNow': () => [capNow(3, 5)],
+  'i18n.dart#capDiscard': () => [capDiscard()],
+  'i18n.dart#capDiscardAsk': () => [capDiscardAsk()],
+  'i18n.dart#capCancel': () => [capCancel()],
+  'i18n.dart#capClose': () => [capClose()],
+  'i18n.dart#capErr': () => [for (final w in ['empty', 'full', 'past', 'far', 'other']) capErr(w)],
+  'i18n.dart#letterShelfEntryTitle': () => [letterShelfEntryTitle()],
+  'i18n.dart#letterShelfEntrySub': () => [letterShelfEntrySub()],
+  'i18n.dart#letterShelfTitle': () => [letterShelfTitle()],
+  'i18n.dart#letterShelfNote': () => [letterShelfNote()],
+};
+
+// ── 2-b. 理由付きの対象外 ────────────────────────────────────────────
+//
+// 「試験が呼べない」を理由にするときは、**代わりに何が見ているか**まで書く。
+// 理由が空・短い物は落ちる。ここは抜け道になりうるので、件数は設計文書と一致させる(下の試験)。
+
+/// 画面の部品(widget / State)の中の直書き。試験は部品を組まない。
+/// 代わりに ①audit(構文) ②下の「else 側の単純な直書き」静的検査 ③実機確認 が見る。
+const _w = 'widget/State の中の直書き。部品は組まない。代わりに audit(構文)と、この試験の「else 側の直書き」静的検査と実機確認が見る';
+
+/// 実状態(Garden・保存・アラームの権限)が要る。呼べないので実文字は未検査(残った穴。設計 §6 に件数)。
+const _g = '庭の実状態(Garden)が要り、ここでは組まない。実文字は未検査(残った穴)。audit(構文)と else 側の静的検査と実機確認が見る';
+
+/// 言語の判定そのもの・文言を持たない補助。文字を出すのは呼ぶ側。
+const _h = '言語の判定または文字を作らない補助。文字を出すのは呼ぶ側で、呼ぶ側は目録に載っている';
+
+/// 非公開で試験から呼べない。公開の関数経由で出る文字を見ている。
+const _p = '非公開で試験から呼べない。これを使う公開関数の出力を英語で見ている';
+
+const int _exemptCount = 48;
+const int _probeCount = 141;
+
+const Map<String, String> _exempt = {
+  // 補助(言語の判定・文字を作らない)
+  'garden/connection_garden.dart#_ja': _h,
+  'garden/elapsed_card.dart#_ja': _h,
+  'garden/elapsed_marks.dart#_ja': _h,
+  'garden/garden_walk.dart#_ja': _h,
+  'garden/milestone_card.dart#_ja': _h,
+  'garden/regulars.dart#_ja': _h,
+  'garden/walk_card.dart#_ja': _h,
+  'i18n.dart#_lj': _h,
+  'alarm/alarm_page.dart#_AlarmPageState': _w,
+  'alarm/alarm_page.dart#_ReliabilityCard': _w,
+  'garden/elapsed_card.dart#_ElapsedDialogState': _w,
+  'garden/garden_page.dart#_GardenPageState': _w,
+  'garden/guide_page.dart#_Entry': _w,
+  'garden/guide_page.dart#_OutLinks': _w,
+  'garden/guide_page.dart#_Row': _w,
+  'garden/milestone_card.dart#_MilestoneDialogState': _w,
+  'garden/popups.dart#_ArrivalRevealState': _w,
+  'garden/popups.dart#_arrivalRow': _w,
+  'garden/popups.dart#showFirstBirdPopup': _w,
+  'garden/popups.dart#showMetBirdPopup': _w,
+  'garden/popups.dart#showWelcomeBackPopup': _w,
+  'garden/postcard.dart#_PostcardDialogState': _w,
+  'garden/regulars_ui.dart#RegularCard': _w,
+  'garden/season_sets_card.dart#SeasonSetsCard': _w,
+  'garden/walk_card.dart#_WalkCardDialogState': _w,
+  'garden/week_letter_door.dart#showWeekLetter': _w,
+  'radio/radio_page.dart#_RadioPageState': _w,
+  'main.dart#TorisApp': _w,
+  'alarm/morning_card.dart#_receiptRows': _g,
+  'garden/arrival_beats.dart#familiarLine': _g,
+  'garden/connection_garden.dart#connSelectedLine': _g,
+  'garden/eco_report.dart#ecoParagraphs': _g,
+  'garden/home_widget.dart#todayGuestFor': _g,
+  'garden/season_sets.dart#setNote': _g,
+  'garden/why_came.dart#receiptChain': _g,
+  'garden/why_came.dart#receiptSentence': _g,
+  'garden/why_came.dart#whyDexLine': _g,
+  'garden/why_came.dart#whySentence': _g,
+  'garden/arrival_beats.dart#_charm': _p,
+  'garden/regulars.dart#_dayText': _p,
+  'garden/why_came.dart#_plantWithPart': _p,
+  'i18n.dart#_joinNames': _p,
+  'i18n.dart#Lang': '言語の選択肢の列挙(en / ja)。文言ではない',
+  'i18n.dart#nameOf': 'データ(birds.json 等)の名前を引く。英語名が無いデータは別問題(#179 §5)。文言は持たない',
+  'i18n.dart#speciesName': 'nameOf と同じ(データ由来の名前)。文言は持たない',
+  'i18n.dart#registerSpeciesNames': 'データ由来の名前の登録。文言は持たない',
+  'i18n.dart#L10n': '言語の切り替えと辞書そのもの(`ja` は辞書の名前)。辞書の訳は i18n_test と audit の辞書検査が見る',
+  'ui/lang_button.dart#LangButton': '言語を切り替えるボタン。表示は「EN / 日本語」の自称で、どちらの言語でも同じ(言語の名前は自分の言語で書く)',
+};
+
+void main() {
+  tearDown(() => L10n.lang.value = Lang.en);
+
+  final inv = inventory();
+
+  test('目録は空でない(数え方が壊れたら落ちる)', () {
+    expect(inv.length, greaterThan(100));
+    expect(inv.keys, contains('garden/regulars.dart#markLine'));
+    expect(inv.keys, contains('i18n.dart#calTitle'));
+  });
+
+  test('分岐する宣言は、全部が「実文字を見る」か「理由付きの対象外」のどちらかに載っている(列挙漏れ)', () {
+    final known = {..._probes.keys, ..._exempt.keys};
+    final missing = [for (final k in inv.keys) if (!known.contains(k)) k]..sort();
+    expect(missing, isEmpty,
+        reason: '言語で分岐する宣言が、英語に日本語が漏れない試験の一覧に載っていない。\n'
+            '文字を返す関数なら _probes に足す。足せないなら _exempt に「理由つき」で足す。\n$missing');
+  });
+
+  test('一覧にあるのに目録に無い物は残さない(消した・名前を変えた物の古い登録)', () {
+    final stale = [for (final k in {..._probes.keys, ..._exempt.keys}) if (!inv.containsKey(k)) k]..sort();
+    expect(stale, isEmpty);
+  });
+
+  test('「実文字を見る」と「対象外」は重ならない・対象外の理由は空でない', () {
+    expect(_probes.keys.where(_exempt.containsKey), isEmpty);
+    for (final e in _exempt.entries) {
+      expect(e.value.trim().length, greaterThanOrEqualTo(15), reason: '${e.key}: 理由が短い');
+    }
+  });
+
+  test('英語では、実文字を見る全関数の出力に日本語の文字(全角の記号も)が出ない', () {
+    L10n.lang.value = Lang.en;
+    final bad = <String>[];
+    for (final e in _probes.entries) {
+      for (final s in e.value()) {
+        if (_jp.hasMatch(s)) bad.add('${e.key}: $s');
+      }
+    }
+    expect(bad, isEmpty);
+  });
+
+  test('日本語でも呼べて、英語とは別の文が出る(英語側だけを見て通る試験の見落とし防止)', () {
+    // 同じ文字列が両方で出てよい物(数字や記号だけの組み)は、ここに理由つきで書く。
+    const sameOk = <String>{};
+    final same = <String>[];
+    for (final e in _probes.entries) {
+      L10n.lang.value = Lang.ja;
+      final ja = e.value();
+      L10n.lang.value = Lang.en;
+      final en = e.value();
+      expect(ja.length, en.length, reason: e.key);
+      if (!sameOk.contains(e.key) && ja.join('|') == en.join('|')) same.add(e.key);
+      if (!ja.any(_jp.hasMatch)) same.add('${e.key}(日本語に日本語が無い)');
+    }
+    expect(same, isEmpty);
+  });
+
+  // 構文の静的検査: `ja ? '日本語' : '英語'` の else 側(単純な1行の直書き)に日本語が無い。
+  // 部品の中の直書きなど、呼べない物の穴を、安く塞ぐ。複数行・変数経由は見えない(限界は設計 §5)。
+  test('else 側の単純な直書きに日本語が無い(部品の中も含む)', () {
+    final rx = RegExp(r"""\b_?ja\s*\?\s*'(?:[^'\\]|\\.)*'\s*:\s*'((?:[^'\\]|\\.)*)'""");
+    final bad = <String>[];
+    var seen = 0;
+    for (final e in inv.entries) {
+      for (final m in rx.allMatches(e.value)) {
+        seen++;
+        if (_jp.hasMatch(m.group(1)!)) bad.add('${e.key}: ${m.group(1)}');
+      }
+    }
+    expect(seen, greaterThan(20), reason: '検査が何も見ていない(正規表現が壊れた)');
+    expect(bad, isEmpty);
+  });
+
+  // 対象外の件数を固定する。増やす・減らすときはここと設計文書の数を一緒に直す
+  // (対象外リストが静かに膨らむのを、差分で見えるようにする)。
+  test('対象外の件数が、設計文書に書いた数と一致する', () {
+    expect(_exempt.length, _exemptCount);
+    expect(_probes.length, _probeCount);
+    expect(inv.length, _exempt.length + _probes.length);
+  });
+}
