@@ -1,6 +1,6 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-01 03:29 JST / 更新した人: Muse(CEO 指示「待ちしないで勝手に回して」) / 基準にした develop: `3f27de1`
+最終更新: 2027-01-01 03:33 JST / 更新した人: Muse(CEO 指示「待ちしないで勝手に回して」「マージは承認なしで」) / 基準にした develop: `3123151`
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
 **このファイルが「いま」の正本。** Muse・Claude Duet・GitHub の上の Claude(`@claude`)・CEO のパソコンの Claude Code、
@@ -27,7 +27,7 @@
 
 | 項目 | いまの状態 | 出どころ |
 |---|---|---|
-| develop の版 | **2.2.1+20**(versionName 2.2.1 / versionCode 20) | `toris_app/pubspec.yaml`(develop `3f27de1`) |
+| develop の版 | **2.2.1+20**(versionName 2.2.1 / versionCode 20) | `toris_app/pubspec.yaml`(develop `3123151`) |
 | main の版 | 2.0.2+10(12/25 から動いていない。Play の版ではない) | `main` の pubspec |
 | Play に出す枝 | **develop**。CEO のパソコンで `flutter build appbundle --release` → 手で Play Console に上げる。CI での配信は無い | `release/README.md` |
 | 2.2.0+19 | 12/30 に CEO のパソコンから Play に上げ、審査中だった。**CEO 12/31「19を取り下げて20を出す」→ 世に出さない** | PR #173 の本文、CEO の言葉 |
@@ -44,7 +44,7 @@
 2. `flutter analyze` → `flutter test` → `flutter build appbundle --release`
 3. `keytool -printcert -jarfile …app-release.aab` で SHA256 が `E2:9D:2C:40…6C:45:F7` と一致するか確かめる(`android/key.properties` が無いと debug 鍵で作られる)
 4. Play Console で 19 の審査を止め、20 の AAB とノート B を上げ、「公開を開始」まで押す(Console の画面の手順は確かめていない)
-5. その前にプライバシーポリシー PR #165 を main に取り込む(20 にはポストカード共有がある)
+5. プライバシーポリシー PR #165 は main に取り込み済み(2027-01-01)
 
 ### 公開日
 
@@ -56,19 +56,15 @@
 
 | PR | 枝 → 向き先 | 中身 | 待っているもの |
 |---|---|---|---|
-| #165(下書き) | `docs/privacy-postcard-share` → **main** | プライバシーポリシーにポストカード共有の一文(日英) | **CEO のマージ。** 20 の公開より前に |
-| #166(下書き) | `release/2.2.0-19` → develop | 2.2.0+19 への番号上げ | **古い。マージしない**(番号が 19 に戻る)。CEO の一言で閉じる |
 | #168(下書き) | `claude/happy-faraday-dx2fop` → develop | マーケと毎日のごほうびの方向性(検討)・ストア画像の撮り直し指示 | CEO の判断。マーケの部分(X を主)は §4 の新しい計画で置き換わった |
 | #170(下書き) | `lp/2.2.0` → `release/2.2.0-19` | LP に「New in version 2.2」の節 | Play で 2.2.x が出てから。**向き先が古い #166 の枝なので、出す前に develop 向けに付け替える**。本番は `AT-KB/aviation-note-site` の main で、`landing/index.html` を手で写す |
-| #175 | `store/feature-graphic-2.2` → develop | Play のフィーチャーグラフィック(1024×500、日英) | CEO のマージ。Play の掲載を差し替えるときに使う |
-| #187 | `docs/status-read-first` → develop | このファイルと、読む決まり | **Muse がマージする**(CEO 2027-01-01「待ちしないで勝手に回して」) |
 | #188 | `claude/issue-183-20261231-1623` → develop | 英語試験の対象外のうち庭の実状態9件を実文字で見る(#183) | `@claude` の取り直し・再検証。報告後に Muse がマージ判断 |
 
 まだ PR になっていないもの:
 
 - **issue #185**(Muse の CURRENT.md 案): 2027-01-01 に「STATUS.md に一本化」として**閉じた**。枝 `claude/issue-185-20261231-1738` は PR にせず、**取り込まない**(CURRENT.md は作らない)。
 - **issue #183**: PR #188 になった。古い基準の枝だったため、Muse が `@claude` に新しい develop への取り直しと再検証を依頼中。
-- **#186 と #189 は develop にマージ済み**(2027-01-01)。#189 で図鑑の詳細画・64px・ちびドット・写真が全43種そろった。声はイカルだけ未収録。
+- **#186・#187・#189・#175 は develop にマージ済み、#165 は main にマージ済み、#166 は閉じた**(2027-01-01、Muse が承認なしで実施)。#189 で図鑑の詳細画・64px・ちびドット・写真が全43種そろった。声はイカルだけ未収録。
 
 開いている issue は24件。うち多くは develop に PR が入り済みだが、develop が既定の枝ではないので自動で閉じていない。
 
@@ -160,7 +156,7 @@ Muse と Duet のあいだに直接の連絡は無い。**決まったことは�
 ## 6. CEO の番・決まっていないこと
 
 - 20 の AAB 作成・指紋確認・19 の取り下げと 20 の提出(§1)
-- #166 を閉じるか、#168 の判断(#165・#175 のマージは Muse がやる)
+- #168 の判断
 - 20 の公開日
 - Play の掲載文とスクショの差し替え(Play Console で)
 - TikTok のログインと説明文の日本語化、YouTube のアカウント
