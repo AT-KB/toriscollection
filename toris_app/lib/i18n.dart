@@ -298,7 +298,6 @@ class L10n {
     'Birds come on their own': '鳥は、ひとりでに来ます',
     'Every few hours, someone may stop by. Come back any time.':
         '数時間ごとに、だれかが立ち寄るかもしれません。好きなときに見に来てください。',
-    'Wake up to birdsong tomorrow': '明日の朝、鳥の声で起きてみる',
     'Start': 'はじめる',
 
     // ── 顔ぶれの一言(`toris_core/src/stories.dart` の固定文。同じく表示側で包む) ──
