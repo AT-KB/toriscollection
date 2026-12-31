@@ -98,7 +98,11 @@ class _GuidePageState extends State<GuidePage> {
 
     return Scaffold(
       appBar: AppBar(
-          title: Text('${t('Birds that came')}  ${guideCountText(found)}'),
+          // 英語だと幅が足りず「14 spec…」と切れていた。入らないときだけ少し縮める(日本語は今のまま)。
+          title: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text('${t('Birds that came')}  ${guideCountText(found)}')),
           actions: const [LangButton()],
           bottom: widget.switcher),
       body: Column(children: [
@@ -524,8 +528,11 @@ class _Entry extends StatelessWidget {
       art = Image.asset(detail,
           height: box - 14, filterQuality: FilterQuality.none);
     } else if (small != null) {
+      // ちびドット(18×16 ほど)は fit が無いと拡大されない。
       art = Image.asset(small,
-          height: observed ? box - 30 : 54, filterQuality: FilterQuality.none);
+          height: observed ? box - 30 : 54,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.none);
     } else {
       art = BirdMark.forBird((g.data.birds[id] as Map?)?.cast<String, dynamic>(),
           size: observed ? 74 : 50);

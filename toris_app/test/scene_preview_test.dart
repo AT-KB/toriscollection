@@ -25,6 +25,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/garden_scene.dart';
+import 'package:toris_app/garden/plant_season.dart';
 import 'package:toris_app/garden/planted_scene.dart';
 import 'package:toris_app/garden/tree_scene.dart';
 
@@ -119,6 +120,13 @@ void main() {
     // 木を4本(カキ③・モミジ①・サクラ②・ウメ④)。手前④の大きいウメと、奥①のモミジが両方見えるか
     // (2026-12-14 PJ管理部長: 前の切り抜きは④ウメが①モミジを消していた)。
     final kyotoTrees = planted('kyoto', kyoto, const ['kaki', 'momiji', 'sakura', 'ume']);
+    // 本物寄りの4種(CEO 2026-12-30「アプリに入れて」)。季節の姿は12月と6月。鳥は会ったばかり(奥の段)だが、
+    // 食べる植物へ寄る(gather)。
+    final kyotoReal = planted('kyoto', kyoto, const ['kaki', 'nanten', 'momiji', 'pine']);
+    Map<String, SeasonState> seasons(int month) => {
+          for (final p in kyotoReal.plants)
+            p.kind: ?seasonStateOf(p.kind, month),
+        };
     final charlottePlanted =
         planted('charlotte', charlotte, const ['dogwood', 'pokeweed', 'sunflower', 'red_cedar']);
     String tierOn(GardenSceneData s, String plant) =>
@@ -137,6 +145,7 @@ void main() {
       for (final id in sizes.keys) 'assets/sprites/chibi/$id.png',
       for (final a in kAnimalDots.keys) 'assets/sprites/animals/$a.png',
       for (final p in [...kyotoPlanted.plants, ...kyotoTrees.plants, ...charlottePlanted.plants]) p.asset,
+      for (final p in kyotoReal.plants) ...[p.asset, ...p.states.values],
     ]);
     final kb = landBound(landIds('kyoto'), sizes);
     final cb = landBound(landIds('charlotte'), sizes);
@@ -188,6 +197,27 @@ void main() {
         eater(kyotoTrees, 'mejiro', 'sakura'),
         eater(kyotoTrees, 'hashibuto', 'kaki'),
       ]),
+      for (final m in [6, 11, 12])
+        'scene_kyoto_real_$m': TreeScene(
+            scene: kyotoReal,
+            bound: kb,
+            gather: true,
+            plantSeasons: seasons(m),
+            birds: [
+              for (final (id, plant) in [
+                ('hiyodori', 'kaki'),
+                ('jou_bitaki', 'nanten'),
+                ('uso', 'momiji'),
+                ('shijukara', 'pine'),
+              ])
+                PerchedBird(
+                    id: id,
+                    english: id,
+                    depth: 'b3',
+                    chibi: 'assets/sprites/chibi/$id.png',
+                    dots: sizes[id],
+                    likes: {plant}),
+            ]),
       'scene_kyoto_trees_empty': TreeScene(scene: kyotoTrees, bound: kb, birds: const []),
       'scene_charlotte_planted_4': TreeScene(
           scene: charlottePlanted,

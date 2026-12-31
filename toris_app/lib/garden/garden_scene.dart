@@ -141,7 +141,19 @@ class ScenePlant {
   /// 植物のカメラからの距離(m)。遠いものから重ねる。
   final double d;
 
+  /// 季節の姿ごとの切り抜き(姿の名前 `SeasonState.name` → アセットのパス)。[asset] と同じ四角。
+  /// 空なら、季節は今までどおり色と点で重ねる。あれば絵を替えるだけで、何も重ねない。
+  final Map<String, String> states;
+
+  /// 切り抜きに足元の影まで描いてある(足元の楕円を足さない)。
+  final bool grounded;
+
+  /// 季節の姿 [state] の切り抜き(描いていない姿・季節なしは、ふだんの姿)。
+  String assetFor(String? state) => states[state] ?? asset;
+
   const ScenePlant({
+    this.states = const {},
+    this.grounded = false,
     required this.kind,
     required this.spot,
     required this.asset,
@@ -219,6 +231,11 @@ class GardenSceneData {
   static final Expando<List<List<int>>> _neighbors = Expando();
 
   String get imageAsset => 'assets/garden/$image';
+
+  /// 絵そのものを淡く描いてある土地(`render.py` の `pale=1`)。植えた物が庭から見分けられるように
+  /// (CEO 2026-12-30「背景の草とかグレーでわかりやすい」)。このときは背景の色の行列(案B)を掛けず、
+  /// 植えた物は描いた色のまま出す。
+  bool get pale => (query ?? '').split('&').contains('pale=1');
 
   factory GardenSceneData.fromJson(String name, Map<String, dynamic> j) {
     final anchors = <String, SceneAnchor>{};
@@ -369,6 +386,42 @@ Set<String> eatsPlantsOf(Map<String, dynamic>? bird) => {
 /// (その植物の場所として一覧に入っている)。
 bool isLikedPerch(Set<String> likes, ScenePerch p) =>
     p.plant != null && likes.contains(p.plant);
+
+/// [p] の植物に、その鳥がどれだけ用があるか(小さいほど先)。用が無ければ null。
+/// 0 = 来た理由の植物([SceneBird.why])、1 = 食べる植物、2 = 食べる虫がいま付いている植物。
+/// どれも食物網にあるつながりだけ(CEO 2026-12-30「ちゃんと木を植えたから来た感じにしたい」)。
+int? plantRank(SceneBird b, ScenePerch p) {
+  final id = p.plant;
+  if (id == null) return null;
+  if (id == b.why) return 0;
+  if (b.likes.contains(id)) return 1;
+  return b.visits.contains(id) ? 2 : null;
+}
+
+/// 絵の上で、その鳥がいる段。**用のある植物が庭にあれば、その植物のある段**([plantRank] の小さい順)。
+/// 同じ順の植物がいくつかの段にあれば、もとの段([SceneBird.tier])にいちばん近い段(同じ近さなら手前)。
+/// 用のある植物が無ければ、もとの段のまま。
+///
+/// 見た目の置き場所だけ。記録上の近さ(`depthOf`)・会えた数・来る確率は変えない。「そっと見守る」のあいだは
+/// 使わない(近づいてくるのを見せる時間なので、近さどおりに置く)。
+String plantTierOf(GardenSceneData scene, SceneBird b) {
+  const order = {'b1': 0, 'b2': 1, 'b3': 2};
+  final home = order[b.tier] ?? 0;
+  int? bestRank;
+  var best = b.tier, bestGap = 99;
+  for (final p in scene.perches) {
+    final r = plantRank(b, p), t = order[p.tier];
+    if (r == null || t == null) continue;
+    final gap = (t - home).abs();
+    if (bestRank == null || r < bestRank ||
+        (r == bestRank && (gap < bestGap || (gap == bestGap && t < (order[best] ?? 9))))) {
+      bestRank = r;
+      best = p.tier;
+      bestGap = gap;
+    }
+  }
+  return best;
+}
 
 /// その鳥が [p] に降りられるか。池の浅瀬(`water`)はアオサギだけ(設計 §2)。
 bool canPerch(String birdId, ScenePerch p) =>
@@ -584,8 +637,17 @@ class SceneBird {
   /// その鳥が食べる植物([eatsPlantsOf])。植えてあれば、その植物の上の場所を**先に**選ぶ
   /// (見た目だけ。[kPerchPrefs] より先。CEO 2026-12-13)。
   final Set<String> likes;
+
+  /// その鳥が食べる虫が、いま付いている植えた物(食物網)。[likes] の次に選ぶ(CEO 2026-12-30)。
+  final Set<String> visits;
+
+  /// 「なぜ来たか」の一文が言う植物(`whyLink`)。いちばん先に選ぶ(文と絵をそろえる)。
+  final String? why;
   const SceneBird(this.id, this.tier, this.size, this.jitter,
-      {this.likes = const {}});
+      {this.likes = const {}, this.visits = const {}, this.why});
+
+  SceneBird withTier(String t) =>
+      SceneBird(id, t, size, jitter, likes: likes, visits: visits, why: why);
 }
 
 /// 段ごとの「その土地のいちばん大きい鳥」の四角(先読み用)。縮尺ごとに作り直す。
@@ -854,7 +916,7 @@ Map<String, int> placeBirds({
                 scene, c.bird.id, c.start, boxesOf(c.bird), [...c.walls, mine]);
             if (!after.containsAll(c.before)) score += 100;
           }
-          if (isLikedPerch(b.likes, perches[i])) return score;
+          if (plantRank(b, perches[i]) != null) return score;
           strandedBefore ??= _strandedCount(scene, roomBox, parked);
           final more = _strandedCount(scene, roomBox, [...parked, mine]) - strandedBefore!;
           return score + more.clamp(0, 99);
@@ -1017,9 +1079,9 @@ int _jitterPick(List<ScenePerch> perches, List<int> free, SceneBird b,
       final px = perches[x], py = perches[y];
       return px.x != py.x ? px.x.compareTo(py.x) : px.y.compareTo(py.y);
     });
-  // 探す順: その鳥が食べる植えた物の上 → 好みの大分けの順 → どこでも。
+  // 探す順: 用のある植えた物の上([plantRank] の順)→ 好みの大分けの順 → どこでも。
   final filters = <bool Function(int)?>[
-    if (b.likes.isNotEmpty) (i) => isLikedPerch(b.likes, perches[i]),
+    for (final r in const [0, 1, 2]) (i) => plantRank(b, perches[i]) == r,
     for (final kind in perchPrefsOf(b.id)) (i) => perches[i].kind == kind,
     // 好みの場所が空いていなくても、地上性でない鳥は**地面を最後に**(ほかのどこかが先)。
     if (!isGroundBird(b.id)) (i) => perches[i].kind != 'ground',
@@ -1088,7 +1150,8 @@ int _nearestPick(GardenSceneData scene, SceneBird b, int from, List<int> cands,
   final prefs = perchPrefsOf(b.id);
   int rank(int i) {
     // その鳥が食べる植えた物の上がいちばん先(見た目だけ。CEO 2026-12-13)。
-    if (isLikedPerch(b.likes, perches[i])) return -1;
+    final want = plantRank(b, perches[i]);
+    if (want != null) return want - 3;
     final r = prefs.indexOf(perches[i].kind);
     return r < 0 ? prefs.length : r;
   }
@@ -1241,6 +1304,11 @@ class PerchHops {
       }
     }
     return appeared;
+  }
+
+  /// 庭の外から飛んでくる(降りる場所は [at] のまま。降りるまで [flying])。
+  void flyIn(String id) {
+    if (at.containsKey(id)) _airborne.add(id);
   }
 
   /// 跳び終えた(降りた)。

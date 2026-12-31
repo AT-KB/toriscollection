@@ -204,6 +204,9 @@ class L10n {
     'Feeder': '餌台',
     'No one yet.': 'まだ誰も来ていません。',
     'Watch quietly': 'そっと見守る',
+    // そっと見守るを1日ぶん使い切ったときの一言(garden_page)。訳が無く、日本語でも英語で出ていた(2026-12-31)。
+    "🌙 You've listened closely enough for today. When a new bird comes, you can go and meet it again.":
+        '🌙 きょうは、もう十分に見守りました。新しい鳥が来たら、また会いに行けます。',
     'May bring': '来るかも',
     'From an earlier version': '前の版からある植物です',
     'Birds that come for this plant have visited your garden:': 'この植物を食べに来る鳥が、庭に来てくれました:',

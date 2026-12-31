@@ -22,7 +22,7 @@ for k in WANT:
 
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
 H.log_message = lambda *a: None
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8768), H)
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)   # any free port
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
 async def main():
@@ -30,12 +30,20 @@ async def main():
     async with async_playwright() as p:
         gpu = "--swiftshader" not in sys.argv
         args = ["--ignore-gpu-blocklist", "--enable-gpu", "--use-angle=d3d11"] if gpu else ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-        b = await p.chromium.launch(args=args)
+        # GARDEN_CHROMIUM: another Chromium to use. GARDEN_CDN: a node_modules folder with the page's libraries, for a machine without jsdelivr
+        b = await p.chromium.launch(args=args, executable_path=os.environ.get("GARDEN_CHROMIUM") or None)
         pg = await b.new_page(viewport={"width": 540, "height": 960})
         await pg.add_init_script("window.__SPRITES = " + json.dumps({k: {"src": v["src"], "foot": v["foot"]} for k, v in sprites.items()}))
+        cdn = os.environ.get("GARDEN_CDN")
+        if cdn:
+            async def local(route):   # https://cdn.jsdelivr.net/npm/<package>@<version>/<file> -> <cdn>/<package>/<file>
+                pkg, rel = route.request.url.split("/npm/", 1)[1].split("/", 1)
+                await route.fulfill(path=os.path.join(cdn, pkg.split("@")[0], rel), content_type="text/javascript", headers={"access-control-allow-origin": "*"})
+            await pg.route("https://cdn.jsdelivr.net/npm/**", local)
+        pg.on("pageerror", lambda e: print("page error", str(e)[:300], flush=True))
         t0 = time.time()
         page = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--page=")), "scene.html")
-        await pg.goto(f"http://127.0.0.1:8768/{page}" + (("?" + query) if query else ""))
+        await pg.goto(f"http://127.0.0.1:{srv.server_port}/{page}" + (("?" + query) if query else ""))
         await pg.wait_for_function("window.__result !== undefined", timeout=1_500_000, polling=2000)
         res = await pg.evaluate("window.__result")
         await b.close()
@@ -52,6 +60,16 @@ base = raw.resize((OW, OH), Image.LANCZOS)
 base.save(os.path.join(sp, f"{name}_bg.png"))
 if res.get("mask"):   # mask=1: the planted plants white on black (plants.js plantMask), at the picture's size
     Image.open(io.BytesIO(base64.b64decode(res["mask"].split(",", 1)[1]))).convert("L").resize((OW, OH), Image.LANCZOS).save(os.path.join(sp, f"{name}_mask.png"))
+
+if res.get("depth"):   # depth=1: the garden's distance at every pixel (depth.js), at the working size
+    open(os.path.join(sp, f"{name}_depth.png"), "wb").write(base64.b64decode(res["depth"].split(",", 1)[1]))
+if "pale=1" in query.split("&"):   # the garden drawn back, so the planted plants stand out (CEO 2026-12-30「背景の草とかグレーでわかりやすい」).
+    # Only the app's picture: <name>_bg.png above stays as drawn (cutouts.py measures the plants on it).
+    import numpy as np
+    from PIL import ImageEnhance
+    a = np.asarray(ImageEnhance.Color(base).enhance(0.86), np.float32); y = (np.arange(OH) / OH)[:, None, None]
+    k = 0.10 + 0.22 * np.clip((y - 0.311) / 0.244, 0, 1)   # 10 % paper white over the sky, 32 % over the ground
+    base = Image.fromarray(np.clip(a * (1 - k) + np.array([243, 247, 234], np.float32) * k, 0, 255).round().astype(np.uint8), "RGB")
 
 def paste(out, sid, x, y, dot, shadow=None):
     s = sprites[sid]; im = s["img"]

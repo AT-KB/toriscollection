@@ -68,6 +68,18 @@ WhyLink? whyLink(Garden g, String birdId) {
   return null;
 }
 
+/// いまの庭で、[birdId] が食べる虫が付いている植えた物(食物網の `birdLinks` × `insectLinks`)。
+/// 庭の絵で、鳥をその植物に寄せるのに使う(CEO 2026-12-30)。つながりが無ければ空。
+Set<String> insectPlantsOf(Garden g, String birdId) {
+  final w = g.web;
+  return {
+    for (final l in w.birdLinks[birdId] ?? const <core.FoodLink>[])
+      if (l.kind == 'insect')
+        for (final p in w.insectLinks[l.id] ?? const <String>[])
+          if (g.planted.contains(p)) p,
+  };
+}
+
 /// つながりの言い方(文にする前の部品)。例: 「ナンテンにつく アブラムシ」「ナンテン」。
 String _plantName(Garden g, String id) => nameOf(g.data.plants[id], id);
 String _insectName(Garden g, String id) => nameOf(g.data.insects[id], id);

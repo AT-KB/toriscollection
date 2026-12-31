@@ -54,6 +54,7 @@ import 'seeds.dart' show kDecorBirdBath, kDecorCost, kDecorFence, kDecorPebbles,
 import 'transfer_sheet.dart';
 import 'tree_scene.dart';
 import 'tutorial_overlay.dart';
+import 'why_came.dart' show insectPlantsOf, whyLink;
 
 class GardenPage extends StatefulWidget {
   final void Function(Garden garden)? onChanged;
@@ -484,7 +485,8 @@ class _GardenPageState extends State<GardenPage>
   Widget _birdAvatar(Garden g, String birdId) {
     final sprite = g.spriteFor(birdId);
     if (sprite != null) {
-      return Image.asset(sprite, filterQuality: FilterQuality.none);
+      return Image.asset(sprite,
+          fit: BoxFit.contain, filterQuality: FilterQuality.none);
     }
     return BirdMark.forBird(
       (g.data.birds[birdId] as Map?)?.cast<String, dynamic>(),
@@ -1018,6 +1020,9 @@ class _GardenPageState extends State<GardenPage>
                 // 季節の姿(issue #71。既定オフ。見た目だけ)。
                 plantSeasons: kPlantSeasons ? g.plantSeasons(seasonMonthNow()) : const {},
                 decor: g.pocket.decorShown,
+                // 用のある植えた物へ寄せる(CEO 2026-12-30)。「そっと見守る」のあいだは近さどおり。
+                gather: _ritual == null,
+                entrances: true,
                 birds: [
                   for (final b in g.visiting)
                     PerchedBird(
@@ -1032,6 +1037,9 @@ class _GardenPageState extends State<GardenPage>
                       chibi: g.chibiFor(b),
                       dots: g.chibiSizeOf(b),
                       data: g.data.birds[b] as Map<String, dynamic>?,
+                      // 「なぜ来たか」の一文と同じ食物網(絵と文をそろえる)。
+                      visits: insectPlantsOf(g, b),
+                      why: whyLink(g, b)?.plantId,
                       // 長くいる常連さんの落ち着き(見た目のそぶりだけ。確率には触れない)。
                       bondTier: g.book.tierOf(b),
                     ),

@@ -52,6 +52,9 @@ let sunTex; { const { data, width: w, height: h } = hdr.image; let best = -1, bi
   for (let i = 0; i < w * h; i++) { const l = data[i * 4] * 0.2126 + data[i * 4 + 1] * 0.7152 + data[i * 4 + 2] * 0.0722; if (l > best) { best = l; bi = i; } }
   const x = bi % w, y = (bi / w) | 0, u = (x + 0.5) / w, v = 1 - (y + 0.5) / h, th = (u - 0.5) * 2 * Math.PI, lat = (v - 0.5) * Math.PI;
   sunTex = new THREE.Vector3(Math.cos(th) * Math.cos(lat), Math.sin(lat), Math.sin(th) * Math.cos(lat)); log("hdri sun", sunTex.toArray().map(n => n.toFixed(2)).join(","), "elev", (lat * 180 / Math.PI).toFixed(1), "peak", best.toFixed(0)); }
+// hdrmax=<n>: cap the sky picture's brightness. The sun's peak (72843) is over what a half float holds (65504); some GPUs keep it as infinity, and the
+// bloom then spreads it over the whole picture. The sunlight itself is the DirectionalLight, so nothing else depends on the peak.
+if (Q.get("hdrmax")) { const m = +Q.get("hdrmax"), d = hdr.image.data; for (let i = 0; i < d.length; i++) if (d[i] > m) d[i] = m; hdr.needsUpdate = true; }
 scene.environment = hdr; scene.background = hdr; scene.environmentIntensity = ENV; scene.backgroundIntensity = BG;
 const phi = v => Math.atan2(v.x, v.z), alpha = phi(sunTex) - Math.atan2(SUN[0], SUN[1]);
 world.rotation.y = alpha; world.updateMatrixWorld(true);
@@ -168,6 +171,8 @@ const onStone = (x, z) => STONES.some(([sx, sz]) => Math.hypot(x - sx, z - sz) <
 
 // ---------- a stump in the front-left (a place a bird can come close) ----------
 const stump = await model("tree_stump_01"); stump.scale.setScalar(0.75); stump.position.set(-0.35, 0.1, 5.6); stump.rotation.y = 1.2; world.add(stump);
+// stump=0 (CEO 2026-12-30「手前の岩はいらんな」): the stump is left out, with its places for birds
+const STUMP = Q.get("stump") !== "0"; if (!STUMP) stump.visible = false;
 // near places for birds that keep off the ground: a fallen log on the right, bushes at the front-left and by the pond, a boulder
 const logM = await model("dead_tree_trunk_02"); logM.scale.setScalar(0.42); logM.position.set(-1.0, 0.0, 4.0); logM.rotation.y = 0.35; world.add(logM);
 const bushNear = shrubB.clone(); bushNear.scale.setScalar(1.1); bushNear.position.set(2.75, 0, 3.7); bushNear.rotation.y = 0.7; world.add(bushNear);
@@ -176,11 +181,12 @@ const bushMid = shrubA.clone(); bushMid.scale.setScalar(1.25); bushMid.position.
 const boulderM = await model("boulder_01"); log("boulder size", new THREE.Box3().setFromObject(boulderM).getSize(new THREE.Vector3()).toArray().map(v => v.toFixed(2)).join(","));
 const boulder = boulderM.clone(); boulder.scale.setScalar(+(Q.get("bk") || 0.5)); boulder.position.set(3.1, -0.05, 1.5); boulder.rotation.y = 0.9; world.add(boulder);
 const rockNear = boulderM.clone(); rockNear.scale.setScalar(+(Q.get("bk") || 0.16) * 0.7); rockNear.position.set(1.65, -0.05, 5.15); rockNear.rotation.y = 2.6; world.add(rockNear);
+// feedtop=<m>: the height of the tray (1.0; CEO 2026-12-30「巣箱がちょっと邪魔 もっと低くていい」).
 // the feeder (feeder.js, the same one as Charlotte's; trial, CEO 12/13「京都にも同じフィーダー置いていいよ」): feeder=1, or feeder=[x,z].
 // In front, between the pond and the path; its cottage stands in the gap between planting spots ① and ③, so it hides neither.
 // It draws its own random numbers, so nothing else in the garden moves.
 const FD = Q.get("feeder") ? await (async () => { let s3 = 11; const R3 = () => (s3 = (s3 * 16807) % 2147483647) / 2147483647;
-  return makeFeeder({ THREE, world, texSet, noMip, R: R3, at: Q.get("feeder") === "1" ? [-0.2, 2.9] : JSON.parse(Q.get("feeder")), top: 1.0, rotY: 0.2, paint: Q.get("style") === "paint" }); })() : null;
+  return makeFeeder({ THREE, world, texSet, noMip, R: R3, at: Q.get("feeder") === "1" ? [-0.2, 2.9] : JSON.parse(Q.get("feeder")), top: +(Q.get("feedtop") || 1.0), rotY: 0.2, paint: Q.get("style") === "paint" }); })() : null;
 const nearFeeder = (x, z, m = 0.25) => !!FD && Math.hypot(x - FD.feeder.position.x, z - FD.feeder.position.z) < m;
 
 // ---------- two clipped mounds made of moss sprigs (tamamono) ----------
@@ -268,7 +274,7 @@ perches.push({ id: "suzume", p: L(new THREE.Vector3(pathX(4.6) - 0.2, 0.0, 4.6))
 // The app places the birds itself (they come and go), so the background carries no bird shadows.
 let appOut = null;
 if (APP) {
-  const cands = [], blockers = [...treeMeshes, ...meshesOf(stump), ...meshesOf(rocksA), ...shore, ...meshesOf(logM), ...meshesOf(boulder), ...meshesOf(rockNear), ...(FD ? meshesOf(FD.feeder) : [])];
+  const cands = [], blockers = [...treeMeshes, ...(STUMP ? meshesOf(stump) : []), ...meshesOf(rocksA), ...shore, ...meshesOf(logM), ...meshesOf(boulder), ...meshesOf(rockNear), ...(FD ? meshesOf(FD.feeder) : [])];
   for (const m of [...meshesOf(logM), ...meshesOf(boulder), ...meshesOf(rockNear), ...meshesOf(bushNear), ...meshesOf(bushPond), ...meshesOf(bushMid)]) m.geometry.boundsTree || m.geometry.computeBoundsTree();
   // tops of an object: rays straight down over its footprint, kept at least `gap` metres apart
   const topsOn = (obj, minY, gap, step = 0.12) => { const bb = new THREE.Box3().setFromObject(obj), ms = meshesOf(obj), got = [];
@@ -295,7 +301,7 @@ if (APP) {
     if (cands.some(c => c.kind === "branch" && c.p.distanceTo(h.point) < 0.2)) continue;
     cands.push({ p: h.point.clone(), kind: "branch" });
   }
-  { const c = topOf(meshesOf(stump), stumpW.x, stumpW.z); cands.push({ p: c, kind: "stump" });
+  if (STUMP) { const c = topOf(meshesOf(stump), stumpW.x, stumpW.z); cands.push({ p: c, kind: "stump" });
     for (const [dx, dz] of [[0.16, 0.02], [-0.15, 0.04]]) { const q = topOf(meshesOf(stump), stumpW.x + dx, stumpW.z + dz); if (q.y > 0.15) cands.push({ p: q, kind: "stump" }); } }
   for (const st of shore) { const sw = st.getWorldPosition(new THREE.Vector3()); cands.push({ p: topOf([st], sw.x, sw.z), kind: "stone" }); }
   for (const t of rockTops) cands.push({ p: t, kind: "stone" });
@@ -311,6 +317,9 @@ if (APP) {
   // beyond the pond were an island, and some plants cut the far ground off). Chosen by a tool from the 0.3 m grid of gridcands, against
   // every plant's mask on every spot (cutouts.py), by the app's own rules (2.2 m hops, the four largest birds on every tier). [x, z] in metres.
   const BRIDGES = [[-0.5, -6.2], [-1.4, -5.3], [-0.8, -4.4], [-1.7, -4.1], [-0.5, -4.1], [0.4, -3.2], [0.7, -3.2], [0.4, -2.6], [1, -2.6], [-0.5, -0.2]];
+  // without the stump, and with the low feeder's tray in front of the places behind it, four birds could shut each other in (2026-12-30,
+  // perch_hops_test H2): ground where the stump stood, right of the feeder's front, and two places past its right side
+  if (!STUMP) BRIDGES.push([-0.35, 5.6], [0.1, 5.0], [0.1, -0.6], [0.1, -4.2]);
   if (!BIG) for (const [x, z] of BRIDGES) cands.push({ p: L(new THREE.Vector3(x, 0.0, z)), kind: "ground" });
   // for tuning only (12/13): gridcands=<step> adds ground on a grid over the whole meadow, marked `cand`, for a tool to choose from
   if (Q.get("gridcands")) { const st = +Q.get("gridcands");
@@ -517,5 +526,7 @@ composer.render(); await new Promise(r => setTimeout(r, 50)); composer.render();
 window.__result = { jpg: canvas.toDataURL("image/jpeg", 0.95), perches: out, app: appOut, w: OUT_W, h: OUT_H, log: LOG, focusD };
 // mask=1 (cutouts.py): the planted plants as a white-on-black mask, drawn last (plants.js plantMask)
 if (Q.get("mask")) { const m = plantMask({ THREE, renderer, scene, camera }); window.__result.mask = m.png; LOG.push("mask: planted meshes " + m.planted + " materials " + JSON.stringify(m.kinds)); }
+// depth=1 (tools/garden_real): the garden's distance at every pixel, drawn last (depth.js)
+if (Q.get("depth")) { const { gardenDepth } = await import("./depth.js"); window.__result.depth = gardenDepth({ THREE, renderer, scene, camera }); }
 } catch (e) { if (e !== "done") window.__result = { error: String(e && e.stack || e), log: LOG }; }
 </script></body></html>
