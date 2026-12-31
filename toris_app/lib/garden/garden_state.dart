@@ -247,6 +247,20 @@ class Garden {
 
   bool get tutorialRunning => !core.tutorialIsDone(tutorialStep);
 
+  /// はじめての案内で土地を選んだ日(`yyyy-mm-dd`)。**この端末で案内から始めた人だけ**に入る
+  /// (前の版から使っている人・引っ越してきた人は null のまま)。
+  ///
+  /// 初日に出すものを絞るため(CEO 2026-12-31「メッセージとして機能多すぎる…初期ユーザーに
+  /// 印象づけて残ってもらう」)。初日は「植える → 鳥が来る → そっと見守るとそばで本物の声」の1つだけ。
+  /// 名前の問い・ラジオの一言・きょうの一羽などは2日目以降に出る。**何も消さない・減らさない**(原則2)。
+  /// セーブコードには入れない(端末ごとの案内)。
+  String? startedDay;
+
+  /// 案内から始めたその日か。案内の途中も初日。
+  bool isFirstDay({DateTime? now}) =>
+      tutorialRunning ||
+      (startedDay != null && startedDay == dayKeyOf(now ?? DateTime.now()));
+
   /// 留守のあいだに来た鳥が、**図鑑に新しく載ったか**。
   /// 観察回数ではなく discovered で見る(現行と同じ判定軸)。
   final Set<String> lastFirstTimers = {};
@@ -1022,6 +1036,7 @@ class Garden {
 
   static const _key = 'toris_save';
   static const _tutorialKey = 'toris_tutorial_step';
+  static const _startedDayKey = 'toris_started_day';
   static const _itemKey = 'toris_garden_item';
   static const _claimKey = 'toris_item_claim_day';
   static const _openDaysKey = 'toris_open_days';
@@ -1060,6 +1075,12 @@ class Garden {
     syncPlantSpots();
     await p.setString(_key, core.encodeCurrentState(toState()));
     await p.setInt(_tutorialKey, tutorialStep);
+    final sd = startedDay;
+    if (sd == null) {
+      await p.remove(_startedDayKey);
+    } else {
+      await p.setString(_startedDayKey, sd);
+    }
     final it = itemPlacement;
     if (it == null) {
       await p.remove(_itemKey);
@@ -1118,6 +1139,7 @@ class Garden {
   Future<void> restore() async {
     final p = await SharedPreferences.getInstance();
     tutorialStep = p.getInt(_tutorialKey) ?? 0;
+    startedDay = p.getString(_startedDayKey);
     lastItemClaimDay = p.getString(_claimKey);
     openDays = p.getInt(_openDaysKey) ?? 0;
     shownHints

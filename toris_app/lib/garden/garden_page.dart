@@ -59,7 +59,7 @@ import 'why_came.dart' show insectPlantsOf, whyLink;
 class GardenPage extends StatefulWidget {
   final void Function(Garden garden)? onChanged;
 
-  /// 目覚ましのタブへ移る(チュートリアルの最後の段から)。
+  /// 目覚ましのタブへ移る(庭の「朝・夜の入口」から)。
   final VoidCallback? onOpenAlarm;
 
   /// 夜の一言から、ラジオへ(毎日続く仕組み D1)。
@@ -122,7 +122,7 @@ class _GardenPageState extends State<GardenPage>
   // チュートリアルで**明るく残すもの**の目印。
   final GlobalKey _landKey = GlobalKey();
   final GlobalKey _plantKey = GlobalKey();
-  final GlobalKey _insectKey = GlobalKey();
+  final GlobalKey _watchKey = GlobalKey();
 
   @override
   bool get wantKeepAlive => true;
@@ -360,7 +360,7 @@ class _GardenPageState extends State<GardenPage>
     if (hint == null &&
         (hour >= 21 || hour < 3) &&
         g.observed.isNotEmpty &&
-        !g.tutorialRunning &&
+        !g.isFirstDay() &&
         widget.onOpenRadio != null &&
         g.takeHint('night_radio')) {
       await _save();
@@ -395,6 +395,8 @@ class _GardenPageState extends State<GardenPage>
 
   /// 近くで会えたときの一言。優先順に1つだけ。
   String? _metHint(Garden g, List<MetBird> met) {
+    // 初日は一言を足さない(会えた板だけ。2026-12-31 初日を絞る)。印は使わないので、2日目以降に出る。
+    if (g.isFirstDay()) return null;
     if (g.takeHint('first_meet')) {
       // 最初の段で目覚ましを断った人にだけ、**もう1回だけ**添える。
       final nudge = g.shownHints.contains('alarm_declined') &&
@@ -413,10 +415,16 @@ class _GardenPageState extends State<GardenPage>
   }
 
   /// 最初の3種には、常連さんの名前を**その場で**聞く(旧い「名前3つ」の問いは issue #110 で無くした)。
+  ///
+  /// 聞くのは**近くで3回会ってから**(`core.canNickname`。2.1.0「近くで3回会うと名前をつけられる」、
+  /// 2回目の一言「なじんだら名前をつけられる」と同じ)。2026-12-31 まではその種に初めて会った回に
+  /// 聞いていたので、初日の最初の出会いの直後に問いが重なっていた(CEO「メッセージとして機能多すぎる」)。
   Future<void> _offerNames(Garden g, List<MetBird> met) async {
     for (final m in met) {
-      // 最初の3種だけ、常連さんの名前を候補1タップで聞く(新しく図鑑に載ったとき。断っても何も失わない)。
-      if (g.book.shouldAskName(m.id) && mounted) {
+      // 最初の3種だけ、常連さんの名前を候補1タップで聞く(断っても何も失わない)。
+      if (core.canNickname(g.observed[m.id] ?? 0) &&
+          g.book.shouldAskName(m.id) &&
+          mounted) {
         if (await showRegularNameDialog(context, g, m.id, quick: true)) {
           await maybeAskReview(g, justNamed: true);
           await _save();
@@ -801,6 +809,11 @@ class _GardenPageState extends State<GardenPage>
   Future<void> _listen() async {
     final g = _g;
     if (g == null || g.visiting.isEmpty) return;
+    // チュートリアルの「そっと見守る」段は、押した時点で次へ(覆いは見守るあいだ消える)。
+    if (g.tutorialRunning && g.tutorialStep == 2) {
+      g.tutorialStep = core.advanceTutorialStep(2);
+      _save().ignore();
+    }
     // 餌台の連鎖(リス・鷹)を渡す。**開放型を選んでいる庭だけ**驚きが起きる。
     // かご型ならリスが来ないので、儀式も静かなまま(選択がそのまま効く)。
     final r = Ritual(List<String>.from(g.visiting), _rng, chain: g.chain);
@@ -1083,6 +1096,8 @@ class _GardenPageState extends State<GardenPage>
               // 押し続けさせない。待っていれば、鳥のほうから近づいてくる。
               if (g.visiting.isNotEmpty) ...[
                 FilledButton.icon(
+                  // チュートリアルの「そっと見守る」段で、ここだけ明るく残す。
+                  key: _watchKey,
                   onPressed: _ritual == null
                       ? _listen
                       : () => _stopListening(RitualStop.userStopped),
@@ -1104,7 +1119,8 @@ class _GardenPageState extends State<GardenPage>
                   ),
                 // 今日の庭ポストカード(issue #53)。共有は任意。静かな文字ボタン1つだけ。
                 // 引っ越しコードの共有アイコン(右上)とは別の絵・別の名前・別の場所。
-                if (!g.tutorialRunning && postcardBirds(g).isNotEmpty)
+                // 図鑑に何種か載ってから(初日は出さない。2026-12-31)。
+                if (showsLaterExtras(g) && postcardBirds(g).isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: TextButton.icon(
@@ -1122,11 +1138,14 @@ class _GardenPageState extends State<GardenPage>
               // ── きょうの一羽(戦略 統合版 P1)──
               // 1日1問の鳴き声の当てっこ。案内の途中は出さない。
               if (!g.tutorialRunning) ...[
-                DailyBirdCard(g, onChanged: () async {
-                  await _save();
-                  if (mounted) setState(() {});
-                }),
-                const SizedBox(height: 12),
+                // きょうの一羽は2日目から(初日は、まだ来ていない鳥の声が先に出てしまう。2026-12-31)。
+                if (!g.isFirstDay()) ...[
+                  DailyBirdCard(g, onChanged: () async {
+                    await _save();
+                    if (mounted) setState(() {});
+                  }),
+                  const SizedBox(height: 12),
+                ],
                 // 朝の目覚まし・夜の寝落ちへの、いつもそこにある入口(issue #55)。
                 RitualDoor(
                     g: g,
@@ -1163,6 +1182,8 @@ class _GardenPageState extends State<GardenPage>
                           // 案内中は、土地を選んだ時点で次へ(「次へ」は出さない)。
                           if (g.tutorialStep == 0) {
                             g.tutorialStep = core.advanceTutorialStep(0);
+                            // 案内から始めた日(初日に出すものを絞るため)。
+                            g.startedDay ??= dayKeyOf(DateTime.now());
                           }
                         });
                         await _save();
@@ -1221,8 +1242,11 @@ class _GardenPageState extends State<GardenPage>
                 ),
 
               // ── 庭のかざり(issue #67)。たねで迎える**見た目だけ**のもの。鳥の来かたは変えない ──
-              const SizedBox(height: 14),
-              _decorRow(g),
+              // 図鑑に何種か載ってから(初日は出さない。2026-12-31)。
+              if (showsLaterExtras(g)) ...[
+                const SizedBox(height: 14),
+                _decorRow(g),
+              ],
 
               // ── 餌台は画面から外した(2026-11-17 シンプル化)──
               // 開放型/かご型の駆け引き(リス → タカ → 臆病な鳥が来にくい)は
@@ -1235,7 +1259,7 @@ class _GardenPageState extends State<GardenPage>
               if (web.insects.isNotEmpty) ...[
                 const SizedBox(height: 20),
                 _Label(t('Insects')),
-                GardenInsects(web.insects.length, key: _insectKey),
+                GardenInsects(web.insects.length),
               ],
 
               // ── 今日の道具(広告リワード)も、いまは出さない(2026-11-17)──
@@ -1255,7 +1279,9 @@ class _GardenPageState extends State<GardenPage>
           ),
 
           // ── チュートリアルの覆い。次に触るものだけ明るい ──
-          if (g.tutorialRunning) _tutorial(g, web),
+          // **見守っているあいだは出さない**(鳥が近づくのを、暗い幕ごしでなく見てもらう)。
+          // 終われば最後の段が出る。会えた板・名前の問いは、その上に重なる。
+          if (g.tutorialRunning && _ritual == null) _tutorial(g, web),
         ],
       ),
     );
@@ -1386,56 +1412,51 @@ class _GardenPageState extends State<GardenPage>
   }
 
   /// いまの段の覆い。段によって、明るく残すものが変わる。
+  ///
+  /// 2026-12-31 作り直し(CEO「チュートリアルの充実とシンプル化」)。
+  /// 土地 → 2つ植える(最初の1羽がその場で来る、#49)→ **その鳥にそっと会う** → あとは待つだけ。
+  /// 1段=1つのこと。読むだけの段(前の「虫が来ました」)は外した。
   Widget _tutorial(Garden g, core.FoodWeb web) {
     final step = g.tutorialStep;
+    final hasVisitor = g.visiting.isNotEmpty;
     final content = core.tutorialStepContent(
       step,
-      hasInsects: web.insects.isNotEmpty,
+      planted: g.planted.length,
+      hasVisitor: hasVisitor,
     );
 
-    // 明るく残すもの。**土地と植えるは、実際に触るまで進めない**ので、
+    // 明るく残すもの。**土地・植える・見守るは、実際に触るまで進めない**ので、
     // そこだけ穴を開けて指を通す。
     final target = switch (step) {
       0 => _landKey,
       1 => _plantKey,
-      2 => web.insects.isNotEmpty ? _insectKey : null,
+      2 => hasVisitor ? _watchKey : null,
       _ => null,
     };
 
-    Future<void> advance() async {
-      setState(() => g.tutorialStep = core.advanceTutorialStep(step));
+    Future<void> finish() async {
+      setState(() => g.tutorialStep = core.kTutorialSteps);
       await _save();
     }
 
-    // ── 最後の段は差し替える(説明戦略 2026-11-08)──
-    // 前は「Now close the app」で終わっていた。体験が尻切れになるうえ、
-    // **次に戻ってくる理由を何も渡していなかった**。目覚ましを1回だけ勧める。
-    // 断っても何も失わない(原則1・2)。
-    if (step == core.kTutorialSteps - 1) {
+    // ── 最後の段(庭に鳥がいない段2も、ここに来る。行き止まりにしない)──
+    // ボタンは「はじめる」1つだけ。目覚ましは、庭の「朝・夜の入口」(#55)からいつでも行ける
+    // (2026-12-31 初日を絞る。前は最後の段で目覚ましを勧めていた)。
+    if (content.nextLabel != null) {
       return TutorialOverlay(
-        title: 'Birds come slowly',
-        body: 'Every few hours, someone stops by. '
-            'Want to wake up to birdsong tomorrow morning?',
-        nextLabel: 'Set a birdsong alarm',
-        onNext: () async {
-          g.takeHint('alarm_accepted');
-          await advance();
-          widget.onOpenAlarm?.call();
-        },
-        secondaryLabel: 'Later',
-        onSecondary: () async {
-          g.takeHint('alarm_declined');
-          await advance();
-        },
+        title: content.title,
+        body: content.body,
+        nextLabel: content.nextLabel,
+        onNext: finish,
       );
     }
 
-    // 「何か植える」の段だけ、いま鳴っている試聴が誰の録音かを添える。
+    // 「植える」の段だけ、いま鳴っている試聴が誰の録音かを添える。
     // ⚠️ **先に訳してから**つなげる。つないだ文は辞書に無いので、後で訳すと
     // 英語のまま出ていた(2.0.8〜2.0.9 で、日本語の人に植える段の本文が英語だった。
     // 2026-11-19 実機で発覚)。
     var body = t(content.body);
-    if (step == 1) {
+    if (step == 1 && g.planted.isEmpty) {
       final sig = kSignatureBird[g.biomeId];
       final line = sig == null ? null : creditLine(sig);
       if (line != null) {
@@ -1446,8 +1467,6 @@ class _GardenPageState extends State<GardenPage>
       targetKey: target,
       title: content.title,
       body: body,
-      nextLabel: content.nextLabel,
-      onNext: content.nextLabel == null ? null : advance,
     );
   }
 }
@@ -1515,6 +1534,18 @@ GardenSceneData? gardenSceneFor(Garden g) {
   if (base == null) return null;
   return plantedScene(base, PlantCatalog.cached(g.biomeId), g.syncPlantSpots());
 }
+
+/// 初日のあとに出すもの(ポストカード・かざりとたね)を、もう出してよいか。
+/// **図鑑に [kLaterExtrasSpecies] 種載ってから**。案内の途中・初日は出さない(2026-12-31 初日を絞る)。
+/// 案内から始めていない人(前の版から使っている人・引っ越してきた人。[Garden.startedDay] が null)は、
+/// 今までどおり出る(買ったかざりの出し入れが見えなくならないように)。
+bool showsLaterExtras(Garden g) =>
+    !g.tutorialRunning &&
+    !g.isFirstDay() &&
+    (g.startedDay == null || g.discovered.length >= kLaterExtrasSpecies);
+
+/// [showsLaterExtras] の種数。
+const int kLaterExtrasSpecies = 3;
 
 /// おかえりのときの一言。優先順に1つだけ(説明戦略 2026-11-08 / 毎日続く仕組み D4)。
 /// 画面の外に出してあるのは、試験から呼ぶため。
