@@ -12,6 +12,7 @@ Muse は CEO の代わりに GitHub に依頼を書き、Claude はそれを受�
 
 1. このリポジトリの issue か PR のコメントに **`@claude`** と書くと、GitHub の上で Claude が動き、コードを書いて **`develop` 向けの PR** を出す。
 2. Claude は `CLAUDE.md` と、この文書と、`toris_collection/HANDOFF_00_最初に読む.md` に従って動く。**CEO の承認が要る作業は、計画だけ出して止まる。**
+   **Muse も Claude も、依頼を書く前・作業の前に、まずリポジトリ直下の `STATUS.md`(いまの版・PR・方針)を読む。** 版・PR・方針が変わる PR では `STATUS.md` も同じ PR で直す(2027-01-01 追加)。
 3. 取り込むか(マージ)、本番に出すか(`main`・Play)は、**いつも CEO が決める。** Muse も Claude も勝手に決めない。
 
 ---
