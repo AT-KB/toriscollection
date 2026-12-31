@@ -86,8 +86,8 @@ class PlantPhenology {
 
 /// 季節の姿を付けない植物と、その理由。(試験が `plants.json` と過不足なく一致を見る)
 const Map<String, String> kSeasonExcluded = {
-  'pine': '常緑の針葉樹。季節で目に見えて変わるのは花粉と、2年かかる球果だけ。ドットで正しく出せないので付けない',
-  'loblolly': '常緑の針葉樹。アカマツと同じ理由で付けない',
+  'pine': 'Evergreen conifer. Only the pollen and the two-year cones change visibly with the season; the pixel art cannot show them accurately, so no seasonal look is added.',
+  'loblolly': 'Evergreen conifer. Not added, for the same reason as the Japanese red pine.',
 };
 
 const _white = Color(0xFFF4EFE4);

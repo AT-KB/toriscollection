@@ -591,7 +591,11 @@ String markText(String key) {
   return key;
 }
 
-String markLine(String key, String day) => day.isEmpty ? '・${markText(key)}' : '・${markText(key)}(${_dayText(day)})';
+String markLine(String key, String day) {
+  // 行頭の印も言語で分ける(英語の人に全角の中黒「・」を出さない。issue #179)。
+  final bullet = _ja ? '・' : '· ';
+  return day.isEmpty ? '$bullet${markText(key)}' : '$bullet${markText(key)}(${_dayText(day)})';
+}
 
 String _dayText(String ymd) {
   final p = ymd.split('-');
