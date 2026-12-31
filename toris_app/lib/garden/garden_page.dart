@@ -122,7 +122,7 @@ class _GardenPageState extends State<GardenPage>
   // チュートリアルで**明るく残すもの**の目印。
   final GlobalKey _landKey = GlobalKey();
   final GlobalKey _plantKey = GlobalKey();
-  final GlobalKey _insectKey = GlobalKey();
+  final GlobalKey _watchKey = GlobalKey();
 
   @override
   bool get wantKeepAlive => true;
@@ -801,6 +801,11 @@ class _GardenPageState extends State<GardenPage>
   Future<void> _listen() async {
     final g = _g;
     if (g == null || g.visiting.isEmpty) return;
+    // チュートリアルの「そっと見守る」段は、押した時点で次へ(覆いは見守るあいだ消える)。
+    if (g.tutorialRunning && g.tutorialStep == 2) {
+      g.tutorialStep = core.advanceTutorialStep(2);
+      _save().ignore();
+    }
     // 餌台の連鎖(リス・鷹)を渡す。**開放型を選んでいる庭だけ**驚きが起きる。
     // かご型ならリスが来ないので、儀式も静かなまま(選択がそのまま効く)。
     final r = Ritual(List<String>.from(g.visiting), _rng, chain: g.chain);
@@ -1083,6 +1088,8 @@ class _GardenPageState extends State<GardenPage>
               // 押し続けさせない。待っていれば、鳥のほうから近づいてくる。
               if (g.visiting.isNotEmpty) ...[
                 FilledButton.icon(
+                  // チュートリアルの「そっと見守る」段で、ここだけ明るく残す。
+                  key: _watchKey,
                   onPressed: _ritual == null
                       ? _listen
                       : () => _stopListening(RitualStop.userStopped),
@@ -1235,7 +1242,7 @@ class _GardenPageState extends State<GardenPage>
               if (web.insects.isNotEmpty) ...[
                 const SizedBox(height: 20),
                 _Label(t('Insects')),
-                GardenInsects(web.insects.length, key: _insectKey),
+                GardenInsects(web.insects.length),
               ],
 
               // ── 今日の道具(広告リワード)も、いまは出さない(2026-11-17)──
@@ -1255,7 +1262,9 @@ class _GardenPageState extends State<GardenPage>
           ),
 
           // ── チュートリアルの覆い。次に触るものだけ明るい ──
-          if (g.tutorialRunning) _tutorial(g, web),
+          // **見守っているあいだは出さない**(鳥が近づくのを、暗い幕ごしでなく見てもらう)。
+          // 終われば最後の段が出る。会えた板・名前の問いは、その上に重なる。
+          if (g.tutorialRunning && _ritual == null) _tutorial(g, web),
         ],
       ),
     );
@@ -1386,56 +1395,64 @@ class _GardenPageState extends State<GardenPage>
   }
 
   /// いまの段の覆い。段によって、明るく残すものが変わる。
+  ///
+  /// 2026-12-31 作り直し(CEO「チュートリアルの充実とシンプル化」)。
+  /// 土地 → 2つ植える(最初の1羽がその場で来る、#49)→ **その鳥にそっと会う** → あとは待つだけ。
+  /// 1段=1つのこと。読むだけの段(前の「虫が来ました」)は外した。
   Widget _tutorial(Garden g, core.FoodWeb web) {
     final step = g.tutorialStep;
+    final hasVisitor = g.visiting.isNotEmpty;
     final content = core.tutorialStepContent(
       step,
-      hasInsects: web.insects.isNotEmpty,
+      planted: g.planted.length,
+      hasVisitor: hasVisitor,
     );
 
-    // 明るく残すもの。**土地と植えるは、実際に触るまで進めない**ので、
+    // 明るく残すもの。**土地・植える・見守るは、実際に触るまで進めない**ので、
     // そこだけ穴を開けて指を通す。
     final target = switch (step) {
       0 => _landKey,
       1 => _plantKey,
-      2 => web.insects.isNotEmpty ? _insectKey : null,
+      2 => hasVisitor ? _watchKey : null,
       _ => null,
     };
 
-    Future<void> advance() async {
-      setState(() => g.tutorialStep = core.advanceTutorialStep(step));
+    Future<void> finish() async {
+      setState(() => g.tutorialStep = core.kTutorialSteps);
       await _save();
     }
 
-    // ── 最後の段は差し替える(説明戦略 2026-11-08)──
-    // 前は「Now close the app」で終わっていた。体験が尻切れになるうえ、
-    // **次に戻ってくる理由を何も渡していなかった**。目覚ましを1回だけ勧める。
-    // 断っても何も失わない(原則1・2)。
-    if (step == core.kTutorialSteps - 1) {
+    // ── 最後の段(庭に鳥がいない段2も、ここに来る。行き止まりにしない)──
+    // 「はじめる」が1つ。目覚ましは**静かな2つ目**として一度だけ勧める(説明戦略 2026-11-08)。
+    // 断っても何も失わない(原則1・2)。庭の「朝・夜の入口」(#55)からも、いつでも行ける。
+    if (content.nextLabel != null) {
       return TutorialOverlay(
-        title: 'Birds come slowly',
-        body: 'Every few hours, someone stops by. '
-            'Want to wake up to birdsong tomorrow morning?',
-        nextLabel: 'Set a birdsong alarm',
+        title: content.title,
+        body: content.body,
+        nextLabel: content.nextLabel,
         onNext: () async {
-          g.takeHint('alarm_accepted');
-          await advance();
-          widget.onOpenAlarm?.call();
-        },
-        secondaryLabel: 'Later',
-        onSecondary: () async {
           g.takeHint('alarm_declined');
-          await advance();
+          await finish();
         },
+        secondaryLabel: widget.onOpenAlarm == null
+            ? null
+            : 'Wake up to birdsong tomorrow',
+        onSecondary: widget.onOpenAlarm == null
+            ? null
+            : () async {
+                g.takeHint('alarm_accepted');
+                await finish();
+                widget.onOpenAlarm?.call();
+              },
       );
     }
 
-    // 「何か植える」の段だけ、いま鳴っている試聴が誰の録音かを添える。
+    // 「植える」の段だけ、いま鳴っている試聴が誰の録音かを添える。
     // ⚠️ **先に訳してから**つなげる。つないだ文は辞書に無いので、後で訳すと
     // 英語のまま出ていた(2.0.8〜2.0.9 で、日本語の人に植える段の本文が英語だった。
     // 2026-11-19 実機で発覚)。
     var body = t(content.body);
-    if (step == 1) {
+    if (step == 1 && g.planted.isEmpty) {
       final sig = kSignatureBird[g.biomeId];
       final line = sig == null ? null : creditLine(sig);
       if (line != null) {
@@ -1446,8 +1463,6 @@ class _GardenPageState extends State<GardenPage>
       targetKey: target,
       title: content.title,
       body: body,
-      nextLabel: content.nextLabel,
-      onNext: content.nextLabel == null ? null : advance,
     );
   }
 }

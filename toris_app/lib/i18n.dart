@@ -288,19 +288,17 @@ class L10n {
         '1日に1回まで、昼間だけ。スマホの設定でいつでも止められます。',
     'Let me know': 'お知らせする',
     'No thanks': 'いらない',
-    'Plants bring insects. Insects bring birds. Two plants bring more birds.':
-        '植物が虫を呼び、虫が鳥を呼びます。2つ植えると、来る鳥が増えます。',
     'Plants bring insects. Insects bring birds.':
         '植物が虫を呼び、虫が鳥を呼びます。',
-    'Insects came': '虫が来ました',
-    'Birds come for these.': 'これを目当てに鳥が来ます。',
-    'I see': 'なるほど',
-    'No insects yet': 'まだ虫が来ていません',
-    'They need the right temperature too. Another plant may help.':
-        '虫は気温も選びます。もう一種類 植えると来るかもしれません。',
-    'Now close the app': 'いったんアプリを閉じて',
-    'Time passes on its own. Come back later and birds will have visited.':
-        '時間はひとりでに進みます。あとで開くと、鳥が来ています。',
+    'Plant one more': 'もう1つ植える',
+    'Two plants bring more birds.': '2つ植えると、来る鳥が増えます。',
+    'A bird came. Go and meet it': '鳥が来ました。会ってみる',
+    'Tap Watch quietly and wait. If it feels safe, it comes close and sings.':
+        '「そっと見守る」を押して、待ちます。安心すると、そばに来て歌ってくれます。',
+    'Birds come on their own': '鳥は、ひとりでに来ます',
+    'Every few hours, someone may stop by. Come back any time.':
+        '数時間ごとに、だれかが立ち寄るかもしれません。好きなときに見に来てください。',
+    'Wake up to birdsong tomorrow': '明日の朝、鳥の声で起きてみる',
     'Start': 'はじめる',
 
     // ── 顔ぶれの一言(`toris_core/src/stories.dart` の固定文。同じく表示側で包む) ──
@@ -381,12 +379,6 @@ class L10n {
         '音を出せませんでした。目覚ましが鳴っていたら、止めてからもう一度押してください。',
 
     // ── 説明戦略の一言(garden_page.dart。一度だけ出す)──
-    'Birds come slowly': '鳥は、ゆっくり来ます',
-    'Every few hours, someone stops by. '
-            'Want to wake up to birdsong tomorrow morning?':
-        '数時間ごとに、だれかが立ち寄ります。明日の朝、鳥の声で起きてみませんか?',
-    'Set a birdsong alarm': '鳥の声の目覚ましをセット',
-    'Later': 'あとで',
     '👂 Watch quietly, and they may come right up to you.':
         '👂 そっと見守ると、そばまで来てくれることがあります。',
     '🌿 Your garden is settling in. Rare birds come a little more often now.':
