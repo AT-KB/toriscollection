@@ -755,7 +755,7 @@ String linkBirdLine(List<String> names) => L10n.lang.value == Lang.ja
 String chorusText(int met, int species, int voices) =>
     L10n.lang.value == Lang.ja
         ? '🎶 この土地で会った鳥 $met種 ・ いま $species 種、$voices 羽ぶんの声'
-        : '🎶 Birds met here: $met ・ now $species species, $voices voices';
+        : '🎶 Birds met here: $met · now $species species, $voices voices';
 
 /// 図鑑の見出しの数。会った種数だけ(分母は出さない。issue #142)。
 String guideCountText(int found) =>
