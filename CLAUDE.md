@@ -7,7 +7,8 @@
 ## 🔵🔵 どの作業でも、いちばん最初に `STATUS.md` を読む(2027-01-01 追加)
 
 リポジトリ直下の **`STATUS.md`** が「いま」の正本(版・Play の状態・開いている PR と待っているもの・宣伝と SNS の方針・CEO の決定)。
-Muse・Claude Duet・GitHub の上の Claude・CEO のパソコンの Claude Code、だれが来ても着手前に読む。
+Muse・Claude Duet・GitHub の上の Claude・CEO のパソコンの Claude Code、だれが来ても着手前に `git fetch` して **origin/develop の** `STATUS.md` を読み、live の open PR・open issue も見る。
+GitHub の実際と食い違ったら GitHub が正で、気づいた者が `STATUS.md` を直す。報告には読んだ `STATUS.md` の最終更新と develop の SHA を書く。
 古い文書と食い違ったら `STATUS.md` を正とする(5原則と `05_運用ルール.md` の承認ラインはそれより上)。
 
 **版・Play の提出や審査・PR の状態・方針・CEO の決定が変わる PR では、同じ PR の中で `STATUS.md` も直す**
