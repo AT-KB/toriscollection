@@ -36,13 +36,47 @@ void main() {
   });
   tearDown(() => L10n.lang.value = Lang.en);
 
+  test('全43種に、ドット絵・ちびドット・詳細画・写真がそろっている', () {
+    final ids = data.birds.keys.toSet();
+    Set<String> stems(String dir, String ext, {bool detail = false}) => {
+          for (final f in Directory(dir).listSync())
+            if (f is File && f.path.endsWith(ext))
+              if (detail == f.path.endsWith('_detail.png'))
+                f.uri.pathSegments.last
+                    .replaceAll('_detail.png', '')
+                    .replaceAll(ext, '')
+        };
+    expect(ids.length, 43);
+    expect(stems('assets/sprites', '.png').difference(ids), isEmpty);
+    expect(ids.difference(stems('assets/sprites', '.png')), isEmpty,
+        reason: '64pxドットが無い種');
+    expect(ids.difference(stems('assets/sprites', '.png', detail: true)),
+        isEmpty, reason: '詳細画が無い種');
+    expect(ids.difference(stems('assets/sprites/chibi', '.png')), isEmpty,
+        reason: 'ちびドットが無い種');
+    expect(ids.difference(stems('assets/photos', '.webp')), isEmpty,
+        reason: '写真が無い種');
+  });
+
   test('ドット絵の無い種はちびドット、ある種は今までのドット絵', () {
+    // 全種そろったので、実在の「絵の無い種」は無い。資産一覧の側から
+    // ジョウビタキのドット絵だけを外して、フォールバックを確かめ続ける。
+    final saved = Garden.spriteIds;
+    final savedChibi = Garden.chibiDots;
+    addTearDown(() {
+      Garden.spriteIds = saved;
+      Garden.chibiDots = savedChibi;
+    });
+    Garden.spriteIds = {...saved}..remove('jou_bitaki');
     final g = Garden(data, biomeId: 'kyoto');
-    expect(Garden.spriteIds, isNot(contains('jou_bitaki')),
-        reason: '前提: ジョウビタキはまだ大きい絵が無い');
     expect(g.spriteFor('jou_bitaki'), 'assets/sprites/chibi/jou_bitaki.png');
     expect(g.spriteFor('hiyodori'), 'assets/sprites/hiyodori.png');
-    // 全種、何かしらの鳥の絵が出る(丸い代役が要る種は無い)。
+    // ちびドットも外せば null(丸い代役 BirdMark が出る道)。
+    Garden.chibiDots = {...savedChibi}..remove('jou_bitaki');
+    expect(g.spriteFor('jou_bitaki'), isNull);
+    // 実データでは、全種に何かしらの鳥の絵が出る(丸い代役が要る種は無い)。
+    Garden.spriteIds = saved;
+    Garden.chibiDots = savedChibi;
     for (final id in data.birds.keys) {
       expect(g.spriteFor(id), isNotNull, reason: '$id に絵が無い');
     }

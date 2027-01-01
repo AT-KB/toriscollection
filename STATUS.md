@@ -1,6 +1,6 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-01 JST（issue #190 の PR） / 更新した人: Claude（GitHub 上の @claude） / 基準にした develop: `1d70e1e`（#188 マージ後）
+最終更新: 2027-01-01 JST（issue #192 の PR：古い画像試験3件を直し flutter test を緑に戻す） / 更新した人: Claude（GitHub 上の @claude） / 基準にした develop: `95eecdd`（#191 マージ後）
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
 **このファイルが「いま」の正本。** Muse・Claude Duet・GitHub の上の Claude(`@claude`)・CEO のパソコンの Claude Code、
