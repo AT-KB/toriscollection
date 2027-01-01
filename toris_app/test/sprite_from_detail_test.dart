@@ -9,7 +9,7 @@
 ///    枝にとまる位置は `tree_scene.dart` の `top = branchTop - size + branchH` で決まり、
 ///    絵の中の足の行がずれると、鳥が枝から浮く/めり込む
 ///  - 形が種の数だけある(型の色違いに戻っていない)
-///  - 大きい絵が無い種(コゲラ)の小さい絵は、消えずに残っている
+///  - 小さい絵・大きい絵が全43種でそろっている(コゲラも残っている)
 ///
 /// 「道具の出力と同じか」は `py -3 tools/sprite_from_detail.py --check` が見る
 /// (監査 `tools/migration_audit.py` が回す)。
@@ -134,11 +134,16 @@ void main() {
     }
   });
 
-  test('大きい絵が無い種(コゲラ)の小さい絵は、消えずに残っている', () {
-    final keep = _smallIds().difference(_detailIds());
-    expect(keep, contains('kogera'));
-    for (final id in keep) {
-      expect(File('$_dir/$id.png').existsSync(), isTrue);
-    }
+  test('小さい絵と大きい絵が、全43種でそろっている(孤児の小さい絵も無い)', () {
+    final birds = (jsonDecode(File('assets/data/birds.json').readAsStringSync())
+            as Map)
+        .keys
+        .map((e) => '$e')
+        .toSet();
+    expect(birds.length, 43);
+    // #189 で全種に大きい絵がそろった。コゲラ含め、消えずに残っている。
+    expect(_smallIds(), birds, reason: '64pxドットと種データが食い違う');
+    expect(_detailIds(), birds, reason: '詳細画と種データが食い違う');
+    expect(_smallIds(), contains('kogera'));
   });
 }

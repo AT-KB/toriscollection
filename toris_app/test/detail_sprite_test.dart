@@ -2,7 +2,7 @@
 /// `detail_sprites.detail_image_path` / `has_detail_image` に当たる(2026-11-10)。
 ///
 /// 同梱している `*_detail.png` が全部実在の種のもので、その種では絵の道を返し、
-/// 絵の無い種では null を返す(図鑑はアイコンで代わりに描く)ことを見る。
+/// 一覧から外した種では null を返す(図鑑はアイコンで代わりに描く)ことを見る。
 library;
 
 import 'dart:convert';
@@ -36,10 +36,33 @@ void main() {
       expect(p, 'assets/sprites/${id}_detail.png');
       expect(File(p!).existsSync(), isTrue);
     }
-    final without = birds.difference(ids);
-    expect(without, isNotEmpty);
+    // #189 で全種に詳細画がそろった(2027-01-01)。数え上げは機械で見る。
+    expect(birds.difference(ids), isEmpty,
+        reason: '詳細画が無い種がある: ${birds.difference(ids)}');
+    expect(ids.length, birds.length);
+  });
+
+  test('詳細画の一覧から外れた種は null(図鑑はアイコンで代わりに描く)', () {
+    // 全種そろったので、実在の「絵の無い種」は無い。資産一覧の側を差し替えて、
+    // 「一覧に無い種は null」というフォールバックの保証を確かめ続ける。
+    final birds = (jsonDecode(File('assets/data/birds.json').readAsStringSync())
+            as Map)
+        .keys
+        .map((e) => '$e')
+        .toList()
+      ..sort();
+    final saved = Garden.detailIds;
+    addTearDown(() => Garden.detailIds = saved);
+    final withArt = birds.take(birds.length - 3).toSet();
+    final without = birds.skip(birds.length - 3).toSet();
+    Garden.detailIds = withArt;
+    final g = Garden(GardenData(
+        {for (final b in birds) b: {}}, const {}, const {}, const {}, const {}, const {}));
+    for (final id in withArt) {
+      expect(g.detailSpriteFor(id), 'assets/sprites/${id}_detail.png');
+    }
     for (final id in without) {
-      expect(g.detailSpriteFor(id), isNull, reason: '$id には詳細画が無い');
+      expect(g.detailSpriteFor(id), isNull, reason: '$id は一覧に無い');
     }
   });
 }
