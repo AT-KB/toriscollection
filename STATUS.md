@@ -1,6 +1,6 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-01 11:24 JST / 更新した人: Muse（自律ループ） / 基準にした develop: `95eecdd`（PR #191 マージ後）
+最終更新: 2027-01-01 11:28 JST / 更新した人: Muse（自律ループ） / 基準にした develop: `95eecdd`（PR #191 マージ後）
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
 **このファイルが「いま」の正本。** Muse・Claude Duet・GitHub の上の Claude(`@claude`)・CEO のパソコンの Claude Code、
@@ -52,7 +52,7 @@
 
 ---
 
-## 2. 開いている PR と、何を待っているか(2027-01-01 11:24 JST ごろ、live の GitHub で確認)
+## 2. 開いている PR と、何を待っているか(2027-01-01 11:28 JST ごろ、live の GitHub で確認)
 
 | PR | 枝 → 向き先 | 中身 | 待っているもの |
 |---|---|---|---|
@@ -73,7 +73,7 @@
 
 ## 3. だれが何を受け持つか(2027-01-01 CEO 指示で確定)
 
-- **Muse(コード担当)**: コード類全般と、4時間おきの自律ループ(issue → `@claude` → develop 向け PR → レビュー → マージ)。CEO の指示を待たずに回す。いまは英語試験の残り（widget 直書き20件+_receiptRows）の issue と、この STATUS.md の維持。
+- **Muse(コード担当)**: コード類全般と、4時間おきの自律ループ(issue → `@claude` → develop 向け PR → レビュー → マージ)。CEO の指示を待たずに回す。いまは画像試験3件の修正（issue #192）と、この STATUS.md の維持。
 - **Claude Duet・CEO のパソコンの Claude Code(SNS・マーケティング担当)**: SNS と人へのアプローチが今の重要なフェーズで、こちらが受け持つ。大きな変更、実機、リリース、ストアも CEO の直接指示でこちら。Muse のトークンが尽きたときは、コードも Claude が引き継ぐ。
 - **CEO**: Play 提出、実機確認、Play Console、署名と AAB、外への投稿の OK。マージの承認は要らない(2027-01-01)。
 
