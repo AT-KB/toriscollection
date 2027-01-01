@@ -67,7 +67,7 @@
 - **#186・#187・#189・#175 は develop にマージ済み、#165 は main にマージ済み、#166 は閉じた**(2027-01-01、Muse が承認なしで実施)。#189 で図鑑の詳細画・64px・ちびドット・写真が全43種そろった。声はイカルだけ未収録。
 - **issue #190**(英語試験: widget 直書き20件+_receiptRows): PR #191 で develop へマージ済み（マージコミット `95eecdd`）、issue は閉じた。PR で widget test の土台を足し、`_receiptRows`・`SeasonSetsCard`・`RegularCard` の3件を描かれた文字で見る試験へ移した。対象外 39→36・実文字 150→153(総数189のまま)。残る widget 直書き18件は次の土台待ち(設計 `proposals/2027-01-01_英語試験の対象外のうちwidget直書きと_receiptRowsを実文字で見る_設計.md` §3)。`lib/` 差分0・実機確認は未了。flutter test の既存失敗3件（issue #192）は PR #193 で develop へマージ済み（マージコミット `c6f8194`）、issue は閉じた。flutter test 763通過・0失敗。
 
-開いている issue は24件。うち多くは develop に PR が入り済みだが、develop が既定の枝ではないので自動で閉じていない。
+開いている issue は23件。うち多くは develop に PR が入り済みだが、develop が既定の枝ではないので自動で閉じていない。
 
 ---
 
