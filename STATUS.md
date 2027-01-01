@@ -1,6 +1,6 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-02 04:30 JST / 更新した人: GitHub 上の Claude(issue #203) / 基準にした develop: `fc0f651`（PR #202 マージ後）。以前の記録: 2027-01-02 03:22 JST issue #200・`751af86`。さらに前: 2027-01-01 23:40 JST Claude Duet(録音の差し替え)・`552816a`
+最終更新: 2027-01-02 07:00 JST / 更新した人: GitHub 上の Claude(issue #205・共有文) / 基準にした develop: `100177a`（PR #204 マージ後）。以前の記録: 2027-01-02 04:30 JST issue #203・`fc0f651`。さらに前: 2027-01-02 03:22 JST issue #200・`751af86`。さらに前: 2027-01-01 23:40 JST Claude Duet(録音の差し替え)・`552816a`
 以前の記録: 2027-01-01 23:40 JST / 更新した人: Claude Duet(録音の差し替えを取りやめ) / 基準にした develop: `751af86`。以前の記録: 23:40 JST Claude Duet(録音の差し替え、PR #199)
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
@@ -113,7 +113,7 @@ Muse と Duet のあいだに直接の連絡は無い。**決まったことは�
    - 案(12/31): 日本語タイトル「Toris Collection 野鳥の鳴き声と癒しの庭」、英語タイトル「Toris Collection: Bird Garden」。英語の短い説明から「audubon」(米国の団体名)を外す。
    - 書き換えは CEO が Play Console で。スクショ1〜3枚目は 20 の公開に合わせて新しい画面に。フィーチャーグラフィックは #175。
    - レビューのお願いはアプリにもう入っている(`toris_app/lib/review.dart`)。
-2. **遊んだ人が見せる仕組み**: ポストカードの共有にアプリ名とハッシュタグの文を添える案(開発への提案。いまは画像だけで文は添えていない、`toris_app/lib/garden/postcard.dart`)。遊んだ人の投稿を見つけたらお礼・引用で広げる。
+2. **遊んだ人が見せる仕組み**: ポストカードの共有には、初期文(「{鳥名}が庭に来てくれました #TorisCollection」/ "{bird} visited my garden #TorisCollection")を添える(issue #205、`postcard.dart` の `postcardShareText`。4経路: 今日の庭・経過日数・節目の羽根・庭の歩み。「今日」とは言わない。共有先で編集・削除できる)。ハッシュタグは #TorisCollection の1つだけ(Muse 決定)。遊んだ人の投稿を見つけたらお礼・引用で広げる。
 3. **人が集まっている場所に届ける**:
    - X(@RokkyoFarm で運用): 野鳥の投稿への返信 1日5件・手作業のフォロー 1日約10件・自分の投稿は週2本くらい。X からのダウンロードは期待しない。自動フォローはしない。
    - 海外: Reddit(r/AndroidGaming・r/cozygames・r/birding など)に、ルールを読んでから更新のたびに1回。CEO のアカウントが要る。
@@ -169,5 +169,5 @@ Muse と Duet のあいだに直接の連絡は無い。**決まったことは�
 - Play の掲載文とスクショの差し替え(Play Console で)
 - TikTok のログインと説明文の日本語化、YouTube のアカウント
 - Reddit に使うアカウント
-- ポストカードの共有文に入れるハッシュタグ
+- (決定済み) ポストカードの共有文のハッシュタグ: #TorisCollection の1つだけ(Muse、issue #205)
 - 素材台帳の動画22本がリポジトリに無く、`tools/migration_audit.py` が rc=1 になる(既知の別件)

@@ -213,4 +213,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('postcard_dialog')), findsNothing);
   });
+
+  test('共有文: 鳥名と #TorisCollection を含み、日英で切り替わり、「今日」と言わない', () {
+    final r = linkedGarden();
+    final ja = postcardShareText(r.g, r.bird);
+    final jaName = nameOf(data.birds[r.bird], r.bird);
+    expect(ja, contains(jaName));
+    expect(ja, contains('#TorisCollection'));
+    expect(ja, contains('庭に来てくれました'));
+    expect(ja, isNot(contains('今日')));
+    expect(walkCardShareText(), contains('#TorisCollection'));
+    expect(walkCardShareText(), isNot(contains('今日')));
+
+    L10n.lang.value = Lang.en;
+    final en = postcardShareText(r.g, r.bird);
+    expect(en, contains(nameOf(data.birds[r.bird], r.bird)));
+    expect(en, contains('visited my garden'));
+    expect(en, endsWith('#TorisCollection'));
+    expect(en.toLowerCase(), isNot(contains('today')));
+    // 英語の文に日本語が漏れない(鳥名・文とも)。
+    final kana = RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]');
+    expect(kana.hasMatch(en), isFalse, reason: en);
+    expect(kana.hasMatch(walkCardShareText()), isFalse);
+  });
 }

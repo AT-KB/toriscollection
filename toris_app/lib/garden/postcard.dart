@@ -61,6 +61,26 @@ String postcardDate(DateTime d) {
   return '${m[d.month - 1]} ${d.day}, ${d.year}';
 }
 
+/// 共有の文に付けるハッシュタグ(1つだけ。日英共通。一般タグは付けない)。
+const String kShareTag = '#TorisCollection';
+
+/// OS の共有シートに画像と一緒に渡す、初期の文。共有先で利用者が直せる前提。
+///
+/// 実際に起きたことだけ(鳥が庭に来てくれた)。「今日」とは言わないので、過去の記録
+/// からの共有でも偽りにならない。鳥の名前は**種名だけ**(個体につけた名前・利用者の
+/// 名前・位置・端末は入れない)。現在の言語で出す。文が落ちる共有先でも画像だけで完結する。
+String postcardShareText(Garden g, String birdId) {
+  final name = nameOf(g.data.birds[birdId], birdId);
+  return L10n.lang.value == Lang.ja
+      ? '$nameが庭に来てくれました $kShareTag'
+      : '$name visited my garden $kShareTag';
+}
+
+/// 庭の歩みカード(鳥が1羽に決まらない)の共有文。
+String walkCardShareText() => L10n.lang.value == Lang.ja
+    ? '庭に来てくれた鳥たちの記録 $kShareTag'
+    : 'Birds that visited my garden $kShareTag';
+
 /// 共有の中身(画像のバイト列を OS の共有シートへ渡す)。テストでは差し替える。
 typedef PostcardSharer = Future<void> Function(Uint8List png, String text);
 
@@ -71,7 +91,8 @@ Future<void> sharePostcardPng(Uint8List png, String text) async {
         XFile.fromData(png, mimeType: 'image/png', name: 'toris_postcard.png'),
       ],
       fileNameOverrides: const ['toris_postcard.png'],
-      // 文は添えない(画像だけ。投稿の文は利用者が決める)。
+      // 初期文。共有先で利用者が編集・削除できる。空なら添えない。
+      text: text.isEmpty ? null : text,
     ),
   );
 }
@@ -315,7 +336,7 @@ class _PostcardDialogState extends State<_PostcardDialog> {
     final ja = L10n.lang.value == Lang.ja;
     try {
       final png = await capturePostcard(_boundary);
-      await widget.sharer(png, '');
+      await widget.sharer(png, postcardShareText(widget.g, _bird));
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

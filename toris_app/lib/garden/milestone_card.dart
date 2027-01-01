@@ -203,7 +203,7 @@ class _MilestoneDialogState extends State<_MilestoneDialog> {
     setState(() => _busy = true);
     try {
       final png = await capturePostcard(_boundary);
-      await widget.sharer(png, '');
+      await widget.sharer(png, postcardShareText(widget.g, widget.birdId));
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
