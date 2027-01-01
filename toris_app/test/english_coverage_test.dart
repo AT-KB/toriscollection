@@ -18,7 +18,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/services.dart';
 import 'package:toris_app/alarm/alarm.dart' show alarmBirds;
+import 'package:toris_app/alarm/alarm_page.dart';
 import 'package:toris_app/alarm/morning_card.dart';
 import 'package:toris_app/garden/regulars_ui.dart';
 import 'package:toris_app/garden/season_sets_card.dart';
@@ -42,8 +44,12 @@ import 'package:toris_app/garden/attachment.dart';
 import 'package:toris_app/garden/eco_report.dart';
 import 'package:toris_app/garden/first_bird.dart';
 import 'package:toris_app/garden/home_widget.dart';
-import 'package:toris_app/garden/popups.dart' show MetBird;
+import 'package:toris_app/garden/popups.dart';
+import 'package:toris_app/garden/elapsed_card.dart';
+import 'package:toris_app/garden/guide_page.dart';
+import 'package:toris_app/garden/week_letter_door.dart';
 import 'package:toris_app/i18n.dart';
+import 'package:toris_app/ui/lang_button.dart';
 
 final _jp = RegExp(r'[぀-ゟ゠-ヿ一-鿿＀-￯]');
 
@@ -479,9 +485,19 @@ final Map<String, List<String> Function()> _probes = {
 // 庭は 2-a と同じく本物のデータ+実際に起こりうる操作だけで組む。文言を通すための状態は作らない。
 
 /// 描かれた全 `Text` の文字(`data` か、無ければ `textSpan` の平文)。
-List<String> _drawn(WidgetTester t) => [
-      for (final w in t.widgetList<Text>(find.byType(Text))) w.data ?? w.textSpan?.toPlainText() ?? ''
-    ];
+/// 言語ボタン(`ui/lang_button.dart`)の中の `Text` は数えない(「日本語」は言語の自称で、どちらの言語でも同じ。
+/// 対象外に理由つきで載せてある)。それ以外は全部見る。
+List<String> _drawn(WidgetTester t) {
+  final skip = find
+      .descendant(of: find.byType(LangButton), matching: find.byType(Text))
+      .evaluate()
+      .map((e) => e.widget)
+      .toSet();
+  return [
+    for (final w in t.widgetList<Text>(find.byType(Text)))
+      if (!skip.contains(w)) w.data ?? w.textSpan?.toPlainText() ?? '',
+  ];
+}
 
 /// 朝の1枚(きのうから来た鳥)。つながりのある鳥(一文あり)と、つながりの無い鳥(`visited.` の代わりの一文)の両方を、
 /// 昨日の来訪として記録した庭で `showMorningCard` を開く(目覚ましを止める操作そのまま)。
@@ -551,10 +567,362 @@ Future<List<String>> _regularCardDrawn(WidgetTester t) async {
   return out;
 }
 
+/// 板(ダイアログ)を開く操作をして、描かれた文字を集める。開いたままの板は片づける。
+/// [ready] が描かれていなければ組み方の誤りとして `StateError`(静かに通さない)。
+Future<List<String>> _dialogDrawn(
+  WidgetTester t,
+  void Function(BuildContext) open,
+  Finder ready,
+  String what, {
+  Future<void> Function()? more,
+}) async {
+  await t.pumpWidget(
+    MaterialApp(
+      home: Builder(
+        builder: (ctx) => ElevatedButton(
+          onPressed: () => open(ctx),
+          child: const Text('open'),
+        ),
+      ),
+    ),
+  );
+  await t.tap(find.text('open'));
+  await t.pumpAndSettle();
+  if (ready.evaluate().isEmpty) throw StateError('試験の組み方: $what が描かれていない');
+  final out = _drawn(t);
+  if (more != null) {
+    await more();
+    out.addAll(_drawn(t));
+  }
+  await t.pumpWidget(const SizedBox());
+  return out;
+}
+
+Future<void> _noShare(Uint8List png, String text) async {}
+
+/// 節目ポストカードの板。段の選び(羽根2枚)・共有ボタン・注記までを描く。
+Future<List<String>> _milestoneDialogDrawn(WidgetTester t) async {
+  final c = _whyCase(_realData(), insect: false, part: true);
+  c.g.discovered.add(c.bird);
+  c.g.book.regs[c.bird] = Regular()
+    ..points = 12
+    ..feathers.addAll(const [Feather(1, ''), Feather(2, '2026-12-25')]);
+  return _dialogDrawn(
+    t,
+    (ctx) =>
+        showMilestoneCardSheet(ctx, c.g, c.bird, tier: 2, sharer: _noShare),
+    find.byKey(const ValueKey('milestone_dialog')),
+    '節目の板',
+  );
+}
+
+/// 「はじめて会ってから◯日」の板。到達した節目(10・50日)を選べる状態で描く。
+Future<List<String>> _elapsedDialogDrawn(WidgetTester t) async {
+  final data = _realData();
+  final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+  final id = (data.birds.keys.toList()..sort()).first;
+  g.book.regs[id] = Regular()
+    ..points = 3
+    ..firstDay = '2026-01-01';
+  return _dialogDrawn(
+    t,
+    (ctx) => showElapsedCardSheet(
+      ctx,
+      g,
+      id,
+      today: DateTime(2026, 3, 1),
+      sharer: _noShare,
+    ),
+    find.byKey(const ValueKey('elapsed_dialog')),
+    '経過日数の板',
+  );
+}
+
+/// 庭の歩みの板。記録のある庭で開き、「もっと前」も押して「もっと新しい」まで描く。
+Future<List<String>> _walkCardDialogDrawn(WidgetTester t) async {
+  final data = _realData();
+  final g = Garden(data, biomeId: 'kyoto')..settleFeeders();
+  final birds = data.birds.keys.toList()..sort();
+  for (var i = 0; i < 8; i++) {
+    g.birdDays[birds[i]] = 1;
+    g.firstMetDay[birds[i]] = '2026-12-${(i + 1).toString().padLeft(2, '0')}';
+  }
+  return _dialogDrawn(
+    t,
+    (ctx) => showWalkCardSheet(ctx, g, sharer: _noShare),
+    find.byKey(const ValueKey('walkcard_dialog')),
+    '庭の歩みの板',
+    more: () async {
+      final older = find.byKey(const ValueKey('walkcard_older'));
+      if (older.evaluate().isEmpty) throw StateError('試験の組み方: 「もっと前」が出ていない');
+      await t.tap(older);
+      await t.pumpAndSettle();
+    },
+  );
+}
+
+/// ポストカードの板。つながりのある鳥・庭にいる鳥で開く(共有は押さない)。
+Future<List<String>> _postcardDialogDrawn(WidgetTester t) async {
+  final c = _whyCase(_realData(), insect: false, part: true);
+  c.g.discovered.add(c.bird);
+  c.g.visiting.add(c.bird);
+  return _dialogDrawn(
+    t,
+    (ctx) => showPostcardSheet(
+      ctx,
+      c.g,
+      birdId: c.bird,
+      sharer: _noShare,
+      now: DateTime(2026, 12, 25),
+    ),
+    find.byType(AlertDialog),
+    'ポストカードの板',
+  );
+}
+
+/// 週の手紙。先週来た鳥のいる庭で、手紙を開く(たねが届く週の1回目)。
+Future<List<String>> _weekLetterDrawn(WidgetTester t) async {
+  SharedPreferences.setMockInitialValues({});
+  final c = _whyCase(_realData(), insect: false, part: true);
+  final g = c.g;
+  g.log.addVisit(c.bird, '2026-12-22');
+  final l = weekLetter(g, DateTime(2026, 12, 28));
+  if (l == null) throw StateError('試験の組み方: 先週の手紙が作られない');
+  return _dialogDrawn(
+    t,
+    (ctx) => showWeekLetter(ctx, g, l),
+    find.byKey(const ValueKey('week_letter')),
+    '週の手紙',
+  );
+}
+
+/// 「つながりのある鳥」と「つながりの無い鳥」(どちらも実データ)を持つ庭。
+({Garden g, String linked, String lone}) _popupCase() {
+  SharedPreferences.setMockInitialValues({});
+  final data = _realData();
+  final c = _whyCase(data, insect: false, part: true);
+  final lone =
+      core
+          .landBirds('kyoto', data.birds)
+          .where((b) => whyLink(c.g, b) == null)
+          .toList()
+        ..sort();
+  if (lone.isEmpty) throw StateError('試験の組み方: つながりの無い鳥が見つからない');
+  return (g: c.g, linked: c.bird, lone: lone.first);
+}
+
+/// 植えた直後の最初の1羽の板。つながりあり/無し(植物から・虫から)。
+Future<List<String>> _firstBirdDrawn(WidgetTester t) async {
+  final c = _popupCase();
+  final out = await _dialogDrawn(
+    t,
+    (ctx) => showFirstBirdPopup(ctx, c.g, c.linked, plant: 'Nandina'),
+    find.byKey(const ValueKey('first_bird_popup')),
+    '最初の1羽の板',
+  );
+  for (final via in [false, true]) {
+    out.addAll(
+      await _dialogDrawn(
+        t,
+        (ctx) => showFirstBirdPopup(
+          ctx,
+          c.g,
+          c.lone,
+          plant: 'Nandina',
+          viaInsect: via,
+        ),
+        find.byKey(const ValueKey('first_bird_popup')),
+        '最初の1羽の板(つながり無し)',
+      ),
+    );
+  }
+  return out;
+}
+
+/// 近くで出会えた板(1羽・複数羽)。
+Future<List<String>> _metBirdDrawn(WidgetTester t) async {
+  final c = _popupCase();
+  final out = await _dialogDrawn(
+    t,
+    (ctx) => showMetBirdPopup(ctx, c.g, [MetBird(c.linked, true)]),
+    find.byType(AlertDialog),
+    '出会えた板(1羽)',
+  );
+  out.addAll(
+    await _dialogDrawn(
+      t,
+      (ctx) => showMetBirdPopup(ctx, c.g, [
+        MetBird(c.linked, true),
+        MetBird(c.lone, false),
+      ]),
+      find.byType(AlertDialog),
+      '出会えた板(複数)',
+    ),
+  );
+  return out;
+}
+
+/// おかえりの板。「声→着地」の1コマ目と、タップで着地した2コマ目の両方を描く。
+Future<List<String>> _welcomeBackDrawn(WidgetTester t) async {
+  final c = _popupCase();
+  final arrivals = [MetBird(c.linked, true), MetBird(c.lone, false)];
+  final report = AwayReport(
+    hoursAway: 50,
+    arrivals: arrivals,
+    departures: const ['Hiyodori'],
+    lostPlants: const [],
+    summary: 'Hiyodori came by',
+    heard: 1,
+    beat: planArrivalBeat(arrivals),
+  );
+  final key = ValueKey('arrival_reveal_${c.linked}');
+  return _dialogDrawn(
+    t,
+    (ctx) => showWelcomeBackPopup(ctx, c.g, report),
+    find.byKey(key),
+    'おかえりの板',
+    more: () async {
+      await t.tap(find.byKey(key));
+      await t.pumpAndSettle();
+      if (find
+          .byKey(const ValueKey('arrival_landed_frame'))
+          .evaluate()
+          .isEmpty) {
+        throw StateError('試験の組み方: 着地の2コマ目に進んでいない');
+      }
+    },
+  );
+}
+
+/// 図鑑(ガイド)の画面。会った鳥(近くで会えた)・声だけ・まだの鳥の札を開いて、行・外へのリンクまで描く。
+Future<List<String>> _guideDrawn(WidgetTester t) async {
+  SharedPreferences.setMockInitialValues({});
+  final data = _realData();
+  final c = _whyCase(data, insect: false, part: true);
+  final g = c.g;
+  g.discovered.add(c.bird);
+  g.observed[c.bird] = 1;
+  g.birdDays[c.bird] = 2;
+  t.view.physicalSize = const Size(1080, 40000);
+  t.view.devicePixelRatio = 1.0;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(MaterialApp(home: GuidePage(garden: g)));
+  await t.pumpAndSettle();
+  final out = _drawn(t);
+  final name = nameOf(data.birds[c.bird], c.bird);
+  Future<void> open(Finder f) async {
+    final tile = find.ancestor(
+      of: f.first,
+      matching: find.byType(ExpansionTile),
+    );
+    if (tile.evaluate().isEmpty) throw StateError('試験の組み方: 図鑑の札が見つからない');
+    await t.tap(tile.first);
+    await t.pumpAndSettle();
+  }
+
+  await open(find.text(name)); // 会えた鳥
+  await open(find.text('???')); // まだの鳥
+  if (find.textContaining('🖼️').evaluate().isEmpty) {
+    throw StateError('試験の組み方: 外へのリンク(_OutLinks)が描かれていない');
+  }
+  if (find
+      .text(L10n.lang.value == Lang.ja ? L10n.ja['Likes']! : 'LIKES')
+      .evaluate()
+      .isEmpty) {
+    throw StateError('試験の組み方: 図鑑の行(_Row)が描かれていない');
+  }
+  out.addAll(_drawn(t));
+  await t.pumpWidget(const SizedBox());
+  return out;
+}
+
+/// 目覚ましの画面。ネイティブ(`toris/alarm`)の返事だけを差し替える(画面の作りは本物のまま)。
+/// 鳴っている最中(止めるボタン・鳴いている鳥)・許可が足りない点検・止めた朝の回数・
+/// 「セット」で正確なアラームが未許可のときの案内の板まで描く。
+Future<List<String>> _alarmPageDrawn(WidgetTester t) async {
+  SharedPreferences.setMockInitialValues({});
+  const ch = MethodChannel('toris/alarm');
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(ch, (call) async {
+    switch (call.method) {
+      case 'get':
+        return {
+          'enabled': true,
+          'hour': 6,
+          'minute': 30,
+          'first': alarmBirds.first.key,
+        };
+      case 'canScheduleExact':
+      case 'hasNotificationPermission':
+      case 'batteryUnrestricted':
+      case 'set':
+        return false; // 許可が無い・正確なアラームが未許可
+      case 'isRinging':
+        return true;
+      case 'ringingBirds':
+        return [alarmBirds.first.key];
+      case 'stoppedMornings':
+        return {
+          'count': 3,
+          'first': '2026-12-01',
+          'days': ['2026-12-01', '2026-12-02', '2026-12-03'],
+        };
+      case 'getPrelude':
+        return 'none';
+    }
+    return null;
+  });
+  addTearDown(() => messenger.setMockMethodCallHandler(ch, null));
+  t.view.physicalSize = const Size(1080, 4000);
+  t.view.devicePixelRatio = 1.0;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(const MaterialApp(home: AlarmPage()));
+  await t.pump();
+  await t.pump(const Duration(seconds: 3)); // 鳴っているのを見つける見張り(2秒ごと)
+  await t.pump(
+    const Duration(milliseconds: 500),
+  ); // 鳴いている鳥の名前は動き続けるので settle しない
+  if (find.byIcon(Icons.stop_circle).evaluate().isEmpty) {
+    throw StateError('試験の組み方: 鳴っている状態が描かれていない');
+  }
+  if (find.byIcon(Icons.warning_amber).evaluate().isEmpty) {
+    throw StateError('試験の組み方: 許可の足りない札が描かれていない');
+  }
+  final out = _drawn(t);
+  await t.ensureVisible(
+    find.text(L10n.lang.value == Lang.ja ? L10n.ja['Set']! : 'Set'),
+  );
+  await t.tap(find.text(L10n.lang.value == Lang.ja ? L10n.ja['Set']! : 'Set'));
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 500));
+  if (find.byType(AlertDialog).evaluate().isEmpty) {
+    throw StateError('試験の組み方: 正確なアラームの案内の板が出ていない');
+  }
+  out.addAll(_drawn(t));
+  await t.pumpWidget(const SizedBox()); // 見張りのタイマーを止める
+  return out;
+}
+
 final Map<String, Future<List<String>> Function(WidgetTester)> _widgetProbes = {
   'alarm/morning_card.dart#_receiptRows': _receiptRowsDrawn,
   'garden/season_sets_card.dart#SeasonSetsCard': _seasonSetsDrawn,
   'garden/regulars_ui.dart#RegularCard': _regularCardDrawn,
+  'garden/milestone_card.dart#_MilestoneDialogState': _milestoneDialogDrawn,
+  'garden/elapsed_card.dart#_ElapsedDialogState': _elapsedDialogDrawn,
+  'garden/walk_card.dart#_WalkCardDialogState': _walkCardDialogDrawn,
+  'garden/postcard.dart#_PostcardDialogState': _postcardDialogDrawn,
+  'garden/week_letter_door.dart#showWeekLetter': _weekLetterDrawn,
+  'garden/popups.dart#showFirstBirdPopup': _firstBirdDrawn,
+  'garden/popups.dart#showMetBirdPopup': _metBirdDrawn,
+  'garden/popups.dart#showWelcomeBackPopup': _welcomeBackDrawn,
+  'garden/popups.dart#_ArrivalRevealState': _welcomeBackDrawn,
+  'garden/popups.dart#_arrivalRow': _welcomeBackDrawn,
+  'garden/guide_page.dart#_OutLinks': _guideDrawn,
+  'garden/guide_page.dart#_Row': _guideDrawn,
+  'garden/guide_page.dart#_Entry': _guideDrawn,
+  'alarm/alarm_page.dart#_AlarmPageState': _alarmPageDrawn,
+  'alarm/alarm_page.dart#_ReliabilityCard': _alarmPageDrawn,
 };
 
 /// 画面の部品(widget / State)の中の直書き。試験は部品を組まない。
@@ -567,8 +935,8 @@ const _h = '言語の判定または文字を作らない補助。文字を出�
 /// 非公開で試験から呼べない。公開の関数経由で出る文字を見ている。
 const _p = '非公開で試験から呼べない。これを使う公開関数の出力を英語で見ている';
 
-const int _exemptCount = 36;
-const int _widgetProbeCount = 3;
+const int _exemptCount = 21; // widget 直書き 3 + 補助 8 + 非公開の補助 4 + データ名/言語列挙など 6
+const int _widgetProbeCount = 18;
 const int _probeCount = 150;
 
 const Map<String, String> _exempt = {
@@ -581,24 +949,12 @@ const Map<String, String> _exempt = {
   'garden/regulars.dart#_ja': _h,
   'garden/walk_card.dart#_ja': _h,
   'i18n.dart#_lj': _h,
-  'alarm/alarm_page.dart#_AlarmPageState': _w,
-  'alarm/alarm_page.dart#_ReliabilityCard': _w,
-  'garden/elapsed_card.dart#_ElapsedDialogState': _w,
-  'garden/garden_page.dart#_GardenPageState': _w,
-  'garden/guide_page.dart#_Entry': _w,
-  'garden/guide_page.dart#_OutLinks': _w,
-  'garden/guide_page.dart#_Row': _w,
-  'garden/milestone_card.dart#_MilestoneDialogState': _w,
-  'garden/popups.dart#_ArrivalRevealState': _w,
-  'garden/popups.dart#_arrivalRow': _w,
-  'garden/popups.dart#showFirstBirdPopup': _w,
-  'garden/popups.dart#showMetBirdPopup': _w,
-  'garden/popups.dart#showWelcomeBackPopup': _w,
-  'garden/postcard.dart#_PostcardDialogState': _w,
-  'garden/walk_card.dart#_WalkCardDialogState': _w,
-  'garden/week_letter_door.dart#showWeekLetter': _w,
-  'radio/radio_page.dart#_RadioPageState': _w,
-  'main.dart#TorisApp': _w,
+  'garden/garden_page.dart#_GardenPageState':
+      '$_w。庭の画面全体(絵・タイマー・広告/ラジオ/通知のプラグイン・非同期の読み込み)を組む土台が無い。tutorial_flow_test の組みを流用して描かれた文字を集める土台が次に要る(#195)',
+  'radio/radio_page.dart#_RadioPageState':
+      '$_w。RadioEngine が SoLoud(FFI の音声)を直接呼び、差し替える口が無い。音声エンジンの差し込み口(本体の変更)が要るので、試験側だけでは移せない(#195)',
+  'main.dart#TorisApp':
+      '$_w。HomeShell が起動全体(初期化・各プラグイン・保存の読み込み)を持つ。GardenPage と RadioPage の土台が先に要る(#195)',
   'garden/arrival_beats.dart#_charm': _p,
   'garden/regulars.dart#_dayText': _p,
   'garden/why_came.dart#_plantWithPart': _p,
@@ -607,8 +963,10 @@ const Map<String, String> _exempt = {
   'i18n.dart#nameOf': 'データ(birds.json 等)の名前を引く。英語名が無いデータは別問題(#179 §5)。文言は持たない',
   'i18n.dart#speciesName': 'nameOf と同じ(データ由来の名前)。文言は持たない',
   'i18n.dart#registerSpeciesNames': 'データ由来の名前の登録。文言は持たない',
-  'i18n.dart#L10n': '言語の切り替えと辞書そのもの(`ja` は辞書の名前)。辞書の訳は i18n_test と audit の辞書検査が見る',
-  'ui/lang_button.dart#LangButton': '言語を切り替えるボタン。表示は「EN / 日本語」の自称で、どちらの言語でも同じ(言語の名前は自分の言語で書く)',
+  'i18n.dart#L10n':
+      '言語の切り替えと辞書そのもの(`ja` は辞書の名前)。辞書の訳は i18n_test と audit の辞書検査が見る',
+  'ui/lang_button.dart#LangButton':
+      '言語を切り替えるボタン。表示は「EN / 日本語」の自称で、どちらの言語でも同じ(言語の名前は自分の言語で書く)',
 };
 
 void main() {
