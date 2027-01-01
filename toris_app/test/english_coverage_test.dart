@@ -50,7 +50,10 @@ import 'package:toris_app/garden/elapsed_card.dart';
 import 'package:toris_app/garden/garden_page.dart';
 import 'package:toris_app/garden/guide_page.dart';
 import 'package:toris_app/garden/week_letter_door.dart';
+import 'package:toris_app/credits.dart' show BirdCredit, setCreditsForTest;
 import 'package:toris_app/i18n.dart';
+import 'package:toris_app/radio/radio_engine.dart';
+import 'package:toris_app/radio/radio_page.dart';
 import 'package:toris_app/ui/lang_button.dart';
 
 final _jp = RegExp(r'[぀-ゟ゠-ヿ一-鿿＀-￯]');
@@ -1007,6 +1010,142 @@ Future<List<String>> _gardenPageDrawn(WidgetTester t) async {
   return out;
 }
 
+/// 音を鳴らさない偽のラジオエンジン(本物の RadioEngine を継いで、SoLoud・ネイティブ・保存に触る所だけ空にする)。
+/// 画面が読む状態(ready・error・running・birds・biomeId・lineupStory・sleepEndsAt 等)は本物の型のまま。
+class _SilentRadio extends RadioEngine {
+  @override
+  Future<void> restorePrefs() async {}
+  @override
+  Future<void> savePrefs() async {}
+  @override
+  Future<void> load({Map<String, int> observed = const {}, String? biomeId}) async {}
+  @override
+  Future<void> reload(String biome) async => biomeId = biome;
+  @override
+  Future<void> refreshObserved(Map<String, int> observed) async {}
+  @override
+  Future<void> retry() async {}
+  @override
+  Future<void> pollStopRequest(void Function() onChange) async {}
+  @override
+  void toggle(void Function() onChange) {
+    if (!ready) return;
+    running = !running;
+    onChange();
+  }
+
+  @override
+  void startSleep(int minutes, void Function() onChange) {
+    running = true;
+    sleepEndsAt = DateTime(2026, 12, 1, 23, 30);
+    onChange();
+  }
+
+  @override
+  void cancelSleep() => sleepEndsAt = null;
+  @override
+  void applyAmbience() {}
+  @override
+  void applyBirdVolume() {}
+  @override
+  int get voiceCount => 10;
+  @override
+  void dispose() {}
+}
+
+/// ラジオの画面(`RadioPage`)。差し込み口 `engineFactory` で偽のエンジンを渡し、画面は本物。
+/// 覆う状態: ①読み込み中(押せない) ②読み込み失敗(Try again と案内) ③会った鳥がまだ0(シャーロット)
+/// ④同・京都(土地の切り替えを押す) ⑤会った鳥が居て停止中(行・クレジット・群れ・顔ぶれの一文・音量つまみ)
+/// ⑥鳴っている(Stop) ⑦睡眠モード(Until の札)。
+/// 覆えていない状態: 実際の音(再生・音量・フェード)、通知の Stop、読み込み中の進行表示(画面に無い)。
+Future<List<String>> _radioPageDrawn(WidgetTester t) async {
+  SharedPreferences.setMockInitialValues({});
+  final m = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  m.setMockMethodCallHandler(const MethodChannel('toris/radio'), (c) async => true);
+  addTearDown(() => m.setMockMethodCallHandler(const MethodChannel('toris/radio'), null));
+  setCreditsForTest({
+    'northern_cardinal': const BirdCredit('Test Recordist', '', ''),
+  });
+  addTearDown(() => setCreditsForTest({}));
+  t.view.devicePixelRatio = 1.0;
+  t.view.physicalSize = const Size(800, 3000);
+  addTearDown(t.view.reset);
+  final birdsData = _j('birds');
+  registerSpeciesNames(birdsData);
+  final e = _SilentRadio();
+  await t.pumpWidget(MaterialApp(
+      home: RadioPage(engineFactory: () => e, observed: const {'northern_cardinal': 5})));
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 50));
+  Future<void> settle() async {
+    t.element(find.byType(RadioPage)).markNeedsBuild();
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  final out = <String>[];
+  void grab(String state, List<String> need) {
+    final now = _drawn(t);
+    for (final n in need) {
+      if (!now.contains(n)) throw StateError('試験の組み方: 「$state」の状態が描かれていない($n)');
+    }
+    out.addAll(now);
+  }
+
+  String en(String k) => L10n.lang.value == Lang.ja ? L10n.ja[k]! : k;
+  // ① 読み込み中(ready=false・error=null)
+  e.ready = false;
+  e.error = null;
+  await settle();
+  grab('読み込み中', [en('Listen')]);
+  // ② 読み込み失敗
+  e.error = 'StateError: test failure';
+  await settle();
+  grab('読み込み失敗', [en('Try again')]);
+  // ③ 会った鳥が0(読み込めた・シャーロット)
+  e.error = null;
+  e.ready = true;
+  e.birds.clear();
+  await settle();
+  grab('会った鳥0', [en('Listen')]);
+  // ④ 同・京都(土地の切り替えを押す)
+  await t.tap(find.text(en('Kyoto')));
+  await settle();
+  grab('会った鳥0(京都)', [en('Listen')]);
+  // ⑤ 会った鳥が居て停止中(群れ・クレジット・顔ぶれの一文)
+  await t.tap(find.text(en('Charlotte')));
+  await settle();
+  final ids = ['northern_cardinal', 'blue_jay', 'american_robin'];
+  final rng = Random(1);
+  e.birds
+    ..clear()
+    ..addAll([
+      for (var i = 0; i < ids.length; i++)
+        BirdVoice(BirdAsset(ids[i], '${birdsData[ids[i]]?['english'] ?? ids[i]}', ''),
+            obsToDepth(i == 0 ? 20 : 2), rng,
+            flock: i == 0 ? 3 : 1)
+          ..singing = i == 0,
+    ]);
+  e.metInLand = 3;
+  e.birdsInLand = 12;
+  e.lineupStory = core.lineupStoryShort(core.lineupStory(ids, birdsData));
+  await settle();
+  grab('停止中・鳥あり', [en('Listen'), en('Birds')]);
+  // ⑥ 鳴っている
+  await t.tap(find.text(en('Listen')));
+  await settle();
+  grab('鳴っている', [en('Stop')]);
+  // ⑦ 睡眠モード(Until の札)
+  await t.ensureVisible(find.text(L10n.lang.value == Lang.ja ? '30 分' : '30 min'));
+  await t.tap(find.text(L10n.lang.value == Lang.ja ? '30 分' : '30 min'));
+  await settle();
+  if (e.sleepEndsAt == null) throw StateError('試験の組み方: 睡眠モードが始まっていない');
+  grab('睡眠モード', []);
+  await t.pumpWidget(const SizedBox()); // 見張りのタイマーを止める
+  return out;
+}
+
 final Map<String, Future<List<String>> Function(WidgetTester)> _widgetProbes = {
   'alarm/morning_card.dart#_receiptRows': _receiptRowsDrawn,
   'garden/season_sets_card.dart#SeasonSetsCard': _seasonSetsDrawn,
@@ -1027,6 +1166,7 @@ final Map<String, Future<List<String>> Function(WidgetTester)> _widgetProbes = {
   'alarm/alarm_page.dart#_AlarmPageState': _alarmPageDrawn,
   'alarm/alarm_page.dart#_ReliabilityCard': _alarmPageDrawn,
   'garden/garden_page.dart#_GardenPageState': _gardenPageDrawn,
+  'radio/radio_page.dart#_RadioPageState': _radioPageDrawn,
 };
 
 /// 画面の部品(widget / State)の中の直書き。試験は部品を組まない。
@@ -1039,8 +1179,8 @@ const _h = '言語の判定または文字を作らない補助。文字を出�
 /// 非公開で試験から呼べない。公開の関数経由で出る文字を見ている。
 const _p = '非公開で試験から呼べない。これを使う公開関数の出力を英語で見ている';
 
-const int _exemptCount = 20; // widget 直書き 2 + 補助 8 + 非公開の補助 4 + データ名/言語列挙など 6
-const int _widgetProbeCount = 19;
+const int _exemptCount = 19; // widget 直書き 1 + 補助 8 + 非公開の補助 4 + データ名/言語列挙など 6
+const int _widgetProbeCount = 20;
 const int _probeCount = 150;
 
 const Map<String, String> _exempt = {
@@ -1053,8 +1193,6 @@ const Map<String, String> _exempt = {
   'garden/regulars.dart#_ja': _h,
   'garden/walk_card.dart#_ja': _h,
   'i18n.dart#_lj': _h,
-  'radio/radio_page.dart#_RadioPageState':
-      '$_w。RadioEngine が SoLoud(FFI の音声)を直接呼び、差し替える口が無い。音声エンジンの差し込み口(本体の変更)が要るので、試験側だけでは移せない(#195)',
   'main.dart#TorisApp':
       '$_w。HomeShell が起動全体(初期化・各プラグイン・保存の読み込み)を持つ。GardenPage と RadioPage の土台が先に要る(#195)',
   'garden/arrival_beats.dart#_charm': _p,
