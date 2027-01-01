@@ -1,6 +1,6 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-01 17:00 JST / 更新した人: GitHub 上の Claude(issue #195) / 基準にした develop: `05da683`（issue #195 の PR は未マージ。下の記録は PR の内容）。以前の記録: 16:12 JST Muse・`c6f8194`（PR #193 マージ後。issue #192 完了、flutter test 763通過・0失敗）
+最終更新: 2027-01-01 18:00 JST / 更新した人: GitHub 上の Claude(issue #197) / 基準にした develop: `f8ac531`（PR #196 マージ後。issue #197 の PR は未マージ。下の記録は PR の内容）。以前の記録: 17:00 JST issue #195（`05da683`）
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
 **このファイルが「いま」の正本。** Muse・Claude Duet・GitHub の上の Claude(`@claude`)・CEO のパソコンの Claude Code、
@@ -67,6 +67,7 @@
 - **#186・#187・#189・#175 は develop にマージ済み、#165 は main にマージ済み、#166 は閉じた**(2027-01-01、Muse が承認なしで実施)。#189 で図鑑の詳細画・64px・ちびドット・写真が全43種そろった。声はイカルだけ未収録。
 - **issue #190**(英語試験: widget 直書き20件+_receiptRows): PR #191 で develop へマージ済み（マージコミット `95eecdd`）、issue は閉じた。PR で widget test の土台を足し、`_receiptRows`・`SeasonSetsCard`・`RegularCard` の3件を描かれた文字で見る試験へ移した。対象外 39→36・実文字 150→153(総数189のまま)。残る widget 直書き18件は次の土台待ち(設計 `proposals/2027-01-01_英語試験の対象外のうちwidget直書きと_receiptRowsを実文字で見る_設計.md` §3)。`lib/` 差分0・実機確認は未了。flutter test の既存失敗3件（issue #192）は PR #193 で develop へマージ済み（マージコミット `c6f8194`）、issue は閉じた。flutter test 763通過・0失敗。
 - **issue #195**(英語試験: 残る widget 直書き18件): develop 向けの PR で、18件のうち **15件**を描かれた文字で見る試験へ移した(節目・経過日数・庭の歩みの板、ポストカード、週の手紙、最初の1羽・出会い・おかえりの板、図鑑 `_Entry`/`_Row`/`_OutLinks`、目覚まし `_AlarmPageState`/`_ReliabilityCard`)。対象外 36→21・実文字 153→168(関数150+描画18)・総数189のまま(試験は1つの画面を複数の宣言の鍵で見る所がある: おかえりの板=3宣言、図鑑=3宣言、目覚まし=2宣言)。残り3件(`_GardenPageState`・`_RadioPageState`・`TorisApp`)は土台が足りず対象外に理由つきで残した。`lib/` 差分0。flutter test 778通過・0失敗。実機確認は未了。
+- **issue #197**(英語試験: `_GardenPageState`): #195 の PR #196 は develop にマージ済み。develop 向けの PR で、庭の画面全体を描かれた文字で見る試験へ移した(案内1〜3段・最終段・初日の庭・2日目以降の庭・空の庭の7状態、英語と日本語)。対象外 21→20・実文字 168→169(関数150+描画19)・総数189のまま。残り2件(`_RadioPageState`・`TorisApp`)は対象外に理由つきで残す。`lib/` 差分0。英語側の日本語漏れは0件。flutter test 779通過・0失敗。実機確認は未了。
 
 開いている issue は23件。うち多くは develop に PR が入り済みだが、develop が既定の枝ではないので自動で閉じていない。
 

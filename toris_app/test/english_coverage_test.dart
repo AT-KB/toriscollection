@@ -14,6 +14,7 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' show Random;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,6 +47,7 @@ import 'package:toris_app/garden/first_bird.dart';
 import 'package:toris_app/garden/home_widget.dart';
 import 'package:toris_app/garden/popups.dart';
 import 'package:toris_app/garden/elapsed_card.dart';
+import 'package:toris_app/garden/garden_page.dart';
 import 'package:toris_app/garden/guide_page.dart';
 import 'package:toris_app/garden/week_letter_door.dart';
 import 'package:toris_app/i18n.dart';
@@ -904,6 +906,107 @@ Future<List<String>> _alarmPageDrawn(WidgetTester t) async {
   return out;
 }
 
+
+/// 庭の画面全体(`GardenPage`)。tutorial_flow_test と同じ組み(ネイティブの口だけ差し替え、画面は本物)で、
+/// 開いたあとに庭の状態をいじって描き直し、状態ごとに描かれた Text を集める。
+/// 覆う状態: ①はじめて(案内1段目) ②案内2段目(植える) ③案内3段目(鳥が来ている) ④案内の最終段
+/// ⑤案内が終わった初日(鳥が来ている) ⑥2日目以降・図鑑が増えた庭(きょうの一羽・かざり・ポストカード)
+/// ⑦案内が終わった空の庭(何も植えていない)。覆えていない状態は PR の報告に書く。
+Future<List<String>> _gardenPageDrawn(WidgetTester t) async {
+  SharedPreferences.setMockInitialValues({});
+  final m = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  const adsChannel = 'plugins.flutter.io/google_mobile_ads';
+  m.setMockMethodCallHandler(const MethodChannel('toris/radio'), (c) async => true);
+  m.setMockMethodCallHandler(const MethodChannel('toris/new_bird'), (c) async => null);
+  m.setMockMethodCallHandler(const MethodChannel('toris/alarm'), (c) async => null);
+  m.setMockMessageHandler(adsChannel, (_) async => const StandardMethodCodec().encodeSuccessEnvelope(null));
+  addTearDown(() {
+    for (final n in ['toris/radio', 'toris/new_bird', 'toris/alarm']) {
+      m.setMockMethodCallHandler(MethodChannel(n), null);
+    }
+    m.setMockMessageHandler(adsChannel, null);
+  });
+  t.view.devicePixelRatio = 2.625;
+  t.view.physicalSize = const Size(1080, 5250);
+  addTearDown(t.view.reset);
+  Garden? garden;
+  await t.runAsync(() async {
+    await t.pumpWidget(MaterialApp(
+        home: GardenPage(
+            random: Random(3),
+            onChanged: (g) => garden = g,
+            onOpenAlarm: () {},
+            onOpenRadio: () {})));
+    for (var i = 0; i < 100 && garden == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await t.pump();
+    }
+  });
+  final g = garden;
+  if (g == null) throw StateError('試験の組み方: 庭の画面が起動しなかった');
+  Future<void> settle() async {
+    t.element(find.byType(GardenPage)).markNeedsBuild();
+    for (var i = 0; i < 10; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  final out = <String>[];
+  void grab(String state, {List<String> need = const []}) {
+    final now = _drawn(t);
+    for (final n in need) {
+      if (!now.contains(n)) throw StateError('試験の組み方: 「$state」の状態が描かれていない($n)');
+    }
+    out.addAll(now);
+  }
+
+  String en(String k) => L10n.lang.value == Lang.ja ? L10n.ja[k]! : k;
+  // ① はじめて(案内1段目)
+  await settle();
+  if (g.tutorialStep != 0) throw StateError('試験の組み方: 案内が0段目でない');
+  grab('案内1段目', need: [en('Choose your land')]);
+  // ② 案内2段目(土地を選んだ。植える)
+  g.setBiome('kyoto');
+  g.tutorialStep = 1;
+  await settle();
+  grab('案内2段目', need: [en('Plant two things')]);
+  // ③ 案内3段目(2つ植えて、鳥が来ている)
+  g.plant('camellia');
+  g.plant('egonoki');
+  g.tutorialStep = 2;
+  // 最初の1羽は、植え終えたあとの画面が迎える。板(showFirstBirdPopup)は別の実文字試験が見る。
+  if (g.welcomeFirstBird(Random(3)).birdId == null) throw StateError('試験の組み方: 最初の1羽が来ない');
+  await settle();
+  if (g.visiting.isEmpty) throw StateError('試験の組み方: 鳥が来ていない');
+  grab('案内3段目', need: [en('Watch quietly')]);
+  // ④ 案内の最終段
+  g.tutorialStep = 3;
+  await settle();
+  grab('案内の最終段', need: [en('Start')]);
+  // ⑤ 案内が終わった初日(鳥が来ている)
+  g.tutorialStep = core.kTutorialSteps;
+  g.startedDay = dayKeyOf(DateTime.now());
+  await settle();
+  grab('初日の庭');
+  // ⑥ 2日目以降・図鑑が増えた庭
+  g.startedDay = '2000-01-01';
+  g.discovered.addAll(['mejiro', 'hiyodori', 'enaga', 'shijukara']);
+  await settle();
+  if (find.byKey(const ValueKey('decor_row')).evaluate().isEmpty) {
+    throw StateError('試験の組み方: かざりの段が描かれていない');
+  }
+  grab('2日目以降の庭');
+  // ⑦ 案内が終わった空の庭(何も植えていない・鳥もいない)
+  for (final id in g.planted.toList()) {
+    g.remove(id);
+  }
+  g.visiting.clear();
+  await settle();
+  grab('空の庭');
+  await t.pumpWidget(const SizedBox()); // 見張りのタイマーを止める
+  return out;
+}
+
 final Map<String, Future<List<String>> Function(WidgetTester)> _widgetProbes = {
   'alarm/morning_card.dart#_receiptRows': _receiptRowsDrawn,
   'garden/season_sets_card.dart#SeasonSetsCard': _seasonSetsDrawn,
@@ -923,6 +1026,7 @@ final Map<String, Future<List<String>> Function(WidgetTester)> _widgetProbes = {
   'garden/guide_page.dart#_Entry': _guideDrawn,
   'alarm/alarm_page.dart#_AlarmPageState': _alarmPageDrawn,
   'alarm/alarm_page.dart#_ReliabilityCard': _alarmPageDrawn,
+  'garden/garden_page.dart#_GardenPageState': _gardenPageDrawn,
 };
 
 /// 画面の部品(widget / State)の中の直書き。試験は部品を組まない。
@@ -935,8 +1039,8 @@ const _h = '言語の判定または文字を作らない補助。文字を出�
 /// 非公開で試験から呼べない。公開の関数経由で出る文字を見ている。
 const _p = '非公開で試験から呼べない。これを使う公開関数の出力を英語で見ている';
 
-const int _exemptCount = 21; // widget 直書き 3 + 補助 8 + 非公開の補助 4 + データ名/言語列挙など 6
-const int _widgetProbeCount = 18;
+const int _exemptCount = 20; // widget 直書き 2 + 補助 8 + 非公開の補助 4 + データ名/言語列挙など 6
+const int _widgetProbeCount = 19;
 const int _probeCount = 150;
 
 const Map<String, String> _exempt = {
@@ -949,8 +1053,6 @@ const Map<String, String> _exempt = {
   'garden/regulars.dart#_ja': _h,
   'garden/walk_card.dart#_ja': _h,
   'i18n.dart#_lj': _h,
-  'garden/garden_page.dart#_GardenPageState':
-      '$_w。庭の画面全体(絵・タイマー・広告/ラジオ/通知のプラグイン・非同期の読み込み)を組む土台が無い。tutorial_flow_test の組みを流用して描かれた文字を集める土台が次に要る(#195)',
   'radio/radio_page.dart#_RadioPageState':
       '$_w。RadioEngine が SoLoud(FFI の音声)を直接呼び、差し替える口が無い。音声エンジンの差し込み口(本体の変更)が要るので、試験側だけでは移せない(#195)',
   'main.dart#TorisApp':
