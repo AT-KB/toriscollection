@@ -27,11 +27,16 @@ class RadioPage extends StatefulWidget {
   /// 同じタブのもう1画面との切り替え(`PairSwitch`)。見出しの下に出す。
   final PreferredSizeWidget? switcher;
 
+  /// 試験から、音を鳴らさない偽のエンジンに差し替える口。**本番は渡さない**(null なら本物)。
+  @visibleForTesting
+  final RadioEngine Function()? engineFactory;
+
   const RadioPage(
       {super.key,
       this.observed = const {},
       this.biomeId = 'charlotte',
-      this.switcher});
+      this.switcher,
+      this.engineFactory});
 
   @override
   State<RadioPage> createState() => _RadioPageState();
@@ -39,7 +44,7 @@ class RadioPage extends StatefulWidget {
 
 class _RadioPageState extends State<RadioPage>
     with AutomaticKeepAliveClientMixin {
-  final RadioEngine _engine = RadioEngine();
+  late final RadioEngine _engine = widget.engineFactory?.call() ?? RadioEngine();
   Timer? _watch;
 
   @override
