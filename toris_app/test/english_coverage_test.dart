@@ -52,6 +52,7 @@ import 'package:toris_app/garden/guide_page.dart';
 import 'package:toris_app/garden/week_letter_door.dart';
 import 'package:toris_app/credits.dart' show BirdCredit, setCreditsForTest;
 import 'package:toris_app/i18n.dart';
+import 'package:toris_app/main.dart' show TorisApp;
 import 'package:toris_app/radio/radio_engine.dart';
 import 'package:toris_app/radio/radio_page.dart';
 import 'package:toris_app/ui/lang_button.dart';
@@ -1146,6 +1147,118 @@ Future<List<String>> _radioPageDrawn(WidgetTester t) async {
   return out;
 }
 
+/// アプリ全体の入口(`TorisApp` → `HomeShell`)。本物のアプリを建てて、下のタブを押して回り、描かれた `Text` を集める。
+/// 差し込み口は足していない(`lib/` は無変更)。端末とつなぐ口だけ空の応答にする。
+/// 覆う状態: ①初回起動(保存なし・案内1段目)のタブ 庭/図鑑(来た鳥・だれが何を食べるか)/音(ラジオ・目覚まし)
+/// ②既存セーブあり(案内済み・植えた庭・図鑑が増えた)の同じ6画面。
+/// 覆えていない状態: 実機の音・通知・広告(空応答)、アプリ起動時の `main()`(初期化と言語の復元。`TorisApp` の外)、
+/// ラジオは本物のエンジンのまま(端末の音が無いので、読み込みの結果だけ。細かい状態は `RadioPage` の試験が見る)。
+Future<List<String>> _torisAppDrawn(WidgetTester t) async {
+  final m = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  const adsChannel = 'plugins.flutter.io/google_mobile_ads';
+  m.setMockMethodCallHandler(const MethodChannel('toris/radio'), (c) async => true);
+  m.setMockMethodCallHandler(const MethodChannel('toris/new_bird'), (c) async => null);
+  m.setMockMethodCallHandler(const MethodChannel('toris/alarm'), (c) async => null);
+  m.setMockMessageHandler(adsChannel, (_) async => const StandardMethodCodec().encodeSuccessEnvelope(null));
+  addTearDown(() {
+    for (final n in ['toris/radio', 'toris/new_bird', 'toris/alarm']) {
+      m.setMockMethodCallHandler(MethodChannel(n), null);
+    }
+    m.setMockMessageHandler(adsChannel, null);
+  });
+  t.view.devicePixelRatio = 2.625;
+  t.view.physicalSize = const Size(1080, 5250);
+  addTearDown(t.view.reset);
+  final out = <String>[];
+  String en(String k) => L10n.lang.value == Lang.ja ? L10n.ja[k]! : k;
+
+  Future<void> run(String label) async {
+    await t.runAsync(() async {
+      await t.pumpWidget(TorisApp());
+      for (var i = 0; i < 20; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await t.pump();
+      }
+    });
+    for (var i = 0; i < 10; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    void grab(String state, List<String> need) {
+      final now = _drawn(t);
+      for (final n in need) {
+        if (!now.contains(n)) throw StateError('試験の組み方: 「$label・$state」が描かれていない($n) ${now.reversed.take(25).toList()}');
+      }
+      out.addAll(now);
+    }
+
+    Future<void> tab(String name) async {
+      await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(en(name))));
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    Future<void> sub(String name) async {
+      await t.tap(find.text(en(name)).first);
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    grab('庭', [en('Garden'), en('Guide'), en('Sounds')]);
+    // 数日ぶりに開いた既存セーブには「おかえり」の板が出る(本体の作り)。描かれた文字を集めてから閉じる。
+    if (find.byType(Dialog).evaluate().isNotEmpty) {
+      grab('庭・開いた直後の板', []);
+      t.state<NavigatorState>(find.byType(Navigator).first).pop();
+      for (var i = 0; i < 10; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+    // チュートリアル中は他のタブが押せない(本体の作り)。押せる状態のときだけ回る。
+    final locked = find.byType(IgnorePointer).evaluate().any((e) =>
+        (e.widget as IgnorePointer).ignoring &&
+        find.descendant(of: find.byWidget(e.widget), matching: find.byType(NavigationBar)).evaluate().isNotEmpty);
+    if (!locked) {
+      await tab('Guide');
+      grab('図鑑・来た鳥', [en('Who eats what')]);
+      await sub('Who eats what');
+      grab('図鑑・だれが何を食べるか', [en('Birds that came')]);
+      await tab('Sounds');
+      grab('音・ラジオ', [en('Wake')]);
+      await sub('Wake');
+      grab('音・目覚まし', [en('Radio')]);
+      await tab('Garden');
+    } else if (label == '既存セーブあり') {
+      throw StateError('試験の組み方: 既存セーブなのにタブが押せない');
+    }
+    // 庭の起動(非同期)が終わってから片づける(途中で消すと、消えた State へ知らせが飛ぶ。本体では起きない)。
+    await t.runAsync(() async {
+      for (var i = 0; i < 20; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await t.pump();
+      }
+    });
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 1));
+  }
+
+  // ① 初回起動(保存なし)
+  SharedPreferences.setMockInitialValues({});
+  await run('初回起動');
+  // ② 既存セーブあり(案内済み・植えた庭・図鑑が増えた)
+  SharedPreferences.setMockInitialValues({});
+  final d = _realData();
+  final g = Garden(d, biomeId: 'kyoto')..settleFeeders();
+  g.plant('camellia');
+  g.plant('egonoki');
+  g.tutorialStep = core.kTutorialSteps;
+  g.startedDay = '2000-01-01';
+  g.discovered.addAll(['mejiro', 'hiyodori', 'enaga', 'shijukara']);
+  await t.runAsync(() => g.save());
+  await run('既存セーブあり');
+  return out;
+}
+
 final Map<String, Future<List<String>> Function(WidgetTester)> _widgetProbes = {
   'alarm/morning_card.dart#_receiptRows': _receiptRowsDrawn,
   'garden/season_sets_card.dart#SeasonSetsCard': _seasonSetsDrawn,
@@ -1167,11 +1280,8 @@ final Map<String, Future<List<String>> Function(WidgetTester)> _widgetProbes = {
   'alarm/alarm_page.dart#_ReliabilityCard': _alarmPageDrawn,
   'garden/garden_page.dart#_GardenPageState': _gardenPageDrawn,
   'radio/radio_page.dart#_RadioPageState': _radioPageDrawn,
+  'main.dart#TorisApp': _torisAppDrawn,
 };
-
-/// 画面の部品(widget / State)の中の直書き。試験は部品を組まない。
-/// 代わりに ①audit(構文) ②下の「else 側の単純な直書き」静的検査 ③実機確認 が見る。
-const _w = 'widget/State の中の直書き。部品は組まない。代わりに audit(構文)と、この試験の「else 側の直書き」静的検査と実機確認が見る';
 
 /// 言語の判定そのもの・文言を持たない補助。文字を出すのは呼ぶ側。
 const _h = '言語の判定または文字を作らない補助。文字を出すのは呼ぶ側で、呼ぶ側は目録に載っている';
@@ -1179,8 +1289,8 @@ const _h = '言語の判定または文字を作らない補助。文字を出�
 /// 非公開で試験から呼べない。公開の関数経由で出る文字を見ている。
 const _p = '非公開で試験から呼べない。これを使う公開関数の出力を英語で見ている';
 
-const int _exemptCount = 19; // widget 直書き 1 + 補助 8 + 非公開の補助 4 + データ名/言語列挙など 6
-const int _widgetProbeCount = 20;
+const int _exemptCount = 18; // 補助 8 + 非公開の補助 4 + データ名/言語列挙など 6
+const int _widgetProbeCount = 21;
 const int _probeCount = 150;
 
 const Map<String, String> _exempt = {
@@ -1193,8 +1303,6 @@ const Map<String, String> _exempt = {
   'garden/regulars.dart#_ja': _h,
   'garden/walk_card.dart#_ja': _h,
   'i18n.dart#_lj': _h,
-  'main.dart#TorisApp':
-      '$_w。HomeShell が起動全体(初期化・各プラグイン・保存の読み込み)を持つ。GardenPage と RadioPage の土台が先に要る(#195)',
   'garden/arrival_beats.dart#_charm': _p,
   'garden/regulars.dart#_dayText': _p,
   'garden/why_came.dart#_plantWithPart': _p,
