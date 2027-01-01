@@ -62,3 +62,37 @@
 - toris_core dart test **68 通過** / pytest **244 通過**。
 - ネイティブのコンパイル確認: この環境では回していない(`lib/`・ネイティブの差分は0)。
 - 実機確認は未了(確認済みとは書かない)。
+
+---
+
+## 7. 続き(issue #195): 残る widget 直書き18件のうち15件を移した
+
+**数字**: 対象外 36 → **21**・実文字 153 → **168**(関数 150 + 描画 18)・総数 **189 のまま**。英語に日本語が漏れていたものは **0 件**。`lib/` の差分は 0(変えたのは `toris_app/test/english_coverage_test.dart` と文書)。
+
+| 移した(15) | 描いた状態(実データ+実操作だけ) |
+|---|---|
+| `_MilestoneDialogState` | 羽根2枚の鳥で節目の板を開く(段の選び・共有ボタン・注記) |
+| `_ElapsedDialogState` | 会って59日の鳥で経過日数の板を開く(10・50日) |
+| `_WalkCardDialogState` | 記録8羽の庭で板を開き「もっと前」まで押す |
+| `_PostcardDialogState` | つながりのある鳥でポストカードの板を開く(共有は押さない) |
+| `showWeekLetter` | 先週来た鳥のいる庭で手紙を開く(たね付き) |
+| `showFirstBirdPopup` | つながりあり・無し(植物から/虫から)の最初の1羽の板 |
+| `showMetBirdPopup` | 1羽・複数羽 |
+| `showWelcomeBackPopup`・`_ArrivalRevealState`・`_arrivalRow` | おかえりの板。声の1コマ目とタップで着地した2コマ目 |
+| `_Entry`・`_Row`・`_OutLinks` | 図鑑で会えた鳥・まだの鳥の札を開く(行・外へのリンクまで) |
+| `_AlarmPageState`・`_ReliabilityCard` | `toris/alarm` の返事だけ差し替え、鳴っている最中・許可不足・止めた朝・「セット」で出る案内の板 |
+
+言語ボタン(`LangButton`)の中の `Text` だけは `_drawn` で数えない(「日本語」は言語の自称で、対象外に理由つきで載せてある。ほかは全部見る)。
+
+### 残した3件と、要る土台(試験は緩めていない)
+| 対象 | 残す理由 | 必要な土台 |
+|---|---|---|
+| `_GardenPageState` | 庭の画面全体(絵・タイマー・広告/ラジオ/通知のプラグイン・非同期の読み込み)。分岐が画面の多くの状態に散る | `tutorial_flow_test` の組みを流用し、状態ごと(初日・植えた後・留守のあと・今日の庭ポストカードの入口)に描いた文字を集める土台 |
+| `_RadioPageState` | `RadioEngine` が SoLoud(FFI の音声)を直接呼び、差し替える口が無い | 音声エンジンの差し込み口(**本体の変更**)。試験側だけでは移せない |
+| `TorisApp` | `HomeShell` が起動全体を持つ | 上の2つの土台が先 |
+
+### 壊して落ちることを確認した(戻して緑)
+`popups.dart` の英語 `had come by` を `来た` に → おかえりの板3件が赤(`Black-faced Bunting 来た`)。`walk_card.dart` の英語 `Close` を `閉じる` に → 庭の歩みの板が赤。戻して緑。
+
+### 検証
+flutter analyze 0 / flutter test **778 通過・0 失敗**(763 + 15) / toris_core dart test 68 通過 / pytest 244 通過 / migration_audit の「画面」は指摘なし。素材台帳22件(`marketing/phase-1/SNS部/素材/*.mp4` が無い)は別件で、今回触っていない。実機確認は未了。
