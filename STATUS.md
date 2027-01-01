@@ -1,6 +1,6 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-01 JST（issue #192 の PR：古い画像試験3件を直し flutter test を緑に戻す） / 更新した人: Claude（GitHub 上の @claude） / 基準にした develop: `95eecdd`（#191 マージ後）
+最終更新: 2027-01-01 11:28 JST / 更新した人: Muse（自律ループ） / 基準にした develop: `95eecdd`（PR #191 マージ後）
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
 **このファイルが「いま」の正本。** Muse・Claude Duet・GitHub の上の Claude(`@claude`)・CEO のパソコンの Claude Code、
@@ -52,7 +52,7 @@
 
 ---
 
-## 2. 開いている PR と、何を待っているか(2027-01-01 07:17 JST ごろ、live の GitHub で確認)
+## 2. 開いている PR と、何を待っているか(2027-01-01 11:28 JST ごろ、live の GitHub で確認)
 
 | PR | 枝 → 向き先 | 中身 | 待っているもの |
 |---|---|---|---|
@@ -65,7 +65,7 @@
 - **issue #185**(Muse の CURRENT.md 案): 2027-01-01 に「STATUS.md に一本化」として**閉じた**。枝 `claude/issue-185-20261231-1738` は PR にせず、**取り込まない**(CURRENT.md は作らない)。
 - **issue #183**: PR #188 で develop に取り込み済み（2027-01-01）として閉じた。残る widget 直書き20件+_receiptRows は issue #190 で扱う。
 - **#186・#187・#189・#175 は develop にマージ済み、#165 は main にマージ済み、#166 は閉じた**(2027-01-01、Muse が承認なしで実施)。#189 で図鑑の詳細画・64px・ちびドット・写真が全43種そろった。声はイカルだけ未収録。
-- **issue #190**(英語試験: widget 直書き20件+_receiptRows): PR で widget test の土台を足し、`_receiptRows`・`SeasonSetsCard`・`RegularCard` の3件を描かれた文字で見る試験へ移した。対象外 39→36・実文字 150→153(総数189のまま)。残る widget 直書き18件は次の土台待ち(設計 `proposals/2027-01-01_英語試験の対象外のうちwidget直書きと_receiptRowsを実文字で見る_設計.md` §3)。`lib/` 差分0・実機確認は未了。
+- **issue #190**(英語試験: widget 直書き20件+_receiptRows): PR #191 で develop へマージ済み（マージコミット `95eecdd`）、issue は閉じた。PR で widget test の土台を足し、`_receiptRows`・`SeasonSetsCard`・`RegularCard` の3件を描かれた文字で見る試験へ移した。対象外 39→36・実文字 150→153(総数189のまま)。残る widget 直書き18件は次の土台待ち(設計 `proposals/2027-01-01_英語試験の対象外のうちwidget直書きと_receiptRowsを実文字で見る_設計.md` §3)。`lib/` 差分0・実機確認は未了。flutter test の既存失敗3件は新 issue #192（@claude）で直す。
 
 開いている issue は24件。うち多くは develop に PR が入り済みだが、develop が既定の枝ではないので自動で閉じていない。
 
@@ -73,7 +73,7 @@
 
 ## 3. だれが何を受け持つか(2027-01-01 CEO 指示で確定)
 
-- **Muse(コード担当)**: コード類全般と、4時間おきの自律ループ(issue → `@claude` → develop 向け PR → レビュー → マージ)。CEO の指示を待たずに回す。いまは英語試験の残り（widget 直書き20件+_receiptRows）の issue と、この STATUS.md の維持。
+- **Muse(コード担当)**: コード類全般と、4時間おきの自律ループ(issue → `@claude` → develop 向け PR → レビュー → マージ)。CEO の指示を待たずに回す。いまは画像試験3件の修正（issue #192）と、この STATUS.md の維持。
 - **Claude Duet・CEO のパソコンの Claude Code(SNS・マーケティング担当)**: SNS と人へのアプローチが今の重要なフェーズで、こちらが受け持つ。大きな変更、実機、リリース、ストアも CEO の直接指示でこちら。Muse のトークンが尽きたときは、コードも Claude が引き継ぐ。
 - **CEO**: Play 提出、実機確認、Play Console、署名と AAB、外への投稿の OK。マージの承認は要らない(2027-01-01)。
 
