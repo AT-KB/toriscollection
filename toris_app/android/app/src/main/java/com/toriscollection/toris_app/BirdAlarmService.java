@@ -165,6 +165,9 @@ public class BirdAlarmService extends Service {
             try {
                 if (RINGING) {
                     AlarmScheduler.recordStoppedToday(this);
+                    // 実際に鳴っていた鳥も残す(issue #211)。SINGING は音を足した鳥だけ。
+                    // 閉じていた朝の「今朝の1枚」の証拠。空なら何も書かない。
+                    AlarmScheduler.recordStoppedBirds(this, SINGING);
                 }
             } catch (Throwable ignored) {
             } finally {

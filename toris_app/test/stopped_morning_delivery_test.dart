@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toris_app/alarm/alarm.dart' show cleanStoppedBirds;
 import 'package:toris_app/alarm/morning_card.dart';
 import 'package:toris_app/garden/garden_state.dart';
 import 'package:toris_app/garden/seeds.dart';
@@ -25,12 +26,17 @@ GardenData _real() => GardenData(_j('birds'), _j('plants'), _j('insects'),
 final _now = DateTime(2027, 1, 3, 9, 0);
 
 Future<void> _open(WidgetTester tester, List<String> days, Garden? g,
-    List<bool> out) async {
+    List<bool> out,
+    {String? birdsDay, List<String> birds = const []}) async {
   await tester.pumpWidget(MaterialApp(
     home: Builder(
       builder: (ctx) => ElevatedButton(
         onPressed: () async => out.add(await showMorningFromStopRecord(ctx,
-            stoppedDays: days, now: _now, garden: g)),
+            stoppedDays: days,
+            birdsDay: birdsDay,
+            birds: birds,
+            now: _now,
+            garden: g)),
         child: const Text('open'),
       ),
     ),
@@ -108,5 +114,61 @@ void main() {
     await _open(tester, ['2027-01-03', 'broken'], g, out);
     expect(tester.takeException(), isNull);
     expect(out, [true]);
+  });
+
+  // --- issue #211: 鳴いた鳥の記録があるときだけ「今朝の1枚」 ---
+  testWidgets('今日の鳥の記録あり: 今朝の1枚+朝露+3択が1回だけ出る', (tester) async {
+    final g = Garden(_real(), biomeId: 'kyoto')..settleFeeders();
+    final out = <bool>[];
+    await _open(tester, ['2027-01-03'], g, out,
+        birdsDay: '2027-01-03', birds: ['northern_cardinal']);
+    expect(out, [true]);
+    expect(find.text(t('Your morning callers')), findsOneWidget);
+    expect(find.byType(MorningCard), findsOneWidget);
+    expect(find.byKey(const ValueKey('morning_seed_line')), findsOneWidget);
+    // 2回目は何も出ない(冪等)
+    await tester.tap(find.text(t('Close')));
+    await tester.pumpAndSettle();
+    await _open(tester, ['2027-01-03'], g, out,
+        birdsDay: '2027-01-03', birds: ['northern_cardinal']);
+    expect(out, [true, false]);
+    expect(find.byType(MorningCard), findsNothing);
+  });
+
+  testWidgets('鳥の記録が過去の日・空なら、写真は出さない(朝露と3択は出る)', (tester) async {
+    final g = Garden(_real(), biomeId: 'kyoto')..settleFeeders();
+    final out = <bool>[];
+    await _open(tester, ['2027-01-03'], g, out,
+        birdsDay: '2027-01-02', birds: ['northern_cardinal']);
+    expect(out, [true]);
+    expect(find.byType(MorningCard), findsNothing);
+    expect(find.byKey(const ValueKey('morning_seed_line')), findsOneWidget);
+  });
+
+  testWidgets('鳥の記録はあるが止めた記録が無い日は、何も出さない', (tester) async {
+    final g = Garden(_real(), biomeId: 'kyoto')..settleFeeders();
+    final out = <bool>[];
+    await _open(tester, const [], g, out,
+        birdsDay: '2027-01-03', birds: ['northern_cardinal']);
+    expect(out, [false]);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('アプリ内で朝露を渡し済みなら、鳥の記録があっても二重に出さない', (tester) async {
+    final g = Garden(_real(), biomeId: 'kyoto')..settleFeeders();
+    g.pocket.grantMorning(_now);
+    final out = <bool>[];
+    await _open(tester, ['2027-01-03'], g, out,
+        birdsDay: '2027-01-03', birds: ['northern_cardinal']);
+    expect(out, [false]);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  test('cleanStoppedBirds: 壊れた値は捨て、重複を除く', () {
+    expect(cleanStoppedBirds('2027-01-03', ['a_b', 'a_b', 'X y', 3]).birds, ['a_b']);
+    expect(cleanStoppedBirds('2027-01-03', ['a_b']).day, '2027-01-03');
+    expect(cleanStoppedBirds('bad', ['a_b']).day, isNull);
+    expect(cleanStoppedBirds(null, null).birds, isEmpty);
+    expect(cleanStoppedBirds('2027-01-03', const []).day, isNull);
   });
 }
