@@ -1,6 +1,6 @@
 # STATUS — Toris Collection のいまの状況と方針
 
-最終更新: 2027-01-02 JST / 更新した人: GitHub 上の Claude(issue #211・閉じていた朝にも今朝の1枚) / 基準にした develop: `4d6c37d`（PR #210 マージ後）。以前の記録: 2027-01-02 JST issue #209・`79d966a`。さらに前: 2027-01-02 JST / 更新した人: GitHub 上の Claude(issue #207・open issue の棚卸し) / 基準にした develop: `6f1279e`（PR #206 マージ後）。以前の記録: 2027-01-02 07:00 JST issue #205・`100177a`。さらに前: 2027-01-02 04:30 JST issue #203・`fc0f651`。さらに前: 2027-01-02 03:22 JST issue #200・`751af86`。さらに前: 2027-01-01 23:40 JST Claude Duet(録音の差し替え)・`552816a`
+最終更新: 2027-01-02 JST / 更新した人: GitHub 上の Claude(issue #213・ネイティブのコンパイルを CI で確認、設計とワークフロー案) / 基準にした develop: `71810c5`。以前の記録: 2027-01-02 JST / 更新した人: GitHub 上の Claude(issue #211・閉じていた朝にも今朝の1枚) / 基準にした develop: `4d6c37d`（PR #210 マージ後）。以前の記録: 2027-01-02 JST issue #209・`79d966a`。さらに前: 2027-01-02 JST / 更新した人: GitHub 上の Claude(issue #207・open issue の棚卸し) / 基準にした develop: `6f1279e`（PR #206 マージ後）。以前の記録: 2027-01-02 07:00 JST issue #205・`100177a`。さらに前: 2027-01-02 04:30 JST issue #203・`fc0f651`。さらに前: 2027-01-02 03:22 JST issue #200・`751af86`。さらに前: 2027-01-01 23:40 JST Claude Duet(録音の差し替え)・`552816a`
 以前の記録: 2027-01-01 23:40 JST / 更新した人: Claude Duet(録音の差し替えを取りやめ) / 基準にした develop: `751af86`。以前の記録: 23:40 JST Claude Duet(録音の差し替え、PR #199)
 (CEO「github に最新の状況と方針をずっと置いておきたい」。Muse の issue #185 の CURRENT.md 案とは、CEO 12/31「君のに寄せる」でこのファイルに一本化した)
 
