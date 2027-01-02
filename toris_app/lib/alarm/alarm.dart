@@ -212,6 +212,16 @@ class Alarm {
     }
   }
 
+  /// 最後に止めた朝に、実際に鳴っていた鳥(issue #211)。記録なし・壊れた値は day=null・birds=空。
+  static Future<({String? day, List<String> birds})> stoppedBirds() async {
+    try {
+      final m = await _ch.invokeMapMethod<String, dynamic>('stoppedBirds');
+      return cleanStoppedBirds(m?['day'], m?['birds']);
+    } catch (_) {
+      return (day: null, birds: <String>[]);
+    }
+  }
+
   /// **いま鳴いている鳥**(鳴き始めた順)。鳴っていなければ空。
   ///
   /// 順番も時刻も Dart 側では組み立てない。ネイティブが実際に音を足した
@@ -220,6 +230,20 @@ class Alarm {
     final v = await _ch.invokeMethod<List<Object?>>('ringingBirds');
     return [for (final e in v ?? const []) '$e'];
   }
+}
+
+final RegExp _birdKey = RegExp(r'^[a-z0-9_]+$');
+
+/// ネイティブから来た「止めた朝の鳥」を、日付の形と鳥のキーの形のものだけ・重複なしにする。
+({String? day, List<String> birds}) cleanStoppedBirds(Object? day, Object? birds) {
+  if (day is! String || !_stoppedYmd.hasMatch(day) || birds is! List) {
+    return (day: null, birds: <String>[]);
+  }
+  final out = <String>[];
+  for (final e in birds) {
+    if (e is String && _birdKey.hasMatch(e) && !out.contains(e)) out.add(e);
+  }
+  return out.isEmpty ? (day: null, birds: <String>[]) : (day: day, birds: out);
 }
 
 final RegExp _stoppedYmd = RegExp(r'^\d{4}-\d{2}-\d{2}$');

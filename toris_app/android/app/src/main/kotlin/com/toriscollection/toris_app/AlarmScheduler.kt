@@ -85,6 +85,44 @@ object AlarmScheduler {
         }
     }
 
+    /**
+     * 「止めた朝に実際に鳴いていた鳥」(issue #211)。`yyyy-MM-dd|鳥のキー,鳥のキー` の1本だけ。
+     * **最後に止めた朝の分だけ**持つ(上書き)。過去の朝は持たない=さかのぼって写真を作らない。
+     * 書くのは、鳴き始めた鳥が**実際にいたとき**だけ(前置きの環境音だけの間に止めたら書かない)。
+     * 例外は握りつぶす(書けなくても止まる)。
+     */
+    const val K_STOPPED_BIRDS = "stopped_birds"
+
+    @JvmStatic
+    fun recordStoppedBirds(ctx: Context, birds: List<String>) {
+        try {
+            val clean = birds.filter { it.isNotEmpty() && !it.contains(',') && !it.contains('|') }
+            if (clean.isEmpty()) return
+            val v = dayKey(Calendar.getInstance()) + "|" + clean.joinToString(",")
+            prefs(ctx).edit().putString(K_STOPPED_BIRDS, v).apply()
+        } catch (_: Throwable) {
+        }
+    }
+
+    /** 最後に止めた朝の日付と鳥。記録なし・壊れた値は day=null・birds=空。読むだけ。 */
+    @JvmStatic
+    fun stoppedBirds(ctx: Context): Map<String, Any?> {
+        return try {
+            val raw = prefs(ctx).getString(K_STOPPED_BIRDS, null)
+            val i = raw?.indexOf('|') ?: -1
+            if (raw == null || i <= 0) {
+                mapOf("day" to null, "birds" to emptyList<String>())
+            } else {
+                mapOf(
+                    "day" to raw.substring(0, i),
+                    "birds" to raw.substring(i + 1).split(',').filter { it.isNotEmpty() }
+                )
+            }
+        } catch (_: Throwable) {
+            mapOf("day" to null, "birds" to emptyList<String>())
+        }
+    }
+
     private fun dayKey(c: Calendar): String =
         String.format(
             java.util.Locale.US, "%04d-%02d-%02d",

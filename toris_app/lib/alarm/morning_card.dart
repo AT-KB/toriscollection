@@ -215,6 +215,8 @@ bool stoppedTodayIn(Iterable<String> stoppedDays, DateTime now) =>
 /// 出したら true。
 Future<bool> showMorningFromStopRecord(BuildContext context,
     {required List<String> stoppedDays,
+    String? birdsDay,
+    List<String> birds = const [],
     DateTime? now,
     Garden? garden,
     VoidCallback? onChanged}) async {
@@ -225,14 +227,23 @@ Future<bool> showMorningFromStopRecord(BuildContext context,
     if (!g.pocket.grantMorning(date)) return false;
     g.save().ignore();
     onChanged?.call();
+    // 今朝の1枚(issue #211): ネイティブが「今日」に実際に鳴らしたと記録した鳥がいるときだけ。
+    // 日付が今日でなければ出さない(さかのぼらない)。朝露と同じ1回の中でしか出ないので二重にならない。
+    final callers = birdsDay == dayKeyOf(date) ? birds : const <String>[];
     if (!context.mounted) return true;
     unawaited(showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(builder: (ctx, setCard) {
         return AlertDialog(
-          title: Text(t('Good morning'), textAlign: TextAlign.center),
+          title: Text(
+              callers.isEmpty ? t('Good morning') : t('Your morning callers'),
+              textAlign: TextAlign.center),
           content: SingleChildScrollView(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
+            if (callers.isNotEmpty) ...[
+              MorningCard(birds: callers, date: date),
+              const SizedBox(height: 14),
+            ],
             Text(seedMorningText(kSeedMorning),
                 key: const ValueKey('morning_seed_line'),
                 textAlign: TextAlign.center,

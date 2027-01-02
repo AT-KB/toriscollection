@@ -128,8 +128,12 @@ class _AlarmPageState extends State<AlarmPage> with WidgetsBindingObserver {
       if (!mounted || _ringing || _morningShown) return;
       final stopped = await Alarm.stoppedMornings();
       if (!mounted || _ringing || _morningShown) return;
+      final sb = await Alarm.stoppedBirds();
+      if (!mounted || _ringing || _morningShown) return;
       final shown = await showMorningFromStopRecord(context,
           stoppedDays: stopped.days,
+          birdsDay: sb.day,
+          birds: sb.birds,
           garden: widget.garden,
           onChanged: widget.onGardenChanged);
       if (shown) _morningShown = true;

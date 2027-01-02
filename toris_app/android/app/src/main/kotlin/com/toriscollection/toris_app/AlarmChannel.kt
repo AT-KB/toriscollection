@@ -65,6 +65,8 @@ class AlarmChannel(private val activity: Activity) {
             "ringingBirds" -> result.success(BirdAlarmService.SINGING.toList())
             // 鳥の声で止めた朝の件数と最初の記録日(issue #148)。読むだけ。
             "stoppedMornings" -> result.success(AlarmScheduler.stoppedMornings(activity))
+            // 最後に止めた朝に鳴っていた鳥(issue #211)。読むだけ。
+            "stoppedBirds" -> result.success(AlarmScheduler.stoppedBirds(activity))
             "stopRinging" -> {
                 stopRinging()
                 result.success(true)
