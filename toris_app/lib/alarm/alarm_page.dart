@@ -50,7 +50,7 @@ class AlarmPage extends StatefulWidget {
 String? stoppedMorningsLine(int n) =>
     n > 0 ? t('Mornings stopped with the birds: {n}').replaceAll('{n}', '$n') : null;
 
-class _AlarmPageState extends State<AlarmPage> {
+class _AlarmPageState extends State<AlarmPage> with WidgetsBindingObserver {
   TimeOfDay _time = const TimeOfDay(hour: 7, minute: 0);
   AlarmSetting? _current;
   bool _exactAllowed = true;
@@ -86,6 +86,7 @@ class _AlarmPageState extends State<AlarmPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _refresh();
     // 鳴り始めたら画面に「止める」を出す。通知を拒否していても止められるように。
     _ringWatch = Timer.periodic(const Duration(seconds: 2), (_) async {
@@ -115,8 +116,29 @@ class _AlarmPageState extends State<AlarmPage> {
         garden: widget.garden, onChanged: widget.onGardenChanged);
   }
 
+  /// 前面に戻ったとき、閉じている間に通知から止めた朝があれば、朝露と3択を届ける(issue #209)。
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _deliverStoppedMorning();
+  }
+
+  /// 止めた記録に今日があり、まだ今朝の報酬が出ていないときだけ。鳴っている間・カード表示済みは何もしない。
+  Future<void> _deliverStoppedMorning() async {
+    try {
+      if (!mounted || _ringing || _morningShown) return;
+      final stopped = await Alarm.stoppedMornings();
+      if (!mounted || _ringing || _morningShown) return;
+      final shown = await showMorningFromStopRecord(context,
+          stoppedDays: stopped.days,
+          garden: widget.garden,
+          onChanged: widget.onGardenChanged);
+      if (shown) _morningShown = true;
+    } catch (_) {}
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _ringWatch?.cancel();
     super.dispose();
   }
@@ -129,6 +151,7 @@ class _AlarmPageState extends State<AlarmPage> {
     final battery = await Alarm.batteryUnrestricted();
     final stopped = await Alarm.stoppedMornings();
     if (!mounted) return;
+    _deliverStoppedMorning();
     setState(() {
       _stoppedMornings = stopped.count;
       _batteryOk = battery;
