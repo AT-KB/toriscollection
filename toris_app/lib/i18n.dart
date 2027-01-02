@@ -159,6 +159,7 @@ class L10n {
     'First to sing': '最初に鳴く鳥',
     'Stop the birds': '鳥を止める',
     'Your morning callers': '今朝きてくれた鳥',
+    'Good morning': 'おはようございます',
     'Not set right now': 'いまはセットされていません',
     'Notifications are off (optional)': '通知はオフです(なくても使えます)',
     'Without them, stop the alarm from this screen':

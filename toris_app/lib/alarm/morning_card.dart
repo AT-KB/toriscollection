@@ -10,6 +10,8 @@
 ///  - 日付は数字だけ(`11/18`)。言語の切り替えに左右されない。
 library;
 
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 
 import '../credits.dart';
@@ -195,6 +197,60 @@ Future<void> showMorningCard(BuildContext context, List<String> birds,
       );
     }),
   );
+}
+
+/// 止めた記録(ネイティブの `stopped_days`)に**今日**が入っているか。issue #209。
+///
+/// 「止めた」ことの証拠であって「起きた」証明ではない(#148 の線引き)。
+/// 過去の日は今日の朝に数えない(さかのぼって渡さない)。
+bool stoppedTodayIn(Iterable<String> stoppedDays, DateTime now) =>
+    stoppedDays.contains(dayKeyOf(now));
+
+/// アプリが閉じていて、通知から止めた朝に、あとから**朝露のたね＋植栽3択**を届ける(issue #209)。
+///
+/// 届けるのは、ネイティブが「今日止めた」と記録しているときだけ。鳴いた鳥は残っていないので
+/// 「今朝の1枚」(鳥の写真)は作らない(推測で作らない)。朝露は `grantMorning` の1日1回のままで、
+/// アプリ内で止めた朝に渡してあれば何も出さない(二重に渡さない・二重に出さない)。
+/// 量・上限は変えない。失敗しても例外は出さず、何も起きなかったことにする(fail-open)。
+/// 出したら true。
+Future<bool> showMorningFromStopRecord(BuildContext context,
+    {required List<String> stoppedDays,
+    DateTime? now,
+    Garden? garden,
+    VoidCallback? onChanged}) async {
+  try {
+    final g = garden;
+    final date = now ?? DateTime.now();
+    if (g == null || !stoppedTodayIn(stoppedDays, date)) return false;
+    if (!g.pocket.grantMorning(date)) return false;
+    g.save().ignore();
+    onChanged?.call();
+    if (!context.mounted) return true;
+    unawaited(showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setCard) {
+        return AlertDialog(
+          title: Text(t('Good morning'), textAlign: TextAlign.center),
+          content: SingleChildScrollView(
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(seedMorningText(kSeedMorning),
+                key: const ValueKey('morning_seed_line'),
+                textAlign: TextAlign.center,
+                style:
+                    const TextStyle(fontSize: 13, height: 1.45, color: kSub)),
+            ..._pickRows(ctx, g, setCard, onChanged),
+          ])),
+          actions: [
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx), child: Text(t('Close'))),
+          ],
+        );
+      }),
+    ));
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
 
 /// 植栽3択の行。植えたら、その行だけ「植えました」に変わる(閉じなくてよい)。
