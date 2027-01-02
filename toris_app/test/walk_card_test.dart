@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toris_app/garden/garden_state.dart';
+import 'package:toris_app/garden/postcard.dart' show walkCardShareText;
 import 'package:toris_app/garden/garden_walk_page.dart';
 import 'package:toris_app/garden/walk_card.dart';
 import 'package:toris_app/i18n.dart';
@@ -71,7 +72,8 @@ void main() {
         builder: (c) => TextButton(
             onPressed: () => showWalkCardSheet(c, g, sharer: (png, t) async {
                   shared++;
-                  expect(t, '');
+                  expect(t, walkCardShareText());
+                  expect(t, contains('#TorisCollection'));
                   expect(png.isNotEmpty, isTrue);
                 }),
             child: const Text('x')))));

@@ -359,6 +359,11 @@ final Map<String, List<String> Function()> _probes = {
   'garden/plant_ledger.dart#ledgerBirdLine': () => [for (final b in _plantLedger.birds) ledgerBirdLine(b)],
   // garden/postcard.dart
   'garden/postcard.dart#postcardDate': () => [postcardDate(_t)],
+  'garden/postcard.dart#postcardShareText': () {
+    final c = _whyCase(_realData(), insect: false, part: true);
+    return [postcardShareText(c.g, c.bird)];
+  },
+  'garden/postcard.dart#walkCardShareText': () => [walkCardShareText()],
   // garden/regulars.dart
   'garden/regulars.dart#formerNamesLine': () => [formerNamesLine(['A', 'B'])],
   'garden/regulars.dart#namedDayLine': () => [namedDayLine(_d)],
@@ -1291,7 +1296,7 @@ const _p = '非公開で試験から呼べない。これを使う公開関数�
 
 const int _exemptCount = 18; // 補助 8 + 非公開の補助 4 + データ名/言語列挙など 6
 const int _widgetProbeCount = 21;
-const int _probeCount = 150;
+const int _probeCount = 152;
 
 const Map<String, String> _exempt = {
   // 補助(言語の判定・文字を作らない)
